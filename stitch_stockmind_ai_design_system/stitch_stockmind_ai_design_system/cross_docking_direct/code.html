@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="fr"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "alert-coral": "#FF855E", "on-tertiary-fixed-variant": "#004f53", "surface-tint": "#bbc6e7", "surface-bright": "#2c3a4c", "secondary-fixed": "#dbe1ff", "on-primary-fixed": "#0f1b34", "outline": "#8f9098", "primary-container": "#0b1730", "surface-dim": "#051424", "error": "#ffb4ab", "on-primary": "#25304a", "surface-space": "#0B1224", "secondary": "#b4c5ff", "on-error-container": "#ffdad6", "tertiary-fixed-dim": "#3fdae2", "on-error": "#690005", "primary": "#bbc6e7", "surface-container-lowest": "#010f1f", "text-muted": "#64748B", "error-container": "#93000a", "on-background": "#d4e4fa", "on-tertiary-container": "#009096", "accent-electric": "#3678FF", "inverse-primary": "#535e7b", "background": "#051424", "tertiary-fixed": "#65f7ff", "border-interactive": "#334155", "surface-variant": "#273647", "signal-cyan": "#48E0E8", "on-primary-container": "#76819f", "on-primary-fixed-variant": "#3b4662", "text-primary": "#F8FAFC", "status-danger": "#EF4444", "surface-container-highest": "#273647", "on-tertiary": "#003739", "on-tertiary-fixed": "#002021", "status-warning": "#F59E0B", "border-subtle": "#1E293B", "on-secondary": "#002a78", "on-secondary-container": "#cdd7ff", "on-secondary-fixed-variant": "#003ea8", "surface-container-low": "#0d1c2d", "surface-depth": "#0B1730", "on-surface-variant": "#c6c6ce", "surface-container-high": "#1c2b3c", "inverse-on-surface": "#233143", "on-secondary-fixed": "#00174b", "secondary-container": "#0053db", "outline-variant": "#45464d", "primary-fixed-dim": "#bbc6e7", "surface": "#051424", "surface-panel": "#14233F", "inverse-surface": "#d4e4fa", "tertiary": "#3fdae2", "status-success": "#10B981", "tertiary-container": "#001c1e", "on-surface": "#d4e4fa", "secondary-fixed-dim": "#b4c5ff", "primary-fixed": "#d9e2ff", "surface-container": "#122131" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "gutter-desktop": "1.5rem", "margin-desktop": "2rem", "space-xs": "0.25rem", "space-sm": "0.5rem", "gutter": "1rem", "space-lg": "1.5rem", "margin": "1rem", "space-md": "1rem", "space-xl": "2rem", "space-2xl": "3rem" }, "fontFamily": { "headline-lg": [ "Manrope" ], "data-mono": [ "Inter" ], "display-lg-mobile": [ "Manrope" ], "display-lg": [ "Manrope" ], "body-md": [ "Inter" ], "label-md": [ "Inter" ], "body-sm": [ "Inter" ], "headline-sm": [ "Manrope" ], "headline-xl": [ "Manrope" ], "label-xs": [ "Inter" ], "body-lg": [ "Inter" ], "kpi-value": [ "Manrope" ] }, "fontSize": { "headline-lg": [ "20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" } ], "data-mono": [ "13px", { "lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "500" } ], "display-lg-mobile": [ "26px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "700" } ], "display-lg": [ "32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" } ], "body-md": [ "14px", { "lineHeight": "20px", "fontWeight": "400" } ], "label-md": [ "12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" } ], "body-sm": [ "13px", { "lineHeight": "18px", "fontWeight": "400" } ], "headline-sm": [ "16px", { "lineHeight": "24px", "letterSpacing": "-0.005em", "fontWeight": "600" } ], "headline-xl": [ "24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600" } ], "label-xs": [ "11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600" } ], "body-lg": [ "16px", { "lineHeight": "24px", "fontWeight": "400" } ], "kpi-value": [ "28px", { "lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "700" } ] } } } };</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-screen w-72 bg-surface-container-low flex flex-col z-50 shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-14 px-space-md flex items-center justify-between bg-surface-depth/60"><div class="flex items-center gap-space-sm"><div class="w-8 h-8 rounded-lg bg-surface-panel flex items-center justify-center"><span class="material-symbols-outlined text-signal-cyan text-[20px]">hub</span></div><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-text-primary tracking-tight font-bold">StockMind<span class="text-signal-cyan">-AI</span></span><span class="font-label-xs text-label-xs text-text-muted uppercase tracking-wider">Enterprise WMS Core</span></div></div><span class="font-label-xs text-label-xs px-1.5 py-0.5 rounded bg-surface-container text-tertiary-fixed-dim font-data-mono font-medium">v4.8</span></div><div class="flex-1 overflow-y-auto px-space-sm py-space-md space-y-space-lg"><nav class="space-y-space-lg" data-active-classes="bg-primary-container text-signal-cyan font-semibold"><div><div class="px-space-sm pb-space-xs font-label-xs text-label-xs text-text-muted uppercase tracking-wider font-semibold">Pilotage Entrées &amp; Flux</div><div class="space-y-0.5"><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="reception-fournisseurs-et-dechargement" href="#"><span class="material-symbols-outlined text-[18px]">forklift</span><span>Réception &amp; Déchargement</span></a><a aria-current="page" class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg transition-colors bg-primary-container text-signal-cyan font-semibold" data-path="cross-docking-direct" href="#"><span class="material-symbols-outlined text-[18px]">swap_horiz</span><span>Cross-docking Direct</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="put-away-et-rangement" href="#"><span class="material-symbols-outlined text-[18px]">move_to_inbox</span><span>Put-away &amp; Rangement</span></a></div></div><div><div class="px-space-sm pb-space-xs font-label-xs text-label-xs text-text-muted uppercase tracking-wider font-semibold">Gestion &amp; Stockage</div><div class="space-y-0.5"><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="cartographie-et-emplacements" href="#"><span class="material-symbols-outlined text-[18px]">grid_view</span><span>Cartographie &amp; Emplacements</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="transferts-et-reappro-picking" href="#"><span class="material-symbols-outlined text-[18px]">sync_alt</span><span>Transferts &amp; Réappro Picking</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="sorties-et-destockage" href="#"><span class="material-symbols-outlined text-[18px]">unarchive</span><span>Sorties &amp; Déstockage</span></a></div></div><div><div class="px-space-sm pb-space-xs font-label-xs text-label-xs text-text-muted uppercase tracking-wider font-semibold">Préparation &amp; Sorties</div><div class="space-y-0.5"><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="vagues-de-picking" href="#"><span class="material-symbols-outlined text-[18px]">fact_check</span><span>Vagues de Picking</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="packing-et-emballage" href="#"><span class="material-symbols-outlined text-[18px]">package_2</span><span>Packing &amp; Emballage</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="expeditions-et-quais-de-chargement" href="#"><span class="material-symbols-outlined text-[18px]">local_shipping</span><span>Expéditions &amp; Quais</span></a></div></div><div><div class="px-space-sm pb-space-xs font-label-xs text-label-xs text-text-muted uppercase tracking-wider font-semibold">Supervision</div><div class="space-y-0.5"><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="tour-ia-et-telemetrie-l2" href="#"><span class="material-symbols-outlined text-[18px]">troubleshoot</span><span>Tour IA &amp; Télémétrie L2</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="journal-des-mouvements-wms" href="#"><span class="material-symbols-outlined text-[18px]">receipt_long</span><span>Journal des Mouvements</span></a></div></div></nav></div><div class="p-space-sm bg-surface-depth/80 space-y-space-sm"><div class="flex items-center justify-between px-space-sm py-1 bg-surface-space rounded-md"><div class="flex items-center gap-space-xs"><span class="w-2 h-2 rounded-full bg-status-success"></span><span class="font-label-xs text-label-xs text-text-muted">WMS Mesh L1</span></div><span class="font-data-mono text-label-xs text-signal-cyan">18ms · Sync OK</span></div><div class="flex items-center justify-between p-space-sm rounded-lg bg-surface-panel"><div class="flex items-center gap-space-sm"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><div class="flex flex-col"><span class="font-headline-sm text-body-sm text-text-primary leading-tight font-semibold">J. Delacroix</span><span class="font-label-xs text-label-xs text-text-muted">Chef d'exploitation</span></div></div><button aria-label="Paramètres opérateur" class="text-on-surface-variant hover:text-signal-cyan transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">tune</span></button></div></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-14 bg-surface-space/90 backdrop-blur-xl z-40 shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-14 w-full px-space-lg flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-md"><div class="relative flex items-center bg-surface-panel rounded-lg px-space-sm py-1"><span class="material-symbols-outlined text-signal-cyan text-[18px] mr-1.5">warehouse</span><select aria-label="Sélecteur de Hub d'entrepôt" class="bg-transparent text-text-primary font-headline-sm text-body-sm font-semibold focus:outline-none pr-space-md cursor-pointer"><option class="bg-surface-space text-text-primary" value="cdg-01">Hub CDG-01 (Nord)</option><option class="bg-surface-space text-text-primary" value="lyon-se">Hub Lyon Corbas</option><option class="bg-surface-space text-text-primary" value="rotterdam-port">Gateway Rotterdam</option></select></div><div class="hidden xl:flex items-center gap-space-xs px-2.5 py-1 rounded bg-surface-panel"><span class="font-label-xs text-label-xs text-text-muted uppercase">Zone:</span><span class="font-data-mono text-label-xs text-status-success font-semibold">A-304 / B-120 Ouvertes</span></div></div><div class="flex-1 max-w-xl mx-space-md"><div class="relative flex items-center w-full"><span class="material-symbols-outlined absolute left-3 text-text-muted text-[18px]">search</span><input class="w-full h-9 pl-9 pr-12 rounded-lg bg-surface-space font-body-sm text-body-sm text-text-primary placeholder:text-text-muted focus:outline-none focus:ring-1 focus:ring-accent-electric" placeholder="Recherche SKU, Code EAN, N° Lot, Bon Livraison, Emplacement..." type="text"/><span class="absolute right-2 px-1.5 py-0.5 rounded bg-surface-panel text-[10px] font-data-mono text-text-muted">⌘K</span></div></div><div class="flex items-center gap-space-md"><div class="flex items-center gap-2 px-2.5 py-1 rounded-full bg-surface-panel"><span class="w-2 h-2 rounded-full bg-signal-cyan animate-pulse"></span><span class="font-label-xs text-label-xs font-semibold text-signal-cyan tracking-wide uppercase">Copilot IA Actif</span></div><button aria-label="Centre de notifications" class="relative p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-1 right-1 w-2 h-2 rounded-full bg-alert-coral"></span></button><div class="h-5 w-px bg-surface-container-highest"></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-14 bg-surface min-h-screen"><div class="flex flex-col w-full">
+<div class="px-space-md lg:px-space-xl py-space-lg space-y-space-xl">
+<!-- Header Section -->
+<div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-space-md">
+<div class="space-y-1">
+<div class="flex items-center gap-space-xs text-signal-cyan font-data-mono text-label-xs uppercase tracking-wider">
+<span class="w-2 h-2 rounded-full bg-signal-cyan animate-ping"></span>
+<span>Hub CDG-01 · Flux Synchrone L1 Actif</span>
+</div>
+<h1 class="font-display-lg text-display-lg text-text-primary tracking-tight">Cross-docking Direct Quai-à-Quai</h1>
+<p class="font-body-md text-body-md text-text-muted max-w-3xl">Bypass du stockage intermédiaire : réexpédition directe des marchandises entrantes vers les quais d'expédition et commandes clients prioritaires.</p>
+</div>
+<div class="flex flex-wrap items-center gap-space-sm">
+<button class="inline-flex items-center gap-space-xs px-space-md py-2.5 rounded-lg bg-surface-panel hover:bg-surface-container-high text-text-primary font-headline-sm text-body-sm transition-all shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px] text-signal-cyan">auto_mode</span>
+<span>Validation auto des flux synchrones</span>
+</button>
+<button class="inline-flex items-center gap-space-xs px-space-md py-2.5 rounded-lg bg-accent-electric hover:bg-secondary-container text-white font-headline-sm text-body-sm shadow-md transition-all active:scale-[0.98]" type="button">
+<span class="material-symbols-outlined text-[18px]">add_circle</span>
+<span>+ Créer une règle de Cross-docking</span>
+</button>
+</div>
+</div>
+<!-- KPIs Row (4 Cards) -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-space-md">
+<!-- KPI 1 -->
+<div class="p-space-md rounded-xl bg-surface-depth shadow-sm flex flex-col justify-between relative overflow-hidden group">
+<div class="absolute -right-6 -bottom-6 w-24 h-24 rounded-full bg-signal-cyan/5 blur-xl group-hover:bg-signal-cyan/10 transition-all"></div>
+<div class="flex items-center justify-between text-text-muted">
+<span class="font-label-xs text-label-xs uppercase tracking-wider">Débit Cross-docking du Jour</span>
+<span class="material-symbols-outlined text-[20px] text-signal-cyan">sync_alt</span>
+</div>
+<div class="my-space-sm">
+<div class="font-kpi-value text-kpi-value text-text-primary">68 <span class="font-body-md text-headline-sm text-text-muted">palettes</span></div>
+<div class="flex items-center gap-1 font-label-md text-label-md text-status-success mt-1">
+<span class="material-symbols-outlined text-[16px]">trending_up</span>
+<span>22% des flux réceptions totaux</span>
+</div>
+</div>
+<div class="w-full bg-surface-panel h-1.5 rounded-full overflow-hidden">
+<div class="bg-signal-cyan h-full rounded-full" style="width: 68%;"></div>
+</div>
+</div>
+<!-- KPI 2 -->
+<div class="p-space-md rounded-xl bg-surface-depth shadow-sm flex flex-col justify-between relative overflow-hidden group">
+<div class="absolute -right-6 -bottom-6 w-24 h-24 rounded-full bg-status-success/5 blur-xl group-hover:bg-status-success/10 transition-all"></div>
+<div class="flex items-center justify-between text-text-muted">
+<span class="font-label-xs text-label-xs uppercase tracking-wider">Économie Manutention Estimée</span>
+<span class="material-symbols-outlined text-[20px] text-status-success">savings</span>
+</div>
+<div class="my-space-sm">
+<div class="font-kpi-value text-kpi-value text-text-primary">14 200 € <span class="font-body-md text-body-md text-text-muted">/ sem</span></div>
+<p class="font-body-sm text-body-sm text-text-muted mt-1">Zéro mise en rack intermédiaire</p>
+</div>
+<div class="font-data-mono text-label-xs text-status-success bg-surface-panel px-2 py-0.5 rounded self-start">
+          +3 400 € vs sem. précédente
+        </div>
+</div>
+<!-- KPI 3 -->
+<div class="p-space-md rounded-xl bg-surface-depth shadow-sm flex flex-col justify-between relative overflow-hidden group">
+<div class="absolute -right-6 -bottom-6 w-24 h-24 rounded-full bg-accent-electric/5 blur-xl group-hover:bg-accent-electric/10 transition-all"></div>
+<div class="flex items-center justify-between text-text-muted">
+<span class="font-label-xs text-label-xs uppercase tracking-wider">Temps Transit Quai In → Out</span>
+<span class="material-symbols-outlined text-[20px] text-accent-electric">timer</span>
+</div>
+<div class="my-space-sm">
+<div class="font-kpi-value text-kpi-value text-text-primary">18 <span class="font-body-md text-headline-sm text-text-muted">minutes</span></div>
+<div class="flex items-center gap-1 font-label-md text-label-md text-status-success mt-1">
+<span class="material-symbols-outlined text-[16px]">speed</span>
+<span>Objectif SLA &lt; 25 min (Optimal)</span>
+</div>
+</div>
+<div class="w-full bg-surface-panel h-1.5 rounded-full overflow-hidden">
+<div class="bg-accent-electric h-full rounded-full" style="width: 72%;"></div>
+</div>
+</div>
+<!-- KPI 4 -->
+<div class="p-space-md rounded-xl bg-surface-depth shadow-sm flex flex-col justify-between relative overflow-hidden group">
+<div class="absolute -right-6 -bottom-6 w-24 h-24 rounded-full bg-alert-coral/5 blur-xl group-hover:bg-alert-coral/10 transition-all"></div>
+<div class="flex items-center justify-between text-text-muted">
+<span class="font-label-xs text-label-xs uppercase tracking-wider">Ruptures Directes Évitées</span>
+<span class="material-symbols-outlined text-[20px] text-alert-coral">verified_user</span>
+</div>
+<div class="my-space-sm">
+<div class="font-kpi-value text-kpi-value text-text-primary">12 <span class="font-body-md text-headline-sm text-text-muted">critiques</span></div>
+<p class="font-body-sm text-body-sm text-alert-coral mt-1">Commandes VIP Airbus &amp; Thales sauvées</p>
+</div>
+<div class="font-data-mono text-label-xs text-text-primary bg-surface-panel px-2 py-0.5 rounded self-start">
+          Impact direct taux de service : 100%
+        </div>
+</div>
+</div>
+<!-- Telemetry Physical Flow Diagram (Bypass Architecture) -->
+<div class="p-space-lg rounded-xl bg-surface-depth shadow-md">
+<div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-space-xs pb-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="p-2 rounded-lg bg-surface-space text-signal-cyan">
+<span class="material-symbols-outlined text-[22px]">alt_route</span>
+</div>
+<div>
+<h2 class="font-headline-lg text-headline-lg text-text-primary">Canal Transit Direct Synchrone L2</h2>
+<p class="font-body-sm text-body-sm text-text-muted">Visualisation télémétrique des convoyeurs flash et AGV navettes inter-quais</p>
+</div>
+</div>
+<div class="flex items-center gap-2 px-3 py-1 rounded bg-surface-space text-signal-cyan font-data-mono text-label-xs">
+<span class="w-1.5 h-1.5 rounded-full bg-signal-cyan"></span>
+<span>Débit instantané : 4.2 pal/min</span>
+</div>
+</div>
+<!-- Interactive Transit Visualizer -->
+<div class="relative grid grid-cols-1 lg:grid-cols-3 gap-space-md py-space-sm">
+<!-- Step 1: Quai Réception -->
+<div class="p-space-md rounded-xl bg-surface-space shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="px-2 py-0.5 rounded bg-surface-panel text-signal-cyan font-data-mono text-label-xs font-semibold">QUAI IN A-03</span>
+<span class="font-label-xs text-label-xs text-status-success uppercase font-semibold">Arrivée Déchargée</span>
+</div>
+<div class="py-space-md flex items-center gap-space-md">
+<div class="w-12 h-12 rounded-lg bg-surface-panel flex items-center justify-center text-text-primary">
+<span class="material-symbols-outlined text-[28px] text-signal-cyan">forklift</span>
+</div>
+<div>
+<div class="font-headline-sm text-body-md text-text-primary font-semibold">Camion BL-8942 · STMicro</div>
+<div class="font-body-sm text-label-md text-text-muted">Palettes Fusibles Aéro &amp; IP67</div>
+<div class="font-data-mono text-label-xs text-text-muted mt-0.5">Scanné il y a 8 min (Quai A3)</div>
+</div>
+</div>
+<div class="p-2 rounded bg-surface-panel text-label-xs font-data-mono text-text-muted flex items-center justify-between">
+<span>Température Lot : +19.4°C</span>
+<span class="text-status-success">Contrôle Optique OK</span>
+</div>
+</div>
+<!-- Transit Flow Connector Line & Animation for Desktop -->
+<div class="p-space-md rounded-xl bg-surface-space shadow-sm flex flex-col justify-between relative overflow-hidden">
+<div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-signal-cyan via-accent-electric to-signal-cyan animate-pulse"></div>
+<div class="flex items-center justify-between">
+<span class="px-2 py-0.5 rounded bg-surface-panel text-accent-electric font-data-mono text-label-xs font-semibold">ZONE FLASH BUFFER T-2</span>
+<span class="px-2 py-0.5 rounded bg-signal-cyan/10 text-signal-cyan font-data-mono text-label-xs">Convoyeur C-04 ACTIF</span>
+</div>
+<div class="py-space-md flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-full bg-surface-panel flex items-center justify-center text-signal-cyan">
+<span class="material-symbols-outlined text-[22px] animate-spin">autorenew</span>
+</div>
+<div>
+<div class="font-headline-sm text-body-md text-text-primary font-semibold">AGV Navette #08</div>
+<div class="font-body-sm text-label-md text-text-muted">Ré-étiquetage SSCC dynamique</div>
+</div>
+</div>
+<div class="text-right">
+<div class="font-data-mono text-headline-sm text-signal-cyan">92 m</div>
+<div class="font-label-xs text-label-xs text-text-muted">Distance Restante</div>
+</div>
+</div>
+<div class="w-full bg-surface-panel h-2 rounded-full overflow-hidden">
+<div class="bg-gradient-to-r from-signal-cyan to-accent-electric h-full rounded-full transition-all duration-500" style="width: 78%;"></div>
+</div>
+</div>
+<!-- Step 3: Quai Expédition -->
+<div class="p-space-md rounded-xl bg-surface-space shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="px-2 py-0.5 rounded bg-surface-panel text-status-success font-data-mono text-label-xs font-semibold">QUAI OUT D-02</span>
+<span class="font-label-xs text-label-xs text-alert-coral font-semibold uppercase">Départ Imminent (15:30)</span>
+</div>
+<div class="py-space-md flex items-center gap-space-md">
+<div class="w-12 h-12 rounded-lg bg-surface-panel flex items-center justify-center text-text-primary">
+<span class="material-symbols-outlined text-[28px] text-status-success">local_shipping</span>
+</div>
+<div>
+<div class="font-headline-sm text-body-md text-text-primary font-semibold">DHL Express · Camion DH-409</div>
+<div class="font-body-sm text-label-md text-text-muted">Dest. Flins (Ligne Airbus CMD-9022)</div>
+<div class="font-data-mono text-label-xs text-text-muted mt-0.5">Embarquement porte 2 · 14/18 pal</div>
+</div>
+</div>
+<div class="p-2 rounded bg-surface-panel text-label-xs font-data-mono text-text-muted flex items-center justify-between">
+<span>Porte Quai : Blindage Ouvert</span>
+<span class="text-status-success">Chauffeur Prêt</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Active Cross-docking Operations Table -->
+<div class="p-space-md lg:p-space-lg rounded-xl bg-surface-depth shadow-md space-y-space-md">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-sm pb-space-xs">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-text-primary">Opérations de Cross-docking Actives</h2>
+<p class="font-body-sm text-body-sm text-text-muted">Lots en transit direct sans passage en stock banalisé</p>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="font-label-xs text-label-xs text-text-muted">Affichage :</span>
+<span class="px-2 py-1 rounded bg-surface-space font-data-mono text-label-xs text-signal-cyan font-semibold">3 Lots Prioritaires</span>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left font-body-sm text-body-sm">
+<thead>
+<tr class="bg-surface-space text-text-muted font-label-xs text-label-xs uppercase tracking-wider">
+<th class="py-3 px-space-md rounded-l-lg">ID Flux &amp; Heure</th>
+<th class="py-3 px-space-md">SKU / Colis Concernés</th>
+<th class="py-3 px-space-md">Origine</th>
+<th class="py-3 px-space-md">Destination Immédiate</th>
+<th class="py-3 px-space-md">Routage Quai</th>
+<th class="py-3 px-space-md">Gain Temps</th>
+<th class="py-3 px-space-md">Statut</th>
+<th class="py-3 px-space-md text-right rounded-r-lg">Actions Express</th>
+</tr>
+</thead>
+<tbody class="space-y-1">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-panel transition-colors group">
+<td class="py-3.5 px-space-md font-data-mono">
+<div class="text-signal-cyan font-semibold">#XD-2024-8891</div>
+<div class="text-text-muted text-label-xs">14:12:05 CET</div>
+</td>
+<td class="py-3.5 px-space-md">
+<div class="font-headline-sm text-body-sm text-text-primary font-semibold">Fusibles Aéro 15A (x480)</div>
+<div class="font-data-mono text-label-xs text-text-muted">SKU-AER-992 · Lot FUS-44</div>
+</td>
+<td class="py-3.5 px-space-md">
+<div class="text-text-primary">STMicro CDG In</div>
+<div class="font-data-mono text-label-xs text-text-muted">BL-8942</div>
+</td>
+<td class="py-3.5 px-space-md">
+<div class="text-text-primary font-semibold flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-alert-coral"></span>
+<span>Airbus Ligne Flins</span>
+</div>
+<div class="font-data-mono text-label-xs text-text-muted">CMD-9022 (AOG Urgent)</div>
+</td>
+<td class="py-3.5 px-space-md">
+<div class="flex items-center gap-1.5 font-data-mono text-body-sm text-text-primary">
+<span class="text-signal-cyan">A-03</span>
+<span class="material-symbols-outlined text-[16px] text-text-muted">arrow_forward</span>
+<span class="text-status-success">D-02</span>
+</div>
+<div class="text-label-xs text-text-muted">DHL Exp. 15h30</div>
+</td>
+<td class="py-3.5 px-space-md">
+<div class="font-data-mono text-status-success font-semibold">+24h économisées</div>
+<div class="text-label-xs text-text-muted">Zéro transpalette R3</div>
+</td>
+<td class="py-3.5 px-space-md">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-signal-cyan/15 text-signal-cyan font-data-mono text-label-xs font-semibold uppercase">
+<span class="w-1.5 h-1.5 rounded-full bg-signal-cyan animate-pulse"></span>
+                  Transit flash en cours
+                </span>
+</td>
+<td class="py-3.5 px-space-md text-right">
+<div class="flex items-center justify-end gap-1.5">
+<button class="p-1.5 rounded-lg bg-surface-space text-signal-cyan hover:bg-surface-container-high transition-colors" title="Scanner transfert express" type="button">
+<span class="material-symbols-outlined text-[18px]">qr_code_scanner</span>
+</button>
+<button class="p-1.5 rounded-lg bg-surface-space text-text-muted hover:text-text-primary hover:bg-surface-container-high transition-colors" title="Forcer ré-étiquetage transporteur" type="button">
+<span class="material-symbols-outlined text-[18px]">label</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-panel transition-colors group">
+<td class="py-3.5 px-space-md font-data-mono">
+<div class="text-signal-cyan font-semibold">#XD-2024-8893</div>
+<div class="text-text-muted text-label-xs">14:26:40 CET</div>
+</td>
+<td class="py-3.5 px-space-md">
+<div class="font-headline-sm text-body-sm text-text-primary font-semibold">Câbles coaxiaux blindés (x120)</div>
+<div class="font-data-mono text-label-xs text-text-muted">SKU-CAB-014 · Lot CC-801</div>
+</td>
+<td class="py-3.5 px-space-md">
+<div class="text-text-primary">Nexans Eurolog</div>
+<div class="font-data-mono text-label-xs text-text-muted">BL-4420</div>
+</td>
+<td class="py-3.5 px-space-md">
+<div class="text-text-primary font-semibold">Thales Defense Brest</div>
+<div class="font-data-mono text-label-xs text-text-muted">CMD-8711</div>
+</td>
+<td class="py-3.5 px-space-md">
+<div class="flex items-center gap-1.5 font-data-mono text-body-sm text-text-primary">
+<span class="text-signal-cyan">A-01</span>
+<span class="material-symbols-outlined text-[16px] text-text-muted">arrow_forward</span>
+<span class="text-status-success">D-04</span>
+</div>
+<div class="text-label-xs text-text-muted">Geodis 16h00</div>
+</td>
+<td class="py-3.5 px-space-md">
+<div class="font-data-mono text-status-success font-semibold">+18h économisées</div>
+<div class="text-label-xs text-text-muted">Gain contrôle L1</div>
+</td>
+<td class="py-3.5 px-space-md">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-status-warning/15 text-status-warning font-data-mono text-label-xs font-semibold uppercase">
+<span class="w-1.5 h-1.5 rounded-full bg-status-warning"></span>
+                  En re-palettisation
+                </span>
+</td>
+<td class="py-3.5 px-space-md text-right">
+<div class="flex items-center justify-end gap-1.5">
+<button class="p-1.5 rounded-lg bg-surface-space text-signal-cyan hover:bg-surface-container-high transition-colors" title="Scanner transfert express" type="button">
+<span class="material-symbols-outlined text-[18px]">qr_code_scanner</span>
+</button>
+<button class="p-1.5 rounded-lg bg-surface-space text-text-muted hover:text-text-primary hover:bg-surface-container-high transition-colors" title="Forcer ré-étiquetage transporteur" type="button">
+<span class="material-symbols-outlined text-[18px]">label</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-panel transition-colors group">
+<td class="py-3.5 px-space-md font-data-mono">
+<div class="text-signal-cyan font-semibold">#XD-2024-8879</div>
+<div class="text-text-muted text-label-xs">13:58:10 CET</div>
+</td>
+<td class="py-3.5 px-space-md">
+<div class="font-headline-sm text-body-sm text-text-primary font-semibold">Connecteurs IP67 étanches (x96)</div>
+<div class="font-data-mono text-label-xs text-text-muted">SKU-CON-77 · Lot CT-12</div>
+</td>
+<td class="py-3.5 px-space-md">
+<div class="text-text-primary">Amphenol Hub Sud</div>
+<div class="font-data-mono text-label-xs text-text-muted">BL-3901</div>
+</td>
+<td class="py-3.5 px-space-md">
+<div class="text-text-primary font-semibold">Hub Rotterdam Gateway</div>
+<div class="font-data-mono text-label-xs text-text-muted">EXP-INTER-409</div>
+</td>
+<td class="py-3.5 px-space-md">
+<div class="flex items-center gap-1.5 font-data-mono text-body-sm text-text-primary">
+<span class="text-signal-cyan">B-02</span>
+<span class="material-symbols-outlined text-[16px] text-text-muted">arrow_forward</span>
+<span class="text-status-success">D-01</span>
+</div>
+<div class="text-label-xs text-text-muted">Navette Rttm 15h00</div>
+</td>
+<td class="py-3.5 px-space-md">
+<div class="font-data-mono text-status-success font-semibold">+32h économisées</div>
+<div class="text-label-xs text-text-muted">Bypass douane locale</div>
+</td>
+<td class="py-3.5 px-space-md">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-status-success/15 text-status-success font-data-mono text-label-xs font-semibold uppercase">
+<span class="w-1.5 h-1.5 rounded-full bg-status-success"></span>
+                  Chargé à bord
+                </span>
+</td>
+<td class="py-3.5 px-space-md text-right">
+<div class="flex items-center justify-end gap-1.5">
+<button class="p-1.5 rounded-lg bg-surface-space text-signal-cyan hover:bg-surface-container-high transition-colors" title="Scanner transfert express" type="button">
+<span class="material-symbols-outlined text-[18px]">receipt_long</span>
+</button>
+<button class="p-1.5 rounded-lg bg-surface-space text-text-muted hover:text-text-primary hover:bg-surface-container-high transition-colors" title="Détail chargement" type="button">
+<span class="material-symbols-outlined text-[18px]">info</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- AI Opportunistic Cross-docking Arbitrage Module -->
+<div class="p-space-md lg:p-space-lg rounded-xl bg-surface-depth shadow-md space-y-space-md">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-xs">
+<div class="flex items-center gap-space-sm">
+<div class="p-2 rounded-lg bg-surface-space text-signal-cyan">
+<span class="material-symbols-outlined text-[24px]">psychology</span>
+</div>
+<div>
+<h2 class="font-headline-lg text-headline-lg text-text-primary">Opportunités IA Détectées · Appariement Synchrone</h2>
+<p class="font-body-sm text-body-sm text-text-muted">Le moteur StockMind-AI a identifié 2 correspondances directes entre camions du matin et expéditions du soir.</p>
+</div>
+</div>
+<div class="px-3 py-1.5 rounded-lg bg-signal-cyan/10 text-signal-cyan font-headline-sm text-label-xs flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">bolt</span>
+<span>Confiance Modèle WMS : 98.4%</span>
+</div>
+</div>
+<!-- Suggestion Cards Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-space-md pt-space-xs">
+<!-- Arbitrage Card 1 -->
+<div class="p-space-md rounded-xl bg-surface-space shadow-sm flex flex-col justify-between space-y-space-md relative overflow-hidden group">
+<div class="space-y-space-sm">
+<div class="flex items-start justify-between">
+<div>
+<span class="px-2 py-0.5 rounded bg-surface-panel text-signal-cyan font-data-mono text-label-xs font-semibold">ARBITRAGE #APP-402</span>
+<h3 class="font-headline-sm text-headline-sm text-text-primary font-bold mt-1">Sondes Pression Pitot (x30 unités)</h3>
+</div>
+<span class="px-2 py-0.5 rounded bg-status-success/15 text-status-success font-data-mono text-label-xs font-bold">+1 840 € Gain Net</span>
+</div>
+<!-- Two matching columns -->
+<div class="grid grid-cols-2 gap-space-sm p-space-sm rounded-lg bg-surface-panel">
+<div class="space-y-1">
+<span class="font-label-xs text-label-xs text-text-muted uppercase">Réception In (14h50)</span>
+<div class="font-headline-sm text-body-sm text-text-primary font-semibold">BL-9014 · Safran Aero</div>
+<div class="font-data-mono text-label-xs text-signal-cyan">Quai A-02 réservé</div>
+</div>
+<div class="space-y-1">
+<span class="font-label-xs text-label-xs text-text-muted uppercase">Expédition Out (17h15)</span>
+<div class="font-headline-sm text-body-sm text-text-primary font-semibold">CMD-DASSAULT-904</div>
+<div class="font-data-mono text-label-xs text-status-success">Quai D-03 camion Chrono</div>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-text-muted">
+              L'arbitrage supprime 4 manipulations d'engins, 1 mise en casier grande hauteur et prévient un retard de livraison critique SLA chez Dassault Aviation.
+            </p>
+</div>
+<div class="flex items-center justify-between pt-space-xs">
+<span class="font-data-mono text-label-xs text-text-muted flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-signal-cyan">schedule</span>
+              Fenêtre de transfert : 25 min
+            </span>
+<div class="flex items-center gap-space-xs">
+<button class="px-3 py-1.5 rounded-lg bg-surface-panel text-text-muted hover:text-text-primary font-headline-sm text-label-xs transition-colors" type="button">
+                Ignorer
+              </button>
+<button class="px-3 py-1.5 rounded-lg bg-signal-cyan text-surface-container-lowest hover:bg-tertiary-fixed font-headline-sm text-label-xs font-bold transition-all shadow-sm" type="button">
+                Valider Appariement
+              </button>
+</div>
+</div>
+</div>
+<!-- Arbitrage Card 2 -->
+<div class="p-space-md rounded-xl bg-surface-space shadow-sm flex flex-col justify-between space-y-space-md relative overflow-hidden group">
+<div class="space-y-space-sm">
+<div class="flex items-start justify-between">
+<div>
+<span class="px-2 py-0.5 rounded bg-surface-panel text-signal-cyan font-data-mono text-label-xs font-semibold">ARBITRAGE #APP-405</span>
+<h3 class="font-headline-sm text-headline-sm text-text-primary font-bold mt-1">Batteries Lithium LiFePO4 Aéro (8 palettes)</h3>
+</div>
+<span class="px-2 py-0.5 rounded bg-status-success/15 text-status-success font-data-mono text-label-xs font-bold">+3 200 € Gain Net</span>
+</div>
+<!-- Two matching columns -->
+<div class="grid grid-cols-2 gap-space-sm p-space-sm rounded-lg bg-surface-panel">
+<div class="space-y-1">
+<span class="font-label-xs text-label-xs text-text-muted uppercase">Réception In (15h10)</span>
+<div class="font-headline-sm text-body-sm text-text-primary font-semibold">BL-9932 · Saft Batteries</div>
+<div class="font-data-mono text-label-xs text-signal-cyan">Quai A-04 (ADR Hazmat)</div>
+</div>
+<div class="space-y-1">
+<span class="font-label-xs text-label-xs text-text-muted uppercase">Expédition Out (18h00)</span>
+<div class="font-headline-sm text-body-sm text-text-primary font-semibold">CMD-AIRFRANCE-CARGO</div>
+<div class="font-data-mono text-label-xs text-status-success">Quai D-05 avion Roissy Hub</div>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-text-muted">
+              Le passage en Cross-docking direct élimine les contraintes d'entreposage temporaire en bunker sécurisé ADR Classe 9 et optimise le temps de chargement fret.
+            </p>
+</div>
+<div class="flex items-center justify-between pt-space-xs">
+<span class="font-data-mono text-label-xs text-text-muted flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-signal-cyan">schedule</span>
+              Fenêtre de transfert : 40 min
+            </span>
+<div class="flex items-center gap-space-xs">
+<button class="px-3 py-1.5 rounded-lg bg-surface-panel text-text-muted hover:text-text-primary font-headline-sm text-label-xs transition-colors" type="button">
+                Ignorer
+              </button>
+<button class="px-3 py-1.5 rounded-lg bg-signal-cyan text-surface-container-lowest hover:bg-tertiary-fixed font-headline-sm text-label-xs font-bold transition-all shadow-sm" type="button">
+                Valider Appariement
+              </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div></main></div></body></html>

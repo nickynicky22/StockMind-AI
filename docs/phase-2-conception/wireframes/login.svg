@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600" role="img" aria-label="Wireframe de la page de connexion">
+  <rect width="960" height="600" fill="#F5F7F8"/>
+  <g font-family="Segoe UI, Arial, sans-serif" fill="#4C5A66">
+    <rect x="330" y="120" width="300" height="360" fill="#FFFFFF" stroke="#C4CDD3"/>
+    <rect x="362" y="156" width="48" height="48" fill="#EDF1F3" stroke="#C4CDD3"/>
+    <text x="386" y="187" font-size="14" text-anchor="middle">Logo</text>
+    <text x="480" y="226" font-size="18" font-weight="600" text-anchor="middle" fill="#16212A">Connexion</text>
+    <text x="362" y="264" font-size="12">Identifiant</text>
+    <rect x="362" y="272" width="236" height="34" fill="#FFFFFF" stroke="#C4CDD3"/>
+    <text x="362" y="326" font-size="12">Mot de passe</text>
+    <rect x="362" y="334" width="236" height="34" fill="#FFFFFF" stroke="#C4CDD3"/>
+    <rect x="362" y="390" width="236" height="38" fill="#12556A"/>
+    <text x="480" y="414" font-size="13" fill="#FFFFFF" text-anchor="middle">Se connecter</text>
+    <text x="480" y="452" font-size="11" text-anchor="middle">Mot de passe oublié</text>
+  </g>
+  <text x="940" y="588" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#667280">Wireframe — /login (basse fidélité)</text>
+</svg>

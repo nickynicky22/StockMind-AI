@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="fr"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "alert-coral": "#FF855E", "on-tertiary-fixed-variant": "#004f53", "surface-tint": "#bbc6e7", "surface-bright": "#2c3a4c", "secondary-fixed": "#dbe1ff", "on-primary-fixed": "#0f1b34", "outline": "#8f9098", "primary-container": "#0b1730", "surface-dim": "#051424", "error": "#ffb4ab", "on-primary": "#25304a", "surface-space": "#0B1224", "secondary": "#b4c5ff", "on-error-container": "#ffdad6", "tertiary-fixed-dim": "#3fdae2", "on-error": "#690005", "primary": "#bbc6e7", "surface-container-lowest": "#010f1f", "text-muted": "#64748B", "error-container": "#93000a", "on-background": "#d4e4fa", "on-tertiary-container": "#009096", "accent-electric": "#3678FF", "inverse-primary": "#535e7b", "background": "#051424", "tertiary-fixed": "#65f7ff", "border-interactive": "#334155", "surface-variant": "#273647", "signal-cyan": "#48E0E8", "on-primary-container": "#76819f", "on-primary-fixed-variant": "#3b4662", "text-primary": "#F8FAFC", "status-danger": "#EF4444", "surface-container-highest": "#273647", "on-tertiary": "#003739", "on-tertiary-fixed": "#002021", "status-warning": "#F59E0B", "border-subtle": "#1E293B", "on-secondary": "#002a78", "on-secondary-container": "#cdd7ff", "on-secondary-fixed-variant": "#003ea8", "surface-container-low": "#0d1c2d", "surface-depth": "#0B1730", "on-surface-variant": "#c6c6ce", "surface-container-high": "#1c2b3c", "inverse-on-surface": "#233143", "on-secondary-fixed": "#00174b", "secondary-container": "#0053db", "outline-variant": "#45464d", "primary-fixed-dim": "#bbc6e7", "surface": "#051424", "surface-panel": "#14233F", "inverse-surface": "#d4e4fa", "tertiary": "#3fdae2", "status-success": "#10B981", "tertiary-container": "#001c1e", "on-surface": "#d4e4fa", "secondary-fixed-dim": "#b4c5ff", "primary-fixed": "#d9e2ff", "surface-container": "#122131" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "gutter-desktop": "1.5rem", "margin-desktop": "2rem", "space-xs": "0.25rem", "space-sm": "0.5rem", "gutter": "1rem", "space-lg": "1.5rem", "margin": "1rem", "space-md": "1rem", "space-xl": "2rem", "space-2xl": "3rem" }, "fontFamily": { "headline-lg": [ "Manrope" ], "data-mono": [ "Inter" ], "display-lg-mobile": [ "Manrope" ], "display-lg": [ "Manrope" ], "body-md": [ "Inter" ], "label-md": [ "Inter" ], "body-sm": [ "Inter" ], "headline-sm": [ "Manrope" ], "headline-xl": [ "Manrope" ], "label-xs": [ "Inter" ], "body-lg": [ "Inter" ], "kpi-value": [ "Manrope" ] }, "fontSize": { "headline-lg": [ "20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" } ], "data-mono": [ "13px", { "lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "500" } ], "display-lg-mobile": [ "26px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "700" } ], "display-lg": [ "32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" } ], "body-md": [ "14px", { "lineHeight": "20px", "fontWeight": "400" } ], "label-md": [ "12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" } ], "body-sm": [ "13px", { "lineHeight": "18px", "fontWeight": "400" } ], "headline-sm": [ "16px", { "lineHeight": "24px", "letterSpacing": "-0.005em", "fontWeight": "600" } ], "headline-xl": [ "24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600" } ], "label-xs": [ "11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600" } ], "body-lg": [ "16px", { "lineHeight": "24px", "fontWeight": "400" } ], "kpi-value": [ "28px", { "lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "700" } ] } } } };</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-screen w-72 bg-surface-container-low flex flex-col z-50 shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-14 px-space-md flex items-center justify-between bg-surface-depth/60"><div class="flex items-center gap-space-sm"><div class="w-8 h-8 rounded-lg bg-surface-panel flex items-center justify-center"><span class="material-symbols-outlined text-signal-cyan text-[20px]">hub</span></div><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-text-primary tracking-tight font-bold">StockMind<span class="text-signal-cyan">-AI</span></span><span class="font-label-xs text-label-xs text-text-muted uppercase tracking-wider">Enterprise WMS Core</span></div></div><span class="font-label-xs text-label-xs px-1.5 py-0.5 rounded bg-surface-container text-tertiary-fixed-dim font-data-mono font-medium">v4.8</span></div><div class="flex-1 overflow-y-auto px-space-sm py-space-md space-y-space-lg"><nav class="space-y-space-lg" data-active-classes="bg-primary-container text-signal-cyan font-semibold"><div><div class="px-space-sm pb-space-xs font-label-xs text-label-xs text-text-muted uppercase tracking-wider font-semibold">Pilotage Entrées &amp; Flux</div><div class="space-y-0.5"><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="reception-fournisseurs-et-dechargement" href="#"><span class="material-symbols-outlined text-[18px]">forklift</span><span>Réception &amp; Déchargement</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="cross-docking-direct" href="#"><span class="material-symbols-outlined text-[18px]">swap_horiz</span><span>Cross-docking Direct</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="put-away-et-rangement" href="#"><span class="material-symbols-outlined text-[18px]">move_to_inbox</span><span>Put-away &amp; Rangement</span></a></div></div><div><div class="px-space-sm pb-space-xs font-label-xs text-label-xs text-text-muted uppercase tracking-wider font-semibold">Gestion &amp; Stockage</div><div class="space-y-0.5"><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="cartographie-et-emplacements" href="#"><span class="material-symbols-outlined text-[18px]">grid_view</span><span>Cartographie &amp; Emplacements</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="transferts-et-reappro-picking" href="#"><span class="material-symbols-outlined text-[18px]">sync_alt</span><span>Transferts &amp; Réappro Picking</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="sorties-et-destockage" href="#"><span class="material-symbols-outlined text-[18px]">unarchive</span><span>Sorties &amp; Déstockage</span></a></div></div><div><div class="px-space-sm pb-space-xs font-label-xs text-label-xs text-text-muted uppercase tracking-wider font-semibold">Préparation &amp; Sorties</div><div class="space-y-0.5"><a aria-current="page" class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg transition-colors bg-primary-container text-signal-cyan font-semibold" data-path="vagues-de-picking" href="#"><span class="material-symbols-outlined text-[18px]">fact_check</span><span>Vagues de Picking</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="packing-et-emballage" href="#"><span class="material-symbols-outlined text-[18px]">package_2</span><span>Packing &amp; Emballage</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="expeditions-et-quais-de-chargement" href="#"><span class="material-symbols-outlined text-[18px]">local_shipping</span><span>Expéditions &amp; Quais</span></a></div></div><div><div class="px-space-sm pb-space-xs font-label-xs text-label-xs text-text-muted uppercase tracking-wider font-semibold">Supervision</div><div class="space-y-0.5"><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="tour-ia-et-telemetrie-l2" href="#"><span class="material-symbols-outlined text-[18px]">troubleshoot</span><span>Tour IA &amp; Télémétrie L2</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="journal-des-mouvements-wms" href="#"><span class="material-symbols-outlined text-[18px]">receipt_long</span><span>Journal des Mouvements</span></a></div></div></nav></div><div class="p-space-sm bg-surface-depth/80 space-y-space-sm"><div class="flex items-center justify-between px-space-sm py-1 bg-surface-space rounded-md"><div class="flex items-center gap-space-xs"><span class="w-2 h-2 rounded-full bg-status-success"></span><span class="font-label-xs text-label-xs text-text-muted">WMS Mesh L1</span></div><span class="font-data-mono text-label-xs text-signal-cyan">18ms · Sync OK</span></div><div class="flex items-center justify-between p-space-sm rounded-lg bg-surface-panel"><div class="flex items-center gap-space-sm"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><div class="flex flex-col"><span class="font-headline-sm text-body-sm text-text-primary leading-tight font-semibold">J. Delacroix</span><span class="font-label-xs text-label-xs text-text-muted">Chef d'exploitation</span></div></div><button aria-label="Paramètres opérateur" class="text-on-surface-variant hover:text-signal-cyan transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">tune</span></button></div></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-14 bg-surface-space/90 backdrop-blur-xl z-40 shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-14 w-full px-space-lg flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-md"><div class="relative flex items-center bg-surface-panel rounded-lg px-space-sm py-1"><span class="material-symbols-outlined text-signal-cyan text-[18px] mr-1.5">warehouse</span><select aria-label="Sélecteur de Hub d'entrepôt" class="bg-transparent text-text-primary font-headline-sm text-body-sm font-semibold focus:outline-none pr-space-md cursor-pointer"><option class="bg-surface-space text-text-primary" value="cdg-01">Hub CDG-01 (Nord)</option><option class="bg-surface-space text-text-primary" value="lyon-se">Hub Lyon Corbas</option><option class="bg-surface-space text-text-primary" value="rotterdam-port">Gateway Rotterdam</option></select></div><div class="hidden xl:flex items-center gap-space-xs px-2.5 py-1 rounded bg-surface-panel"><span class="font-label-xs text-label-xs text-text-muted uppercase">Zone:</span><span class="font-data-mono text-label-xs text-status-success font-semibold">A-304 / B-120 Ouvertes</span></div></div><div class="flex-1 max-w-xl mx-space-md"><div class="relative flex items-center w-full"><span class="material-symbols-outlined absolute left-3 text-text-muted text-[18px]">search</span><input class="w-full h-9 pl-9 pr-12 rounded-lg bg-surface-space font-body-sm text-body-sm text-text-primary placeholder:text-text-muted focus:outline-none focus:ring-1 focus:ring-accent-electric" placeholder="Recherche SKU, Code EAN, N° Lot, Bon Livraison, Emplacement..." type="text"/><span class="absolute right-2 px-1.5 py-0.5 rounded bg-surface-panel text-[10px] font-data-mono text-text-muted">⌘K</span></div></div><div class="flex items-center gap-space-md"><div class="flex items-center gap-2 px-2.5 py-1 rounded-full bg-surface-panel"><span class="w-2 h-2 rounded-full bg-signal-cyan animate-pulse"></span><span class="font-label-xs text-label-xs font-semibold text-signal-cyan tracking-wide uppercase">Copilot IA Actif</span></div><button aria-label="Centre de notifications" class="relative p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-1 right-1 w-2 h-2 rounded-full bg-alert-coral"></span></button><div class="h-5 w-px bg-surface-container-highest"></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-14 bg-surface min-h-screen"><div class="flex flex-col w-full p-space-md lg:p-space-xl space-y-space-lg text-on-surface">
+<!-- Entête de Commande & Actions Stratégiques -->
+<div class="flex flex-col xl:flex-row xl:items-center justify-between gap-space-md">
+<div class="space-y-1">
+<div class="flex items-center gap-space-xs text-signal-cyan font-label-xs uppercase tracking-wider">
+<span class="w-1.5 h-1.5 rounded-full bg-signal-cyan animate-pulse"></span>
+<span>Algorithme TSP V3.4 • Optimisation Heuristique Linéaire</span>
+</div>
+<h1 class="font-headline-xl text-headline-xl text-text-primary tracking-tight font-bold">
+        Vagues de Picking &amp; Préparation des Commandes
+      </h1>
+<p class="font-body-md text-body-md text-text-muted max-w-4xl">
+        Ordonnancement algorithmique des tournées de prélèvement, picking par vague, consolidation multi-commandes et guidage opérateur en temps réel.
+      </p>
+</div>
+<!-- Actions Rapides -->
+<div class="flex flex-wrap items-center gap-space-sm">
+<button class="flex items-center gap-space-xs px-space-md py-2.5 rounded-lg bg-surface-panel text-text-primary font-headline-sm text-body-sm shadow-sm hover:text-signal-cyan hover:bg-surface-container-high transition-all" type="button">
+<span class="material-symbols-outlined text-[18px]">alt_route</span>
+<span>Configuration des tournées AGV / Piétons</span>
+</button>
+<button class="flex items-center gap-space-xs px-space-md py-2.5 rounded-lg bg-accent-electric text-white font-headline-sm text-body-sm shadow-md hover:bg-secondary-container active:scale-[0.98] transition-all" type="button">
+<span class="material-symbols-outlined text-[20px]">add_circle</span>
+<span>+ Lancer une Vague de Picking optimisée</span>
+</button>
+</div>
+</div>
+<!-- Métriques & KPIs Télémétriques -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-md">
+<!-- KPI 1 -->
+<div class="relative overflow-hidden rounded-xl bg-surface-depth p-space-md shadow-sm">
+<div class="flex items-start justify-between">
+<div class="space-y-1">
+<span class="font-label-xs text-label-xs uppercase text-text-muted tracking-wider">Lignes de Picking Traitées</span>
+<div class="flex items-baseline gap-space-xs">
+<span class="font-kpi-value text-kpi-value text-text-primary">1 420</span>
+<span class="font-data-mono text-body-sm text-text-muted">/ 1 850</span>
+</div>
+</div>
+<div class="w-10 h-10 rounded-lg bg-surface-panel flex items-center justify-center text-signal-cyan">
+<span class="material-symbols-outlined text-[22px]">checklist</span>
+</div>
+</div>
+<div class="mt-space-md space-y-1.5">
+<div class="flex justify-between items-center font-label-xs text-label-xs">
+<span class="text-status-success font-data-mono font-medium">76.8% complété</span>
+<span class="text-text-muted font-data-mono">Objectif 17h00</span>
+</div>
+<div class="w-full h-1.5 rounded-full bg-surface-space overflow-hidden">
+<div class="h-full bg-signal-cyan rounded-full transition-all duration-1000" style="width: 76.8%"></div>
+</div>
+</div>
+<div class="absolute -bottom-6 -right-6 w-20 h-20 rounded-full bg-signal-cyan/5 blur-xl pointer-events-none"></div>
+</div>
+<!-- KPI 2 -->
+<div class="relative overflow-hidden rounded-xl bg-surface-depth p-space-md shadow-sm">
+<div class="flex items-start justify-between">
+<div class="space-y-1">
+<span class="font-label-xs text-label-xs uppercase text-text-muted tracking-wider">Cadence Opérateur</span>
+<div class="flex items-baseline gap-space-xs">
+<span class="font-kpi-value text-kpi-value text-text-primary">124</span>
+<span class="font-data-mono text-label-xs text-signal-cyan">picks / heure</span>
+</div>
+</div>
+<div class="w-10 h-10 rounded-lg bg-surface-panel flex items-center justify-center text-status-success">
+<span class="material-symbols-outlined text-[22px]">speed</span>
+</div>
+</div>
+<div class="mt-space-md flex items-center gap-space-xs">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-status-success/10 text-status-success font-label-xs text-label-xs uppercase">
+<span class="w-1.5 h-1.5 rounded-full bg-status-success"></span>
+          Pick-to-Light Actif
+        </span>
+<span class="font-data-mono text-label-xs text-text-muted">+14% vs hier</span>
+</div>
+<div class="absolute -bottom-6 -right-6 w-20 h-20 rounded-full bg-status-success/5 blur-xl pointer-events-none"></div>
+</div>
+<!-- KPI 3 -->
+<div class="relative overflow-hidden rounded-xl bg-surface-depth p-space-md shadow-sm">
+<div class="flex items-start justify-between">
+<div class="space-y-1">
+<span class="font-label-xs text-label-xs uppercase text-text-muted tracking-wider">Exactitude Prélèvement</span>
+<div class="flex items-baseline gap-space-xs">
+<span class="font-kpi-value text-kpi-value text-signal-cyan">99.88%</span>
+</div>
+</div>
+<div class="w-10 h-10 rounded-lg bg-surface-panel flex items-center justify-center text-signal-cyan">
+<span class="material-symbols-outlined text-[22px]">verified</span>
+</div>
+</div>
+<div class="mt-space-md flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-text-muted">Zero Defect standard</span>
+<span class="font-data-mono text-label-xs text-signal-cyan px-1.5 py-0.5 rounded bg-surface-panel">1 écart / 8 400</span>
+</div>
+<div class="absolute -bottom-6 -right-6 w-20 h-20 rounded-full bg-accent-electric/5 blur-xl pointer-events-none"></div>
+</div>
+<!-- KPI 4 -->
+<div class="relative overflow-hidden rounded-xl bg-surface-depth p-space-md shadow-sm">
+<div class="flex items-start justify-between">
+<div class="space-y-1">
+<span class="font-label-xs text-label-xs uppercase text-text-muted tracking-wider">Vagues Actives au Quai</span>
+<div class="flex items-baseline gap-space-xs">
+<span class="font-kpi-value text-kpi-value text-text-primary">5</span>
+<span class="font-data-mono text-label-xs text-text-muted">vagues</span>
+</div>
+</div>
+<div class="w-10 h-10 rounded-lg bg-surface-panel flex items-center justify-center text-alert-coral">
+<span class="material-symbols-outlined text-[22px]">forklift</span>
+</div>
+</div>
+<div class="mt-space-md flex items-center gap-space-xs">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-alert-coral/10 text-alert-coral font-label-xs text-label-xs font-semibold">
+<span class="material-symbols-outlined text-[13px]">alarm</span>
+          2 Urgences • Camion 16h00
+        </span>
+</div>
+<div class="absolute -bottom-6 -right-6 w-20 h-20 rounded-full bg-alert-coral/10 blur-xl pointer-events-none"></div>
+</div>
+</div>
+<!-- Grille Principale Scindée : Vue Vagues vs Console Opérateur -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-space-lg">
+<!-- Colonne Gauche : Tableau de Suivi Opérationnel (7 cols) -->
+<div class="xl:col-span-7 flex flex-col space-y-space-md">
+<div class="rounded-xl bg-surface-depth p-space-md shadow-sm flex flex-col">
+<!-- Table Header & Filtres -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between pb-space-md gap-space-sm">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-text-primary font-semibold">Suivi d'Exécution des Vagues</h2>
+<p class="font-body-sm text-body-sm text-text-muted">Affectation dynamique des chariots et volumétrie en temps réel</p>
+</div>
+<div class="flex items-center gap-space-xs">
+<button class="px-2.5 py-1 rounded-lg bg-surface-panel text-on-surface-variant font-label-xs hover:text-signal-cyan transition-colors" type="button">Tous (5)</button>
+<button class="px-2.5 py-1 rounded-lg bg-primary-container text-signal-cyan font-label-xs font-semibold" type="button">En cours (3)</button>
+<button class="px-2.5 py-1 rounded-lg bg-surface-panel text-on-surface-variant font-label-xs hover:text-signal-cyan transition-colors" type="button">Critiques (2)</button>
+</div>
+</div>
+<!-- Matrice Haute Densité -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-space/60 text-text-muted font-label-xs uppercase tracking-wider">
+<th class="py-2.5 px-3 rounded-l-lg">N° Vague</th>
+<th class="py-2.5 px-3">SLA / Départ</th>
+<th class="py-2.5 px-3">Mode &amp; Charge</th>
+<th class="py-2.5 px-3">Affectation</th>
+<th class="py-2.5 px-3 min-w-[120px]">Progression</th>
+<th class="py-2.5 px-3 rounded-r-lg text-right">Statut</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border-subtle/30 font-body-sm">
+<!-- Ligne 1 Active / Focus -->
+<tr class="bg-surface-panel/40 hover:bg-surface-panel transition-colors group">
+<td class="py-3 px-3">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-6 rounded-full bg-accent-electric"></span>
+<div>
+<span class="font-data-mono font-semibold text-text-primary">#WAVE-2025-084</span>
+<span class="block font-label-xs text-text-muted">Zone B - Palettier</span>
+</div>
+</div>
+</td>
+<td class="py-3 px-3">
+<span class="inline-flex items-center gap-1 font-data-mono text-label-xs font-bold text-alert-coral bg-alert-coral/10 px-2 py-0.5 rounded">
+<span class="material-symbols-outlined text-[12px]">local_shipping</span>
+                    16h00 (Critique)
+                  </span>
+</td>
+<td class="py-3 px-3">
+<div class="font-body-sm text-text-primary">Batch 12 cdés</div>
+<span class="font-data-mono text-label-xs text-text-muted">84 art. • 26 alvéoles</span>
+</td>
+<td class="py-3 px-3">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-signal-cyan">shopping_cart</span>
+<span class="text-text-primary font-medium">Chariot #07</span>
+</div>
+<span class="font-label-xs text-text-muted">Lucas B. (Op. L2)</span>
+</td>
+<td class="py-3 px-3">
+<div class="space-y-1">
+<div class="flex justify-between font-data-mono text-label-xs">
+<span class="text-signal-cyan font-bold">74%</span>
+<span class="text-text-muted">62/84 art</span>
+</div>
+<div class="w-full h-1.5 rounded-full bg-surface-space overflow-hidden">
+<div class="h-full bg-signal-cyan rounded-full transition-all duration-700" style="width: 74%"></div>
+</div>
+</div>
+</td>
+<td class="py-3 px-3 text-right">
+<span class="inline-flex items-center gap-1 font-label-xs text-label-xs font-bold px-2 py-1 rounded bg-status-success/15 text-status-success uppercase">
+<span class="w-1.5 h-1.5 rounded-full bg-status-success animate-ping"></span>
+                    En prélèvement
+                  </span>
+</td>
+</tr>
+<!-- Ligne 2 -->
+<tr class="hover:bg-surface-panel/40 transition-colors">
+<td class="py-3 px-3">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-6 rounded-full bg-transparent"></span>
+<div>
+<span class="font-data-mono font-semibold text-text-primary">#WAVE-2025-085</span>
+<span class="block font-label-xs text-text-muted">Zone A - Mezzanine</span>
+</div>
+</div>
+</td>
+<td class="py-3 px-3">
+<span class="inline-flex items-center gap-1 font-data-mono text-label-xs font-bold text-alert-coral bg-alert-coral/10 px-2 py-0.5 rounded">
+<span class="material-symbols-outlined text-[12px]">local_shipping</span>
+                    16h00 (Critique)
+                  </span>
+</td>
+<td class="py-3 px-3">
+<div class="font-body-sm text-text-primary">Batch 8 cdés</div>
+<span class="font-data-mono text-label-xs text-text-muted">42 art. • 18 alvéoles</span>
+</td>
+<td class="py-3 px-3">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-text-muted">smart_toy</span>
+<span class="text-text-primary font-medium">AGV-Titan 03</span>
+</div>
+<span class="font-label-xs text-text-muted">Flotte autonome A</span>
+</td>
+<td class="py-3 px-3">
+<div class="space-y-1">
+<div class="flex justify-between font-data-mono text-label-xs">
+<span class="text-accent-electric font-bold">48%</span>
+<span class="text-text-muted">20/42 art</span>
+</div>
+<div class="w-full h-1.5 rounded-full bg-surface-space overflow-hidden">
+<div class="h-full bg-accent-electric rounded-full" style="width: 48%"></div>
+</div>
+</div>
+</td>
+<td class="py-3 px-3 text-right">
+<span class="inline-flex items-center gap-1 font-label-xs text-label-xs font-bold px-2 py-1 rounded bg-status-success/15 text-status-success uppercase">
+                    En prélèvement
+                  </span>
+</td>
+</tr>
+<!-- Ligne 3 -->
+<tr class="hover:bg-surface-panel/40 transition-colors">
+<td class="py-3 px-3">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-6 rounded-full bg-transparent"></span>
+<div>
+<span class="font-data-mono font-semibold text-text-primary">#WAVE-2025-082</span>
+<span class="block font-label-xs text-text-muted">Zone B - Consolidée</span>
+</div>
+</div>
+</td>
+<td class="py-3 px-3">
+<span class="font-data-mono text-label-xs text-text-muted bg-surface-space px-2 py-0.5 rounded">
+                    17h30 (Normal)
+                  </span>
+</td>
+<td class="py-3 px-3">
+<div class="font-body-sm text-text-primary">E-Commerce Mono</div>
+<span class="font-data-mono text-label-xs text-text-muted">110 art. • 34 alvéoles</span>
+</td>
+<td class="py-3 px-3">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-signal-cyan">shopping_cart</span>
+<span class="text-text-primary font-medium">Chariot #12</span>
+</div>
+<span class="font-label-xs text-text-muted">Karim M.</span>
+</td>
+<td class="py-3 px-3">
+<div class="space-y-1">
+<div class="flex justify-between font-data-mono text-label-xs">
+<span class="text-status-warning font-bold">95%</span>
+<span class="text-text-muted">105/110 art</span>
+</div>
+<div class="w-full h-1.5 rounded-full bg-surface-space overflow-hidden">
+<div class="h-full bg-status-warning rounded-full" style="width: 95%"></div>
+</div>
+</div>
+</td>
+<td class="py-3 px-3 text-right">
+<span class="inline-flex items-center gap-1 font-label-xs text-label-xs font-bold px-2 py-1 rounded bg-status-warning/15 text-status-warning uppercase">
+                    Tri en attente
+                  </span>
+</td>
+</tr>
+<!-- Ligne 4 -->
+<tr class="hover:bg-surface-panel/40 transition-colors">
+<td class="py-3 px-3">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-6 rounded-full bg-transparent"></span>
+<div>
+<span class="font-data-mono font-semibold text-text-primary">#WAVE-2025-081</span>
+<span class="block font-label-xs text-text-muted">Zone C - Hors-gabarit</span>
+</div>
+</div>
+</td>
+<td class="py-3 px-3">
+<span class="font-data-mono text-label-xs text-text-muted bg-surface-space px-2 py-0.5 rounded">
+                    18h00 (Normal)
+                  </span>
+</td>
+<td class="py-3 px-3">
+<div class="font-body-sm text-text-primary">Palettes Entières</div>
+<span class="font-data-mono text-label-xs text-text-muted">16 palettes • Quai 4</span>
+</td>
+<td class="py-3 px-3">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-text-muted">forklift</span>
+<span class="text-text-primary font-medium">Chariot Mât R2</span>
+</div>
+<span class="font-label-xs text-text-muted">Sophie V.</span>
+</td>
+<td class="py-3 px-3">
+<div class="space-y-1">
+<div class="flex justify-between font-data-mono text-label-xs">
+<span class="text-text-muted font-bold">100%</span>
+<span class="text-text-muted">Complété</span>
+</div>
+<div class="w-full h-1.5 rounded-full bg-surface-space overflow-hidden">
+<div class="h-full bg-status-success rounded-full" style="width: 100%"></div>
+</div>
+</div>
+</td>
+<td class="py-3 px-3 text-right">
+<span class="inline-flex items-center gap-1 font-label-xs text-label-xs font-bold px-2 py-1 rounded bg-surface-space text-text-muted uppercase">
+                    Clôturé
+                  </span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pied de matrice : Visualisation télémétrique des tournées -->
+<div class="mt-space-md pt-space-sm border-t border-border-subtle/40 flex flex-wrap items-center justify-between gap-space-sm font-label-xs text-text-muted">
+<div class="flex items-center gap-space-md">
+<span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-signal-cyan"></span> Vagues Prioritaires (SLA &lt; 2h)</span>
+<span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-accent-electric"></span> AGV Autonome</span>
+</div>
+<div class="font-data-mono">Taux d'occupation des quais : 82% • 4/5 quais actifs</div>
+</div>
+</div>
+<!-- Module d'Arbitrage IA de Consolidation Multi-Commandes -->
+<div class="rounded-xl bg-surface-depth p-space-md shadow-sm relative overflow-hidden">
+<div class="flex items-start justify-between pb-space-sm">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-lg bg-surface-panel flex items-center justify-center text-signal-cyan">
+<span class="material-symbols-outlined text-[20px]">psychology</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-text-primary font-bold">Copilot IA : Arbitrage &amp; Regroupement Prédictif</h3>
+<p class="font-body-sm text-body-sm text-text-muted">Fusion d'itinéraires et consolidation dynamique basée sur la co-localisation des SKU</p>
+</div>
+</div>
+<span class="font-data-mono text-label-xs px-2 py-0.5 rounded bg-signal-cyan/10 text-signal-cyan font-bold">Gain estimé : -1 240 m</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-sm mt-space-sm">
+<!-- Suggestion 1 -->
+<div class="p-space-sm rounded-lg bg-surface-panel/80 hover:bg-surface-panel transition-all space-y-2">
+<div class="flex items-center justify-between">
+<span class="font-label-xs uppercase text-signal-cyan font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">auto_fix_high</span>
+                Fusion Recommandée #FUS-41
+              </span>
+<span class="font-data-mono text-label-xs text-status-success font-semibold">-24 min trajet</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-primary">
+              Regrouper 4 commandes en attente (Allée B-04 à B-08) dans la vague active de Lucas B.
+            </p>
+<div class="flex items-center justify-between pt-1">
+<span class="font-data-mono text-label-xs text-text-muted">8 SKU co-localisés disponibles</span>
+<button class="px-2.5 py-1 rounded bg-accent-electric hover:bg-secondary-container text-white font-label-xs font-semibold transition-colors" type="button">
+                Appliquer la fusion
+              </button>
+</div>
+</div>
+<!-- Suggestion 2 -->
+<div class="p-space-sm rounded-lg bg-surface-panel/80 hover:bg-surface-panel transition-all space-y-2">
+<div class="flex items-center justify-between">
+<span class="font-label-xs uppercase text-alert-coral font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">warning</span>
+                Évitement Congestion Allée B-02
+              </span>
+<span class="font-data-mono text-label-xs text-alert-coral font-semibold">2 AGV en attente</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-primary">
+              Inverser l'ordre de passage TSP pour la vague #WAVE-2025-085 (démarrer par allée B-09).
+            </p>
+<div class="flex items-center justify-between pt-1">
+<span class="font-data-mono text-label-xs text-text-muted">Supprime le goulot d'étranglement</span>
+<button class="px-2.5 py-1 rounded bg-surface-space hover:bg-surface-container-high text-signal-cyan font-label-xs font-semibold transition-colors" type="button">
+                Re-router la vague
+              </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Colonne Droite : Console Guidage Préparateur (Pick List Active) (5 cols) -->
+<div class="xl:col-span-5 flex flex-col space-y-space-md">
+<!-- Box Console Opérateur -->
+<div class="rounded-xl bg-surface-depth p-space-md shadow-lg flex flex-col space-y-space-md relative overflow-hidden">
+<!-- Header Console -->
+<div class="flex items-center justify-between border-b border-border-subtle/40 pb-space-sm">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-full bg-signal-cyan/15 text-signal-cyan flex items-center justify-center font-bold">
+<span class="material-symbols-outlined text-[18px]">touch_app</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-headline-sm text-text-primary font-bold">Console Guidage Préparateur</span>
+<span class="px-1.5 py-0.5 rounded bg-status-success/20 text-status-success font-data-mono text-label-xs">EN DIRECT</span>
+</div>
+<span class="font-body-sm text-body-sm text-text-muted">Tournée courante • Lucas B. (Chariot #07)</span>
+</div>
+</div>
+<div class="font-data-mono text-headline-sm text-signal-cyan font-bold">
+            Arrêt 18/26
+          </div>
+</div>
+<!-- Alerte Visuelle Détrompeur / Barcode Target Feedback -->
+<div class="rounded-lg p-space-sm bg-surface-space flex items-center justify-between transition-all" id="detrompeur-banner">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-signal-cyan text-[24px]">barcode_scanner</span>
+<div>
+<span class="font-label-xs uppercase tracking-wider text-text-muted block">Vérification Bac Consolidation</span>
+<span class="font-headline-sm text-headline-sm text-text-primary font-bold">Cible : Bac #BAC-04</span>
+</div>
+</div>
+<span class="font-data-mono text-label-xs px-2.5 py-1 rounded bg-signal-cyan/15 text-signal-cyan font-semibold flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-signal-cyan animate-pulse"></span>
+            Prêt pour Scan
+          </span>
+</div>
+<!-- Étape Actuelle de Prélèvement (High Impact) -->
+<div class="rounded-xl bg-surface-space/80 p-space-md space-y-space-md relative overflow-hidden">
+<div class="flex items-center justify-between">
+<span class="font-label-xs uppercase tracking-wider text-signal-cyan font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">pin_drop</span>
+              Emplacement Immédiat
+            </span>
+<span class="font-data-mono text-label-xs text-text-muted">Chemin TSP : Anti-retour Allée B</span>
+</div>
+<!-- Adresse d'Alvéole Grand Format -->
+<div class="flex items-baseline justify-between">
+<div>
+<span class="font-kpi-value text-display-lg text-text-primary tracking-tight font-bold">B-04-N1-08</span>
+<span class="block font-body-sm text-body-sm text-text-muted">Niveau 1 • Hauteur ergonomique (85 cm)</span>
+</div>
+<div class="text-right">
+<span class="font-label-xs uppercase text-text-muted block">Qté à prélever</span>
+<span class="font-kpi-value text-display-lg text-signal-cyan font-bold">12 <span class="font-headline-sm text-headline-sm text-text-primary">pcs</span></span>
+</div>
+</div>
+<!-- SKU Information Card -->
+<div class="rounded-lg bg-surface-panel p-space-sm flex items-center gap-space-sm">
+<div class="w-12 h-12 rounded bg-surface-space flex items-center justify-center text-text-muted shrink-0">
+<span class="material-symbols-outlined text-[28px] text-signal-cyan">precision_manufacturing</span>
+</div>
+<div class="min-w-0 flex-1">
+<div class="flex items-center justify-between">
+<span class="font-data-mono text-body-sm font-semibold text-text-primary truncate">SKU: RLM-608-CERAMIC</span>
+<span class="font-label-xs text-status-success font-medium">Stock: 48 pcs</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Roulements Céramique Haute Vitesse 608-RS</p>
+</div>
+</div>
+<!-- Zone de Confirmation / Scan Simulateur -->
+<div class="space-y-2 pt-1">
+<label class="font-label-xs uppercase text-text-muted block tracking-wider" for="barcode-input">
+              Scannez le code-barres bac ou produit pour valider :
+            </label>
+<div class="flex items-center gap-space-xs">
+<div class="relative flex-1">
+<span class="material-symbols-outlined absolute left-3 top-2.5 text-text-muted text-[18px]">qr_code</span>
+<input class="w-full h-10 pl-9 pr-3 rounded-lg bg-surface-depth font-data-mono text-body-sm text-text-primary focus:outline-none focus:ring-1 focus:ring-accent-electric" id="barcode-input" placeholder="Entrez ou scannez : BAC-04" type="text" value="BAC-04"/>
+</div>
+<button class="h-10 px-space-md rounded-lg bg-status-success hover:bg-emerald-600 text-surface-space font-headline-sm text-body-sm font-bold flex items-center gap-1 transition-all active:scale-95" id="validate-pick-btn" type="button">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+<span>Valider</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Prochain Arrêt de la Tournée (Gain Déplacement) -->
+<div class="rounded-lg bg-surface-panel/50 p-space-sm flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-7 h-7 rounded-full bg-surface-space flex items-center justify-center text-accent-electric">
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</div>
+<div>
+<span class="font-label-xs uppercase text-text-muted block">Prochain Arrêt TSP</span>
+<span class="font-data-mono text-body-sm font-bold text-text-primary">Alvéole B-06-N2-02 • 4 pcs</span>
+</div>
+</div>
+<div class="text-right">
+<span class="inline-flex items-center gap-1 font-data-mono text-label-xs text-status-success font-semibold bg-status-success/10 px-2 py-0.5 rounded">
+<span class="material-symbols-outlined text-[13px]">trending_down</span>
+              38 m évités
+            </span>
+</div>
+</div>
+<!-- Simulateur d'alerte Détrompeur Interactif -->
+<div class="flex items-center justify-between pt-1">
+<span class="font-label-xs text-text-muted">Test détrompeur opérateur :</span>
+<div class="flex items-center gap-2">
+<button class="text-alert-coral hover:underline font-label-xs font-semibold" id="trigger-error" type="button">Simuler Erreur Bac</button>
+<span class="text-text-muted">•</span>
+<button class="text-status-success hover:underline font-label-xs font-semibold" id="trigger-success" type="button">Simuler Scan Réussi</button>
+</div>
+</div>
+</div>
+<!-- Graphique d'Efficacité Tournée (Micro SVG Inline) -->
+<div class="rounded-xl bg-surface-depth p-space-md shadow-sm space-y-space-sm">
+<div class="flex items-center justify-between">
+<div>
+<h4 class="font-headline-sm text-headline-sm text-text-primary font-bold">Courbe de Télémétrie du Picking</h4>
+<span class="font-body-sm text-body-sm text-text-muted">Comparatif théorique TSP vs Déplacements Réels caristes</span>
+</div>
+<span class="font-data-mono text-label-xs text-signal-cyan font-bold">Efficacité 94.2%</span>
+</div>
+<!-- Inline SVG Visualization -->
+<div class="w-full h-24 pt-2">
+<svg class="w-full h-full overflow-visible" preserveaspectratio="none" viewbox="0 0 400 80">
+<!-- Grid lines -->
+<line class="text-border-subtle/40" stroke="currentColor" stroke-dasharray="4" stroke-width="1" x1="0" x2="400" y1="20" y2="20"></line>
+<line class="text-border-subtle/40" stroke="currentColor" stroke-dasharray="4" stroke-width="1" x1="0" x2="400" y1="50" y2="50"></line>
+<!-- Courbe Trajectoire Standard (Gris pointillé) -->
+<path class="text-text-muted" d="M 0 65 Q 60 55, 120 45 T 240 35 T 320 30 T 400 15" fill="none" stroke="currentColor" stroke-dasharray="3" stroke-width="1.5"></path>
+<!-- Courbe Trajectoire Optimisée StockMind AI (Cyan brillant) -->
+<path class="text-signal-cyan" d="M 0 70 Q 50 60, 100 35 T 200 25 T 300 18 T 400 10" fill="none" stroke="currentColor" stroke-width="2.5"></path>
+<!-- Points d'arrêt récents -->
+<circle class="fill-surface text-signal-cyan" cx="100" cy="35" r="3.5" stroke="currentColor" stroke-width="2"></circle>
+<circle class="fill-surface text-signal-cyan" cx="200" cy="25" r="3.5" stroke="currentColor" stroke-width="2"></circle>
+<circle class="fill-signal-cyan" cx="300" cy="18" r="4.5"></circle>
+<!-- Tooltip simulation marker -->
+<text class="fill-signal-cyan font-data-mono" font-size="8" font-weight="bold" x="290" y="12">Stop Actuel</text>
+</svg>
+</div>
+<div class="flex items-center justify-between font-label-xs text-text-muted pt-1">
+<span class="flex items-center gap-1.5"><span class="w-2 h-0.5 bg-signal-cyan"></span> Tracé Algorithmique (Optimisé)</span>
+<span class="flex items-center gap-1.5"><span class="w-2 h-0.5 bg-text-muted"></span> Tracé Classique Linéaire</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Micro-interactions et logique de simulation opérateur -->
+<script>
+    (function() {
+      const banner = document.getElementById('detrompeur-banner');
+      const input = document.getElementById('barcode-input');
+      const btnValidate = document.getElementById('validate-pick-btn');
+      const btnError = document.getElementById('trigger-error');
+      const btnSuccess = document.getElementById('trigger-success');
+
+      function setErrorState() {
+        if (!banner) return;
+        banner.className = 'rounded-lg p-space-sm bg-alert-coral/20 text-alert-coral flex items-center justify-between transition-all duration-300';
+        banner.innerHTML = `
+          <div class="flex items-center gap-space-sm">
+            <span class="material-symbols-outlined text-alert-coral text-[26px] animate-bounce">error</span>
+            <div>
+              <span class="font-label-xs uppercase tracking-wider text-alert-coral font-bold block">ERREUR DÉLECTEUR BAC !</span>
+              <span class="font-headline-sm text-headline-sm text-text-primary font-bold">Mauvais Bac Détecté (#BAC-02 au lieu de #BAC-04)</span>
+            </div>
+          </div>
+          <span class="font-data-mono text-label-xs px-2.5 py-1 rounded bg-alert-coral text-surface-space font-bold">Bloqué</span>
+        `;
+      }
+
+      function setSuccessState() {
+        if (!banner) return;
+        banner.className = 'rounded-lg p-space-sm bg-status-success/20 text-status-success flex items-center justify-between transition-all duration-300';
+        banner.innerHTML = `
+          <div class="flex items-center gap-space-sm">
+            <span class="material-symbols-outlined text-status-success text-[26px]">task_alt</span>
+            <div>
+              <span class="font-label-xs uppercase tracking-wider text-status-success font-bold block">Prélèvement Confirmé</span>
+              <span class="font-headline-sm text-headline-sm text-text-primary font-bold">Bac #BAC-04 validé &bull; Progression enregistrée</span>
+            </div>
+          </div>
+          <span class="font-data-mono text-label-xs px-2.5 py-1 rounded bg-status-success text-surface-space font-bold">OK Suivant</span>
+        `;
+        setTimeout(() => {
+          resetNormalState();
+        }, 2200);
+      }
+
+      function resetNormalState() {
+        if (!banner) return;
+        banner.className = 'rounded-lg p-space-sm bg-surface-space flex items-center justify-between transition-all duration-300';
+        banner.innerHTML = `
+          <div class="flex items-center gap-space-sm">
+            <span class="material-symbols-outlined text-signal-cyan text-[24px]">barcode_scanner</span>
+            <div>
+              <span class="font-label-xs uppercase tracking-wider text-text-muted block">Vérification Bac Consolidation</span>
+              <span class="font-headline-sm text-headline-sm text-text-primary font-bold">Cible : Bac #BAC-04</span>
+            </div>
+          </div>
+          <span class="font-data-mono text-label-xs px-2.5 py-1 rounded bg-signal-cyan/15 text-signal-cyan font-semibold flex items-center gap-1">
+            <span class="w-2 h-2 rounded-full bg-signal-cyan animate-pulse"></span>
+            Prêt pour Scan
+          </span>
+        `;
+      }
+
+      if (btnValidate) {
+        btnValidate.addEventListener('click', () => {
+          if (input && input.value.trim().toUpperCase() === 'BAC-04') {
+            setSuccessState();
+          } else {
+            setErrorState();
+          }
+        });
+      }
+
+      if (btnError) {
+        btnError.addEventListener('click', (e) => {
+          e.preventDefault();
+          if (input) input.value = 'BAC-02';
+          setErrorState();
+        });
+      }
+
+      if (btnSuccess) {
+        btnSuccess.addEventListener('click', (e) => {
+          e.preventDefault();
+          if (input) input.value = 'BAC-04';
+          setSuccessState();
+        });
+      }
+    })();
+  </script>
+</div></main></div></body></html>

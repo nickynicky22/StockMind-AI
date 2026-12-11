@@ -1,0 +1,229 @@
+/* ===========================================================================
+ * StockMind AI — styles partagés des pages métier (listes et tableaux).
+ * Style : Deep Midnight Utilitarianism & Telemetry Precision
+ * Utilisé par les vues serveur : produits, stock, mouvements, achats, ventes,
+ * livraisons, entrepôts, inventaires, utilisateurs, IA, analytics.
+ * ======================================================================== */
+
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border-1);
+  border-radius: var(--r-lg);
+  background-color: var(--surface-1);
+  box-shadow: var(--sh-sm);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-13);
+  font-family: var(--font-body);
+}
+
+.table th {
+  text-align: left;
+  padding: var(--sp-10) var(--sp-14);
+  background-color: var(--surface-2);
+  font-weight: var(--fw-semibold);
+  border-bottom: 1px solid var(--border-1);
+  white-space: nowrap;
+  font-size: var(--fs-11, 11px);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-3);
+}
+
+.table td {
+  padding: var(--sp-10) var(--sp-14);
+  border-bottom: 1px solid var(--border-subtle);
+  white-space: nowrap;
+  color: var(--text-1);
+  height: 44px;
+  vertical-align: middle;
+}
+
+.table tbody tr:last-child td { border-bottom: 0; }
+
+.table tbody tr {
+  transition: background-color var(--dur-1) var(--ease-precision);
+}
+
+.table tbody tr:hover td {
+  background-color: var(--surface-hover);
+}
+
+.table tbody tr.is-selected td {
+  background-color: var(--surface-selected);
+}
+
+.table tbody tr.is-selected td:first-child {
+  box-shadow: inset 3px 0 0 var(--accent-electric);
+}
+
+.table .num {
+  font-variant-numeric: tabular-nums lining-nums;
+  text-align: right;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px var(--sp-8);
+  border-radius: var(--r-full);
+  border: 1px solid var(--border-1);
+  background-color: var(--surface-3);
+  color: var(--text-2);
+  font-size: var(--fs-11, 11px);
+  font-weight: var(--fw-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+}
+
+.status-pill .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--r-full);
+  background-color: currentColor;
+  flex: none;
+}
+
+.status-pill--ok {
+  background-color: var(--state-success-bg);
+  border-color: var(--state-success-bd);
+  color: var(--state-success);
+}
+
+.status-pill--warn {
+  background-color: var(--state-warning-bg);
+  border-color: var(--state-warning-bd);
+  color: var(--state-warning);
+}
+
+.status-pill--danger {
+  background-color: var(--state-danger-bg);
+  border-color: var(--state-danger-bd);
+  color: var(--state-danger);
+}
+
+.status-pill--info {
+  background-color: var(--state-info-bg);
+  border-color: var(--state-info-bd);
+  color: var(--state-info);
+}
+
+.status-pill--ai {
+  background-color: var(--state-ai-bg);
+  border-color: var(--state-ai-bd);
+  color: var(--signal-cyan);
+  box-shadow: 0 0 6px rgba(72, 224, 232, 0.20);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-8);
+  margin-bottom: var(--sp-16);
+}
+
+.chip {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  min-width: 140px;
+  padding: var(--sp-10) var(--sp-14);
+  border: 1px solid var(--border-1);
+  border-radius: var(--r-lg);
+  background-color: var(--surface-1);
+  transition: border-color var(--dur-1) var(--ease-precision), transform var(--dur-1) var(--ease-precision);
+}
+
+.chip:hover {
+  border-color: var(--border-2);
+  transform: translateY(-1px);
+}
+
+.chip__label {
+  font-size: var(--fs-11, 11px);
+  font-weight: var(--fw-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-3);
+}
+
+.chip__value {
+  font-family: var(--font-headline);
+  font-size: var(--fs-20);
+  font-weight: var(--fw-bold);
+  color: var(--text-1);
+  font-variant-numeric: tabular-nums lining-nums;
+  letter-spacing: -0.01em;
+}
+
+.page-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-12);
+  margin-bottom: var(--sp-16);
+  flex-wrap: wrap;
+}
+
+.page-head h1 {
+  font-family: var(--font-headline);
+  font-size: var(--fs-20);
+  font-weight: var(--fw-bold);
+  color: var(--text-1);
+  letter-spacing: -0.01em;
+}
+
+.page-head__hint {
+  font-size: var(--fs-13);
+  color: var(--text-3);
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-12);
+  margin-top: var(--sp-12);
+  flex-wrap: wrap;
+}
+
+.pagination__count {
+  font-size: var(--fs-13);
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.pagination__nav {
+  display: flex;
+  gap: var(--sp-8);
+}
+
+.pagination__nav .btn[aria-disabled="true"] {
+  opacity: .5;
+  pointer-events: none;
+}
+
+.empty-state {
+  padding: var(--sp-32);
+  text-align: center;
+  color: var(--text-3);
+  font-size: var(--fs-13);
+  background-color: var(--surface-1);
+  border: 1px dashed var(--border-1);
+  border-radius: var(--r-lg);
+}
+
+.chart-box {
+  height: 220px;
+  position: relative;
+  padding: var(--sp-12);
+  border: 1px solid var(--border-1);
+  border-radius: var(--r-lg);
+  background-color: var(--surface-1);
+  box-shadow: var(--sh-sm);
+}

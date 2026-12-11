@@ -1,0 +1,1631 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Système de design — StockMind AI</title>
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/layout.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/utilities.css">
+<style>
+  /* ---------------------------------------------------------------------
+     Styles propres à CETTE page de développement. Ils ne font pas partie du
+     système de design et ne doivent jamais être repris dans une page métier.
+     --------------------------------------------------------------------- */
+  .sg-shell { display: grid; grid-template-columns: 232px minmax(0, 1fr); gap: var(--sp-32); max-width: 1500px; margin: 0 auto; padding: var(--sp-24); }
+  .sg-toc { position: sticky; top: var(--sp-16); align-self: start; max-height: calc(100dvh - 32px); overflow-y: auto; }
+  .sg-section { margin-bottom: var(--sp-48); scroll-margin-top: var(--sp-16); }
+  .sg-section > h2 { padding-bottom: var(--sp-8); border-bottom: 1px solid var(--border-1); margin-bottom: var(--sp-16); font-size: var(--fs-20); }
+  .sg-sub { margin: var(--sp-24) 0 var(--sp-8); font-size: var(--fs-15); }
+  .sg-note { margin: 0 0 var(--sp-16); max-width: 78ch; color: var(--text-2); font-size: var(--fs-13); line-height: var(--lh-snug); }
+  .sg-demo { padding: var(--sp-16); border: 1px solid var(--border-1); border-radius: var(--r-lg); background-color: var(--surface-1); }
+  .sg-demo + .sg-demo { margin-top: var(--sp-12); }
+  .sg-row { display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-12); }
+  .sg-grid-icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(112px, 100%), 1fr)); gap: var(--sp-4); }
+  .sg-icon-cell { display: flex; align-items: center; gap: var(--sp-8); padding: var(--sp-6) var(--sp-8); border-radius: var(--r-sm); background-color: var(--surface-2); font-size: 11px; color: var(--text-2); }
+  .sg-swatch { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(168px, 100%), 1fr)); gap: var(--sp-8); }
+  .sg-swatch__item { border: 1px solid var(--border-1); border-radius: var(--r-md); overflow: hidden; }
+  .sg-swatch__chip { height: 48px; }
+  .sg-swatch__meta { padding: var(--sp-6) var(--sp-8); font-size: 11px; line-height: 1.45; }
+  .sg-swatch__name { font-weight: var(--fw-semibold); color: var(--text-1); }
+  .sg-swatch__code { font-family: var(--font-mono); color: var(--text-3); }
+  .sg-swatch__use { color: var(--text-3); }
+  @media (max-width: 1023px) {
+    .sg-shell { grid-template-columns: minmax(0, 1fr); gap: var(--sp-20); }
+    .sg-toc { position: static; max-height: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="sg-shell">
+
+  <!-- ================= Navigation de la galerie ================= -->
+  <nav class="sg-toc" aria-label="Sommaire du système de design">
+    <div class="app-sidebar__brand" style="height:auto; padding:0 0 var(--sp-12); border-bottom:0;">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 20h18"/><path d="M6 20V14"/><path d="M11 20V9"/><path d="M16 20V13"/><path d="M21 20V5"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <span class="brand-text__name">StockMind AI</span>
+        <span class="brand-text__org">Système de design</span>
+      </span>
+    </div>
+
+    <div class="nav-group">
+      <p class="nav-group__label">Fondations</p>
+      <div class="nav-list">
+        <a class="nav-item" href="#identite"><span class="nav-item__label">Identité</span></a>
+        <a class="nav-item" href="#couleurs"><span class="nav-item__label">Couleurs</span></a>
+        <a class="nav-item" href="#etats"><span class="nav-item__label">États métier</span></a>
+        <a class="nav-item" href="#typographie"><span class="nav-item__label">Typographie</span></a>
+        <a class="nav-item" href="#espacements"><span class="nav-item__label">Espacements</span></a>
+        <a class="nav-item" href="#icones"><span class="nav-item__label">Icônes</span></a>
+      </div>
+    </div>
+
+    <div class="nav-group">
+      <p class="nav-group__label">Composants</p>
+      <div class="nav-list">
+        <a class="nav-item" href="#navigation"><span class="nav-item__label">Navigation</span></a>
+        <a class="nav-item" href="#boutons"><span class="nav-item__label">Boutons</span></a>
+        <a class="nav-item" href="#formulaires"><span class="nav-item__label">Formulaires</span></a>
+        <a class="nav-item" href="#etiquettes"><span class="nav-item__label">Étiquettes et états</span></a>
+        <a class="nav-item" href="#indicateurs"><span class="nav-item__label">Indicateurs</span></a>
+        <a class="nav-item" href="#tableaux"><span class="nav-item__label">Tableaux</span></a>
+        <a class="nav-item" href="#filtres"><span class="nav-item__label">Filtres</span></a>
+        <a class="nav-item" href="#messages"><span class="nav-item__label">Messages</span></a>
+        <a class="nav-item" href="#etats-contenu"><span class="nav-item__label">États de contenu</span></a>
+        <a class="nav-item" href="#recouvrements"><span class="nav-item__label">Recouvrements</span></a>
+        <a class="nav-item" href="#auxiliaires"><span class="nav-item__label">Données auxiliaires</span></a>
+      </div>
+    </div>
+
+    <div class="nav-group">
+      <p class="nav-group__label">Règles</p>
+      <div class="nav-list">
+        <a class="nav-item" href="#regles"><span class="nav-item__label">Règles d'usage</span></a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+
+    <header class="page-header">
+      <div class="page-header__main">
+        <h1 class="page-header__title">Système de design</h1>
+        <p class="page-header__description">
+          Galerie de validation des fondations et des composants de l'interface. Page de développement,
+          non indexée et non destinée à la production : elle sert à vérifier le rendu, les états et
+          l'accessibilité avant d'écrire les écrans métier.
+        </p>
+      </div>
+      <div class="page-header__actions">
+        <span class="chip">Jetons : tokens.css</span>
+        <span class="chip">Composants : components.css</span>
+      </div>
+    </header>
+
+    <!-- =================================================================
+         1. IDENTITÉ
+         ================================================================= -->
+    <section class="sg-section" id="identite">
+      <h2>Identité</h2>
+      <p class="sg-note">
+        La plateforme est un outil de travail : l'identité repose sur un bleu pétrole profond, une
+        structure calme en gris neutres et un accent violet réservé à l'intelligence artificielle.
+        L'espace est dense et utile, sans décoration.
+      </p>
+
+      <div class="sg-demo">
+        <div class="sg-row">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 20h18"/><path d="M6 20V14"/><path d="M11 20V9"/><path d="M16 20V13"/><path d="M21 20V5"/>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-text__name">StockMind AI</span>
+            <span class="brand-text__org">NovaDistrib Industrie</span>
+          </span>
+          <span class="vr"></span>
+          <span class="text-12 text-3">Marque : carré pétrole arrondi, barres de niveau de stock ascendants.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         2. COULEURS
+         ================================================================= -->
+    <section class="sg-section" id="couleurs">
+      <h2>Couleurs</h2>
+      <p class="sg-note">
+        Deux niveaux : une palette brute (jamais utilisée directement) et des jetons sémantiques que
+        consomment les composants. Seul le niveau sémantique change en thème sombre.
+        Chaque valeur indiquée comme « texte » atteint le contraste AA (4,5:1) sur fond blanc.
+      </p>
+
+      <h3 class="sg-sub">Neutres</h3>
+      <div class="sg-swatch">
+        <div class="sg-swatch__item"><div class="sg-swatch__chip" style="background:#FFFFFF;border-bottom:1px solid var(--border-1);"></div><div class="sg-swatch__meta"><div class="sg-swatch__name">Surface</div><div class="sg-swatch__code">#FFFFFF</div><div class="sg-swatch__use">Cartes, tableaux, panneaux</div></div></div>
+        <div class="sg-swatch__item"><div class="sg-swatch__chip" style="background:#FBFCFD;"></div><div class="sg-swatch__meta"><div class="sg-swatch__name">Surface 2</div><div class="sg-swatch__code">#FBFCFD</div><div class="sg-swatch__use">En-têtes de tableau</div></div></div>
+        <div class="sg-swatch__item"><div class="sg-swatch__chip" style="background:#F5F7F8;"></div><div class="sg-swatch__meta"><div class="sg-swatch__name">Fond application</div><div class="sg-swatch__code">#F5F7F8</div><div class="sg-swatch__use">Arrière-plan des pages</div></div></div>
+        <div class="sg-swatch__item"><div class="sg-swatch__chip" style="background:#EDF1F3;"></div><div class="sg-swatch__meta"><div class="sg-swatch__name">Surface 3</div><div class="sg-swatch__code">#EDF1F3</div><div class="sg-swatch__use">Zones creuses, squelettes</div></div></div>
+        <div class="sg-swatch__item"><div class="sg-swatch__chip" style="background:#DDE3E7;"></div><div class="sg-swatch__meta"><div class="sg-swatch__name">Bordure</div><div class="sg-swatch__code">#DDE3E7</div><div class="sg-swatch__use">Séparateurs</div></div></div>
+        <div class="sg-swatch__item"><div class="sg-swatch__chip" style="background:#16212A;"></div><div class="sg-swatch__meta"><div class="sg-swatch__name">Texte 1</div><div class="sg-swatch__code">#16212A</div><div class="sg-swatch__use">Texte principal — 16,4:1</div></div></div>
+      </div>
+
+      <h3 class="sg-sub">Primaire — bleu pétrole</h3>
+      <div class="sg-swatch">
+        <div class="sg-swatch__item"><div class="sg-swatch__chip" style="background:#EAF3F5;"></div><div class="sg-swatch__meta"><div class="sg-swatch__name">primary-50</div><div class="sg-swatch__code">#EAF3F5</div><div class="sg-swatch__use">Fond sélectionné</div></div></div>
+        <div class="sg-swatch__item"><div class="sg-swatch__chip" style="background:#CFE3E8;"></div><div class="sg-swatch__meta"><div class="sg-swatch__name">primary-100</div><div class="sg-swatch__code">#CFE3E8</div><div class="sg-swatch__use">Bordures mises en avant</div></div></div>
+        <div class="sg-swatch__item"><div class="sg-swatch__chip" style="background:#23677B;"></div><div class="sg-swatch__meta"><div class="sg-swatch__name">primary-500</div><div class="sg-swatch__code">#23677B</div><div class="sg-swatch__use">Anneau de focus</div></div></div>
+        <div class="sg-swatch__item"><div class="sg-swatch__chip" style="background:#12556A;"></div><div class="sg-swatch__meta"><div class="sg-swatch__name">primary-600</div><div class="sg-swatch__code">#12556A</div><div class="sg-swatch__use">Action principale — blanc 8,3:1</div></div></div>
+        <div class="sg-swatch__item"><div class="sg-swatch__chip" style="background:#0E4356;"></div><div class="sg-swatch__meta"><div class="sg-swatch__name">primary-700</div><div class="sg-swatch__code">#0E4356</div><div class="sg-swatch__use">Survol</div></div></div>
+        <div class="sg-swatch__item"><div class="sg-swatch__chip" style="background:#0B3543;"></div><div class="sg-swatch__meta"><div class="sg-swatch__name">primary-800</div><div class="sg-swatch__code">#0B3543</div><div class="sg-swatch__use">Appui, surfaces inversées</div></div></div>
+      </div>
+
+      <h3 class="sg-sub">Accent — réservé à l'intelligence artificielle</h3>
+      <div class="sg-swatch">
+        <div class="sg-swatch__item"><div class="sg-swatch__chip" style="background:#F4F1FA;"></div><div class="sg-swatch__meta"><div class="sg-swatch__name">accent-50</div><div class="sg-swatch__code">#F4F1FA</div><div class="sg-swatch__use">Fond des notes IA</div></div></div>
+        <div class="sg-swatch__item"><div class="sg-swatch__chip" style="background:#E6DEF6;"></div><div class="sg-swatch__meta"><div class="sg-swatch__name">accent-100</div><div class="sg-swatch__code">#E6DEF6</div><div class="sg-swatch__use">Étiquette générée</div></div></div>
+        <div class="sg-swatch__item"><div class="sg-swatch__chip" style="background:#613B99;"></div><div class="sg-swatch__meta"><div class="sg-swatch__name">accent-600</div><div class="sg-swatch__code">#613B99</div><div class="sg-swatch__use">Texte IA — blanc 8,1:1</div></div></div>
+      </div>
+
+      <h3 class="sg-sub">Couleurs d'état</h3>
+      <p class="sg-note">
+        Une couleur d'état a le même sens dans tous les modules. Elle ne porte jamais seule
+        l'information : le libellé et l'icône l'accompagnent systématiquement.
+      </p>
+      <div class="sg-swatch">
+        <div class="sg-swatch__item"><div class="sg-swatch__chip" style="background:#146C43;"></div><div class="sg-swatch__meta"><div class="sg-swatch__name">Succès</div><div class="sg-swatch__code">#146C43</div><div class="sg-swatch__use">Situation saine — 6,5:1</div></div></div>
+        <div class="sg-swatch__item"><div class="sg-swatch__chip" style="background:#A0660A;"></div><div class="sg-swatch__meta"><div class="sg-swatch__name">Avertissement</div><div class="sg-swatch__code">#A0660A</div><div class="sg-swatch__use">Sous seuil, écart — 4,8:1</div></div></div>
+        <div class="sg-swatch__item"><div class="sg-swatch__chip" style="background:#B3231C;"></div><div class="sg-swatch__meta"><div class="sg-swatch__name">Danger</div><div class="sg-swatch__code">#B3231C</div><div class="sg-swatch__use">Rupture, blocage — 6,6:1</div></div></div>
+        <div class="sg-swatch__item"><div class="sg-swatch__chip" style="background:#1A6099;"></div><div class="sg-swatch__meta"><div class="sg-swatch__name">Information</div><div class="sg-swatch__code">#1A6099</div><div class="sg-swatch__use">Réservé, transit — 6,7:1</div></div></div>
+        <div class="sg-swatch__item"><div class="sg-swatch__chip" style="background:#613B99;"></div><div class="sg-swatch__meta"><div class="sg-swatch__name">Intelligence artificielle</div><div class="sg-swatch__code">#613B99</div><div class="sg-swatch__use">Contenu généré — 8,1:1</div></div></div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         3. ÉTATS MÉTIER
+         ================================================================= -->
+    <section class="sg-section" id="etats">
+      <h2>États métier</h2>
+      <p class="sg-note">
+        Référentiel unique de signification. Une quantité de stock n'est jamais représentée autrement
+        que par ces cinq états, dans aucun module.
+      </p>
+
+      <div class="sg-demo">
+        <div class="sg-row">
+          <span class="qty-legend__item"><span class="qty-legend__swatch qty-legend__swatch--physical"></span>Physique — présent dans l'entrepôt</span>
+          <span class="qty-legend__item"><span class="qty-legend__swatch qty-legend__swatch--available"></span>Disponible — commercialisable</span>
+          <span class="qty-legend__item"><span class="qty-legend__swatch qty-legend__swatch--reserved"></span>Réservé — promis à une commande</span>
+          <span class="qty-legend__item"><span class="qty-legend__swatch qty-legend__swatch--transit"></span>En transit — non prélevable</span>
+          <span class="qty-legend__item"><span class="qty-legend__swatch qty-legend__swatch--blocked"></span>Bloqué — quarantaine, litige</span>
+        </div>
+      </div>
+
+      <div class="sg-demo">
+        <div class="sg-row">
+          <span class="status status--available">Disponible</span>
+          <span class="status status--reserved">Réservé</span>
+          <span class="status status--transit">En transit</span>
+          <span class="status status--blocked">Bloqué</span>
+          <span class="status status--shortage">Rupture</span>
+          <span class="status status--below">Sous seuil</span>
+          <span class="status status--neutral">Archivé</span>
+          <span class="status status--ai">Suggéré par IA</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         4. TYPOGRAPHIE
+         ================================================================= -->
+    <section class="sg-section" id="typographie">
+      <h2>Typographie</h2>
+      <p class="sg-note">
+        Pile système : aucune police téléchargée, rendu immédiat et cohérent sur tous les postes.
+        Les quantités, montants et références utilisent des chiffres tabulaires pour que les colonnes
+        s'alignent verticalement.
+      </p>
+
+      <div class="sg-demo">
+        <div class="stack">
+          <div><span class="text-12 text-3">32 — valeur d'indicateur mise en avant</span><div class="text-32 fw-semibold tnum">1 482 350 €</div></div>
+          <div><span class="text-12 text-3">24 — indicateur courant</span><div class="text-24 fw-semibold tnum">2 481</div></div>
+          <div><span class="text-12 text-3">20 — titre de page</span><div class="text-20 fw-semibold">Tableau de bord des stocks</div></div>
+          <div><span class="text-12 text-3">15 — titre de section</span><div class="text-15 fw-semibold">Ruptures imminentes</div></div>
+          <div><span class="text-12 text-3">14 — texte courant</span><div class="text-14">Le stock disponible correspond au stock physique diminué des réservations et des quantités bloquées.</div></div>
+          <div><span class="text-12 text-3">13 — cellule de tableau, formulaire</span><div class="text-13">Roulement à billes SKF 6205-2RS</div></div>
+          <div><span class="text-12 text-3">12 — métadonnée, en-tête de colonne</span><div class="text-12 text-2">Mis à jour il y a 4 min</div></div>
+          <div><span class="text-12 text-3">Monospace — références, lots, emplacements</span><div class="ref">SO-2026-000148 · LOT-2026-0417 · A-12-03-B</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         5. ESPACEMENTS, RAYONS, OMBRES
+         ================================================================= -->
+    <section class="sg-section" id="espacements">
+      <h2>Espacements, rayons et ombres</h2>
+      <p class="sg-note">
+        Échelle d'espacement sur base de 4 px. Le nom du jeton indique la valeur en pixels :
+        <span class="code-inline">--sp-12</span> vaut 12 px.
+      </p>
+
+      <div class="sg-demo">
+        <div class="stack sg-row" style="gap:var(--sp-8);">
+          <span class="chip">--sp-4</span><span class="chip">--sp-8</span><span class="chip">--sp-12</span>
+          <span class="chip">--sp-16</span><span class="chip">--sp-20</span><span class="chip">--sp-24</span>
+          <span class="chip">--sp-32</span><span class="chip">--sp-40</span><span class="chip">--sp-48</span>
+        </div>
+      </div>
+
+      <div class="sg-demo">
+        <div class="sg-row">
+          <span class="chip" style="border-radius:var(--r-xs); padding:var(--sp-8);">--r-xs 3px</span>
+          <span class="chip" style="border-radius:var(--r-sm); padding:var(--sp-8);">--r-sm 4px</span>
+          <span class="chip" style="border-radius:var(--r-md); padding:var(--sp-8);">--r-md 6px</span>
+          <span class="chip" style="border-radius:var(--r-lg); padding:var(--sp-8);">--r-lg 8px</span>
+          <span class="chip" style="border-radius:var(--r-xl); padding:var(--sp-8);">--r-xl 12px</span>
+        </div>
+      </div>
+
+      <div class="sg-demo">
+        <div class="sg-row">
+          <div class="card" style="box-shadow:var(--sh-xs); padding:var(--sp-12); font-size:var(--fs-12);">--sh-xs</div>
+          <div class="card" style="box-shadow:var(--sh-sm); padding:var(--sp-12); font-size:var(--fs-12);">--sh-sm</div>
+          <div class="card" style="box-shadow:var(--sh-md); padding:var(--sp-12); font-size:var(--fs-12);">--sh-md</div>
+          <div class="card" style="box-shadow:var(--sh-lg); padding:var(--sp-12); font-size:var(--fs-12);">--sh-lg</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         6. ICÔNES
+         ================================================================= -->
+    <section class="sg-section" id="icones">
+      <h2>Icônes</h2>
+      <p class="sg-note">
+        Lucide, en sprite SVG local, tracé 2 px, héritage de la couleur du texte. Catalogue figé :
+        une icône inconnue ne peut pas être utilisée puisque le sprite ne la contient pas.
+        Aucun emoji n'est admis dans l'interface.
+      </p>
+
+      <div class="sg-demo">
+        <div class="sg-grid-icons" id="icone-catalogue"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         7. NAVIGATION
+         ================================================================= -->
+    <section class="sg-section" id="navigation">
+      <h2>Navigation</h2>
+
+      <h3 class="sg-sub">Barre supérieure</h3>
+      <p class="sg-note">
+        Le périmètre actif (site ou entrepôt) est toujours visible. Le changer modifie explicitement
+        les données affichées : le libellé du bouton porte le périmètre courant.
+      </p>
+      <div class="sg-demo" style="padding:0; overflow:hidden;">
+        <div class="app-topbar" style="position:static;">
+          <div class="app-topbar__left">
+            <nav class="breadcrumb" aria-label="Fil d'Ariane">
+              <span class="breadcrumb__item">Opérations</span>
+              <span class="breadcrumb__sep"><svg class="icon icon--sm"><use href="../assets/icons/sprite.svg#i-chevron-right"></use></svg></span>
+              <span class="breadcrumb__item" aria-current="page">Stocks</span>
+            </nav>
+          </div>
+          <div class="app-topbar__center">
+            <div class="input-group input-group--search" style="max-width:420px; width:100%;">
+              <svg class="icon icon--sm"><use href="../assets/icons/sprite.svg#i-search"></use></svg>
+              <label class="visually-hidden" for="sg-recherche">Recherche globale</label>
+              <input class="input" id="sg-recherche" type="search" placeholder="Rechercher un produit, une référence, un lot…">
+            </div>
+          </div>
+          <div class="app-topbar__right">
+            <div class="menu-wrap">
+              <button class="btn btn--secondary" data-menu-trigger="sg-menu-perimetre" aria-haspopup="menu" aria-expanded="false">
+                <svg class="icon icon--sm"><use href="../assets/icons/sprite.svg#i-warehouse"></use></svg>
+                <span class="app-topbar__scope">Tous les entrepôts</span>
+                <svg class="icon icon--sm icon--muted"><use href="../assets/icons/sprite.svg#i-chevron-down"></use></svg>
+              </button>
+              <div class="menu menu--popover" id="sg-menu-perimetre" role="menu" hidden>
+                <div class="menu__label">Périmètre des données</div>
+                <button class="menu__item" role="menuitem" aria-current="true">
+                  <svg class="icon"><use href="../assets/icons/sprite.svg#i-layers"></use></svg>
+                  Tous les entrepôts
+                </button>
+                <button class="menu__item" role="menuitem">
+                  <svg class="icon"><use href="../assets/icons/sprite.svg#i-building-2"></use></svg>
+                  Entrepôt Lyon Sud
+                  <span class="menu__item__hint">4 812 réf.</span>
+                </button>
+                <button class="menu__item" role="menuitem">
+                  <svg class="icon"><use href="../assets/icons/sprite.svg#i-building-2"></use></svg>
+                  Plateforme Nord
+                  <span class="menu__item__hint">2 105 réf.</span>
+                </button>
+              </div>
+            </div>
+
+            <button class="btn btn--icon btn--ghost" aria-label="Centre de notifications">
+              <svg class="icon"><use href="../assets/icons/sprite.svg#i-bell"></use></svg>
+            </button>
+            <span class="count-badge count-badge--alert">7</span>
+
+            <div class="menu-wrap">
+              <button class="user-chip" data-menu-trigger="sg-menu-utilisateur" aria-haspopup="menu" aria-expanded="false">
+                <span class="avatar" style="background:#0E4356;">AM</span>
+                <span class="user-chip__text">
+                  <span class="user-chip__name">Amina Mensah</span>
+                  <span class="user-chip__role">Responsable stock</span>
+                </span>
+                <svg class="icon icon--sm icon--muted"><use href="../assets/icons/sprite.svg#i-chevron-down"></use></svg>
+              </button>
+              <div class="menu menu--popover" id="sg-menu-utilisateur" role="menu" hidden>
+                <div class="menu__label">Session</div>
+                <button class="menu__item" role="menuitem">
+                  <svg class="icon"><use href="../assets/icons/sprite.svg#i-user"></use></svg>Mon profil
+                </button>
+                <button class="menu__item" role="menuitem">
+                  <svg class="icon"><use href="../assets/icons/sprite.svg#i-history"></use></svg>Mes sessions
+                </button>
+                <div class="menu__sep"></div>
+                <button class="menu__item menu__item--danger" role="menuitem">
+                  <svg class="icon"><use href="../assets/icons/sprite.svg#i-log-out"></use></svg>Se déconnecter
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="sg-sub">Navigation latérale</h3>
+      <p class="sg-note">
+        Groupes métier, item actif signalé par une barre latérale, une teinte et un poids de police —
+        trois indices, pas seulement une couleur. En mode réduit, le libellé disparaît visuellement
+        mais chaque lien conserve un nom accessible et une infobulle.
+      </p>
+      <div class="sg-demo" style="padding:0; overflow:hidden;">
+        <div style="display:grid; grid-template-columns:264px 176px; gap:0;">
+          <nav class="app-sidebar" style="border-right:1px solid var(--border-1);" aria-label="Navigation principale">
+            <div class="app-sidebar__nav" style="padding-top:var(--sp-12);">
+              <div class="nav-group">
+                <p class="nav-group__label" id="sg-grp-ops">Opérations</p>
+                <div class="nav-list" role="list">
+                  <a class="nav-item is-active" href="#navigation" aria-current="page" aria-label="Stocks">
+                    <svg class="nav-item__icon"><use href="../assets/icons/sprite.svg#i-boxes"></use></svg>
+                    <span class="nav-item__label">Stocks</span>
+                    <span class="nav-item__badge nav-item__badge--alert">12</span>
+                  </a>
+                  <a class="nav-item" href="#navigation" aria-label="Mouvements">
+                    <svg class="nav-item__icon"><use href="../assets/icons/sprite.svg#i-arrow-left-right"></use></svg>
+                    <span class="nav-item__label">Mouvements</span>
+                  </a>
+                  <a class="nav-item" href="#navigation" aria-label="Inventaires">
+                    <svg class="nav-item__icon"><use href="../assets/icons/sprite.svg#i-clipboard-list"></use></svg>
+                    <span class="nav-item__label">Inventaires</span>
+                  </a>
+                </div>
+              </div>
+              <div class="nav-group">
+                <p class="nav-group__label">Analyse et intelligence</p>
+                <div class="nav-list">
+                  <a class="nav-item" href="#navigation" aria-label="Recommandations IA">
+                    <svg class="nav-item__icon"><use href="../assets/icons/sprite.svg#i-sparkles"></use></svg>
+                    <span class="nav-item__label">Recommandations IA</span>
+                    <span class="nav-item__badge">5</span>
+                  </a>
+                  <a class="nav-item" href="#navigation" aria-label="Risques de rupture">
+                    <svg class="nav-item__icon"><use href="../assets/icons/sprite.svg#i-shield-alert"></use></svg>
+                    <span class="nav-item__label">Risques de rupture</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </nav>
+
+          <nav class="app-sidebar" aria-label="Navigation réduite" style="border-right:1px solid var(--border-1);">
+            <div class="app-sidebar__nav" style="padding:var(--sp-8) var(--sp-12);">
+              <div class="nav-list">
+                <a class="nav-item is-active" href="#navigation" aria-label="Stocks" data-tip="Stocks" data-tip-side="right">
+                  <svg class="nav-item__icon"><use href="../assets/icons/sprite.svg#i-boxes"></use></svg>
+                  <span class="visually-hidden">Stocks</span>
+                </a>
+                <a class="nav-item" href="#navigation" aria-label="Mouvements" data-tip="Mouvements" data-tip-side="right">
+                  <svg class="nav-item__icon"><use href="../assets/icons/sprite.svg#i-arrow-left-right"></use></svg>
+                  <span class="visually-hidden">Mouvements</span>
+                </a>
+                <a class="nav-item" href="#navigation" aria-label="Recommandations IA" data-tip="Recommandations IA" data-tip-side="right">
+                  <svg class="nav-item__icon"><use href="../assets/icons/sprite.svg#i-sparkles"></use></svg>
+                  <span class="visually-hidden">Recommandations IA</span>
+                </a>
+              </div>
+            </div>
+          </nav>
+        </div>
+      </div>
+
+      <h3 class="sg-sub">Onglets</h3>
+      <div class="sg-demo">
+        <div class="tabs" role="tablist" aria-label="Détail du produit">
+          <button class="tab" role="tab" id="sg-tab-1" aria-controls="sg-panel-1" aria-selected="true" tabindex="0">
+            <svg class="icon icon--sm"><use href="../assets/icons/sprite.svg#i-gauge"></use></svg>Synthèse
+          </button>
+          <button class="tab" role="tab" id="sg-tab-2" aria-controls="sg-panel-2" aria-selected="false" tabindex="-1">
+            <svg class="icon icon--sm"><use href="../assets/icons/sprite.svg#i-arrow-left-right"></use></svg>Mouvements
+            <span class="tab__count">248</span>
+          </button>
+          <button class="tab" role="tab" id="sg-tab-3" aria-controls="sg-panel-3" aria-selected="false" tabindex="-1">
+            <svg class="icon icon--sm"><use href="../assets/icons/sprite.svg#i-sparkles"></use></svg>Analyse IA
+          </button>
+        </div>
+        <div class="tab-panel" role="tabpanel" id="sg-panel-1" aria-labelledby="sg-tab-1">
+          <p class="text-13 text-2">Vue de synthèse : quantités par entrepôt, seuils et statut de traçabilité.</p>
+        </div>
+        <div class="tab-panel" role="tabpanel" id="sg-panel-2" aria-labelledby="sg-tab-2" hidden>
+          <p class="text-13 text-2">Historique des entrées, sorties, transferts et ajustements du produit.</p>
+        </div>
+        <div class="tab-panel" role="tabpanel" id="sg-panel-3" aria-labelledby="sg-tab-3" hidden>
+          <p class="text-13 text-2">Prévisions de demande et recommandations générées, avec leur niveau de confiance.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         8. BOUTONS
+         ================================================================= -->
+    <section class="sg-section" id="boutons">
+      <h2>Boutons</h2>
+      <p class="sg-note">
+        Une seule action principale par écran. Le bouton dangereux est visuellement séparé et jamais
+        placé au contact d'une action fréquente. Le bouton IA déclenche une génération : il n'exécute
+        jamais une décision métier.
+      </p>
+
+      <div class="sg-demo">
+        <div class="sg-row">
+          <button class="btn btn--primary">Créer une commande</button>
+          <button class="btn btn--secondary">Exporter</button>
+          <button class="btn btn--ghost">Annuler</button>
+          <button class="btn btn--danger">Archiver</button>
+          <button class="btn btn--ai">
+            <svg class="icon icon--sm"><use href="../assets/icons/sprite.svg#i-sparkles"></use></svg>
+            Analyser avec l'IA
+          </button>
+        </div>
+      </div>
+
+      <div class="sg-demo">
+        <div class="sg-row">
+          <button class="btn btn--primary btn--sm">Petit</button>
+          <button class="btn btn--primary">Moyen</button>
+          <button class="btn btn--primary btn--lg">Grand</button>
+          <button class="btn btn--secondary btn--icon" aria-label="Rechercher">
+            <svg class="icon"><use href="../assets/icons/sprite.svg#i-search"></use></svg>
+          </button>
+          <button class="btn btn--secondary" disabled>Indisponible</button>
+          <button class="btn btn--primary is-loading">
+            <span class="spinner"></span>Enregistrement…
+          </button>
+        </div>
+      </div>
+
+      <div class="sg-demo">
+        <div class="sg-row">
+          <span class="btn-group" role="group" aria-label="Zoom de la période">
+            <button class="btn btn--secondary btn--sm">Jour</button>
+            <button class="btn btn--secondary btn--sm">Semaine</button>
+            <button class="btn btn--secondary btn--sm">Mois</button>
+          </span>
+          <span class="text-12 text-3">Groupe de boutons accolés pour une bascule secondaire.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         9. FORMULAIRES
+         ================================================================= -->
+    <section class="sg-section" id="formulaires">
+      <h2>Formulaires</h2>
+      <p class="sg-note">
+        Libellé au-dessus du champ, unités visibles, contraintes explicitées avant l'erreur. Une
+        erreur s'affiche sous le champ concerné, jamais dans une boîte globale, sauf pour récapituler
+        plusieurs erreurs d'un formulaire long.
+      </p>
+
+      <div class="sg-demo">
+        <form class="form-grid" novalidate>
+          <div class="field">
+            <label class="field__label" for="sg-ref">Référence produit <span class="field__required">*</span></label>
+            <input class="input input--mono" id="sg-ref" value="SKF-6205-2RS">
+            <span class="field__hint">Identifiant unique, non modifiable après création.</span>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="sg-qte">Quantité à ajuster <span class="field__required">*</span></label>
+            <div class="input-group input-group--with-end">
+              <input class="input input--numeric" id="sg-qte" value="24">
+              <span class="input-group__affix input-group__affix--end text-12 text-3">unités</span>
+            </div>
+            <span class="field__hint">Valeur négative pour une sortie, positive pour une entrée.</span>
+          </div>
+
+          <div class="field field--invalid">
+            <label class="field__label" for="sg-motif">Motif de l'ajustement <span class="field__required">*</span></label>
+            <select class="select" id="sg-motif" aria-invalid="true" aria-describedby="sg-motif-err">
+              <option>Sélectionner…</option>
+              <option>Casse</option>
+              <option>Écart d'inventaire</option>
+              <option>Erreur de saisie</option>
+            </select>
+            <span class="field__error" id="sg-motif-err">
+              <svg class="icon icon--sm"><use href="../assets/icons/sprite.svg#i-circle-alert"></use></svg>
+              Un motif est obligatoire : tout ajustement est tracé dans le journal d'audit.
+            </span>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="sg-entrepot">Entrepôt</label>
+            <select class="select" id="sg-entrepot">
+              <option>Entrepôt Lyon Sud</option>
+              <option>Plateforme Nord</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="sg-date">Date d'effet</label>
+            <input class="input" id="sg-date" type="date" value="2026-10-11">
+          </div>
+
+          <div class="field form-grid__full">
+            <label class="field__label" for="sg-note">Commentaire</label>
+            <textarea class="textarea" id="sg-note" placeholder="Précision utile pour l'audit…"></textarea>
+          </div>
+
+          <div class="form-grid__full">
+            <div class="form-errors" role="alert">
+              <div class="form-errors__title">
+                <svg class="icon icon--sm"><use href="../assets/icons/sprite.svg#i-circle-alert"></use></svg>
+                Deux champs demandent votre attention
+              </div>
+              <ul>
+                <li>Le motif de l'ajustement est obligatoire.</li>
+                <li>La quantité doit être différente de zéro.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="form-grid__full form-actions">
+            <button type="button" class="btn btn--ghost">Annuler</button>
+            <button type="button" class="btn btn--primary">Enregistrer l'ajustement</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="sg-demo">
+        <div class="sg-row" style="align-items:flex-start; gap:var(--sp-32);">
+          <div class="stack stack--tight">
+            <label class="checkbox">
+              <input type="checkbox" checked>
+              <span class="checkbox__text">
+                <span>Inclure les entrepôts de transit</span>
+                <span class="checkbox__meta">Les quantités non prélevables seront comptées</span>
+              </span>
+            </label>
+            <label class="checkbox">
+              <input type="checkbox">
+              <span class="checkbox__text"><span>Exporter la vue courante</span></span>
+            </label>
+          </div>
+
+          <div class="stack stack--tight">
+            <label class="radio"><input type="radio" name="sg-tri" checked><span>Trier par date</span></label>
+            <label class="radio"><input type="radio" name="sg-tri"><span>Trier par quantité</span></label>
+          </div>
+
+          <label class="switch">
+            <input type="checkbox" checked>
+            <span>Alertes par courriel</span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         10. ÉTIQUETTES, PROVENANCE
+         ================================================================= -->
+    <section class="sg-section" id="etiquettes">
+      <h2>Étiquettes et provenance des données</h2>
+      <p class="sg-note">
+        Une valeur mesurée, une valeur estimée et une valeur générée par un modèle ne doivent jamais
+        se ressembler. Le marqueur de provenance rend cette distinction explicite.
+      </p>
+
+      <div class="sg-demo">
+        <div class="sg-row">
+          <span class="chip">Roulement</span>
+          <span class="chip">Électronique</span>
+          <span class="chip chip--mono">SKU-40812</span>
+          <span class="chip">Unité : pièce
+            <button class="chip__remove" aria-label="Retirer la contrainte d'unité">
+              <svg class="icon icon--sm"><use href="../assets/icons/sprite.svg#i-x"></use></svg>
+            </button>
+          </span>
+        </div>
+      </div>
+
+      <div class="sg-demo">
+        <div class="sg-row">
+          <span class="provenance">Observé</span>
+          <span class="provenance provenance--estimated">Estimé</span>
+          <span class="provenance provenance--ai">Généré par IA</span>
+          <span class="count-badge">248</span>
+          <span class="count-badge count-badge--alert">7</span>
+          <span class="count-badge count-badge--ai">5</span>
+        </div>
+      </div>
+
+      <h3 class="sg-sub">Pastilles d'état sémantiques (Telemetry Pills)</h3>
+      <div class="sg-demo">
+        <div class="sg-row">
+          <span class="badge badge--success">Nominal</span>
+          <span class="badge badge--warning">Seuil d'alerte</span>
+          <span class="badge badge--danger">Rupture</span>
+          <span class="badge badge--coral">Anomalie critique</span>
+          <span class="badge badge--info">En réappro</span>
+          <span class="badge badge--ai">Calcul IA 98%</span>
+          <span class="badge badge--neutral">Archivé</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         11. INDICATEURS
+         ================================================================= -->
+    <section class="sg-section" id="indicateurs">
+      <h2>Indicateurs</h2>
+      <p class="sg-note">
+        Une variation n'est pas favorable par nature : une hausse de la valeur du stock peut signaler
+        un surstock. Le sens favorable est donc porté par le libellé et l'icône, pas par la teinte.
+      </p>
+
+      <div class="grid grid--kpi">
+        <a class="kpi kpi--featured" href="#indicateurs">
+          <span class="kpi__label">
+            <svg class="icon icon--sm"><use href="../assets/icons/sprite.svg#i-layers"></use></svg>
+            Valeur du stock
+          </span>
+          <span class="kpi__value">1 482 350 €</span>
+          <span class="kpi__meta">
+            <span class="delta delta--up">
+              <svg class="icon icon--sm"><use href="../assets/icons/sprite.svg#i-arrow-up"></use></svg>
+              +3,4 %
+            </span>
+            <span>vs 30 derniers jours</span>
+          </span>
+          <span class="kpi__spark" aria-hidden="true">
+            <svg viewBox="0 0 120 28" preserveAspectRatio="none" style="width:100%;height:100%;">
+              <polyline points="0,22 15,19 30,21 45,15 60,16 75,11 90,13 105,8 120,6"
+                        fill="none" stroke="#23677B" stroke-width="1.5"/>
+            </svg>
+          </span>
+        </a>
+
+        <div class="kpi">
+          <span class="kpi__label">
+            <svg class="icon icon--sm"><use href="../assets/icons/sprite.svg#i-shield-alert"></use></svg>
+            Risques de rupture
+          </span>
+          <span class="kpi__value">18 <span class="kpi__unit">références</span></span>
+          <span class="kpi__meta">
+            <span class="delta delta--up-unfavourable">
+              <svg class="icon icon--sm"><use href="../assets/icons/sprite.svg#i-arrow-up"></use></svg>
+              +6
+            </span>
+            <span>seuil à 7 jours</span>
+          </span>
+        </div>
+
+        <div class="kpi">
+          <span class="kpi__label">
+            <svg class="icon icon--sm"><use href="../assets/icons/sprite.svg#i-clock"></use></svg>
+            Stock dormant
+          </span>
+          <span class="kpi__value">96 400 €</span>
+          <span class="kpi__meta">
+            <span class="delta delta--down-favourable">
+              <svg class="icon icon--sm"><use href="../assets/icons/sprite.svg#i-arrow-down"></use></svg>
+              −2,1 %
+            </span>
+            <span>aucun mouvement depuis 90 jours</span>
+          </span>
+        </div>
+
+        <div class="kpi">
+          <span class="kpi__label">
+            <svg class="icon icon--sm"><use href="../assets/icons/sprite.svg#i-gauge"></use></svg>
+            Taux de service
+          </span>
+          <span class="kpi__value">94,2 %</span>
+          <span class="kpi__meta">
+            <span class="delta delta--flat">stable</span>
+            <span>commandes livrées complètes</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="metric-note">
+        <strong>Taux de service</strong> — part des lignes de commande livrées complètes et à la date
+        promise, sur la période sélectionnée. Les commandes annulées par le client sont exclues du
+        calcul. Périmètre : tous les entrepôts. <span class="provenance">Observé</span>
+      </div>
+
+      <h3 class="sg-sub">Cartes KPI & Télémétrie Opérationnelle (Deep Midnight)</h3>
+      <div class="grid grid--kpi" style="margin-top: var(--sp-12);">
+        <div class="kpi-card">
+          <div class="kpi-card__header">
+            <div>
+              <span class="kpi-card__label">Valeur Totale Physique</span>
+              <div class="kpi-card__value">
+                <b>18 420 500 €</b>
+              </div>
+            </div>
+            <div class="kpi-card__icon" style="color: var(--signal-cyan);">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+            </div>
+          </div>
+          <div class="kpi-card__footer">
+            <div class="kpi-card__delta kpi-card__delta--up">
+              <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+              <span>+1,4 %</span>
+              <span class="text-3 fw-regular">vs N-1</span>
+            </div>
+            <span class="text-11 text-3">142 850 réfs</span>
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-card__header">
+            <div>
+              <span class="kpi-card__label" style="color: var(--alert-coral);">Ruptures Critiques</span>
+              <div class="kpi-card__value">
+                <b style="color: var(--alert-coral);">14</b>
+                <span>articles</span>
+              </div>
+            </div>
+            <div class="kpi-card__icon" style="color: var(--alert-coral); border-color: rgba(255,133,94,0.3); box-shadow: var(--glow-coral);">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            </div>
+          </div>
+          <div class="kpi-card__footer">
+            <span class="badge badge--coral badge--sm">CRITIQUE</span>
+            <span class="text-11 text-3">Action immédiate</span>
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-card__header">
+            <div>
+              <span class="kpi-card__label">Télémétrie & Sparklines</span>
+              <div class="kpi-card__value">
+                <b>99,12 %</b>
+              </div>
+            </div>
+            <div class="sparkline" style="margin-top: 4px;">
+              <span class="sparkline__bar sparkline__bar--success" style="height: 10px;"></span>
+              <span class="sparkline__bar sparkline__bar--success" style="height: 14px;"></span>
+              <span class="sparkline__bar sparkline__bar--success" style="height: 18px;"></span>
+              <span class="sparkline__bar sparkline__bar--active" style="height: 22px;"></span>
+            </div>
+          </div>
+          <div class="capacity-gauge" style="margin-top: 8px;">
+            <div class="capacity-gauge__fill capacity-gauge__fill--cyan" style="width: 78%;"></div>
+          </div>
+          <div class="kpi-card__footer">
+            <span class="badge badge--ai badge--sm">IA Active</span>
+            <span class="text-11 text-3">Temps de calcul 12ms</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         12. TABLEAUX
+         ================================================================= -->
+    <section class="sg-section" id="tableaux">
+      <h2>Tableaux</h2>
+      <p class="sg-note">
+        Les quantités sont alignées à droite en chiffres tabulaires, les unités sont affichées,
+        les actions de ligne restent discrètes mais atteignables au clavier.
+      </p>
+
+      <div class="panel">
+        <div class="panel__header">
+          <div>
+            <h3 class="panel__title">
+              <svg class="icon icon--sm"><use href="../assets/icons/sprite.svg#i-boxes"></use></svg>
+              État des stocks
+            </h3>
+            <span class="panel__subtitle">248 références · mise à jour il y a 4 min</span>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="table table--sticky">
+            <caption class="visually-hidden">Quantités par produit et par entrepôt</caption>
+            <thead>
+              <tr>
+                <th class="col-select"><input type="checkbox" aria-label="Sélectionner toutes les lignes"></th>
+                <th class="col-ref" aria-sort="ascending"><button class="th-sort" type="button">Référence</button></th>
+                <th><span class="th-sort">Désignation</span></th>
+                <th><button class="th-sort" type="button">Entrepôt</button></th>
+                <th class="num"><button class="th-sort" type="button">Physique</button></th>
+                <th class="num"><button class="th-sort" type="button">Réservé</button></th>
+                <th class="num"><button class="th-sort" type="button">Disponible</button></th>
+                <th>État</th>
+                <th class="col-actions"><span class="visually-hidden">Actions</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-select"><input type="checkbox" aria-label="Sélectionner SKF-6205-2RS"></td>
+                <td class="col-ref"><span class="ref">SKF-6205-2RS</span></td>
+                <td>
+                  <span class="cell-stack">
+                    <span class="cell-stack__primary">Roulement à billes 25 mm</span>
+                    <span class="cell-stack__secondary">Roulement</span>
+                  </span>
+                </td>
+                <td>Lyon Sud</td>
+                <td class="num">1 240</td>
+                <td class="num">180</td>
+                <td class="num num--strong">1 060</td>
+                <td><span class="status status--available">Disponible</span></td>
+                <td class="col-actions">
+                  <span class="row-actions">
+                    <button class="btn btn--icon btn--sm btn--ghost" aria-label="Consulter la fiche">
+                      <svg class="icon icon--sm"><use href="../assets/icons/sprite.svg#i-eye"></use></svg>
+                    </button>
+                    <button class="btn btn--icon btn--sm btn--ghost" aria-label="Déplacer">
+                      <svg class="icon icon--sm"><use href="../assets/icons/sprite.svg#i-arrow-left-right"></use></svg>
+                    </button>
+                  </span>
+                </td>
+              </tr>
+
+              <tr class="is-selected">
+                <td class="col-select"><input type="checkbox" checked aria-label="Sélectionner CH-8842"></td>
+                <td class="col-ref"><span class="ref">CH-8842</span></td>
+                <td>
+                  <span class="cell-stack">
+                    <span class="cell-stack__primary">Courroie crantée HTD 8M</span>
+                    <span class="cell-stack__secondary">Transmission</span>
+                  </span>
+                </td>
+                <td>Lyon Sud</td>
+                <td class="num">96</td>
+                <td class="num num--zero">0</td>
+                <td class="num num--strong">96</td>
+                <td><span class="status status--available">Disponible</span></td>
+                <td class="col-actions">
+                  <span class="row-actions">
+                    <button class="btn btn--icon btn--sm btn--ghost" aria-label="Consulter la fiche">
+                      <svg class="icon icon--sm"><use href="../assets/icons/sprite.svg#i-eye"></use></svg>
+                    </button>
+                    <div class="menu-wrap">
+                      <button class="btn btn--icon btn--sm btn--ghost" data-menu-trigger="sg-menu-ligne" aria-haspopup="menu" aria-expanded="false" aria-label="Autres actions">
+                        <svg class="icon icon--sm"><use href="../assets/icons/sprite.svg#i-more-horizontal"></use></svg>
+                      </button>
+                      <div class="menu menu--popover" id="sg-menu-ligne" role="menu" hidden>
+                        <button class="menu__item" role="menuitem">
+                          <svg class="icon"><use href="../assets/icons/sprite.svg#i-pencil"></use></svg>Ajuster la quantité
+                        </button>
+                        <button class="menu__item" role="menuitem">
+                          <svg class="icon"><use href="../assets/icons/sprite.svg#i-lock"></use></svg>Bloquer
+                        </button>
+                        <div class="menu__sep"></div>
+                        <button class="menu__item menu__item--danger" role="menuitem">
+                          <svg class="icon"><use href="../assets/icons/sprite.svg#i-trash-2"></use></svg>Retirer du catalogue
+                        </button>
+                      </div>
+                    </div>
+                  </span>
+                </td>
+              </tr>
+
+              <tr class="is-updated">
+                <td class="col-select"><input type="checkbox" aria-label="Sélectionner MX-2207"></td>
+                <td class="col-ref"><span class="ref">MX-2207</span></td>
+                <td>
+                  <span class="cell-stack">
+                    <span class="cell-stack__primary">Moteur asynchrone 2,2 kW</span>
+                    <span class="cell-stack__secondary">Motorisation</span>
+                  </span>
+                </td>
+                <td>Plateforme Nord</td>
+                <td class="num">42</td>
+                <td class="num">40</td>
+                <td class="num num--strong">2</td>
+                <td><span class="status status--below">Sous seuil</span></td>
+                <td class="col-actions">
+                  <span class="row-actions">
+                    <button class="btn btn--icon btn--sm btn--ghost" aria-label="Consulter la fiche">
+                      <svg class="icon icon--sm"><use href="../assets/icons/sprite.svg#i-eye"></use></svg>
+                    </button>
+                  </span>
+                </td>
+              </tr>
+
+              <tr>
+                <td class="col-select"><input type="checkbox" aria-label="Sélectionner VR-5510"></td>
+                <td class="col-ref"><span class="ref">VR-5510</span></td>
+                <td>
+                  <span class="cell-stack">
+                    <span class="cell-stack__primary">Palier lisse bronze 30 mm</span>
+                    <span class="cell-stack__secondary">Palier</span>
+                  </span>
+                </td>
+                <td>Transit</td>
+                <td class="num">310</td>
+                <td class="num num--zero">0</td>
+                <td class="num num--strong num--zero">0</td>
+                <td><span class="status status--transit">En transit</span></td>
+                <td class="col-actions">
+                  <span class="row-actions">
+                    <button class="btn btn--icon btn--sm btn--ghost" aria-label="Consulter la fiche">
+                      <svg class="icon icon--sm"><use href="../assets/icons/sprite.svg#i-eye"></use></svg>
+                    </button>
+                  </span>
+                </td>
+              </tr>
+
+              <tr>
+                <td class="col-select"><input type="checkbox" aria-label="Sélectionner LD-1093"></td>
+                <td class="col-ref"><span class="ref">LD-1093</span></td>
+                <td>
+                  <span class="cell-stack">
+                    <span class="cell-stack__primary">Capteur de proximité inductif</span>
+                    <span class="cell-stack__secondary">Électronique</span>
+                  </span>
+                </td>
+                <td>Lyon Sud</td>
+                <td class="num">0</td>
+                <td class="num num--zero">0</td>
+                <td class="num num--strong num--zero">0</td>
+                <td><span class="status status--shortage">Rupture</span></td>
+                <td class="col-actions">
+                  <span class="row-actions">
+                    <button class="btn btn--icon btn--sm btn--ghost" aria-label="Consulter la fiche">
+                      <svg class="icon icon--sm"><use href="../assets/icons/sprite.svg#i-eye"></use></svg>
+                    </button>
+                  </span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="pagination">
+          <span class="pagination__info">1 – 25 sur 2 481 références</span>
+          <div class="pagination__controls">
+            <span class="page-size">
+              <label class="text-12 text-3" for="sg-taille">Lignes</label>
+              <select class="filter-select" id="sg-taille" style="height:28px;">
+                <option>25</option><option>50</option><option>100</option>
+              </select>
+            </span>
+            <button class="pagination__page" aria-label="Page précédente" disabled>
+              <svg class="icon icon--sm"><use href="../assets/icons/sprite.svg#i-chevron-left"></use></svg>
+            </button>
+            <button class="pagination__page" aria-current="page">1</button>
+            <button class="pagination__page">2</button>
+            <button class="pagination__page">3</button>
+            <span class="pagination__ellipsis">…</span>
+            <button class="pagination__page">100</button>
+            <button class="pagination__page" aria-label="Page suivante">
+              <svg class="icon icon--sm"><use href="../assets/icons/sprite.svg#i-chevron-right"></use></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="sg-sub">Barre de sélection active</h3>
+      <div class="sg-demo">
+        <div class="selection-bar" role="status">
+          <svg class="icon icon--sm"><use href="../assets/icons/sprite.svg#i-check"></use></svg>
+          <span class="selection-bar__count">3 lignes sélectionnées</span>
+          <span class="vr"></span>
+          <button class="btn btn--secondary btn--sm">
+            <svg class="icon icon--sm"><use href="../assets/icons/sprite.svg#i-download"></use></svg>Exporter la sélection
+          </button>
+          <button class="btn btn--secondary btn--sm">
+            <svg class="icon icon--sm"><use href="../assets/icons/sprite.svg#i-arrow-left-right"></use></svg>Transférer
+          </button>
+          <button class="btn btn--ghost btn--sm">Tout désélectionner</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         13. FILTRES
+         ================================================================= -->
+    <section class="sg-section" id="filtres">
+      <h2>Filtres</h2>
+      <p class="sg-note">
+        Les filtres actifs restent visibles sous la barre, sous forme de jetons supprimables : après
+        un rechargement ou un retour, l'utilisateur doit pouvoir comprendre pourquoi le résultat est
+        restreint.
+      </p>
+
+      <div class="sg-demo">
+        <div class="filter-bar">
+          <div class="filter-bar__search input-group input-group--search">
+            <svg class="icon icon--sm"><use href="../assets/icons/sprite.svg#i-search"></use></svg>
+            <label class="visually-hidden" for="sg-f-rech">Rechercher une référence</label>
+            <input class="input" id="sg-f-rech" type="search" placeholder="Référence, désignation, lot…">
+          </div>
+          <select class="filter-select" aria-label="Filtrer par entrepôt">
+            <option>Tous les entrepôts</option>
+            <option>Lyon Sud</option>
+            <option>Plateforme Nord</option>
+          </select>
+          <select class="filter-select" aria-label="Filtrer par état">
+            <option>Tous les états</option>
+            <option>Rupture</option>
+            <option>Sous seuil</option>
+            <option>En transit</option>
+          </select>
+          <span class="filter-bar__spacer"></span>
+          <span class="segmented" role="group" aria-label="Densité d'affichage">
+            <button class="segmented__item" aria-selected="false">Confortable</button>
+            <button class="segmented__item" aria-selected="true">Compacte</button>
+          </span>
+          <button class="btn btn--secondary" aria-label="Affiner les filtres">
+            <svg class="icon icon--sm"><use href="../assets/icons/sprite.svg#i-sliders-horizontal"></use></svg>Filtres avancés
+          </button>
+        </div>
+
+        <div class="active-filters">
+          <span class="active-filters__label">Filtres actifs :</span>
+          <span class="filter-chip">
+            <span class="filter-chip__key">Entrepôt</span>
+            <span class="filter-chip__value">Lyon Sud</span>
+            <button class="chip__remove" aria-label="Retirer le filtre entrepôt">
+              <svg class="icon icon--sm"><use href="../assets/icons/sprite.svg#i-x"></use></svg>
+            </button>
+          </span>
+          <span class="filter-chip">
+            <span class="filter-chip__key">État</span>
+            <span class="filter-chip__value">Rupture</span>
+            <button class="chip__remove" aria-label="Retirer le filtre état">
+              <svg class="icon icon--sm"><use href="../assets/icons/sprite.svg#i-x"></use></svg>
+            </button>
+          </span>
+          <button class="btn btn--ghost btn--sm">Réinitialiser</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         14. MESSAGES
+         ================================================================= -->
+    <section class="sg-section" id="messages">
+      <h2>Messages</h2>
+
+      <h3 class="sg-sub">Alertes</h3>
+      <div class="sg-demo stack">
+        <div class="alert alert--warning" role="alert">
+          <svg class="icon alert__icon"><use href="../assets/icons/sprite.svg#i-alert-triangle"></use></svg>
+          <div class="alert__content">
+            <div class="alert__title">3 commandes fournisseurs en retard de plus de 5 jours</div>
+            <div class="alert__text">Fournisseur principal concerné : Métallurgie Duval. Les lignes retenues bloquent 2 commandes clients.</div>
+            <div class="alert__actions">
+              <button class="btn btn--secondary btn--sm">Consulter les commandes</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="alert alert--danger">
+          <svg class="icon alert__icon"><use href="../assets/icons/sprite.svg#i-octagon-alert"></use></svg>
+          <div class="alert__content">
+            <div class="alert__title">Échec de la réception GR-2026-003412</div>
+            <div class="alert__text">Le lot saisi ne correspond pas au produit réceptionné : 2 lignes ont été refusées. Aucun stock n'a été mis à jour.</div>
+            <div class="alert__actions">
+              <button class="btn btn--secondary btn--sm">Corriger la réception</button>
+              <button class="btn btn--ghost btn--sm">Voir le journal</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="alert alert--neutral">
+          <svg class="icon alert__icon"><use href="../assets/icons/sprite.svg#i-info"></use></svg>
+          <div class="alert__content">
+            <div class="alert__text">Le périmètre « Tous les entrepôts » inclut les zones de transit, dont les quantités ne sont pas prélevables.</div>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="sg-sub">Note générée par l'IA</h3>
+      <p class="sg-note">
+        Une recommandation expose toujours le problème, les données utilisées, la période, le niveau
+        de confiance et l'action proposée. Elle n'exécute rien : elle est acceptée ou rejetée par un
+        utilisateur habilité.
+      </p>
+      <div class="sg-demo stack">
+        <div class="ai-note">
+          <div class="ai-note__head">
+            <span class="ai-note__badge">
+              <svg class="icon icon--sm"><use href="../assets/icons/sprite.svg#i-sparkles"></use></svg>
+              Recommandation IA
+            </span>
+            <span class="status status--ai">À valider</span>
+          </div>
+          <div class="ai-note__title">Risque de rupture sur MX-2207 sous 9 jours</div>
+          <div class="ai-note__body">
+            La consommation moyenne des 30 derniers jours est de 4,1 unités par jour, avec une
+            variabilité croissante. Le stock disponible (2 unités) ne couvre pas le délai de
+            réapprovisionnement observé (14 jours). Une commande de 60 unités rétablirait une
+            couverture de 21 jours.
+          </div>
+          <div class="ai-note__meta">
+            <span>Modèle : gemini-2.5-flash</span>
+            <span>Sources : mouvements, commandes, délais fournisseur</span>
+            <span>Période : 01/09/2026 – 30/09/2026</span>
+            <span>Calculé le 11/10/2026 à 06:12</span>
+          </div>
+          <div class="ai-note__meta">
+            <span class="confidence">
+              <span class="confidence__label">Confiance</span>
+              <span class="confidence__track"><span class="confidence__fill" style="width:72%;"></span></span>
+              <span class="confidence__label">72 % — modérée</span>
+            </span>
+          </div>
+          <div class="ai-note__actions">
+            <button class="btn btn--primary btn--sm">Proposer une commande</button>
+            <button class="btn btn--secondary btn--sm">Rejeter</button>
+            <button class="btn btn--ghost btn--sm">Voir les données sources</button>
+          </div>
+          <p class="ai-note__disclaimer">
+            Estimation issue d'un modèle statistique : elle ne constitue pas une donnée mesurée et ne
+            déclenche aucune action automatique.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         15. ÉTATS DE CONTENU
+         ================================================================= -->
+    <section class="sg-section" id="etats-contenu">
+      <h2>États de contenu</h2>
+      <p class="sg-note">
+        Un écran vide doit expliquer la situation et proposer une action. Une absence de données et
+        un échec de chargement sont deux situations différentes et ne partagent jamais le même message.
+      </p>
+
+      <div class="sg-demo">
+        <div class="state-block">
+          <span class="state-block__icon"><svg class="icon"><use href="../assets/icons/sprite.svg#i-package-open"></use></svg></span>
+          <span class="state-block__title">Aucun mouvement sur cette période</span>
+          <span class="state-block__text">Aucune entrée, sortie ou transfert n'a été enregistré entre le 01/09/2026 et le 30/09/2026 pour l'entrepôt Plateforme Nord.</span>
+          <span class="state-block__actions">
+            <button class="btn btn--secondary btn--sm">Élargir la période</button>
+            <button class="btn btn--ghost btn--sm">Retirer le filtre entrepôt</button>
+          </span>
+        </div>
+      </div>
+
+      <div class="sg-demo">
+        <div class="state-block state-block--error">
+          <span class="state-block__icon"><svg class="icon"><use href="../assets/icons/sprite.svg#i-circle-alert"></use></svg></span>
+          <span class="state-block__title">Impossible de charger les mouvements</span>
+          <span class="state-block__text">Le serveur n'a pas répondu dans le délai imparti. Les données affichées précédemment ne sont pas perdues.</span>
+          <span class="state-block__hint">Référence de l'incident : req-8f21c4</span>
+          <span class="state-block__actions">
+            <button class="btn btn--primary btn--sm">Réessayer</button>
+          </span>
+        </div>
+      </div>
+
+      <div class="sg-demo">
+        <div class="state-block state-block--restricted state-block--compact">
+          <span class="state-block__icon"><svg class="icon"><use href="../assets/icons/sprite.svg#i-lock"></use></svg></span>
+          <span class="state-block__title">Accès restreint</span>
+          <span class="state-block__text">Votre rôle ne permet pas de consulter les coûts d'achat. Demandez la permission « Achats — consulter » à un administrateur.</span>
+        </div>
+      </div>
+
+      <div class="sg-demo">
+        <div class="stack" aria-hidden="true">
+          <span class="skeleton skeleton--title"></span>
+          <span class="skeleton skeleton--text" style="width:92%;"></span>
+          <span class="skeleton skeleton--text" style="width:78%;"></span>
+          <span class="skeleton skeleton--block" style="margin-top:var(--sp-8);"></span>
+        </div>
+        <div class="loading-block">
+          <span class="spinner spinner--lg"></span>Chargement des indicateurs…
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         16. RECOUVREMENTS
+         ================================================================= -->
+    <section class="sg-section" id="recouvrements">
+      <h2>Recouvrements</h2>
+      <p class="sg-note">
+        Modale pour une décision courte, tiroir latéral pour consulter un détail sans quitter la
+        liste. Une action irréversible demande une confirmation explicite et nomme ses conséquences.
+      </p>
+
+      <div class="sg-demo">
+        <div class="sg-row">
+          <button class="btn btn--secondary" data-overlay-open="sg-modal-simple">Ouvrir une modale</button>
+          <button class="btn btn--primary" data-overlay-open="sg-modal-confirmation">Action sensible (confirmation)</button>
+          <button class="btn btn--secondary" data-overlay-open="sg-tiroir">Ouvrir un tiroir de détail</button>
+        </div>
+      </div>
+
+      <h3 class="sg-sub">Notifications temporaires</h3>
+      <div class="sg-demo">
+        <div class="sg-row">
+          <button class="btn btn--secondary btn--sm" data-toast="success">Succès</button>
+          <button class="btn btn--secondary btn--sm" data-toast="info">Information</button>
+          <button class="btn btn--secondary btn--sm" data-toast="warning">Avertissement</button>
+          <button class="btn btn--secondary btn--sm" data-toast="danger">Erreur</button>
+        </div>
+      </div>
+
+      <h3 class="sg-sub">Progression</h3>
+      <div class="sg-demo stack">
+        <div>
+          <div class="cluster cluster--between text-12 text-2" style="margin-bottom:var(--sp-4);">
+            <span>Import du catalogue — produits.csv</span><span class="tnum">1 480 / 2 481</span>
+          </div>
+          <div class="progress"><div class="progress__bar" style="width:60%;"></div></div>
+        </div>
+        <div>
+          <div class="cluster cluster--between text-12 text-2" style="margin-bottom:var(--sp-4);">
+            <span>Export des mouvements — préparation du fichier</span>
+          </div>
+          <div class="progress progress--indeterminate"><div class="progress__bar"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         17. DONNÉES AUXILIAIRES
+         ================================================================= -->
+    <section class="sg-section" id="auxiliaires">
+      <h2>Données auxiliaires</h2>
+
+      <div class="grid grid--halves">
+        <div class="card">
+          <div class="card__header">
+            <h3 class="card__title"><svg class="icon icon--sm"><use href="../assets/icons/sprite.svg#i-history"></use></svg>Activité récente</h3>
+          </div>
+          <div class="card__body">
+            <div class="activity">
+              <div class="activity__item">
+                <span class="activity__dot activity__dot--success"></span>
+                <div class="activity__content">
+                  <div class="activity__text">Réception GR-2026-003409 validée — Métallurgie Duval</div>
+                  <div class="activity__meta">Kouassi Adou · il y a 12 min · 3 lignes, 240 unités</div>
+                </div>
+              </div>
+              <div class="activity__item">
+                <span class="activity__dot activity__dot--info"></span>
+                <div class="activity__content">
+                  <div class="activity__text">Transfert TR-2026-001188 effectué de Lyon Sud vers Plateforme Nord</div>
+                  <div class="activity__meta">Fatou Diallo · il y a 38 min · 96 unités</div>
+                </div>
+              </div>
+              <div class="activity__item">
+                <span class="activity__dot activity__dot--warning"></span>
+                <div class="activity__content">
+                  <div class="activity__text">Inventaire INV-2026-000217 clôturé avec 4 écarts</div>
+                  <div class="activity__meta">Amina Mensah · il y a 2 h · valeur d'écart −1 240 €</div>
+                </div>
+              </div>
+              <div class="activity__item">
+                <span class="activity__dot activity__dot--ai"></span>
+                <div class="activity__content">
+                  <div class="activity__text">6 recommandations générées sur le périmètre Lyon Sud</div>
+                  <div class="activity__meta">Système · il y a 3 h · 5 en attente de validation</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card__header">
+            <h3 class="card__title"><svg class="icon icon--sm"><use href="../assets/icons/sprite.svg#i-warehouse"></use></svg>Occupation par entrepôt</h3>
+            <span class="card__subtitle">Emplacements occupés</span>
+          </div>
+          <div class="card__body">
+            <div class="bar-list">
+              <div class="bar-row">
+                <div>
+                  <div class="bar-row__label"><span>Lyon Sud</span><span class="text-3">1 482 / 1 800</span></div>
+                  <div class="bar-row__track"><div class="bar-row__fill" style="width:82%;"></div></div>
+                </div>
+                <div class="bar-row__value">82 %</div>
+              </div>
+              <div class="bar-row">
+                <div>
+                  <div class="bar-row__label"><span>Plateforme Nord</span><span class="text-3">640 / 1 200</span></div>
+                  <div class="bar-row__track"><div class="bar-row__fill" style="width:53%;"></div></div>
+                </div>
+                <div class="bar-row__value">53 %</div>
+              </div>
+              <div class="bar-row">
+                <div>
+                  <div class="bar-row__label"><span>Zone transit</span><span class="text-3">310 / 400</span></div>
+                  <div class="bar-row__track"><div class="bar-row__fill" style="width:78%;"></div></div>
+                </div>
+                <div class="bar-row__value">78 %</div>
+              </div>
+            </div>
+            <div class="metric-note">L'occupation est calculée sur les emplacements disposant d'une capacité déclarée. Les zones sans capacité renseignée sont exclues. <span class="provenance">Observé</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sg-demo" style="margin-top:var(--sp-16);">
+        <div class="sg-row">
+          <span class="avatar" style="background:#0E4356;">AM</span>
+          <span class="avatar" style="background:#613B99;">KA</span>
+          <span class="avatar avatar--sm" style="background:#146C43;">FD</span>
+          <span class="avatar avatar--lg" style="background:#A0660A;">MB</span>
+          <span class="vr"></span>
+          <span class="text-12 text-3">La couleur d'avatar provient du compte utilisateur ; les initiales sont toujours affichées — aucune identification ne repose sur la couleur.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         18. RÈGLES
+         ================================================================= -->
+    <section class="sg-section" id="regles">
+      <h2>Règles d'usage</h2>
+
+      <div class="grid grid--halves">
+        <div class="card">
+          <div class="card__header"><h3 class="card__title text-success">À faire</h3></div>
+          <div class="card__body">
+            <ul class="stack stack--tight text-13 text-2">
+              <li>Utiliser les jetons de <span class="code-inline">tokens.css</span> : jamais de valeur de couleur en dur dans une page métier.</li>
+              <li>Accompagner toute couleur d'état d'un libellé et, si critique, d'une icône.</li>
+              <li>Afficher les unités à côté des quantités.</li>
+              <li>Marquer toute valeur non mesurée avec un jeton de provenance.</li>
+              <li>Afficher un état vide explicite et une action de sortie.</li>
+              <li>Conserver le focus visible et l'ordre de tabulation naturel.</li>
+              <li>Vérifier chaque écran au clavier et à 320 px de large.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card__header"><h3 class="card__title text-danger">À éviter</h3></div>
+          <div class="card__body">
+            <ul class="stack stack--tight text-13 text-2">
+              <li>Aucun emoji, aucun pictogramme décoratif, aucune icône sans sens.</li>
+              <li>Aucune animation permanente ni gradient décoratif.</li>
+              <li>Aucun bouton décoratif : une action affichée doit fonctionner ou être désactivée avec sa raison.</li>
+              <li>Aucune donnée fictive présentée comme réelle.</li>
+              <li>Aucun message technique brut (« Undefined array key ») à l'écran.</li>
+              <li>Aucun graphique sans question métier associée.</li>
+              <li>Aucune couleur porteuse seule d'une information.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ================= Modales et tiroirs de démonstration ================= -->
+
+<div class="modal-scrim" id="sg-modal-simple" hidden>
+  <div class="modal modal--md" role="dialog" aria-modal="true" aria-labelledby="sg-modal-simple-titre">
+    <div class="modal__header">
+      <div class="modal__heading">
+        <h2 class="modal__title" id="sg-modal-simple-titre">Nouvelle demande d'achat</h2>
+        <p class="modal__subtitle">La demande sera soumise à validation avant création de la commande.</p>
+      </div>
+      <button class="btn btn--icon btn--ghost" data-overlay-close aria-label="Fermer">
+        <svg class="icon"><use href="../assets/icons/sprite.svg#i-x"></use></svg>
+      </button>
+    </div>
+    <div class="modal__body">
+      <div class="form-grid form-grid--2">
+        <div class="field">
+          <label class="field__label" for="sg-m-produit">Produit <span class="field__required">*</span></label>
+          <select class="select" id="sg-m-produit" data-autofocus>
+            <option>MX-2207 — Moteur asynchrone 2,2 kW</option>
+            <option>CH-8842 — Courroie crantée HTD 8M</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="field__label" for="sg-m-qte">Quantité <span class="field__required">*</span></label>
+          <div class="input-group input-group--with-end">
+            <input class="input input--numeric" id="sg-m-qte" value="60">
+            <span class="input-group__affix input-group__affix--end text-12 text-3">unités</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal__footer">
+      <button class="btn btn--ghost" data-overlay-close>Annuler</button>
+      <button class="btn btn--primary" data-overlay-close>Soumettre la demande</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-scrim" id="sg-modal-confirmation" hidden>
+  <div class="modal modal--sm" role="alertdialog" aria-modal="true" aria-labelledby="sg-modal-conf-titre" aria-describedby="sg-modal-conf-texte">
+    <div class="modal__header">
+      <div class="modal__heading">
+        <h2 class="modal__title" id="sg-modal-conf-titre">Clôturer l'inventaire INV-2026-000217 ?</h2>
+      </div>
+    </div>
+    <div class="modal__body">
+      <p class="text-13 text-2" id="sg-modal-conf-texte">
+        Les 4 écarts seront appliqués au stock : 3 ajustements à la baisse et 1 à la hausse, pour une
+        valeur nette de −1 240 €. Cette opération est définitive et sera enregistrée dans le journal
+        d'audit avec votre identifiant.
+      </p>
+      <div class="alert alert--warning" style="margin-top:var(--sp-12);">
+        <svg class="icon alert__icon"><use href="../assets/icons/sprite.svg#i-alert-triangle"></use></svg>
+        <div class="alert__content">
+          <div class="alert__text">Un inventaire clôturé ne peut plus être modifié. Une correction ultérieure nécessite un nouvel ajustement motivé.</div>
+        </div>
+      </div>
+    </div>
+    <div class="modal__footer">
+      <button class="btn btn--ghost" data-overlay-close>Annuler</button>
+      <button class="btn btn--danger-solid" data-overlay-close>Clôturer l'inventaire</button>
+    </div>
+  </div>
+</div>
+
+<div class="drawer-scrim" id="sg-tiroir" hidden>
+  <div class="drawer" role="dialog" aria-modal="true" aria-labelledby="sg-tiroir-titre">
+    <div class="drawer__header">
+      <div class="drawer__heading">
+        <h2 class="drawer__title" id="sg-tiroir-titre">MX-2207 — Moteur asynchrone 2,2 kW</h2>
+        <p class="drawer__subtitle">Fiche synthétique · données au 11/10/2026 06:14</p>
+      </div>
+      <button class="btn btn--icon btn--ghost" data-overlay-close aria-label="Fermer le détail">
+        <svg class="icon"><use href="../assets/icons/sprite.svg#i-x"></use></svg>
+      </button>
+    </div>
+    <div class="drawer__body">
+      <h3 class="section__title">Quantités</h3>
+      <div class="dl">
+        <div class="dl__row"><span class="dl__term">Stock physique</span><span class="dl__value"><span class="qty"><span class="qty__value">42</span><span class="qty__unit">pièces</span></span></span></div>
+        <div class="dl__row"><span class="dl__term">Réservé</span><span class="dl__value"><span class="qty"><span class="qty__value">40</span><span class="qty__unit">pièces</span></span></span></div>
+        <div class="dl__row"><span class="dl__term">Disponible</span><span class="dl__value"><span class="qty"><span class="qty__value">2</span><span class="qty__unit">pièces</span></span> <span class="status status--below">Sous seuil</span></span></div>
+        <div class="dl__row"><span class="dl__term">Seuil de réapprovisionnement</span><span class="dl__value"><span class="qty"><span class="qty__value">25</span><span class="qty__unit">pièces</span></span></span></div>
+      </div>
+
+      <h3 class="section__title" style="margin-top:var(--sp-20);">Traçabilité</h3>
+      <div class="dl dl--tight">
+        <div class="dl__row"><span class="dl__term">Référence</span><span class="dl__value ref">MX-2207</span></div>
+        <div class="dl__row"><span class="dl__term">Catégorie</span><span class="dl__value">Motorisation</span></div>
+        <div class="dl__row"><span class="dl__term">Unité</span><span class="dl__value">Pièce</span></div>
+        <div class="dl__row"><span class="dl__term">Suivi par lot</span><span class="dl__value">Oui</span></div>
+        <div class="dl__row"><span class="dl__term">Dernier mouvement</span><span class="dl__value">Sortie · 40 unités · 09/10/2026 15:42</span></div>
+      </div>
+
+      <div class="ai-note" style="margin-top:var(--sp-20);">
+        <div class="ai-note__head">
+          <span class="ai-note__badge">
+            <svg class="icon icon--sm"><use href="../assets/icons/sprite.svg#i-sparkles"></use></svg>
+            Recommandation IA
+          </span>
+        </div>
+        <div class="ai-note__body">Commander 60 unités pour rétablir 21 jours de couverture au regard du délai fournisseur observé.</div>
+        <p class="ai-note__disclaimer"><span class="provenance provenance--ai">Généré par IA</span></p>
+      </div>
+    </div>
+    <div class="drawer__footer">
+      <button class="btn btn--secondary" data-overlay-close>Fermer</button>
+      <button class="btn btn--primary" data-overlay-close data-toast="info" data-toast-title="Demande créée">Créer une demande d'achat</button>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+  import { initMenus } from '../assets/js/ui/menu.js';
+  import { initOverlays } from '../assets/js/ui/overlay.js';
+  import { initTabs } from '../assets/js/ui/tabs.js';
+  import { toast } from '../assets/js/ui/toast.js';
+  import { icon } from '../assets/js/ui/icons.js';
+  import { qsa } from '../assets/js/core/dom.js';
+
+  // Activation des composants interactifs de la galerie.
+  initMenus(document);
+  initOverlays(document);
+  initTabs(document);
+
+  // Catalogue d'icônes : le sprite est la source de vérité, on lit ses
+  // identifiants pour ne présenter que des icônes réellement disponibles.
+  const spr = await fetch('../assets/icons/sprite.svg');
+  const svgText = await spr.text();
+  const parser = new DOMParser();
+  const spriteDoc = parser.parseFromString(svgText, 'image/svg+xml');
+  const catalogue = document.getElementById('icone-catalogue');
+  const names = Array.from(spriteDoc.querySelectorAll('symbol')).map((s) => s.id.replace(/^i-/, ''));
+
+  names.forEach((name) => {
+    const cell = document.createElement('div');
+    cell.className = 'sg-icon-cell';
+    cell.append(icon(name, { size: 16 }));
+    const label = document.createElement('span');
+    label.className = 'truncate';
+    label.textContent = name;
+    cell.append(label);
+    cell.title = name;
+    catalogue.append(cell);
+  });
+
+  // Démonstration des notifications.
+  const messages = {
+    success: { title: 'Ajustement enregistré', text: 'SKF-6205-2RS : 24 unités ajoutées à Lyon Sud.' },
+    info: { title: 'Export en préparation', text: 'Le fichier sera disponible dans quelques secondes.' },
+    warning: { title: 'Seuil franchi', text: 'MX-2207 est passé sous son seuil de réapprovisionnement.' },
+    danger: { title: 'Réservation impossible', text: 'La quantité demandée dépasse le stock commercialisable.' },
+  };
+
+  qsa('[data-toast]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const variant = button.getAttribute('data-toast');
+      const message = messages[variant] ?? messages.info;
+      toast({
+        title: button.getAttribute('data-toast-title') ?? message.title,
+        text: message.text,
+        variant,
+      });
+    });
+  });
+
+  // Met en évidence la section courante dans le sommaire.
+  const links = new Map(
+    qsa('.sg-toc .nav-item').map((link) => [link.getAttribute('href').slice(1), link])
+  );
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) {
+        return;
+      }
+      links.forEach((link, id) => {
+        const active = id === entry.target.id;
+        link.classList.toggle('is-active', active);
+        if (active) {
+          link.setAttribute('aria-current', 'true');
+        } else {
+          link.removeAttribute('aria-current');
+        }
+      });
+    });
+  }, { rootMargin: '-10% 0px -80% 0px' });
+
+  qsa('.sg-section').forEach((section) => observer.observe(section));
+</script>
+
+</body>
+</html>

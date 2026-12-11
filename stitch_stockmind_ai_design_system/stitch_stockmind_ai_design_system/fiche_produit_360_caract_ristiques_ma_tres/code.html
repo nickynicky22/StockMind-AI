@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Manrope:wght@100..900&display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-surface":"#d4e4fa","surface-depth":"#0B1730","inverse-on-surface":"#233143","signal-cyan":"#48E0E8","on-primary":"#25304a","outline":"#8f9098","tertiary-fixed-dim":"#3fdae2","surface-panel":"#14233F","on-tertiary":"#003739","on-surface-variant":"#c6c6ce","on-primary-fixed":"#0f1b34","accent-electric":"#3678FF","primary":"#bbc6e7","surface-container-lowest":"#010f1f","error":"#ffb4ab","surface-container-high":"#1c2b3c","on-primary-fixed-variant":"#3b4662","border-subtle":"#1E293B","on-tertiary-fixed-variant":"#004f53","error-container":"#93000a","on-secondary-fixed-variant":"#003ea8","border-interactive":"#334155","on-error":"#690005","status-danger":"#EF4444","tertiary":"#3fdae2","surface-variant":"#273647","on-secondary":"#002a78","on-secondary-fixed":"#00174b","outline-variant":"#45464d","on-background":"#d4e4fa","secondary":"#b4c5ff","secondary-container":"#0053db","surface-container":"#122131","secondary-fixed":"#dbe1ff","on-error-container":"#ffdad6","alert-coral":"#FF855E","status-warning":"#F59E0B","primary-fixed-dim":"#bbc6e7","primary-container":"#0b1730","inverse-surface":"#d4e4fa","surface-bright":"#2c3a4c","text-muted":"#64748B","surface-container-highest":"#273647","status-success":"#10B981","surface-space":"#0B1224","background":"#051424","primary-fixed":"#d9e2ff","inverse-primary":"#535e7b","tertiary-container":"#001c1e","surface-tint":"#bbc6e7","tertiary-fixed":"#65f7ff","on-primary-container":"#76819f","text-primary":"#F8FAFC","secondary-fixed-dim":"#b4c5ff","on-tertiary-container":"#009096","on-tertiary-fixed":"#002021","surface-container-low":"#0d1c2d","surface":"#051424","surface-dim":"#051424","on-secondary-container":"#cdd7ff"},borderRadius:{DEFAULT:"0.25rem",lg:"0.5rem",xl:"0.75rem",full:"9999px"},spacing:{"gutter-desktop":"1.5rem",gutter:"1rem",margin:"1rem","space-xs":"0.25rem","space-xl":"2rem","space-md":"1rem","space-sm":"0.5rem","margin-desktop":"2rem","space-lg":"1.5rem","space-2xl":"3rem"},fontFamily:{"data-mono":["Inter"],"display-lg-mobile":["Manrope"],"headline-lg":["Manrope"],"kpi-value":["Manrope"],"label-md":["Inter"],"display-lg":["Manrope"],"body-sm":["Inter"],"headline-sm":["Manrope"],"body-lg":["Inter"],"label-xs":["Inter"],"headline-xl":["Manrope"],"body-md":["Inter"]},fontSize:{"data-mono":["13px",{lineHeight:"18px",letterSpacing:"0.01em",fontWeight:"500"}],"display-lg-mobile":["26px",{lineHeight:"32px",letterSpacing:"-0.015em",fontWeight:"700"}],"headline-lg":["20px",{lineHeight:"28px",letterSpacing:"-0.01em",fontWeight:"600"}],"kpi-value":["28px",{lineHeight:"34px",letterSpacing:"-0.02em",fontWeight:"700"}],"label-md":["12px",{lineHeight:"16px",letterSpacing:"0.02em",fontWeight:"600"}],"display-lg":["32px",{lineHeight:"40px",letterSpacing:"-0.02em",fontWeight:"700"}],"body-sm":["13px",{lineHeight:"18px",fontWeight:"400"}],"headline-sm":["16px",{lineHeight:"24px",letterSpacing:"-0.005em",fontWeight:"600"}],"body-lg":["16px",{lineHeight:"24px",fontWeight:"400"}],"label-xs":["11px",{lineHeight:"14px",letterSpacing:"0.04em",fontWeight:"600"}],"headline-xl":["24px",{lineHeight:"32px",letterSpacing:"-0.015em",fontWeight:"600"}],"body-md":["14px",{lineHeight:"20px",fontWeight:"400"}]}}}}</script></head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased selection:bg-accent-electric selection:text-text-primary"><aside class="fixed left-0 top-0 h-full w-64 bg-surface-space z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.25)]"><div class="flex flex-col"><div class="h-16 px-space-md flex items-center justify-between bg-surface-depth/60"><div class="flex items-center gap-space-sm"><div class="w-7 h-7 rounded-lg bg-surface-panel flex items-center justify-center shadow-[0_0_8px_rgba(72,224,232,0.35)]"><span class="material-symbols-outlined text-signal-cyan text-[18px]">hub</span></div><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-text-primary tracking-tight font-bold">StockMind<span class="text-signal-cyan">.AI</span></span><span class="font-label-xs text-label-xs text-text-muted uppercase tracking-wider">Master Data v4.8</span></div></div><div class="w-2 h-2 rounded-full bg-status-success animate-pulse"></div></div><div class="px-space-md pt-space-lg pb-space-xs"><span class="font-label-xs text-label-xs uppercase text-text-muted tracking-wider font-semibold">Supply Domain</span></div><nav class="px-space-sm flex flex-col gap-space-xs" data-active-classes="bg-surface-panel text-signal-cyan font-semibold"><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all group" data-path="catalogue-articles" href="#"><span class="material-symbols-outlined text-[20px] text-on-surface-variant group-hover:text-on-surface transition-colors">inventory_2</span><span class="font-body-md text-body-md">Catalogue Articles</span></a><a aria-current="page" class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg transition-all group bg-surface-panel text-signal-cyan font-semibold" data-path="fiches-produits-360" href="#"><span class="material-symbols-outlined text-[20px] text-on-surface-variant group-hover:text-on-surface transition-colors">view_in_ar</span><span class="font-body-md text-body-md">Fiches Produits 360</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all group" data-path="tracabilite-lots" href="#"><span class="material-symbols-outlined text-[20px] text-on-surface-variant group-hover:text-on-surface transition-colors">qr_code_scanner</span><span class="font-body-md text-body-md">Traçabilité & Lots</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all group" data-path="mouvements" href="#"><span class="material-symbols-outlined text-[20px] text-on-surface-variant group-hover:text-on-surface transition-colors">swap_horiz</span><span class="font-body-md text-body-md">Mouvements</span></a></nav><div class="px-space-md pt-space-lg pb-space-xs"><span class="font-label-xs text-label-xs uppercase text-text-muted tracking-wider font-semibold">Autonomous Engine</span></div><nav class="px-space-sm flex flex-col gap-space-xs" data-active-classes="bg-surface-panel text-signal-cyan font-semibold"><a class="flex items-center justify-between px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all group" data-path="copilot-telemetry" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[20px] text-signal-cyan">auto_mode</span><span class="font-body-md text-body-md">IA Pipeline</span></div><span class="font-label-xs text-label-xs px-space-xs py-0.5 rounded bg-surface-depth text-signal-cyan font-data-mono text-data-mono">ONLINE</span></a><a class="flex items-center justify-between px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all group" data-path="discrepancy-radar" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[20px] text-alert-coral">radar</span><span class="font-body-md text-body-md">Anomalies</span></div><span class="font-label-xs text-label-xs px-space-xs py-0.5 rounded bg-surface-depth text-alert-coral font-data-mono text-data-mono">3 ACT</span></a></nav></div><div class="p-space-md bg-surface-container-lowest/80"><div class="p-space-sm rounded-lg bg-surface-depth flex items-center justify-between"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-signal-cyan text-[18px]">memory</span><div class="flex flex-col"><span class="font-label-xs text-label-xs text-on-surface font-semibold">Cluster Sync</span><span class="font-label-xs text-label-xs text-text-muted font-data-mono text-data-mono">Latency 14ms</span></div></div><div class="w-2 h-2 rounded-full bg-status-success"></div></div></div></aside><div class="pl-64 flex flex-col min-h-screen bg-surface"><header class="fixed top-0 left-64 right-0 h-16 bg-surface-depth/90 backdrop-blur-xl z-40 px-space-lg flex items-center justify-between shadow-[0_1px_8px_rgba(0,0,0,0.35)]"><div class="flex items-center gap-space-lg flex-1 max-w-2xl"><div class="flex items-center gap-space-xs font-label-md text-label-md text-text-muted"><span class="hover:text-on-surface transition-colors cursor-pointer">StockMind</span><span class="material-symbols-outlined text-[16px]">chevron_right</span><span class="text-on-surface-variant font-medium">Master Data</span><span class="material-symbols-outlined text-[16px]">chevron_right</span><span class="text-text-primary font-semibold">Product 360</span></div><div class="relative flex-1 hidden md:block max-w-md"><div class="absolute inset-y-0 left-0 pl-space-sm flex items-center pointer-events-none"><span class="material-symbols-outlined text-[18px] text-text-muted">search</span></div><input class="w-full pl-9 pr-space-md py-space-xs bg-surface-space text-text-primary placeholder-text-muted rounded-lg font-body-sm text-body-sm focus:outline-none focus:ring-1 focus:ring-accent-electric transition-all" placeholder="Rechercher article, EAN-13, SKU, lot... (Cmd+K)" type="text"/></div></div><div class="flex items-center gap-space-md"><div class="hidden lg:flex items-center gap-space-xs"><div class="h-6 px-2.5 rounded-full flex items-center gap-1.5 bg-status-success/10 text-status-success font-label-xs text-label-xs font-semibold uppercase tracking-wider"><span class="w-1.5 h-1.5 rounded-full bg-status-success"></span>ERP Sync: OK</div><div class="h-6 px-2.5 rounded-full flex items-center gap-1.5 bg-accent-electric/10 text-secondary font-label-xs text-label-xs font-semibold uppercase tracking-wider"><span class="w-1.5 h-1.5 rounded-full bg-accent-electric"></span>AI Copilot v2.4</div></div><div class="flex items-center gap-space-xs text-on-surface-variant"><button class="w-9 h-9 rounded-lg flex items-center justify-center hover:bg-surface-panel hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[20px]">tune</span></button><button class="relative w-9 h-9 rounded-lg flex items-center justify-center hover:bg-surface-panel hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-alert-coral"></span></button></div><div class="h-8 w-px bg-surface-variant mx-space-xs"></div><div class="flex items-center gap-space-sm"><div class="flex flex-col text-right"><span class="font-label-md text-label-md text-text-primary font-semibold leading-tight">Alexandre D.</span><span class="font-label-xs text-label-xs text-text-muted leading-tight">Lead Supply Data</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shadow-sm"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-16 bg-surface px-space-lg py-space-lg flex-1"><div class="flex flex-col w-full">
+<!-- Dynamic Notification / Top Telemetry Ribbon -->
+<div class="w-full mb-space-lg flex flex-wrap items-center justify-between gap-space-sm bg-surface-panel p-space-sm rounded-lg shadow-sm">
+<div class="flex items-center gap-space-sm">
+<div class="w-2.5 h-2.5 rounded-full bg-status-success animate-ping"></div>
+<span class="font-data-mono text-data-mono text-signal-cyan font-bold tracking-wider">LIVE TELEMETRY FEED</span>
+<span class="text-text-muted">|</span>
+<span class="font-body-sm text-body-sm text-on-surface">Instance Master Data : <span class="font-data-mono text-text-primary">MDR-CLUSTER-09</span> • Sync ERP SAP S/4HANA à jour (12s)</span>
+</div>
+<div class="flex items-center gap-space-md">
+<span class="font-label-xs text-label-xs uppercase tracking-wider text-text-muted">Statut Traçabilité AOG : <span class="text-signal-cyan font-semibold">100% CONFORME EASA/FAA</span></span>
+<span class="px-2 py-0.5 rounded bg-surface-depth font-data-mono text-data-mono text-text-muted">REVISION 07-B</span>
+</div>
+</div>
+<!-- Hero Master Product Header Section -->
+<div class="w-full bg-surface-depth rounded-xl p-space-lg shadow-md mb-space-lg relative overflow-hidden">
+<div class="absolute -right-16 -top-16 w-80 h-80 rounded-full bg-accent-electric/5 pointer-events-none blur-3xl"></div>
+<div class="relative z-10 flex flex-col xl:flex-row xl:items-center justify-between gap-space-lg">
+<!-- Primary Identifiers -->
+<div class="flex flex-col gap-space-xs max-w-4xl">
+<div class="flex flex-wrap items-center gap-space-sm">
+<span class="px-2.5 py-1 rounded-md bg-accent-electric/15 text-signal-cyan font-data-mono text-data-mono font-bold tracking-wider">
+            SKU-AERO-9921
+          </span>
+<span class="px-2.5 py-1 rounded-md bg-surface-panel font-data-mono text-data-mono text-text-muted">
+            EAN-13: 370014298831
+          </span>
+<span class="px-2.5 py-0.5 rounded-full bg-status-success/15 text-status-success font-label-xs text-label-xs tracking-wider uppercase font-semibold">
+            ACTIF COMMERCIAL
+          </span>
+<span class="px-2.5 py-0.5 rounded-full bg-alert-coral/15 text-alert-coral font-label-xs text-label-xs tracking-wider uppercase font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]" style="font-variation-settings: 'FILL' 1;">priority_high</span>
+            CRITIQUE VIP AOG (AIRCRAFT ON GROUND)
+          </span>
+</div>
+<h1 class="font-headline-xl text-headline-xl text-text-primary tracking-tight mt-space-xs">
+          Servomoteur Brushless Haute Pression HD-900 (Aéronautique & Militaire)
+        </h1>
+<div class="flex flex-wrap items-center gap-x-space-lg gap-y-space-xs text-text-muted font-body-sm text-body-sm mt-space-xs">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-signal-cyan">account_tree</span>
+<span>Domaine : <strong class="text-on-surface">Actionneurs & Hydraulique Spécifique</strong></span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-signal-cyan">factory</span>
+<span>Constructeur : <strong class="text-on-surface">MicroAero Dynamics Europe</strong></span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-signal-cyan">verified</span>
+<span>Fournisseur Principal : <strong class="text-on-surface">Amphenol FCI Aerospace (Tier-1 ISO 9100)</strong></span>
+</div>
+</div>
+</div>
+<!-- Quick Action Toolbar -->
+<div class="flex flex-wrap items-center gap-space-xs xl:justify-end">
+<button class="h-10 px-space-md rounded-lg bg-accent-electric hover:bg-secondary-container text-text-primary font-headline-sm text-headline-sm flex items-center gap-space-xs transition-all shadow-md active:scale-95">
+<span class="material-symbols-outlined text-[18px]">edit_document</span>
+          Modifier l'article
+        </button>
+<button class="h-10 px-space-sm rounded-lg bg-surface-panel hover:bg-surface-container-high text-text-primary font-headline-sm text-headline-sm flex items-center gap-1 transition-all" title="Dupliquer">
+<span class="material-symbols-outlined text-[18px]">content_copy</span>
+<span class="hidden sm:inline">Dupliquer</span>
+</button>
+<button class="h-10 px-space-sm rounded-lg bg-error-container/40 hover:bg-error-container text-error font-headline-sm text-headline-sm flex items-center gap-1 transition-all" title="Incident Qualité">
+<span class="material-symbols-outlined text-[18px]">report_problem</span>
+<span class="hidden sm:inline">Incident Qualité</span>
+</button>
+<button class="h-10 px-space-sm rounded-lg bg-surface-panel hover:bg-surface-container-high text-on-surface font-headline-sm text-headline-sm flex items-center gap-1 transition-all" title="Étiquette GS1">
+<span class="material-symbols-outlined text-[18px]">print</span>
+<span class="hidden sm:inline">GS1 / RFID</span>
+</button>
+<button class="h-10 px-space-sm rounded-lg bg-surface-panel hover:bg-surface-container-high text-on-surface font-headline-sm text-headline-sm flex items-center gap-1 transition-all" title="Exporter PDF">
+<span class="material-symbols-outlined text-[18px]">download</span>
+<span class="hidden sm:inline">PDF 360°</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Bento Grid: Key Metrics & Financial Overview -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-md mb-space-lg">
+<!-- Card 1: PUMP & Achat -->
+<div class="bg-surface-depth rounded-xl p-space-md shadow-sm relative overflow-hidden flex flex-col justify-between">
+<div class="flex items-center justify-between text-text-muted">
+<span class="font-label-xs text-label-xs uppercase tracking-wider font-semibold">Valorisation Entrée (PUMP)</span>
+<span class="material-symbols-outlined text-signal-cyan text-[20px]">payments</span>
+</div>
+<div class="my-space-sm">
+<div class="font-kpi-value text-kpi-value text-text-primary tracking-tight">1 240,00 € <span class="font-label-md text-label-md text-text-muted">HT</span></div>
+<div class="font-body-sm text-body-sm text-status-success flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-[14px]">arrow_downward</span>
+          -1.8% vs dernier contrat cadre
+        </div>
+</div>
+<div class="pt-space-xs bg-surface-panel/40 px-space-sm py-1 rounded text-text-muted font-label-xs text-label-xs">
+        Base d'amortissement : 124 pièces val. 153 760 €
+      </div>
+</div>
+<!-- Card 2: Prix de Vente Tarifaire & Marge -->
+<div class="bg-surface-depth rounded-xl p-space-md shadow-sm relative overflow-hidden flex flex-col justify-between">
+<div class="flex items-center justify-between text-text-muted">
+<span class="font-label-xs text-label-xs uppercase tracking-wider font-semibold">Tarif Vente & Marge Brute</span>
+<span class="material-symbols-outlined text-accent-electric text-[20px]">trending_up</span>
+</div>
+<div class="my-space-sm">
+<div class="font-kpi-value text-kpi-value text-text-primary tracking-tight">2 450,00 € <span class="font-label-md text-label-md text-text-muted">HT</span></div>
+<div class="font-body-sm text-body-sm text-status-success flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-[14px]">pie_chart</span>
+          Marge Brute Standard : <strong class="text-text-primary">49,4 %</strong> (+1 210 €/u)
+        </div>
+</div>
+<div class="pt-space-xs bg-surface-panel/40 px-space-sm py-1 rounded text-text-muted font-label-xs text-label-xs">
+        Indice de remise VIP max autorisée : 12,5%
+      </div>
+</div>
+<!-- Card 3: Unités Logistiques & Conditionnement -->
+<div class="bg-surface-depth rounded-xl p-space-md shadow-sm relative overflow-hidden flex flex-col justify-between">
+<div class="flex items-center justify-between text-text-muted">
+<span class="font-label-xs text-label-xs uppercase tracking-wider font-semibold">Conditionnement Logistique</span>
+<span class="material-symbols-outlined text-secondary text-[20px]">package_2</span>
+</div>
+<div class="my-space-sm">
+<div class="font-headline-lg text-headline-lg text-text-primary">Pièce individuelle (u.)</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+          Carton sécurisé antistatique : <strong class="text-text-primary">4 u.</strong>
+</div>
+</div>
+<div class="pt-space-xs bg-surface-panel/40 px-space-sm py-1 rounded text-text-muted font-label-xs text-label-xs">
+        Palette standard EUR : 48 unités (12 cartons)
+      </div>
+</div>
+<!-- Card 4: Vélocité & Segmentation IA -->
+<div class="bg-surface-depth rounded-xl p-space-md shadow-sm relative overflow-hidden flex flex-col justify-between">
+<div class="flex items-center justify-between text-text-muted">
+<span class="font-label-xs text-label-xs uppercase tracking-wider font-semibold">Vélocité & Typologie AX</span>
+<span class="material-symbols-outlined text-signal-cyan text-[20px]">analytics</span>
+</div>
+<div class="my-space-sm flex items-baseline justify-between">
+<div>
+<div class="font-kpi-value text-kpi-value text-text-primary tracking-tight">6.8x</div>
+<div class="font-body-sm text-body-sm text-text-muted">Rotations / an</div>
+</div>
+<div class="text-right">
+<span class="px-2.5 py-1 rounded bg-secondary-container/30 text-secondary font-headline-sm text-headline-sm font-bold">
+            Segment AX
+          </span>
+<div class="font-label-xs text-label-xs text-text-muted mt-1">Forte Valeur • Prévisibilité Haute</div>
+</div>
+</div>
+<div class="pt-space-xs bg-surface-panel/40 px-space-sm py-1 rounded text-signal-cyan font-label-xs text-label-xs flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">bolt</span> Préconisation IA : Zéro stock mort observé
+      </div>
+</div>
+</div>
+<!-- SECTION 3: Situation Multidimensionnelle des Stocks (7 États Temps Réel) -->
+<div class="bg-surface-depth rounded-xl p-space-lg shadow-md mb-space-lg">
+<div class="flex flex-col md:flex-row md:items-center justify-between pb-space-md mb-space-md">
+<div>
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-signal-cyan text-[24px]">view_timeline</span>
+<h2 class="font-headline-lg text-headline-lg text-text-primary">Situation Multidimensionnelle des Stocks</h2>
+</div>
+<p class="font-body-sm text-body-sm text-text-muted mt-0.5">Consolidation temps réel de l'ensemble des dépôts, quais de chargement et navettes en transit</p>
+</div>
+<!-- Legend Pill -->
+<div class="flex items-center gap-space-sm mt-space-sm md:mt-0 font-label-xs text-label-xs">
+<span class="flex items-center gap-1 text-status-success"><span class="w-2 h-2 rounded-full bg-status-success"></span>ATP Disponible</span>
+<span class="flex items-center gap-1 text-accent-electric"><span class="w-2 h-2 rounded-full bg-accent-electric"></span>Engagé / Picking</span>
+<span class="flex items-center gap-1 text-alert-coral"><span class="w-2 h-2 rounded-full bg-alert-coral"></span>Quarantaine / Litige</span>
+</div>
+</div>
+<!-- 7 State Matrix Cards -->
+<div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-space-sm mb-space-lg">
+<!-- État 1: Physique Total -->
+<div class="bg-surface-panel p-space-md rounded-lg flex flex-col justify-between shadow-sm">
+<div class="text-text-muted font-label-xs text-label-xs uppercase tracking-wider font-semibold">1. Stock Physique</div>
+<div class="my-space-xs font-kpi-value text-kpi-value text-text-primary tracking-tight">124 <span class="font-body-sm text-body-sm text-text-muted">u.</span></div>
+<div class="font-label-xs text-label-xs text-signal-cyan flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">warehouse</span> Entrepôt global
+        </div>
+</div>
+<!-- État 2: Disponible ATP -->
+<div class="bg-surface-panel p-space-md rounded-lg flex flex-col justify-between shadow-sm">
+<div class="text-status-success font-label-xs text-label-xs uppercase tracking-wider font-semibold">2. Vente Immédiate (ATP)</div>
+<div class="my-space-xs font-kpi-value text-kpi-value text-status-success tracking-tight">76 <span class="font-body-sm text-body-sm text-text-muted">u.</span></div>
+<div class="font-label-xs text-label-xs text-text-muted flex items-center gap-1">
+          Allouable sans délai
+        </div>
+</div>
+<!-- État 3: Réservé Commandes Clients -->
+<div class="bg-surface-panel p-space-md rounded-lg flex flex-col justify-between shadow-sm">
+<div class="text-text-muted font-label-xs text-label-xs uppercase tracking-wider font-semibold">3. Réservé Commandes</div>
+<div class="my-space-xs font-kpi-value text-kpi-value text-on-surface tracking-tight">32 <span class="font-body-sm text-body-sm text-text-muted">u.</span></div>
+<div class="font-label-xs text-label-xs text-text-muted flex items-center gap-1">
+          Sur 6 Sales Orders
+        </div>
+</div>
+<!-- État 4: Bloqué / Quarantaine -->
+<div class="bg-surface-panel p-space-md rounded-lg flex flex-col justify-between shadow-sm">
+<div class="text-alert-coral font-label-xs text-label-xs uppercase tracking-wider font-semibold">4. Quarantaine Qualité</div>
+<div class="my-space-xs font-kpi-value text-kpi-value text-alert-coral tracking-tight">8 <span class="font-body-sm text-body-sm text-text-muted">u.</span></div>
+<div class="font-label-xs text-label-xs text-alert-coral/90 flex items-center gap-1">
+          Inspection métrologique
+        </div>
+</div>
+<!-- État 5: En Transit -->
+<div class="bg-surface-panel p-space-md rounded-lg flex flex-col justify-between shadow-sm">
+<div class="text-text-muted font-label-xs text-label-xs uppercase tracking-wider font-semibold">5. En Transit Hub</div>
+<div class="my-space-xs font-kpi-value text-kpi-value text-secondary tracking-tight">8 <span class="font-body-sm text-body-sm text-text-muted">u.</span></div>
+<div class="font-label-xs text-label-xs text-text-muted flex items-center gap-1">
+          Navette Lyon ➔ Roissy
+        </div>
+</div>
+<!-- État 6: En Réception Quai -->
+<div class="bg-surface-panel p-space-md rounded-lg flex flex-col justify-between shadow-sm">
+<div class="text-text-muted font-label-xs text-label-xs uppercase tracking-wider font-semibold">6. Réception Quai</div>
+<div class="my-space-xs font-kpi-value text-kpi-value text-signal-cyan tracking-tight">16 <span class="font-body-sm text-body-sm text-text-muted">u.</span></div>
+<div class="font-label-xs text-label-xs text-text-muted flex items-center gap-1">
+          PO-2025-0894 Quai B02
+        </div>
+</div>
+<!-- État 7: WMS Picking -->
+<div class="bg-surface-panel p-space-md rounded-lg flex flex-col justify-between shadow-sm">
+<div class="text-text-muted font-label-xs text-label-xs uppercase tracking-wider font-semibold">7. Picking Actif</div>
+<div class="my-space-xs font-kpi-value text-kpi-value text-accent-electric tracking-tight">12 <span class="font-body-sm text-body-sm text-text-muted">u.</span></div>
+<div class="font-label-xs text-label-xs text-text-muted flex items-center gap-1">
+          Vague WMS #V-401
+        </div>
+</div>
+</div>
+<!-- Seuil de Pilotage & Jauge Visuelle Intégrée -->
+<div class="bg-surface-space p-space-lg rounded-xl">
+<div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-space-md mb-space-md">
+<div>
+<span class="font-label-xs text-label-xs uppercase text-signal-cyan font-bold tracking-wider">Télémétrie Dynamique des Seuils de Rupture & Surstock</span>
+<h3 class="font-headline-sm text-headline-sm text-text-primary mt-0.5">Règle de Réapprovisionnement Automatique IA v4.8</h3>
+</div>
+<div class="flex flex-wrap items-center gap-space-md">
+<div class="flex items-center gap-space-xs bg-surface-depth px-space-sm py-1.5 rounded-lg">
+<span class="w-2.5 h-2.5 rounded-sm bg-status-danger"></span>
+<span class="font-label-xs text-label-xs text-text-muted">Mini : <strong>40 u.</strong></span>
+</div>
+<div class="flex items-center gap-space-xs bg-surface-depth px-space-sm py-1.5 rounded-lg">
+<span class="w-2.5 h-2.5 rounded-sm bg-status-warning"></span>
+<span class="font-label-xs text-label-xs text-text-muted">Sécurité IA : <strong>35 u.</strong> (+5)</span>
+</div>
+<div class="flex items-center gap-space-xs bg-surface-depth px-space-sm py-1.5 rounded-lg">
+<span class="w-2.5 h-2.5 rounded-sm bg-signal-cyan"></span>
+<span class="font-label-xs text-label-xs text-text-muted">Point Réappro : <strong>60 u.</strong></span>
+</div>
+<div class="flex items-center gap-space-xs bg-surface-depth px-space-sm py-1.5 rounded-lg">
+<span class="w-2.5 h-2.5 rounded-sm bg-accent-electric"></span>
+<span class="font-label-xs text-label-xs text-text-muted">Maxi Anti-Surstock : <strong>180 u.</strong></span>
+</div>
+</div>
+</div>
+<!-- Stock Gauge Graphic Component -->
+<div class="space-y-space-xs">
+<div class="flex justify-between font-label-xs text-label-xs text-text-muted font-data-mono">
+<span>0 u. (Rupture Sèche)</span>
+<span>Point Alerte : 60 u.</span>
+<span>Physique Actuel : 124 u. (68,8%)</span>
+<span>Plafond : 180 u.</span>
+</div>
+<!-- Multi-segment visual bar -->
+<div class="relative w-full h-7 bg-surface-panel rounded-lg overflow-hidden flex">
+<!-- Zone Critique / Mini Garanti (0 à 40u. -> 22.2%) -->
+<div class="h-full bg-status-danger/25 relative flex items-center justify-center" style="width: 22.2%;">
+<span class="font-data-mono text-[10px] text-status-danger font-bold opacity-80">ZONE CRITIQUE</span>
+</div>
+<!-- Zone Sécurité / Point Réappro (40 à 60u. -> 11.1%) -->
+<div class="h-full bg-status-warning/25 relative flex items-center justify-center" style="width: 11.1%;">
+<span class="font-data-mono text-[10px] text-status-warning font-bold opacity-80">RÉAPPRO</span>
+</div>
+<!-- Zone Opérationnelle Optimale (60 à 180u. -> 66.7%) -->
+<div class="h-full bg-surface-depth relative flex-1">
+<!-- Remplissage Effectif du Stock (Jusqu'à 124u -> 68.8% du total) -->
+<div class="absolute left-0 top-0 bottom-0 bg-gradient-to-r from-accent-electric/40 via-signal-cyan/50 to-status-success/70" style="width: 53.3%;"></div>
+<!-- Marqueur du Stock Actuel (124/180 = 68.8% total soit 53.3% dans ce container) -->
+<div class="absolute top-0 bottom-0 w-1 bg-text-primary shadow-[0_0_8px_#FFFFFF]" style="left: 53.3%;">
+<div class="absolute -top-7 -left-12 px-2 py-0.5 rounded bg-text-primary text-surface-depth font-data-mono text-data-mono font-bold">
+                124 u. REEL
+              </div>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between text-text-muted font-body-sm text-body-sm pt-space-xs">
+<span class="flex items-center gap-1.5 text-status-success font-label-md text-label-md">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+            Niveau nominal sain : Stock suffisant pour couvrir 66 jours de consommation moyenne constatée.
+          </span>
+<span class="font-data-mono text-data-mono text-signal-cyan">Capacité de stockage quai allouée : 82%</span>
+</div>
+</div>
+</div>
+</div>
+<!-- SECTION 4 & 5: Split Grid: Specifications & Variantes / Fournisseurs & Approvisionnement -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg mb-space-lg">
+<!-- Left Column (7 Cols): Spécifications Techniques & Variantes -->
+<div class="lg:col-span-7 flex flex-col gap-space-lg">
+<!-- Fiche Technique Spécifications -->
+<div class="bg-surface-depth rounded-xl p-space-lg shadow-md">
+<div class="flex items-center justify-between pb-space-md mb-space-md">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-signal-cyan text-[22px]">tune</span>
+<h2 class="font-headline-lg text-headline-lg text-text-primary">Fiche Technique & Caractéristiques Maîtres</h2>
+</div>
+<span class="px-2 py-0.5 rounded bg-surface-panel font-data-mono text-data-mono text-text-muted">DOC: FT-AERO-9921-V4</span>
+</div>
+<!-- Technical Attributes Data Matrix -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-sm font-body-sm text-body-sm">
+<div class="p-space-sm rounded-lg bg-surface-space flex flex-col justify-between">
+<span class="text-text-muted font-label-xs text-label-xs uppercase">Tension d'alimentation</span>
+<span class="font-headline-sm text-headline-sm text-text-primary mt-1">28V DC <span class="font-body-sm text-text-muted font-normal">(Tolérance 18V - 36V)</span></span>
+<span class="font-data-mono text-[11px] text-signal-cyan mt-1">Bus d'asservissement ARINC-429</span>
+</div>
+<div class="p-space-sm rounded-lg bg-surface-space flex flex-col justify-between">
+<span class="text-text-muted font-label-xs text-label-xs uppercase">Couple Nominal d'Actionnement</span>
+<span class="font-headline-sm text-headline-sm text-text-primary mt-1">42 Nm <span class="font-body-sm text-text-muted font-normal">(Pic 68 Nm @ 30s)</span></span>
+<span class="font-data-mono text-[11px] text-status-success mt-1">Encodeur optique sans contact 19-bit</span>
+</div>
+<div class="p-space-sm rounded-lg bg-surface-space flex flex-col justify-between">
+<span class="text-text-muted font-label-xs text-label-xs uppercase">Pression Hydraulique Max</span>
+<span class="font-headline-sm text-headline-sm text-text-primary mt-1">350 bar <span class="font-body-sm text-text-muted font-normal">(Épreuve 525 bar)</span></span>
+<span class="font-data-mono text-[11px] text-text-muted mt-1">Fluide Skydrol & Phosphate Ester</span>
+</div>
+<div class="p-space-sm rounded-lg bg-surface-space flex flex-col justify-between">
+<span class="text-text-muted font-label-xs text-label-xs uppercase">Poids Net unitaire</span>
+<span class="font-headline-sm text-headline-sm text-text-primary mt-1">14,600 kg <span class="font-body-sm text-text-muted font-normal">(± 0,050 kg)</span></span>
+<span class="font-data-mono text-[11px] text-text-muted mt-1">Poids avec emballage lourd : 17,2 kg</span>
+</div>
+<div class="p-space-sm rounded-lg bg-surface-space flex flex-col justify-between">
+<span class="text-text-muted font-label-xs text-label-xs uppercase">Tolérance Température Militaire</span>
+<span class="font-headline-sm text-headline-sm text-text-primary mt-1">-55°C à +125°C</span>
+<span class="font-data-mono text-[11px] text-text-muted mt-1">RTCA/DO-160G Section 4 Catégorie D2</span>
+</div>
+<div class="p-space-sm rounded-lg bg-surface-space flex flex-col justify-between">
+<span class="text-text-muted font-label-xs text-label-xs uppercase">Certifications & Homologation</span>
+<span class="font-headline-sm text-headline-sm text-text-primary mt-1">EN 9100 / MIL-STD-810G</span>
+<span class="font-data-mono text-[11px] text-status-success mt-1">Indice d'étanchéité : IP68 Immersif</span>
+</div>
+</div>
+<!-- Equivalence & Substitution Card -->
+<div class="mt-space-md p-space-md rounded-lg bg-accent-electric/10 flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-accent-electric/20 flex items-center justify-center text-accent-electric">
+<span class="material-symbols-outlined text-[24px]">published_with_changes</span>
+</div>
+<div>
+<div class="font-headline-sm text-headline-sm text-text-primary">Référence de Substitution Directe</div>
+<p class="font-body-sm text-body-sm text-text-muted">Interchangeabilité form-fit-function certifiée par le bureau d'études</p>
+</div>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="px-3 py-1.5 rounded-lg bg-surface-depth font-data-mono text-data-mono text-signal-cyan font-bold">
+              SKU-AERO-8840
+            </span>
+<span class="px-2 py-1 rounded bg-status-success/20 text-status-success font-label-xs text-label-xs font-bold">
+              100% COMPATIBLE
+            </span>
+</div>
+</div>
+</div>
+<!-- Matrice des Variantes Dérivées -->
+<div class="bg-surface-depth rounded-xl p-space-lg shadow-md">
+<div class="flex items-center justify-between pb-space-md mb-space-md">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-signal-cyan text-[22px]">widgets</span>
+<h2 class="font-headline-lg text-headline-lg text-text-primary">Matrice des Variantes & Déclinaisons</h2>
+</div>
+<span class="font-label-xs text-label-xs text-text-muted uppercase tracking-wider">3 Variantes Qualifiées</span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left font-body-sm text-body-sm">
+<thead class="bg-surface-space text-text-muted font-label-xs text-label-xs uppercase tracking-wider">
+<tr>
+<th class="py-space-sm px-space-md">Variante</th>
+<th class="py-space-sm px-space-md">Référence SKU</th>
+<th class="py-space-sm px-space-md">Spécificité Matériau</th>
+<th class="py-space-sm px-space-md">Dispo Entrepôt</th>
+<th class="py-space-sm px-space-md text-right">Delta Tarif</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-space">
+<!-- Row 1: Active Standard -->
+<tr class="bg-surface-panel/40">
+<td class="py-space-sm px-space-md font-headline-sm text-headline-sm text-text-primary flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-signal-cyan"></span>
+                  Standard Aviation
+                </td>
+<td class="py-space-sm px-space-md font-data-mono text-data-mono text-text-muted">SKU-AERO-9921</td>
+<td class="py-space-sm px-space-md text-on-surface-variant">Boîtier Alu aéronautique 7075-T6 • IP67 MIL</td>
+<td class="py-space-sm px-space-md">
+<span class="px-2 py-0.5 rounded bg-status-success/15 text-status-success font-label-xs text-label-xs font-bold">124 u. (Actif)</span>
+</td>
+<td class="py-space-sm px-space-md text-right font-data-mono text-data-mono text-text-primary">Base (0,00 €)</td>
+</tr>
+<!-- Row 2: Cryo -->
+<tr class="hover:bg-surface-panel/20 transition-colors">
+<td class="py-space-sm px-space-md font-headline-sm text-headline-sm text-text-primary flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+                  Renforcée Cryo Aérospatiale
+                </td>
+<td class="py-space-sm px-space-md font-data-mono text-data-mono text-text-muted">SKU-AERO-9921-CRY</td>
+<td class="py-space-sm px-space-md text-on-surface-variant">Alliage Titane TA6V • Résistance -180°C IP68</td>
+<td class="py-space-sm px-space-md">
+<span class="px-2 py-0.5 rounded bg-accent-electric/15 text-accent-electric font-label-xs text-label-xs font-bold">18 u. en stock</span>
+</td>
+<td class="py-space-sm px-space-md text-right font-data-mono text-data-mono text-status-warning">+ 480,00 €</td>
+</tr>
+<!-- Row 3: Marine -->
+<tr class="hover:bg-surface-panel/20 transition-colors">
+<td class="py-space-sm px-space-md font-headline-sm text-headline-sm text-text-primary flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-outline"></span>
+                  Haute Température Marine
+                </td>
+<td class="py-space-sm px-space-md font-data-mono text-data-mono text-text-muted">SKU-AERO-9921-MAR</td>
+<td class="py-space-sm px-space-md text-on-surface-variant">Revêtement Cadmium & Inconel • Brouillard Salin</td>
+<td class="py-space-sm px-space-md">
+<span class="px-2 py-0.5 rounded bg-status-warning/15 text-status-warning font-label-xs text-label-xs font-bold">0 u. (Sur cmde)</span>
+</td>
+<td class="py-space-sm px-space-md text-right font-data-mono text-data-mono text-status-warning">+ 620,00 €</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- Right Column (5 Cols): Données Fournisseurs, Contrats Cadres & Réapprovisionnement -->
+<div class="lg:col-span-5 flex flex-col gap-space-lg">
+<!-- Fournisseurs & Approvisionnement Card -->
+<div class="bg-surface-depth rounded-xl p-space-lg shadow-md flex-1">
+<div class="flex items-center justify-between pb-space-md mb-space-md">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-signal-cyan text-[22px]">local_shipping</span>
+<h2 class="font-headline-lg text-headline-lg text-text-primary">Source Approvisionnement & SLA</h2>
+</div>
+<span class="material-symbols-outlined text-text-muted text-[18px]">verified_user</span>
+</div>
+<div class="space-y-space-md">
+<!-- Primary Vendor Module -->
+<div class="p-space-md rounded-lg bg-surface-panel shadow-sm relative overflow-hidden">
+<div class="flex items-center justify-between mb-space-xs">
+<span class="px-2 py-0.5 rounded bg-status-success/15 text-status-success font-label-xs text-label-xs font-bold uppercase tracking-wider">
+                FOURNISSEUR PRINCIPAL (TIER-1)
+              </span>
+<span class="font-data-mono text-data-mono text-signal-cyan font-bold">ACCORD CADRE 2024-2027</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-text-primary">Amphenol FCI Aerospace SAS</h3>
+<p class="font-body-sm text-body-sm text-text-muted mt-0.5">Site de fabrication : Besançon (France) • Certification ISO 9100 Rev D</p>
+<div class="grid grid-cols-2 gap-space-sm mt-space-md pt-space-xs bg-surface-space/50 p-space-sm rounded">
+<div>
+<span class="font-label-xs text-label-xs text-text-muted uppercase">Délai contractuel (LT)</span>
+<div class="font-headline-sm text-headline-sm text-text-primary mt-0.5">18 jours ouvrés</div>
+</div>
+<div>
+<span class="font-label-xs text-label-xs text-text-muted uppercase">Minimum de Commande (MOQ)</span>
+<div class="font-headline-sm text-headline-sm text-text-primary mt-0.5">10 unités</div>
+</div>
+</div>
+<div class="mt-space-sm flex items-center justify-between font-label-xs text-label-xs text-text-muted">
+<span>Performance OTD (On-Time Delivery) : <strong class="text-status-success">98.4%</strong></span>
+<span>Taux Non-Conformité : <strong class="text-status-success">0.08%</strong></span>
+</div>
+</div>
+<!-- Secondary Vendor Module -->
+<div class="p-space-md rounded-lg bg-surface-space shadow-sm">
+<div class="flex items-center justify-between mb-space-xs">
+<span class="px-2 py-0.5 rounded bg-surface-panel text-text-muted font-label-xs text-label-xs font-bold uppercase tracking-wider">
+                FOURNISSEUR SECONDAIRE QUALIFIÉ
+              </span>
+<span class="font-label-xs text-label-xs text-status-warning font-semibold">PLAN DE BACKUP</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-text-primary">Hansel Precision GmbH</h3>
+<p class="font-body-sm text-body-sm text-text-muted mt-0.5">Munich (Allemagne) • Partenaire audité EASA Form 1</p>
+<div class="grid grid-cols-3 gap-space-xs mt-space-sm text-on-surface-variant font-body-sm text-body-sm">
+<div class="bg-surface-depth p-space-xs rounded text-center">
+<span class="font-label-xs text-label-xs text-text-muted block">Délai LT</span>
+<span class="font-data-mono text-data-mono text-text-primary font-bold">24 j.</span>
+</div>
+<div class="bg-surface-depth p-space-xs rounded text-center">
+<span class="font-label-xs text-label-xs text-text-muted block">Prix Unitaire</span>
+<span class="font-data-mono text-data-mono text-text-primary font-bold">1 295,00 €</span>
+</div>
+<div class="bg-surface-depth p-space-xs rounded text-center">
+<span class="font-label-xs text-label-xs text-text-muted block">MOQ</span>
+<span class="font-data-mono text-data-mono text-text-primary font-bold">5 u.</span>
+</div>
+</div>
+</div>
+<!-- PO En Route / Commande en cours -->
+<div class="p-space-md rounded-lg bg-surface-panel shadow-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-signal-cyan text-[20px] animate-pulse">flight_takeoff</span>
+<span class="font-headline-sm text-headline-sm text-text-primary">Prochaine Livraison Attendue</span>
+</div>
+<span class="px-2 py-0.5 rounded bg-signal-cyan/15 text-signal-cyan font-data-mono text-data-mono font-bold">PO-2025-0988</span>
+</div>
+<div class="mt-space-sm p-space-sm bg-surface-space rounded-lg flex items-center justify-between">
+<div>
+<div class="font-headline-sm text-headline-sm text-text-primary">16 unités <span class="font-body-sm text-body-sm text-text-muted">en transit aérien</span></div>
+<div class="font-body-sm text-body-sm text-text-muted">Transporteur : DHL Global Forwarding Aéro</div>
+</div>
+<div class="text-right">
+<div class="font-headline-sm text-headline-sm text-signal-cyan">28 Mai 2025</div>
+<div class="font-label-xs text-label-xs text-text-muted">Destination : Hub Roissy CDG</div>
+</div>
+</div>
+<div class="mt-space-sm flex items-center justify-between font-label-xs text-label-xs text-text-muted">
+<span>Numéro LTA : <span class="font-data-mono text-text-primary">057-99214481</span></span>
+<a class="text-signal-cyan hover:underline flex items-center gap-0.5" href="#">Suivre expédition <span class="material-symbols-outlined text-[12px]">open_in_new</span></a>
+</div>
+</div>
+</div>
+</div>
+<!-- Industrial AI Copilot Recommendation Box -->
+<div class="bg-surface-depth rounded-xl p-space-lg shadow-md relative overflow-hidden">
+<div class="flex items-start gap-space-sm">
+<div class="w-9 h-9 rounded-lg bg-surface-space flex items-center justify-center text-signal-cyan shadow-[0_0_8px_rgba(72,224,232,0.35)] shrink-0">
+<span class="material-symbols-outlined text-[20px]">psychology</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs">
+<span class="font-headline-sm text-headline-sm text-text-primary">Analyse Prédictive StockMind.AI</span>
+<span class="px-2 py-0.5 rounded bg-surface-panel font-data-mono text-data-mono text-signal-cyan text-[11px]">CONFIANCE 94.2%</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1 leading-relaxed">
+              Consommation en accélération sur le hub Roissy (+18% sur les 30 derniers jours pour contrats MRO Airbus). 
+              L'algorithme suggère d'avancer la commande PO-2025-1044 de <strong>12 jours</strong> pour prévenir une baisse sous le seuil d'alerte lors de la maintenance planifiée de Juillet.
+            </p>
+<div class="mt-space-sm flex items-center gap-space-sm">
+<button class="h-8 px-space-sm rounded bg-signal-cyan hover:bg-tertiary text-on-tertiary font-headline-sm text-headline-sm flex items-center gap-1 transition-all">
+<span class="material-symbols-outlined text-[16px]">check</span>
+                Appliquer la suggestion IA
+              </button>
+<button class="h-8 px-space-sm rounded bg-surface-panel hover:bg-surface-container text-text-muted font-body-sm text-body-sm transition-all">
+                Détail du modèle
+              </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Interactive Master Logs / Traçabilité Métrologique Barcode Module -->
+<div class="w-full bg-surface-depth rounded-xl p-space-lg shadow-md">
+<div class="flex flex-col md:flex-row md:items-center justify-between pb-space-md mb-space-md">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-signal-cyan text-[22px]">qr_code_scanner</span>
+<div>
+<h2 class="font-headline-lg text-headline-lg text-text-primary">Traçabilité Sérialisée & Registre d'Identité GS1</h2>
+<span class="font-body-sm text-body-sm text-text-muted">Identification unitaire RFID UHF EPC Gen2 & DataMatrix ECC 200</span>
+</div>
+</div>
+<div class="mt-space-sm md:mt-0 flex items-center gap-space-sm">
+<span class="font-data-mono text-data-mono text-text-muted bg-surface-space px-space-sm py-1 rounded">
+          LOT ACTIF: <span class="text-text-primary font-bold">LT-2025-04-FR</span>
+</span>
+<button class="h-8 px-space-sm rounded bg-surface-panel hover:bg-surface-container-high text-on-surface font-label-md text-label-md flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">history</span>
+          Historique Complet
+        </button>
+</div>
+</div>
+<!-- Micro logs table -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<div class="p-space-md rounded-lg bg-surface-space flex flex-col justify-between">
+<div class="flex items-center justify-between text-text-muted font-label-xs text-label-xs uppercase">
+<span>Matrice EAN/SKU Identifiant</span>
+<span class="material-symbols-outlined text-[16px] text-signal-cyan">barcode</span>
+</div>
+<div class="my-space-sm">
+<div class="font-data-mono text-data-mono text-text-primary font-bold">(01)03700142988316</div>
+<div class="font-label-xs text-label-xs text-text-muted mt-0.5">Identifiant International GS1 GTIN-14</div>
+</div>
+<div class="font-data-mono text-[11px] text-text-muted">
+          Puce RFID : 0030.48FA.0921.AA01
+        </div>
+</div>
+<div class="p-space-md rounded-lg bg-surface-space flex flex-col justify-between">
+<div class="flex items-center justify-between text-text-muted font-label-xs text-label-xs uppercase">
+<span>Contrôle Métrologique & Décharge</span>
+<span class="material-symbols-outlined text-[16px] text-status-success">verified</span>
+</div>
+<div class="my-space-sm">
+<div class="font-headline-sm text-headline-sm text-status-success">Certificat CoC N° 88921-A</div>
+<div class="font-label-xs text-label-xs text-text-muted mt-0.5">Délivré par Laboratoire Central Aéro (Tolérance 0.002mm)</div>
+</div>
+<div class="font-data-mono text-[11px] text-text-muted">
+          Valable jusqu'au : 14 Novembre 2026
+        </div>
+</div>
+<div class="p-space-md rounded-lg bg-surface-space flex flex-col justify-between">
+<div class="flex items-center justify-between text-text-muted font-label-xs text-label-xs uppercase">
+<span>Réglementation Export & Douane</span>
+<span class="material-symbols-outlined text-[16px] text-accent-electric">policy</span>
+</div>
+<div class="my-space-sm">
+<div class="font-data-mono text-data-mono text-text-primary font-bold">HS Code : 8501.31.00.00</div>
+<div class="font-label-xs text-label-xs text-text-muted mt-0.5">Double Usage : ECCN 9A003 • Licence Export Requise</div>
+</div>
+<div class="font-data-mono text-[11px] text-signal-cyan">
+          Pays d'Origine : France (Union Européenne)
+        </div>
+</div>
+</div>
+</div>
+</div></main></div></body></html>

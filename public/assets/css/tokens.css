@@ -1,0 +1,409 @@
+/* ============================================================================
+   StockMind AI — Jetons de design (Design Tokens)
+   ----------------------------------------------------------------------------
+   Source unique de vérité pour toute l'interface. Aucune valeur de couleur,
+   d'espacement ou de durée ne doit être écrite en dur dans un autre fichier.
+
+   Thème actif par défaut : « Deep Midnight Utilitarianism » (sombre).
+   Un bloc [data-theme="light"] est fourni pour option future.
+
+   Structure en deux niveaux :
+     1. Palette brute  (--c-*)           : les teintes, jamais utilisées directement.
+     2. Jetons sémantiques               : ce que les composants consomment.
+
+   Convention de nommage des espacements : le suffixe est la valeur en pixels
+   (--sp-12 = 12px). Il n'y a donc aucun doute sur la signification du jeton.
+   ==========================================================================*/
+
+:root {
+  color-scheme: dark;
+
+  /* ---------------------------------------------------------------------------
+     1. PALETTE BRUTE — teintes de référence internes
+     Jamais consommées directement par les composants ; servir via les jetons
+     sémantiques uniquement.
+     ------------------------------------------------------------------------- */
+
+  /* Neutres — légèrement bleutés */
+  --c-white:        #FFFFFF;
+  --c-neutral-25:   #FBFCFD;
+  --c-neutral-50:   #F5F7F8;
+  --c-neutral-100:  #EDF1F3;
+  --c-neutral-150:  #E4E9EC;
+  --c-neutral-200:  #DDE3E7;
+  --c-neutral-300:  #C4CDD3;
+  --c-neutral-400:  #97A3AD;
+  --c-neutral-500:  #667280;
+  --c-neutral-600:  #4C5A66;
+  --c-neutral-700:  #3A4650;
+  --c-neutral-800:  #26313A;
+  --c-neutral-900:  #16212A;
+  --c-neutral-950:  #0C141A;
+
+  /* Primaire — bleu pétrole. Identité de la plateforme (thème clair). */
+  --c-primary-50:   #EAF3F5;
+  --c-primary-100:  #CFE3E8;
+  --c-primary-200:  #A3C8D1;
+  --c-primary-300:  #6FA5B3;
+  --c-primary-400:  #3F7E90;
+  --c-primary-500:  #23677B;
+  --c-primary-600:  #12556A;
+  --c-primary-700:  #0E4356;
+  --c-primary-800:  #0B3543;
+  --c-primary-900:  #08272F;
+
+  /* Accent électrique — bleu vif. Actions primaires en thème sombre. */
+  --c-electric-50:  #EEF4FF;
+  --c-electric-400: #3678FF;
+  --c-electric-500: #2563EB;
+  --c-electric-600: #1d4ed8;
+
+  /* Cyan signal — IA & télémétrie. */
+  --c-cyan-400:     #48E0E8;
+
+  /* Corail alerte — anomalies critiques. */
+  --c-coral-400:    #FF855E;
+
+  /* Succès */
+  --c-success-50:   #EAF5EE;
+  --c-success-100:  #CDE9D9;
+  --c-success-200:  #A3D6B9;
+  --c-success-500:  #10B981;
+  --c-success-600:  #146C43;
+  --c-success-700:  #0F5636;
+
+  /* Avertissement */
+  --c-warning-50:   #FDF4E3;
+  --c-warning-100:  #F9E4BD;
+  --c-warning-200:  #F0CD8A;
+  --c-warning-500:  #F59E0B;
+  --c-warning-600:  #8A5505;
+  --c-warning-700:  #6F4404;
+
+  /* Danger */
+  --c-danger-50:    #FCEDEC;
+  --c-danger-100:   #F8D6D4;
+  --c-danger-200:   #F0B3AF;
+  --c-danger-500:   #EF4444;
+  --c-danger-600:   #B3231C;
+  --c-danger-700:   #931C17;
+
+  /* Information */
+  --c-info-50:      #EBF3FA;
+  --c-info-100:     #D0E3F5;
+  --c-info-200:     #A8CBEC;
+  --c-info-500:     #3678FF;
+  --c-info-600:     #1A6099;
+  --c-info-700:     #144C79;
+
+  /* Accent IA — violet. Réservé aux contenus générés par un modèle. */
+  --c-accent-50:    #F4F1FA;
+  --c-accent-100:   #E6DEF6;
+  --c-accent-200:   #CBB9EA;
+  --c-accent-500:   #7549B4;
+  --c-accent-600:   #613B99;
+  --c-accent-700:   #4F3079;
+
+  /* ---------------------------------------------------------------------------
+     2. JETONS SÉMANTIQUES — Structures & fonds
+     Thème sombre « Deep Midnight Utilitarianism » — défaut absolu.
+     ------------------------------------------------------------------------- */
+
+  --bg-app:            #051424;      /* fond applicatif global */
+  --bg-sunken:         #010f1f;      /* creux : sidebar intérieur, tableaux */
+  --surface-1:         #0B1730;      /* cards, panels niveau 1 */
+  --surface-2:         #0d1c2d;      /* regroupement secondaire */
+  --surface-3:         #122131;      /* couche tertiaire */
+  --surface-4:         #14233F;      /* panneaux élevés, modales */
+  --surface-hover:     #1c2b3c;      /* survol générique */
+  --surface-active:    #273647;      /* état actif / appui */
+  --surface-selected:  #14233F;      /* élément de liste sélectionné */
+
+  --border-1:          #1E293B;      /* bordures subtiles */
+  --border-2:          #334155;      /* bordures interactives */
+  --border-subtle:     #1E293B;      /* alias sémantique de --border-1 */
+  --overlay:           rgba(1, 15, 31, 0.80);  /* scrim de modale */
+
+  /* ---------------------------------------------------------------------------
+     3. JETONS SÉMANTIQUES — Textes
+     ------------------------------------------------------------------------- */
+
+  --text-1:            #F8FAFC;      /* texte primaire */
+  --text-2:            #c6c6ce;      /* texte secondaire / atténué */
+  --text-3:            #64748B;      /* placeholder, désactivé */
+  --text-inv:          #051424;      /* texte sur fond clair (badges inversés) */
+  --text-on-primary:   #FFFFFF;      /* texte sur bouton primaire */
+  --text-link:         #3678FF;      /* liens hypertexte */
+
+  /* ---------------------------------------------------------------------------
+     4. JETONS SÉMANTIQUES — Accents & signaux
+     ------------------------------------------------------------------------- */
+
+  --accent-electric:       #3678FF;  /* accentuation principale, actions primaires */
+  --accent-electric-hover: #2563EB;  /* survol de l'accent électrique */
+
+  --signal-cyan:           #48E0E8;              /* IA & télémétrie */
+  --signal-cyan-dim:       rgba(72, 224, 232, 0.12);
+
+  --alert-coral:           #FF855E;              /* anomalies critiques */
+  --alert-coral-dim:       rgba(255, 133, 94, 0.12);
+
+  /* ---------------------------------------------------------------------------
+     5. JETONS SÉMANTIQUES — États métier
+     Ces cinq états ont une signification IDENTIQUE dans tous les modules.
+     La couleur ne porte jamais seule le sens : chaque état est accompagné
+     d'un libellé, et d'une icône lorsque l'état est critique.
+     ------------------------------------------------------------------------- */
+
+  --state-success:         #10B981;
+  --state-success-bg:      rgba(16, 185, 129, 0.12);
+  --state-success-bd:      rgba(16, 185, 129, 0.30);
+
+  --state-warning:         #F59E0B;
+  --state-warning-bg:      rgba(245, 158, 11, 0.12);
+  --state-warning-bd:      rgba(245, 158, 11, 0.30);
+
+  --state-danger:          #EF4444;
+  --state-danger-bg:       rgba(239, 68, 68, 0.14);
+  --state-danger-bd:       rgba(239, 68, 68, 0.30);
+
+  --state-info:            #3678FF;
+  --state-info-bg:         rgba(54, 120, 255, 0.12);
+  --state-info-bd:         rgba(54, 120, 255, 0.30);
+
+  --state-neutral:         #c6c6ce;
+  --state-neutral-bg:      #122131;
+  --state-neutral-bd:      #334155;
+
+  /* État IA — tout contenu produit par un modèle, jamais un fait vérifié */
+  --state-ai:              #48E0E8;
+  --state-ai-bg:           rgba(72, 224, 232, 0.08);
+  --state-ai-bd:           rgba(72, 224, 232, 0.25);
+
+  /* ---------------------------------------------------------------------------
+     6. JETONS SÉMANTIQUES — Actions primaires
+     ------------------------------------------------------------------------- */
+
+  --action-primary:        #3678FF;
+  --action-primary-hover:  #2563EB;
+  --action-primary-active: #1d4ed8;
+  --action-primary-subtle: rgba(54, 120, 255, 0.12);
+
+  /* ---------------------------------------------------------------------------
+     7. HALOS & GLOWS — effets de telemetry / focus
+     ------------------------------------------------------------------------- */
+
+  --glow-cyan:    0 0 8px rgba(72, 224, 232, 0.35);
+  --glow-coral:   0 0 8px rgba(255, 133, 94, 0.40);
+  --glow-electric: 0 0 8px rgba(54, 120, 255, 0.40);
+
+  --ring-focus:   0 0 0 1px #3678FF, 0 0 0 3px rgba(54, 120, 255, 0.25);
+  --ring-danger:  0 0 0 1px #EF4444, 0 0 0 3px rgba(239, 68, 68, 0.20);
+
+  /* ---------------------------------------------------------------------------
+     8. TYPOGRAPHIE
+     ------------------------------------------------------------------------- */
+
+  --font-headline: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+  --font-body:     'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-mono:     ui-monospace, 'Cascadia Mono', Consolas, monospace;
+
+  /* Tailles — le suffixe est la valeur en pixels */
+  --fs-11: 0.6875rem;  /* 11px — labels ultra-compacts, superscripts */
+  --fs-12: 0.75rem;    /* 12px — métadonnées, badges */
+  --fs-13: 0.8125rem;  /* 13px — texte secondaire, cellules denses */
+  --fs-14: 0.875rem;   /* 14px — texte courant de l'interface */
+  --fs-15: 0.9375rem;  /* 15px — titres de section */
+  --fs-17: 1.0625rem;  /* 17px — sous-titres */
+  --fs-20: 1.25rem;    /* 20px — titres de page */
+  --fs-24: 1.5rem;     /* 24px — titres de page larges */
+  --fs-28: 1.75rem;    /* 28px — grands indicateurs intermédiaires */
+  --fs-32: 2rem;       /* 32px — valeurs d'indicateurs mises en avant */
+
+  /* Hauteurs de ligne */
+  --lh-tight:  1.25;
+  --lh-snug:   1.4;
+  --lh-normal: 1.55;
+
+  /* Graisses */
+  --fw-regular:  400;
+  --fw-medium:   500;
+  --fw-semibold: 600;
+  --fw-bold:     700;
+
+  /* Espacement des lettres */
+  --ls-tight: -0.01em;
+  --ls-wide:   0.02em;
+
+  /* Chiffres tabulaires alignés */
+  --num-tabular: tabular-nums lining-nums;
+
+  /* ---------------------------------------------------------------------------
+     9. ESPACEMENTS — base de 4px
+     ------------------------------------------------------------------------- */
+
+  --sp-2:  2px;
+  --sp-4:  4px;
+  --sp-6:  6px;
+  --sp-8:  8px;
+  --sp-12: 12px;
+  --sp-16: 16px;
+  --sp-20: 20px;
+  --sp-24: 24px;
+  --sp-32: 32px;
+  --sp-40: 40px;
+  --sp-48: 48px;
+  --sp-64: 64px;
+
+  /* ---------------------------------------------------------------------------
+     10. DIMENSIONS
+     ------------------------------------------------------------------------- */
+
+  --sidebar-w:         240px;   /* largeur sidebar dépliée (DESIGN.md) */
+  --sidebar-w-compact:  64px;   /* largeur sidebar réduite */
+  --topbar-h:           56px;
+  --content-max:      1560px;
+
+  --ctl-h-sm:  28px;
+  --ctl-h-md:  34px;
+  --ctl-h-lg:  40px;
+  --row-h:     40px;
+  --row-h-dense: 32px;
+
+  --r-xs:   3px;
+  --r-sm:   4px;
+  --r-md:   6px;
+  --r-lg:   8px;
+  --r-xl:  12px;
+  --r-full: 999px;
+
+  /* ---------------------------------------------------------------------------
+     11. OMBRES — renforcées pour le thème sombre
+     ------------------------------------------------------------------------- */
+
+  --sh-xs:    0 1px 2px rgba(0, 0, 0, 0.45);
+  --sh-sm:    0 1px 3px rgba(0, 0, 0, 0.50), 0 1px 2px rgba(0, 0, 0, 0.35);
+  --sh-md:    0 4px 12px rgba(0, 0, 0, 0.60), 0 1px 3px rgba(0, 0, 0, 0.40);
+  --sh-lg:    0 12px 32px rgba(0, 0, 0, 0.70), 0 2px 8px rgba(0, 0, 0, 0.50);
+  --sh-panel: 0 8px 24px -4px rgba(1, 15, 31, 0.65);
+  --sh-modal: 0 16px 36px -8px rgba(0, 0, 0, 0.85);
+
+  /* ---------------------------------------------------------------------------
+     12. MOUVEMENT
+     ------------------------------------------------------------------------- */
+
+  --dur-1: 120ms;  /* survol, appui, focus */
+  --dur-2: 160ms;  /* apparition de menu, de toast */
+  --dur-3: 220ms;  /* ouverture de modale, changement d'onglet */
+  --dur-4: 320ms;  /* entrée de tiroir latéral */
+
+  --ease-out:       cubic-bezier(0.16, 0.84, 0.44, 1);
+  --ease-in-out:    cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-precision: cubic-bezier(0.16, 1, 0.3, 1);  /* animation de précision douce */
+
+  /* ---------------------------------------------------------------------------
+     13. PLAN DE PROFONDEUR (z-index)
+     ------------------------------------------------------------------------- */
+
+  --z-sticky:  100;
+  --z-header:  200;
+  --z-scrim:   300;
+  --z-drawer:  310;
+  --z-modal:   400;
+  --z-popover: 500;
+  --z-toast:   600;
+  --z-tooltip: 700;
+}
+
+/* ============================================================================
+   THÈME CLAIR — option future.
+   ----------------------------------------------------------------------------
+   Reprend l'ancienne palette du :root (thème clair d'origine). Activé par
+   data-theme="light" sur <html> ou <body>. Les jetons de typographie,
+   d'espacement, de dimensions et de mouvement restent hérités du :root.
+   ==========================================================================*/
+
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Fonds & surfaces */
+  --bg-app:            var(--c-neutral-50);
+  --bg-sunken:         var(--c-neutral-100);
+  --surface-1:         var(--c-white);
+  --surface-2:         var(--c-neutral-25);
+  --surface-3:         var(--c-neutral-100);
+  --surface-4:         var(--c-neutral-50);
+  --surface-hover:     var(--c-neutral-50);
+  --surface-active:    var(--c-neutral-100);
+  --surface-selected:  var(--c-primary-50);
+
+  --border-1:          var(--c-neutral-200);
+  --border-2:          var(--c-neutral-300);
+  --border-subtle:     var(--c-neutral-150);
+  --overlay:           rgba(12, 20, 26, 0.46);
+
+  /* Textes */
+  --text-1:            var(--c-neutral-900);
+  --text-2:            var(--c-neutral-600);
+  --text-3:            var(--c-neutral-500);
+  --text-inv:          var(--c-white);
+  --text-on-primary:   var(--c-white);
+  --text-link:         var(--c-primary-600);
+
+  /* Accents & signaux (réduits au thème clair) */
+  --accent-electric:       var(--c-primary-600);
+  --accent-electric-hover: var(--c-primary-700);
+  --signal-cyan:           #0EA5E9;
+  --signal-cyan-dim:       rgba(14, 165, 233, 0.10);
+  --alert-coral:           #F97316;
+  --alert-coral-dim:       rgba(249, 115, 22, 0.10);
+
+  /* Actions primaires */
+  --action-primary:        var(--c-primary-600);
+  --action-primary-hover:  var(--c-primary-700);
+  --action-primary-active: var(--c-primary-800);
+  --action-primary-subtle: var(--c-primary-50);
+
+  /* États métier */
+  --state-success:         var(--c-success-600);
+  --state-success-bg:      var(--c-success-50);
+  --state-success-bd:      var(--c-success-200);
+
+  --state-warning:         var(--c-warning-600);
+  --state-warning-bg:      var(--c-warning-50);
+  --state-warning-bd:      var(--c-warning-200);
+
+  --state-danger:          var(--c-danger-600);
+  --state-danger-bg:       var(--c-danger-50);
+  --state-danger-bd:       var(--c-danger-200);
+
+  --state-info:            var(--c-info-600);
+  --state-info-bg:         var(--c-info-50);
+  --state-info-bd:         var(--c-info-200);
+
+  --state-neutral:         var(--c-neutral-600);
+  --state-neutral-bg:      var(--c-neutral-100);
+  --state-neutral-bd:      var(--c-neutral-300);
+
+  --state-ai:              var(--c-accent-600);
+  --state-ai-bg:           var(--c-accent-50);
+  --state-ai-bd:           var(--c-accent-200);
+
+  /* Halos & glows (atténués en thème clair) */
+  --glow-cyan:    0 0 8px rgba(14, 165, 233, 0.25);
+  --glow-coral:   0 0 8px rgba(249, 115, 22, 0.30);
+  --glow-electric: 0 0 8px rgba(18, 85, 106, 0.25);
+  --ring-focus:   0 0 0 3px rgba(35, 103, 123, 0.20);
+  --ring-danger:  0 0 0 3px rgba(179, 35, 28, 0.18);
+
+  /* Ombres légères thème clair */
+  --sh-xs:    0 1px 2px rgba(16, 33, 42, 0.06);
+  --sh-sm:    0 1px 3px rgba(16, 33, 42, 0.08), 0 1px 2px rgba(16, 33, 42, 0.04);
+  --sh-md:    0 4px 12px rgba(16, 33, 42, 0.09), 0 1px 3px rgba(16, 33, 42, 0.05);
+  --sh-lg:    0 12px 32px rgba(16, 33, 42, 0.14), 0 2px 8px rgba(16, 33, 42, 0.06);
+  --sh-panel: 0 8px 24px -4px rgba(16, 33, 42, 0.12);
+  --sh-modal: 0 16px 36px -8px rgba(16, 33, 42, 0.22);
+
+  /* Sidebar — largeur standard */
+  --sidebar-w: 264px;
+}

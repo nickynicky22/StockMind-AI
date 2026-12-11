@@ -1,0 +1,166 @@
+name: CI
+
+# Exécute l'intégralité des suites de tests à chaque poussée et à chaque
+# proposition de modification. Aucune étape n'est tolérante à l'échec : la
+# première suite qui échoue interrompt le travail.
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: Tests (PHP ${{ matrix.php }})
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        # 8.1 = minimum annoncé dans le README, 8.3 = version recommandée.
+        php: ['8.1', '8.3']
+
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: stockmind_ai
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -proot"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+
+    env:
+      APP_ENV: testing
+      APP_DEBUG: 'false'
+      DB_HOST: 127.0.0.1
+      DB_PORT: '3306'
+      DB_DATABASE: stockmind_ai
+      DB_USERNAME: root
+      DB_PASSWORD: root
+      AI_ENABLED: 'false'
+      # Les suites se connectent avec le mot de passe de démonstration : elles
+      # ne peuvent pas le renouveler, d'où la désactivation du renouvellement
+      # obligatoire pour ce job de test isolé.
+      SECURITY_FORCE_PASSWORD_CHANGE: 'false'
+
+    steps:
+      - name: Récupération du code
+        uses: actions/checkout@v4
+
+      - name: Installation de PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: pdo, pdo_mysql, mbstring, curl, openssl, json, zip
+          coverage: none
+
+      - name: Création du fichier .env
+        run: |
+          cat > .env <<'ENV'
+          APP_NAME="StockMind AI"
+          APP_ENV=testing
+          APP_DEBUG=false
+          APP_URL=http://127.0.0.1:8080
+          APP_TIMEZONE=Europe/Paris
+          APP_LOCALE=fr
+          DB_HOST=127.0.0.1
+          DB_PORT=3306
+          DB_DATABASE=stockmind_ai
+          DB_USERNAME=root
+          DB_PASSWORD=root
+          DB_CHARSET=utf8mb4
+          SESSION_NAME=stockmind_session
+          SESSION_LIFETIME=7200
+          SECURITY_MAX_LOGIN_ATTEMPTS=5
+          SECURITY_LOCK_MINUTES=15
+          SECURITY_FORCE_PASSWORD_CHANGE=false
+          AI_ENABLED=false
+          AI_PROVIDER=gemini
+          GEMINI_API_KEY=
+          GEMINI_MODEL=gemini-2.5-flash
+          GEMINI_ENDPOINT=https://generativelanguage.googleapis.com/v1beta/models
+          AI_MAX_TOKENS=2048
+          AI_TIMEOUT=45
+          ALERT_EXPIRY_DAYS=30
+          ALERT_OVERSTOCK_DAYS=90
+          DEFAULT_CURRENCY=EUR
+          PAGINATION_SIZE=25
+          ENV
+
+      - name: Attente de MySQL
+        run: |
+          for i in $(seq 1 30); do
+            mysqladmin ping -h 127.0.0.1 -uroot -proot && break
+            sleep 2
+          done
+
+      - name: Installation du schéma et du jeu de démonstration
+        run: php cli/install.php
+
+      - name: Socle applicatif (smoke test)
+        run: php cli/smoke-test.php
+
+      - name: Services métier
+        run: php cli/test-services.php
+
+      - name: Démarrage du serveur de développement
+        run: |
+          php -S 127.0.0.1:8080 -t public cli/dev-server.php > storage/logs/ci-server.log 2>&1 &
+          for i in $(seq 1 30); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/api/health || true)
+            [ "$code" = "200" ] && exit 0
+            sleep 1
+          done
+          echo "Le serveur de développement n'a pas répondu." >&2
+          cat storage/logs/ci-server.log >&2
+          exit 1
+
+      - name: Parcours de bout en bout (API HTTP)
+        run: php cli/e2e.php http://127.0.0.1:8080
+
+      # Balayage exhaustif des 63 écrans HTML : 200 pour ADMIN, 401 sans
+      # session, et un refus 403 par écran avec un rôle qui n'a pas la
+      # permission déclarée sur la route.
+      - name: Écrans HTML (200 ADMIN, 401 anonyme, 403 par rôle)
+        run: php cli/screens.php http://127.0.0.1:8080
+
+      - name: Sécurité et robustesse
+        run: php cli/test-security.php http://127.0.0.1:8080
+
+      - name: Performance
+        run: php cli/test-perf.php http://127.0.0.1:8080
+
+      - name: Spécification OpenAPI
+        run: php cli/openapi.php --out=/tmp/openapi.json --check
+
+      # L'archive est reconstruite puis contrôlée : aucun fichier parasite à
+      # la racine, aucun dossier scratch/ ou tmp/, fichiers obligatoires
+      # présents (schéma, scripts SQL, vérification finale).
+      - name: Archive livrable (contenu et fichiers parasites)
+        run: |
+          php cli/package.php
+          php cli/package.php --check
+
+      - name: Sauvegarde puis restauration de contrôle
+        run: |
+          php cli/backup.php create --dir=/tmp/backups
+          latest=$(ls -1t /tmp/backups/*.sql.gz | head -1)
+          php cli/backup.php verify --file="$latest"
+
+      - name: Tests unitaires (PHPUnit)
+        run: |
+          if [ -f composer.json ]; then
+            composer install --no-interaction --prefer-dist
+            vendor/bin/phpunit --colors=never
+          else
+            echo "composer.json absent : étape ignorée."
+          fi

@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="fr"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {"darkMode":"class","theme":{"extend":{"colors":{"inverse-primary":"#535e7b","on-primary-fixed":"#0f1b34","on-secondary":"#002a78","on-secondary-fixed":"#00174b","surface-dim":"#051424","surface-variant":"#273647","surface-panel":"#14233F","on-error-container":"#ffdad6","text-muted":"#64748B","accent-electric":"#3678FF","surface-tint":"#bbc6e7","on-primary-container":"#76819f","secondary-container":"#0053db","tertiary":"#3fdae2","signal-cyan":"#48E0E8","surface-space":"#0B1224","secondary":"#b4c5ff","tertiary-fixed-dim":"#3fdae2","surface-container-highest":"#273647","inverse-surface":"#d4e4fa","tertiary-fixed":"#65f7ff","on-background":"#d4e4fa","on-tertiary-fixed-variant":"#004f53","error-container":"#93000a","tertiary-container":"#001c1e","surface-depth":"#0B1730","on-primary-fixed-variant":"#3b4662","on-primary":"#25304a","surface-container":"#122131","primary-fixed":"#d9e2ff","border-subtle":"#1E293B","on-tertiary":"#003739","surface-bright":"#2c3a4c","secondary-fixed":"#dbe1ff","border-interactive":"#334155","outline":"#8f9098","status-warning":"#F59E0B","status-success":"#10B981","primary-fixed-dim":"#bbc6e7","inverse-on-surface":"#233143","on-tertiary-fixed":"#002021","background":"#051424","on-secondary-container":"#cdd7ff","on-secondary-fixed-variant":"#003ea8","text-primary":"#F8FAFC","surface-container-lowest":"#010f1f","surface-container-high":"#1c2b3c","primary-container":"#0b1730","surface-container-low":"#0d1c2d","secondary-fixed-dim":"#b4c5ff","alert-coral":"#FF855E","status-danger":"#EF4444","on-surface":"#d4e4fa","on-tertiary-container":"#009096","on-surface-variant":"#c6c6ce","on-error":"#690005","primary":"#bbc6e7","error":"#ffb4ab","outline-variant":"#45464d","surface":"#051424"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"space-lg":"1.5rem","space-2xl":"3rem","margin":"1rem","space-xs":"0.25rem","space-md":"1rem","gutter-desktop":"1.5rem","margin-desktop":"2rem","space-sm":"0.5rem","gutter":"1rem","space-xl":"2rem"},"fontFamily":{"headline-lg":["Manrope"],"display-lg":["Manrope"],"data-mono":["Inter"],"display-lg-mobile":["Manrope"],"label-md":["Inter"],"headline-xl":["Manrope"],"body-sm":["Inter"],"headline-sm":["Manrope"],"label-xs":["Inter"],"kpi-value":["Manrope"],"body-md":["Inter"],"body-lg":["Inter"]},"fontSize":{"headline-lg":["20px",{"lineHeight":"28px","letterSpacing":"-0.01em","fontWeight":"600"}],"display-lg":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"700"}],"data-mono":["13px",{"lineHeight":"18px","letterSpacing":"0.01em","fontWeight":"500"}],"display-lg-mobile":["26px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"700"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"600"}],"headline-xl":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"600"}],"body-sm":["13px",{"lineHeight":"18px","fontWeight":"400"}],"headline-sm":["16px",{"lineHeight":"24px","letterSpacing":"-0.005em","fontWeight":"600"}],"label-xs":["11px",{"lineHeight":"14px","letterSpacing":"0.04em","fontWeight":"600"}],"kpi-value":["28px",{"lineHeight":"34px","letterSpacing":"-0.02em","fontWeight":"700"}],"body-md":["14px",{"lineHeight":"20px","fontWeight":"400"}],"body-lg":["16px",{"lineHeight":"24px","fontWeight":"400"}]}}}};</script></head><body class="bg-surface font-body-md text-on-surface antialiased selection:bg-accent-electric selection:text-text-primary"><aside class="fixed left-0 top-0 h-full w-64 bg-surface-depth z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.35)]"><div class="flex flex-col flex-1 overflow-hidden"><div class="h-14 px-space-md flex items-center gap-space-sm bg-surface-depth/90"><img alt="Logo futuriste StockMind-AI lumineux.png" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1WqqYSpOXuq114xsTzTt-J-dfNsthQDOJLAWALZ-PNTyGEcR23GE3Z4r7S7KAwF0elgfDyx_JHFg-zyPj6zRa85hCe5eyld1Ag-R7eJ44_w-_dELoXxrruzr2ebHX82OqUmMYMnewMoY1pkEawYbXZp8gWkekUYr4fuQpfeXGtkVnfhYP3IP4AMisVw3NFWi46OidSSg1MNrfDheefi5vPA5TCZ30ImHIeEdf16LhauIOGG0HTdEQMhF0o8jBV2EyLhhkbAEKTmtQ"/><div class="flex flex-col min-w-0 leading-none"><span class="font-headline-sm text-headline-sm text-text-primary font-bold tracking-tight truncate">StockMind<span class="text-signal-cyan">.AI</span></span><span class="font-label-xs text-label-xs text-text-muted uppercase tracking-wider truncate">Procurement Intel</span></div></div><div class="px-space-md py-space-xs"><div class="px-space-sm py-1.5 rounded-lg bg-surface-panel flex items-center justify-between text-text-muted"><span class="font-label-xs text-label-xs uppercase tracking-wider text-text-muted">Portail Achats v4.2</span><span class="flex h-2 w-2 relative"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-signal-cyan opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-signal-cyan"></span></span></div></div><nav class="flex-1 px-space-sm py-space-xs space-y-space-md overflow-y-auto" data-active-classes="bg-surface-panel text-signal-cyan font-semibold"><div class="space-y-1"><div class="px-space-sm py-1 font-label-xs text-label-xs uppercase text-text-muted tracking-wider">Pilotage Achats</div><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="tableau-de-bord-achats" href="#"><span class="material-symbols-outlined text-[18px]">space_dashboard</span><span class="truncate">Tableau de bord Achats</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="decision-preconisations-ia" href="#"><span class="material-symbols-outlined text-[18px] text-signal-cyan">psychology</span><span class="truncate">Préconisations IA</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="demandes-achat-da" href="#"><span class="material-symbols-outlined text-[18px]">assignment</span><span class="truncate">Demandes d'Achat (DA)</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="workflow-approbation" href="#"><span class="material-symbols-outlined text-[18px]">verified</span><span class="truncate">Workflow d'Approbation</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="commandes-fournisseurs-po" href="#"><span class="material-symbols-outlined text-[18px]">shopping_cart_checkout</span><span class="truncate">Commandes Fournisseurs (PO)</span></a></div><div class="space-y-1"><div class="px-space-sm py-1 font-label-xs text-label-xs uppercase text-text-muted tracking-wider">Réceptions &amp; Contrôle</div><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="suivi-receptions-ecarts" href="#"><span class="material-symbols-outlined text-[18px]">package_2</span><span class="truncate">Réceptions &amp; Écarts</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="gestion-contrats-tarifs" href="#"><span class="material-symbols-outlined text-[18px]">request_quote</span><span class="truncate">Contrats &amp; Grilles Tarifs</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="historique-depenses" href="#"><span class="material-symbols-outlined text-[18px]">history_edu</span><span class="truncate">Historique &amp; Dépenses</span></a></div><div class="space-y-1"><div class="px-space-sm py-1 font-label-xs text-label-xs uppercase text-text-muted tracking-wider">Intelligence Fournisseurs</div><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="comparaison-fournisseurs" href="#"><span class="material-symbols-outlined text-[18px]">balance</span><span class="truncate">Comparatif Fournisseurs</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="analyse-performance-risques" href="#"><span class="material-symbols-outlined text-[18px]">query_stats</span><span class="truncate">Performance &amp; Risques</span></a></div></nav></div><div class="p-space-sm bg-surface-depth space-y-space-xs"><div class="p-2.5 rounded-lg bg-surface-panel flex items-center justify-between text-on-surface-variant"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-signal-cyan text-[16px]">sync_alt</span><div class="flex flex-col leading-tight"><span class="font-label-xs text-label-xs font-semibold text-text-primary uppercase">SAP S/4HANA</span><span class="font-label-xs text-label-xs text-text-muted">Sync Live SCM</span></div></div><div class="flex items-center gap-1 font-data-mono text-label-xs text-status-success font-medium"><span class="inline-block w-1.5 h-1.5 rounded-full bg-status-success"></span>14ms</div></div><div class="p-2 rounded-lg bg-surface-space flex items-center gap-2"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><div class="flex flex-col min-w-0 flex-1 leading-tight"><span class="font-label-md text-label-md font-semibold text-text-primary truncate">J. Delacroix</span><span class="font-label-xs text-label-xs text-text-muted truncate">Resp. Achats &amp; SCM</span></div><button class="text-on-surface-variant hover:text-text-primary transition-colors p-1"><span class="material-symbols-outlined text-[16px]">more_vert</span></button></div></div></aside><div class="pl-64"><header class="fixed top-0 left-64 right-0 h-14 bg-surface-depth/90 backdrop-blur-xl z-40 px-space-md flex items-center justify-between gap-space-md shadow-[0_1px_8px_rgba(0,0,0,0.35)]"><div class="flex items-center gap-space-md flex-1 max-w-2xl"><div class="flex items-center gap-space-xs px-2.5 py-1 rounded bg-surface-panel text-on-surface shrink-0"><span class="material-symbols-outlined text-accent-electric text-[18px]">corporate_fare</span><span class="font-label-xs text-label-xs font-semibold text-text-primary uppercase tracking-wide">Hub Europe (Paris-Nord)</span><span class="material-symbols-outlined text-text-muted text-[16px]">expand_more</span></div><div class="relative flex-1"><span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-text-muted text-[18px]">search</span><input class="w-full h-8 pl-9 pr-3 rounded bg-surface-space text-text-primary placeholder:text-text-muted font-body-sm text-body-sm focus:outline-none focus:ring-1 focus:ring-accent-electric transition-all" placeholder="Recherche DA, Bon de Commande (PO), Fournisseur, Contrat..." type="text"/></div></div><div class="flex items-center gap-space-md"><div class="hidden xl:flex items-center gap-2 px-2.5 py-1 rounded-full bg-surface-panel"><span class="material-symbols-outlined text-signal-cyan text-[16px] animate-pulse">auto_awesome</span><span class="font-label-xs text-label-xs font-semibold uppercase text-signal-cyan">Copilote IA Actif</span></div><div class="hidden lg:flex items-center gap-space-md px-3 py-1 rounded bg-surface-panel"><div class="flex flex-col leading-none text-right"><span class="font-label-xs text-label-xs text-text-muted uppercase">Engagé MTD</span><span class="font-data-mono text-body-sm text-text-primary font-semibold">1 428 500 €</span></div><div class="h-5 w-px bg-surface-variant"></div><div class="flex flex-col leading-none text-left"><span class="font-label-xs text-label-xs text-status-success uppercase">Dispo Q3</span><span class="font-data-mono text-body-sm text-status-success font-semibold">571 500 €</span></div></div><div class="flex items-center gap-1"><button class="relative p-1.5 text-on-surface-variant hover:text-on-surface rounded-lg hover:bg-surface-panel transition-colors"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-1 right-1 w-2 h-2 rounded-full bg-alert-coral ring-2 ring-surface-depth"></span></button><button class="p-1.5 text-on-surface-variant hover:text-on-surface rounded-lg hover:bg-surface-panel transition-colors"><span class="material-symbols-outlined text-[20px]">help_outline</span></button></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="relative pt-14 w-full px-margin-desktop bg-surface min-h-screen"><div class="flex flex-col w-full pb-space-2xl space-y-space-lg text-on-surface">
+<!-- Operational Breadcrumb & Live Flow Banner -->
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md pt-space-xs">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-space-xs font-label-xs text-label-xs uppercase tracking-wider text-text-muted">
+<span>Procurement Intel</span>
+<span class="text-surface-variant">/</span>
+<span class="text-signal-cyan font-semibold">Exécution Logistique &amp; PO</span>
+<span class="text-surface-variant">/</span>
+<span class="text-text-primary">Registre Central PO-2025</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<h1 class="font-headline-xl text-headline-xl font-bold tracking-tight text-text-primary">Commandes Fournisseurs (PO)</h1>
+<span class="px-2.5 py-0.5 rounded-full bg-surface-panel text-signal-cyan font-label-xs text-label-xs font-semibold tracking-wider uppercase">Cycle Actif • 148 PO</span>
+</div>
+</div>
+<!-- Actions Bar -->
+<div class="flex flex-wrap items-center gap-space-sm">
+<button class="h-10 px-4 rounded-lg bg-surface-panel hover:bg-surface-variant text-text-primary font-body-sm text-body-sm font-semibold flex items-center gap-2 transition-all duration-150 active:scale-95 shadow-sm" id="btn-sync-edi" onclick="triggerSync()">
+<span class="material-symbols-outlined text-[18px] text-signal-cyan" id="sync-icon">sync</span>
+<span>Synchronisation ERP / EDI</span>
+<span class="w-2 h-2 rounded-full bg-status-success"></span>
+</button>
+<button class="h-10 px-4 rounded-lg bg-accent-electric hover:bg-secondary-container text-text-primary font-body-sm text-body-sm font-semibold flex items-center gap-2 transition-all duration-150 active:scale-95 shadow-md shadow-accent-electric/20" onclick="toggleCreationModal(true)">
+<span class="material-symbols-outlined text-[20px]">add_circle</span>
+<span>Créer un Bon de Commande (PO)</span>
+</button>
+</div>
+</div>
+<!-- Realtime Telemetry KPI Band -->
+<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-space-md">
+<!-- Card 1 -->
+<div class="p-space-md rounded-xl bg-surface-depth shadow-sm relative overflow-hidden flex flex-col justify-between group hover:bg-surface-panel transition-colors">
+<div class="flex items-start justify-between">
+<div class="flex flex-col">
+<span class="font-label-xs text-label-xs uppercase text-text-muted tracking-wider">Montant Total PO Actives</span>
+<div class="flex items-baseline gap-2 mt-1">
+<span class="font-kpi-value text-kpi-value font-bold text-text-primary tracking-tight font-variant-numeric">4,65</span>
+<span class="font-headline-lg text-headline-lg font-bold text-signal-cyan">M€</span>
+</div>
+</div>
+<div class="w-10 h-10 rounded-lg bg-surface-panel flex items-center justify-center text-accent-electric shrink-0">
+<span class="material-symbols-outlined text-[22px]">account_balance_wallet</span>
+</div>
+</div>
+<div class="mt-4 pt-3 flex items-center justify-between text-text-muted font-label-xs text-label-xs bg-surface-space/40 px-2 py-1.5 rounded-lg">
+<span class="flex items-center gap-1 text-status-success font-semibold">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>+14.2% vs M-1
+        </span>
+<span class="font-data-mono">Engagé net S41-S52</span>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="p-space-md rounded-xl bg-surface-depth shadow-sm relative overflow-hidden flex flex-col justify-between group hover:bg-surface-panel transition-colors">
+<div class="flex items-start justify-between">
+<div class="flex flex-col">
+<span class="font-label-xs text-label-xs uppercase text-alert-coral tracking-wider flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-alert-coral">warning</span>
+            Échéance Critique &lt; 7 jours
+          </span>
+<div class="flex items-baseline gap-2 mt-1">
+<span class="font-kpi-value text-kpi-value font-bold text-text-primary tracking-tight">12</span>
+<span class="font-body-md text-body-md text-text-muted font-medium">commandes</span>
+</div>
+</div>
+<div class="w-10 h-10 rounded-lg bg-error-container/40 flex items-center justify-center text-alert-coral shrink-0">
+<span class="material-symbols-outlined text-[22px]">timer</span>
+</div>
+</div>
+<div class="mt-4 pt-3 flex items-center justify-between text-text-muted font-label-xs text-label-xs bg-surface-space/40 px-2 py-1.5 rounded-lg">
+<span class="text-status-warning font-semibold">4 composants en tension</span>
+<span class="text-signal-cyan hover:underline cursor-pointer">Voir l'impact</span>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="p-space-md rounded-xl bg-surface-depth shadow-sm relative overflow-hidden flex flex-col justify-between group hover:bg-surface-panel transition-colors">
+<div class="flex items-start justify-between">
+<div class="flex flex-col">
+<span class="font-label-xs text-label-xs uppercase text-text-muted tracking-wider">Taux d'ARC Fournisseur</span>
+<div class="flex items-baseline gap-2 mt-1">
+<span class="font-kpi-value text-kpi-value font-bold text-status-success tracking-tight">96,5%</span>
+<span class="font-body-sm text-body-sm text-text-muted">reçu &lt; 48h</span>
+</div>
+</div>
+<div class="w-10 h-10 rounded-lg bg-surface-panel flex items-center justify-center text-status-success shrink-0">
+<span class="material-symbols-outlined text-[22px]">mark_email_read</span>
+</div>
+</div>
+<div class="mt-4 pt-3 flex items-center justify-between text-text-muted font-label-xs text-label-xs bg-surface-space/40 px-2 py-1.5 rounded-lg">
+<div class="w-full bg-surface-variant h-1.5 rounded-full overflow-hidden">
+<div class="bg-status-success h-full rounded-full" style="width: 96.5%"></div>
+</div>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="p-space-md rounded-xl bg-surface-depth shadow-sm relative overflow-hidden flex flex-col justify-between group hover:bg-surface-panel transition-colors">
+<div class="flex items-start justify-between">
+<div class="flex flex-col">
+<span class="font-label-xs text-label-xs uppercase text-text-muted tracking-wider">Litiges Commande Ouverts</span>
+<div class="flex items-baseline gap-2 mt-1">
+<span class="font-kpi-value text-kpi-value font-bold text-text-primary tracking-tight">3</span>
+<span class="font-body-sm text-body-sm text-alert-coral font-medium">dossiers actifs</span>
+</div>
+</div>
+<div class="w-10 h-10 rounded-lg bg-surface-panel flex items-center justify-center text-alert-coral shrink-0">
+<span class="material-symbols-outlined text-[22px]">gavel</span>
+</div>
+</div>
+<div class="mt-4 pt-3 flex items-center justify-between text-text-muted font-label-xs text-label-xs bg-surface-space/40 px-2 py-1.5 rounded-lg">
+<span class="text-text-muted">Impact estimé: <strong class="text-text-primary">18.4 k€</strong></span>
+<span class="text-signal-cyan hover:underline cursor-pointer font-semibold">Traiter</span>
+</div>
+</div>
+</div>
+<!-- Operational Flow Quick Filters & Telemetry Toggles -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-sm p-1.5 rounded-xl bg-surface-depth shadow-sm">
+<div class="flex flex-wrap items-center gap-1 overflow-x-auto py-0.5">
+<button class="filter-tab px-3 py-1.5 rounded-lg bg-accent-electric text-text-primary font-label-xs text-label-xs uppercase tracking-wider font-semibold transition-all shadow-sm" onclick="setFilter('all', this)">
+        Toutes (148)
+      </button>
+<button class="filter-tab px-3 py-1.5 rounded-lg bg-surface-panel hover:bg-surface-variant text-text-muted hover:text-on-surface font-label-xs text-label-xs uppercase tracking-wider font-semibold transition-all" onclick="setFilter('draft', this)">
+        Brouillons (6)
+      </button>
+<button class="filter-tab px-3 py-1.5 rounded-lg bg-surface-panel hover:bg-surface-variant text-text-muted hover:text-on-surface font-label-xs text-label-xs uppercase tracking-wider font-semibold transition-all" onclick="setFilter('sent', this)">
+        Envoyées (28)
+      </button>
+<button class="filter-tab px-3 py-1.5 rounded-lg bg-surface-panel hover:bg-surface-variant text-text-muted hover:text-on-surface font-label-xs text-label-xs uppercase tracking-wider font-semibold transition-all" onclick="setFilter('confirmed', this)">
+        Confirmées Fournisseur (42)
+      </button>
+<button class="filter-tab px-3 py-1.5 rounded-lg bg-surface-panel hover:bg-surface-variant text-text-muted hover:text-on-surface font-label-xs text-label-xs uppercase tracking-wider font-semibold transition-all" onclick="setFilter('in-transit', this)">
+        En Transit / Fret (54)
+      </button>
+<button class="filter-tab px-3 py-1.5 rounded-lg bg-surface-panel hover:bg-surface-variant text-text-muted hover:text-on-surface font-label-xs text-label-xs uppercase tracking-wider font-semibold transition-all" onclick="setFilter('closed', this)">
+        Clôturées (18)
+      </button>
+</div>
+<div class="flex items-center gap-2 px-2 shrink-0">
+<div class="relative flex-1 md:w-56">
+<span class="material-symbols-outlined absolute left-2.5 top-1/2 -translate-y-1/2 text-text-muted text-[16px]">filter_list</span>
+<input class="w-full h-8 pl-8 pr-2.5 rounded bg-surface-space text-text-primary placeholder:text-text-muted font-body-sm text-body-sm focus:outline-none focus:ring-1 focus:ring-accent-electric transition-all" id="table-search" onkeyup="filterTable()" placeholder="Filtrer par PO, Fournisseur..." type="text"/>
+</div>
+<button class="h-8 w-8 rounded bg-surface-panel hover:bg-surface-variant flex items-center justify-center text-text-muted hover:text-text-primary transition-colors" title="Export Excel / CSV">
+<span class="material-symbols-outlined text-[18px]">download</span>
+</button>
+</div>
+</div>
+<!-- Main High-Density Operational Workbench: Table + Flyout Drawer -->
+<div class="relative flex flex-col xl:flex-row gap-space-md items-start w-full">
+<!-- PO Registry Data Grid -->
+<div class="flex-1 w-full bg-surface-depth rounded-xl shadow-md overflow-hidden">
+<!-- Grid Sub-Header with Telemetry Indicator -->
+<div class="px-space-md py-3 bg-surface-depth flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-signal-cyan text-[20px]">inventory</span>
+<span class="font-headline-sm text-headline-sm font-semibold text-text-primary">Registre des Ordres d'Approvisionnement</span>
+<span class="px-2 py-0.5 rounded bg-surface-panel font-data-mono text-label-xs text-text-muted">Affichage 1-6 sur 148</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="font-label-xs text-label-xs uppercase text-text-muted flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-signal-cyan animate-pulse"></span>
+            Détection Dérive IA active
+          </span>
+</div>
+</div>
+<!-- High Density Table -->
+<div class="overflow-x-auto w-full">
+<table class="w-full text-left font-body-sm text-body-sm border-collapse" id="po-table">
+<thead>
+<tr class="bg-surface-space/80 text-text-muted font-label-xs text-label-xs uppercase tracking-wider">
+<th class="py-3 px-space-md">N° Bon de Commande</th>
+<th class="py-3 px-space-sm">Date &amp; Émetteur</th>
+<th class="py-3 px-space-sm">Fournisseur &amp; DA Liée</th>
+<th class="py-3 px-space-sm">Destination Entrepôt</th>
+<th class="py-3 px-space-sm text-right">Montant HT</th>
+<th class="py-3 px-space-sm">Incoterm / Transport</th>
+<th class="py-3 px-space-sm">Échéance vs IA</th>
+<th class="py-3 px-space-sm">Statut</th>
+<th class="py-3 px-space-md text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border-subtle/0 text-on-surface">
+<!-- Row 1: STMicroelectronics (Critical Deviation detected) -->
+<tr class="po-row hover:bg-surface-panel/90 cursor-pointer transition-all duration-100 group border-l-4 border-l-signal-cyan bg-surface-panel/30" onclick="selectPO('PO-2025-0940')">
+<td class="py-3 px-space-md">
+<div class="flex flex-col">
+<div class="flex items-center gap-1.5">
+<span class="font-headline-sm text-headline-sm font-bold text-signal-cyan tracking-tight">PO-2025-0940</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-space font-data-mono text-label-xs text-text-muted font-semibold">EDI</span>
+</div>
+<span class="font-data-mono text-label-xs text-text-muted mt-0.5">Hash: 8A4F-C2</span>
+</div>
+</td>
+<td class="py-3 px-space-sm">
+<div class="flex flex-col leading-tight">
+<span class="text-text-primary font-medium">14 Mai 2025</span>
+<span class="text-text-muted font-label-xs text-label-xs">J. Delacroix</span>
+</div>
+</td>
+<td class="py-3 px-space-sm">
+<div class="flex flex-col leading-tight">
+<span class="text-text-primary font-semibold flex items-center gap-1">
+                    STMicroelectronics NV
+                    <span class="material-symbols-outlined text-signal-cyan text-[14px]" title="Fournisseur Privilégié A+">verified</span>
+</span>
+<span class="font-data-mono text-label-xs text-text-muted">Ref DA: DA-2025-0388</span>
+</div>
+</td>
+<td class="py-3 px-space-sm">
+<div class="flex items-center gap-1.5 text-on-surface">
+<span class="material-symbols-outlined text-[16px] text-accent-electric">warehouse</span>
+<span>CDG Roissy (Hub Nord)</span>
+</div>
+</td>
+<td class="py-3 px-space-sm text-right font-data-mono">
+<div class="flex flex-col items-end leading-tight">
+<span class="text-text-primary font-bold">142 800,00 €</span>
+<span class="text-text-muted text-label-xs">TVA 20% (171.3 k€)</span>
+</div>
+</td>
+<td class="py-3 px-space-sm">
+<div class="flex flex-col leading-tight">
+<span class="px-1.5 py-0.5 rounded bg-surface-space text-text-primary font-data-mono text-label-xs w-fit">DDP Entrepôt</span>
+<span class="text-text-muted font-label-xs text-label-xs mt-0.5">Fret Aérien Express</span>
+</div>
+</td>
+<td class="py-3 px-space-sm">
+<div class="flex flex-col leading-tight">
+<span class="text-text-primary font-medium">Promis: 22 Mai</span>
+<span class="text-alert-coral font-semibold text-label-xs flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[14px]">psychology</span> IA: 25 Mai (+3j)
+                  </span>
+</div>
+</td>
+<td class="py-3 px-space-sm">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md font-label-xs text-label-xs uppercase tracking-wider font-semibold bg-accent-electric/15 text-accent-electric">
+<span class="w-1.5 h-1.5 rounded-full bg-accent-electric animate-ping"></span>
+                  En transit
+                </span>
+</td>
+<td class="py-3 px-space-md text-right">
+<div class="flex items-center justify-end gap-1" onclick="event.stopPropagation()">
+<button class="p-1 rounded text-text-muted hover:text-text-primary hover:bg-surface-space transition-colors" onclick="downloadPDF('PO-2025-0940')" title="Télécharger PDF officiel">
+<span class="material-symbols-outlined text-[18px]">picture_as_pdf</span>
+</button>
+<button class="p-1 rounded text-text-muted hover:text-signal-cyan hover:bg-surface-space transition-colors" onclick="openTracking('DHL-0092144820')" title="Suivi Fret DHL">
+<span class="material-symbols-outlined text-[18px]">local_shipping</span>
+</button>
+<button class="p-1 rounded text-text-muted hover:text-text-primary hover:bg-surface-space transition-colors" onclick="inspectPO('PO-2025-0940')" title="Détail complet">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2: Bosch Rexroth -->
+<tr class="po-row hover:bg-surface-panel cursor-pointer transition-all duration-100 group border-l-4 border-l-transparent" onclick="selectPO('PO-2025-0938')">
+<td class="py-3 px-space-md">
+<div class="flex flex-col">
+<div class="flex items-center gap-1.5">
+<span class="font-headline-sm text-headline-sm font-bold text-text-primary tracking-tight">PO-2025-0938</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-space font-data-mono text-label-xs text-text-muted font-semibold">EMAIL</span>
+</div>
+<span class="font-data-mono text-label-xs text-text-muted mt-0.5">Hash: 4B11-E9</span>
+</div>
+</td>
+<td class="py-3 px-space-sm">
+<div class="flex flex-col leading-tight">
+<span class="text-text-primary font-medium">13 Mai 2025</span>
+<span class="text-text-muted font-label-xs text-label-xs">M. Lambert</span>
+</div>
+</td>
+<td class="py-3 px-space-sm">
+<div class="flex flex-col leading-tight">
+<span class="text-text-primary font-semibold">Bosch Rexroth AG</span>
+<span class="font-data-mono text-label-xs text-text-muted">Ref DA: DA-2025-0371</span>
+</div>
+</td>
+<td class="py-3 px-space-sm">
+<div class="flex items-center gap-1.5 text-on-surface">
+<span class="material-symbols-outlined text-[16px] text-accent-electric">warehouse</span>
+<span>Lyon Sud Platform</span>
+</div>
+</td>
+<td class="py-3 px-space-sm text-right font-data-mono">
+<div class="flex flex-col items-end leading-tight">
+<span class="text-text-primary font-bold">89 450,00 €</span>
+<span class="text-text-muted text-label-xs">TVA 20% (107.3 k€)</span>
+</div>
+</td>
+<td class="py-3 px-space-sm">
+<div class="flex flex-col leading-tight">
+<span class="px-1.5 py-0.5 rounded bg-surface-space text-text-primary font-data-mono text-label-xs w-fit">FCA Usine</span>
+<span class="text-text-muted font-label-xs text-label-xs mt-0.5">Fret Routier Geodis</span>
+</div>
+</td>
+<td class="py-3 px-space-sm">
+<div class="flex flex-col leading-tight">
+<span class="text-text-primary font-medium">Promis: 29 Mai</span>
+<span class="text-status-success font-semibold text-label-xs flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[14px]">psychology</span> IA: Conforme (29 Mai)
+                  </span>
+</div>
+</td>
+<td class="py-3 px-space-sm">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md font-label-xs text-label-xs uppercase tracking-wider font-semibold bg-status-success/15 text-status-success">
+<span class="w-1.5 h-1.5 rounded-full bg-status-success"></span>
+                  Confirmée ARC
+                </span>
+</td>
+<td class="py-3 px-space-md text-right">
+<div class="flex items-center justify-end gap-1" onclick="event.stopPropagation()">
+<button class="p-1 rounded text-text-muted hover:text-text-primary hover:bg-surface-space transition-colors" onclick="downloadPDF('PO-2025-0938')">
+<span class="material-symbols-outlined text-[18px]">picture_as_pdf</span>
+</button>
+<button class="p-1 rounded text-text-muted hover:text-signal-cyan hover:bg-surface-space transition-colors" onclick="openTracking('GEO-88910443')">
+<span class="material-symbols-outlined text-[18px]">local_shipping</span>
+</button>
+<button class="p-1 rounded text-text-muted hover:text-text-primary hover:bg-surface-space transition-colors" onclick="inspectPO('PO-2025-0938')">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3: Eaton Corporation (Customs Alert) -->
+<tr class="po-row hover:bg-surface-panel cursor-pointer transition-all duration-100 group border-l-4 border-l-transparent" onclick="selectPO('PO-2025-0935')">
+<td class="py-3 px-space-md">
+<div class="flex flex-col">
+<div class="flex items-center gap-1.5">
+<span class="font-headline-sm text-headline-sm font-bold text-text-primary tracking-tight">PO-2025-0935</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-space font-data-mono text-label-xs text-text-muted font-semibold">EDI</span>
+</div>
+<span class="font-data-mono text-label-xs text-text-muted mt-0.5">Hash: 92F8-31</span>
+</div>
+</td>
+<td class="py-3 px-space-sm">
+<div class="flex flex-col leading-tight">
+<span class="text-text-primary font-medium">11 Mai 2025</span>
+<span class="text-text-muted font-label-xs text-label-xs">C. Moreau</span>
+</div>
+</td>
+<td class="py-3 px-space-sm">
+<div class="flex flex-col leading-tight">
+<span class="text-text-primary font-semibold">Eaton Power Solutions</span>
+<span class="font-data-mono text-label-xs text-text-muted">Ref DA: DA-2025-0360</span>
+</div>
+</td>
+<td class="py-3 px-space-sm">
+<div class="flex items-center gap-1.5 text-on-surface">
+<span class="material-symbols-outlined text-[16px] text-accent-electric">anchor</span>
+<span>Rotterdam Port Hub</span>
+</div>
+</td>
+<td class="py-3 px-space-sm text-right font-data-mono">
+<div class="flex flex-col items-end leading-tight">
+<span class="text-text-primary font-bold">310 200,00 $</span>
+<span class="text-text-muted text-label-xs">~286.4 k€ HT</span>
+</div>
+</td>
+<td class="py-3 px-space-sm">
+<div class="flex flex-col leading-tight">
+<span class="px-1.5 py-0.5 rounded bg-surface-space text-text-primary font-data-mono text-label-xs w-fit">CIF Port</span>
+<span class="text-text-muted font-label-xs text-label-xs mt-0.5">Maritime Maersk</span>
+</div>
+</td>
+<td class="py-3 px-space-sm">
+<div class="flex flex-col leading-tight">
+<span class="text-text-primary font-medium">Promis: 19 Mai</span>
+<span class="text-status-warning font-semibold text-label-xs flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[14px]">anchor</span> Douane Rotterdam
+                  </span>
+</div>
+</td>
+<td class="py-3 px-space-sm">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md font-label-xs text-label-xs uppercase tracking-wider font-semibold bg-status-warning/15 text-status-warning">
+<span class="w-1.5 h-1.5 rounded-full bg-status-warning"></span>
+                  En dédouanement
+                </span>
+</td>
+<td class="py-3 px-space-md text-right">
+<div class="flex items-center justify-end gap-1" onclick="event.stopPropagation()">
+<button class="p-1 rounded text-text-muted hover:text-text-primary hover:bg-surface-space transition-colors" onclick="downloadPDF('PO-2025-0935')">
+<span class="material-symbols-outlined text-[18px]">picture_as_pdf</span>
+</button>
+<button class="p-1 rounded text-text-muted hover:text-signal-cyan hover:bg-surface-space transition-colors" onclick="openTracking('MAE-33829910')">
+<span class="material-symbols-outlined text-[18px]">local_shipping</span>
+</button>
+<button class="p-1 rounded text-text-muted hover:text-text-primary hover:bg-surface-space transition-colors" onclick="inspectPO('PO-2025-0935')">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4: Amphenol Corp -->
+<tr class="po-row hover:bg-surface-panel cursor-pointer transition-all duration-100 group border-l-4 border-l-transparent" onclick="selectPO('PO-2025-0930')">
+<td class="py-3 px-space-md">
+<div class="flex flex-col">
+<div class="flex items-center gap-1.5">
+<span class="font-headline-sm text-headline-sm font-bold text-text-primary tracking-tight">PO-2025-0930</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-space font-data-mono text-label-xs text-text-muted font-semibold">EDI</span>
+</div>
+<span class="font-data-mono text-label-xs text-text-muted mt-0.5">Hash: 11C3-A8</span>
+</div>
+</td>
+<td class="py-3 px-space-sm">
+<div class="flex flex-col leading-tight">
+<span class="text-text-primary font-medium">08 Mai 2025</span>
+<span class="text-text-muted font-label-xs text-label-xs">J. Delacroix</span>
+</div>
+</td>
+<td class="py-3 px-space-sm">
+<div class="flex flex-col leading-tight">
+<span class="text-text-primary font-semibold">Amphenol Aerospace</span>
+<span class="font-data-mono text-label-xs text-text-muted">Ref DA: DA-2025-0349</span>
+</div>
+</td>
+<td class="py-3 px-space-sm">
+<div class="flex items-center gap-1.5 text-on-surface">
+<span class="material-symbols-outlined text-[16px] text-accent-electric">warehouse</span>
+<span>CDG Roissy (Hub Nord)</span>
+</div>
+</td>
+<td class="py-3 px-space-sm text-right font-data-mono">
+<div class="flex flex-col items-end leading-tight">
+<span class="text-text-primary font-bold">54 120,00 €</span>
+<span class="text-text-muted text-label-xs">TVA 20% (64.9 k€)</span>
+</div>
+</td>
+<td class="py-3 px-space-sm">
+<div class="flex flex-col leading-tight">
+<span class="px-1.5 py-0.5 rounded bg-surface-space text-text-primary font-data-mono text-label-xs w-fit">DAP Entrepôt</span>
+<span class="text-text-muted font-label-xs text-label-xs mt-0.5">Fret UPS SCS</span>
+</div>
+</td>
+<td class="py-3 px-space-sm">
+<div class="flex flex-col leading-tight">
+<span class="text-text-primary font-medium">Reçu le: 15 Mai</span>
+<span class="text-status-success font-semibold text-label-xs flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[14px]">done_all</span> Livré à temps
+                  </span>
+</div>
+</td>
+<td class="py-3 px-space-sm">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md font-label-xs text-label-xs uppercase tracking-wider font-semibold bg-surface-panel text-on-surface-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-text-muted"></span>
+                  Clôturée Conforme
+                </span>
+</td>
+<td class="py-3 px-space-md text-right">
+<div class="flex items-center justify-end gap-1" onclick="event.stopPropagation()">
+<button class="p-1 rounded text-text-muted hover:text-text-primary hover:bg-surface-space transition-colors" onclick="downloadPDF('PO-2025-0930')">
+<span class="material-symbols-outlined text-[18px]">picture_as_pdf</span>
+</button>
+<button class="p-1 rounded text-text-muted hover:text-text-primary hover:bg-surface-space transition-colors" onclick="inspectPO('PO-2025-0930')">
+<span class="material-symbols-outlined text-[18px]">receipt_long</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 5: Schneider Electric (Partial Receipt) -->
+<tr class="po-row hover:bg-surface-panel cursor-pointer transition-all duration-100 group border-l-4 border-l-transparent" onclick="selectPO('PO-2025-0928')">
+<td class="py-3 px-space-md">
+<div class="flex flex-col">
+<div class="flex items-center gap-1.5">
+<span class="font-headline-sm text-headline-sm font-bold text-text-primary tracking-tight">PO-2025-0928</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-space font-data-mono text-label-xs text-text-muted font-semibold">EDI</span>
+</div>
+<span class="font-data-mono text-label-xs text-text-muted mt-0.5">Hash: 7F20-9D</span>
+</div>
+</td>
+<td class="py-3 px-space-sm">
+<div class="flex flex-col leading-tight">
+<span class="text-text-primary font-medium">06 Mai 2025</span>
+<span class="text-text-muted font-label-xs text-label-xs">M. Lambert</span>
+</div>
+</td>
+<td class="py-3 px-space-sm">
+<div class="flex flex-col leading-tight">
+<span class="text-text-primary font-semibold">Schneider Electric Ind.</span>
+<span class="font-data-mono text-label-xs text-text-muted">Ref DA: DA-2025-0332</span>
+</div>
+</td>
+<td class="py-3 px-space-sm">
+<div class="flex items-center gap-1.5 text-on-surface">
+<span class="material-symbols-outlined text-[16px] text-accent-electric">warehouse</span>
+<span>Lyon Sud Platform</span>
+</div>
+</td>
+<td class="py-3 px-space-sm text-right font-data-mono">
+<div class="flex flex-col items-end leading-tight">
+<span class="text-text-primary font-bold">198 750,00 €</span>
+<span class="text-text-muted text-label-xs">Reliquat: 42.0 k€</span>
+</div>
+</td>
+<td class="py-3 px-space-sm">
+<div class="flex flex-col leading-tight">
+<span class="px-1.5 py-0.5 rounded bg-surface-space text-text-primary font-data-mono text-label-xs w-fit">DAP Usine</span>
+<span class="text-text-muted font-label-xs text-label-xs mt-0.5">Kuehne+Nagel Road</span>
+</div>
+</td>
+<td class="py-3 px-space-sm">
+<div class="flex flex-col leading-tight">
+<span class="text-text-primary font-medium">Reliquat: 26 Mai</span>
+<span class="text-signal-cyan font-semibold text-label-xs flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[14px]">local_shipping</span> Lot 2/2 en cours
+                  </span>
+</div>
+</td>
+<td class="py-3 px-space-sm">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md font-label-xs text-label-xs uppercase tracking-wider font-semibold bg-tertiary-container text-tertiary-fixed">
+<span class="w-1.5 h-1.5 rounded-full bg-signal-cyan"></span>
+                  Réception partielle
+                </span>
+</td>
+<td class="py-3 px-space-md text-right">
+<div class="flex items-center justify-end gap-1" onclick="event.stopPropagation()">
+<button class="p-1 rounded text-text-muted hover:text-text-primary hover:bg-surface-space transition-colors" onclick="downloadPDF('PO-2025-0928')">
+<span class="material-symbols-outlined text-[18px]">picture_as_pdf</span>
+</button>
+<button class="p-1 rounded text-text-muted hover:text-signal-cyan hover:bg-surface-space transition-colors" onclick="openTracking('KN-7719203')">
+<span class="material-symbols-outlined text-[18px]">local_shipping</span>
+</button>
+<button class="p-1 rounded text-text-muted hover:text-text-primary hover:bg-surface-space transition-colors" onclick="inspectPO('PO-2025-0928')">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 6: TE Connectivity (Draft) -->
+<tr class="po-row hover:bg-surface-panel cursor-pointer transition-all duration-100 group border-l-4 border-l-transparent" onclick="selectPO('PO-2025-0945')">
+<td class="py-3 px-space-md">
+<div class="flex flex-col">
+<div class="flex items-center gap-1.5">
+<span class="font-headline-sm text-headline-sm font-bold text-text-primary tracking-tight">PO-2025-0945</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-space font-data-mono text-label-xs text-text-muted font-semibold">DRAFT</span>
+</div>
+<span class="font-data-mono text-label-xs text-text-muted mt-0.5">Non soumis</span>
+</div>
+</td>
+<td class="py-3 px-space-sm">
+<div class="flex flex-col leading-tight">
+<span class="text-text-primary font-medium">Aujourd'hui, 09:15</span>
+<span class="text-text-muted font-label-xs text-label-xs">J. Delacroix</span>
+</div>
+</td>
+<td class="py-3 px-space-sm">
+<div class="flex flex-col leading-tight">
+<span class="text-text-primary font-semibold">TE Connectivity Ltd</span>
+<span class="font-data-mono text-label-xs text-text-muted">Ref DA: DA-2025-0394</span>
+</div>
+</td>
+<td class="py-3 px-space-sm">
+<div class="flex items-center gap-1.5 text-on-surface">
+<span class="material-symbols-outlined text-[16px] text-accent-electric">warehouse</span>
+<span>CDG Roissy (Hub Nord)</span>
+</div>
+</td>
+<td class="py-3 px-space-sm text-right font-data-mono">
+<div class="flex flex-col items-end leading-tight">
+<span class="text-text-primary font-bold">23 400,00 €</span>
+<span class="text-text-muted text-label-xs">TVA 20% (28.0 k€)</span>
+</div>
+</td>
+<td class="py-3 px-space-sm">
+<div class="flex flex-col leading-tight">
+<span class="px-1.5 py-0.5 rounded bg-surface-space text-text-primary font-data-mono text-label-xs w-fit">FCA Usine</span>
+<span class="text-text-muted font-label-xs text-label-xs mt-0.5">Standard Geodis</span>
+</div>
+</td>
+<td class="py-3 px-space-sm">
+<div class="flex flex-col leading-tight">
+<span class="text-text-muted font-medium">À planifier</span>
+<span class="text-text-muted text-label-xs">En attente d'émission</span>
+</div>
+</td>
+<td class="py-3 px-space-sm">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md font-label-xs text-label-xs uppercase tracking-wider font-semibold bg-surface-space text-text-muted">
+<span class="w-1.5 h-1.5 rounded-full bg-text-muted"></span>
+                  Brouillon
+                </span>
+</td>
+<td class="py-3 px-space-md text-right">
+<div class="flex items-center justify-end gap-1" onclick="event.stopPropagation()">
+<button class="p-1 rounded text-signal-cyan hover:bg-surface-space transition-colors" onclick="editDraft('PO-2025-0945')" title="Éditer et soumettre">
+<span class="material-symbols-outlined text-[18px]">edit_note</span>
+</button>
+<button class="p-1 rounded text-text-muted hover:text-text-primary hover:bg-surface-space transition-colors" onclick="inspectPO('PO-2025-0945')">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination & Table Footer -->
+<div class="px-space-md py-3 bg-surface-space/50 flex flex-col sm:flex-row items-center justify-between gap-space-sm font-label-xs text-label-xs text-text-muted">
+<div class="flex items-center gap-2">
+<span>Afficher par page:</span>
+<select class="bg-surface-panel rounded px-2 py-1 text-text-primary focus:outline-none">
+<option>10 lignes</option>
+<option>25 lignes</option>
+<option>50 lignes</option>
+</select>
+<span class="hidden md:inline">| Enregistrements vérifiés conformes ISO 9001:2015</span>
+</div>
+<div class="flex items-center gap-1">
+<button class="px-2.5 py-1 rounded bg-surface-panel text-text-muted hover:text-text-primary disabled:opacity-30" disabled="">Précédent</button>
+<span class="px-3 py-1 rounded bg-accent-electric text-text-primary font-bold">1</span>
+<button class="px-2.5 py-1 rounded bg-surface-panel text-text-primary hover:bg-surface-variant">2</button>
+<button class="px-2.5 py-1 rounded bg-surface-panel text-text-primary hover:bg-surface-variant">3</button>
+<span class="px-1 text-text-muted">...</span>
+<button class="px-2.5 py-1 rounded bg-surface-panel text-text-primary hover:bg-surface-variant">Suivant</button>
+</div>
+</div>
+</div>
+<!-- Collapsible Context Drawer: Selected PO Deep Inspection -->
+<div class="w-full xl:w-[420px] shrink-0 bg-surface-depth rounded-xl shadow-lg flex flex-col overflow-hidden transition-all duration-200" id="po-drawer">
+<!-- Drawer Header -->
+<div class="p-space-md bg-surface-panel flex items-start justify-between">
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-label-xs text-label-xs uppercase font-bold text-signal-cyan tracking-wider">Fiche Inspection Bon de Commande</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-space text-label-xs font-data-mono text-status-success font-semibold">ACTIF</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg font-bold text-text-primary mt-1" id="drawer-po-id">PO-2025-0940</h2>
+<span class="font-body-sm text-body-sm text-text-muted" id="drawer-supplier">STMicroelectronics NV • Contrat-Cadre #STM-2024-FR</span>
+</div>
+<div class="flex items-center gap-1">
+<button class="p-1 rounded text-text-muted hover:text-text-primary hover:bg-surface-variant transition-colors" onclick="closeDrawer()">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+</div>
+<!-- Drawer Content -->
+<div class="p-space-md space-y-space-md max-h-[780px] overflow-y-auto">
+<!-- AI Predictor & Anomaly Detection Callout -->
+<div class="p-3.5 rounded-lg bg-surface-panel flex flex-col gap-2 relative overflow-hidden">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5 text-signal-cyan font-semibold font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[18px] animate-pulse">psychology</span>
+<span>Analyse Prédictive IA (StockMind Copilot)</span>
+</div>
+<span class="px-2 py-0.5 rounded bg-alert-coral/20 text-alert-coral font-label-xs text-label-xs font-bold uppercase">Risque Dérive +3j</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface leading-snug">
+            Le transporteur fret aérien signale un goulet de congestion sur Frankfurt CargoHub. Date de livraison recalculée au <strong class="text-text-primary">25 Mai</strong> (au lieu du 22 Mai promis).
+          </p>
+<div class="flex items-center gap-2 pt-1 font-label-xs text-label-xs text-text-muted">
+<span class="material-symbols-outlined text-[14px] text-signal-cyan">verified_user</span>
+<span>Impact stock de sécurité CDG : Tampon suffisant (11 jours restants).</span>
+</div>
+</div>
+<!-- Carrier Tracking Module -->
+<div class="space-y-2">
+<div class="flex items-center justify-between font-label-xs text-label-xs uppercase text-text-muted tracking-wider">
+<span>Suivi Logistique &amp; Transporteur</span>
+<span class="text-signal-cyan font-semibold cursor-pointer hover:underline" onclick="copyTracking()">Copier le Waybill</span>
+</div>
+<div class="p-3 rounded-lg bg-surface-space space-y-2.5">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-accent-electric text-[20px]">flight_takeoff</span>
+<div class="flex flex-col leading-tight">
+<span class="font-body-sm text-body-sm font-semibold text-text-primary">DHL Global Forwarding</span>
+<span class="font-data-mono text-label-xs text-text-muted" id="drawer-tracking-no">AWB: DHL-0092144820</span>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded bg-accent-electric/20 text-accent-electric font-label-xs text-label-xs font-bold">EN VOL</span>
+</div>
+<!-- Tracking Stepper -->
+<div class="pt-2 space-y-2">
+<div class="flex items-start gap-2.5">
+<span class="w-2 h-2 rounded-full bg-status-success mt-1.5 shrink-0"></span>
+<div class="flex flex-col leading-tight">
+<span class="text-text-primary font-medium text-body-sm">Enlèvement Usine Crolles (Isère)</span>
+<span class="font-data-mono text-label-xs text-text-muted">14 Mai - 16:30 • Validé</span>
+</div>
+</div>
+<div class="flex items-start gap-2.5">
+<span class="w-2 h-2 rounded-full bg-status-success mt-1.5 shrink-0"></span>
+<div class="flex flex-col leading-tight">
+<span class="text-text-primary font-medium text-body-sm">Dédouanement export achevé</span>
+<span class="font-data-mono text-label-xs text-text-muted">15 Mai - 04:12 • Conforme</span>
+</div>
+</div>
+<div class="flex items-start gap-2.5">
+<span class="w-2 h-2 rounded-full bg-accent-electric mt-1.5 shrink-0 animate-ping"></span>
+<div class="flex flex-col leading-tight">
+<span class="text-signal-cyan font-semibold text-body-sm">Transit Frankfurt Cargo Air</span>
+<span class="font-data-mono text-label-xs text-text-muted">16 Mai - En cours de traitement</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Ordered Items Matrix (Articles List) -->
+<div class="space-y-2">
+<div class="flex items-center justify-between font-label-xs text-label-xs uppercase text-text-muted tracking-wider">
+<span>Lignes d'Articles (3 Références)</span>
+<span class="text-text-primary font-data-mono font-semibold">142 800,00 € HT</span>
+</div>
+<div class="space-y-1.5">
+<!-- Item 1 -->
+<div class="p-2.5 rounded-lg bg-surface-space flex items-center justify-between gap-2">
+<div class="flex items-center gap-2.5 min-w-0">
+<div class="w-8 h-8 rounded bg-surface-panel flex items-center justify-center text-text-muted shrink-0 font-data-mono text-label-xs font-bold">
+                  01
+                </div>
+<div class="flex flex-col min-w-0 leading-tight">
+<span class="font-body-sm text-body-sm font-semibold text-text-primary truncate">STM32H753XI Microcontrôleur 480MHz</span>
+<span class="font-data-mono text-label-xs text-text-muted truncate">SKU: MCU-STM32-H753 • Lot de 5 000 pcs</span>
+</div>
+</div>
+<div class="flex flex-col items-end leading-tight shrink-0">
+<span class="font-data-mono text-body-sm font-bold text-text-primary">84 500 €</span>
+<span class="font-label-xs text-label-xs text-status-success font-semibold">Prix bloqué</span>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="p-2.5 rounded-lg bg-surface-space flex items-center justify-between gap-2">
+<div class="flex items-center gap-2.5 min-w-0">
+<div class="w-8 h-8 rounded bg-surface-panel flex items-center justify-center text-text-muted shrink-0 font-data-mono text-label-xs font-bold">
+                  02
+                </div>
+<div class="flex flex-col min-w-0 leading-tight">
+<span class="font-body-sm text-body-sm font-semibold text-text-primary truncate">Transceiver CAN-FD ISO 11898</span>
+<span class="font-data-mono text-label-xs text-text-muted truncate">SKU: TRCV-CAN-FD-02 • Lot de 12 000 pcs</span>
+</div>
+</div>
+<div class="flex flex-col items-end leading-tight shrink-0">
+<span class="font-data-mono text-body-sm font-bold text-text-primary">38 300 €</span>
+<span class="font-label-xs text-label-xs text-status-success font-semibold">Prix bloqué</span>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="p-2.5 rounded-lg bg-surface-space flex items-center justify-between gap-2">
+<div class="flex items-center gap-2.5 min-w-0">
+<div class="w-8 h-8 rounded bg-surface-panel flex items-center justify-center text-text-muted shrink-0 font-data-mono text-label-xs font-bold">
+                  03
+                </div>
+<div class="flex flex-col min-w-0 leading-tight">
+<span class="font-body-sm text-body-sm font-semibold text-text-primary truncate">Module PMIC Gestion Alimentation</span>
+<span class="font-data-mono text-label-xs text-text-muted truncate">SKU: PMIC-IND-908 • Lot de 2 500 pcs</span>
+</div>
+</div>
+<div class="flex flex-col items-end leading-tight shrink-0">
+<span class="font-data-mono text-body-sm font-bold text-text-primary">20 000 €</span>
+<span class="font-label-xs text-label-xs text-status-success font-semibold">Prix bloqué</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Supplier Acknowledgement (ARC) & Documents -->
+<div class="space-y-2">
+<div class="flex items-center justify-between font-label-xs text-label-xs uppercase text-text-muted tracking-wider">
+<span>Accusé Réception Fournisseur (ARC)</span>
+<span class="text-status-success font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">check_circle</span> Conforme
+            </span>
+</div>
+<div class="p-3 rounded-lg bg-surface-space space-y-2 text-body-sm">
+<div class="flex items-center justify-between">
+<span class="text-text-muted">Référence ARC Fournisseur :</span>
+<span class="font-data-mono font-semibold text-text-primary">ARC-STM-2025-99201</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-text-muted">Reçu par EDI :</span>
+<span class="font-data-mono text-text-primary">14 Mai 2025 à 17:15 (sous 2h)</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-text-muted">Conditions de paiement :</span>
+<span class="font-data-mono text-text-primary">Virement 45 jours fin de mois</span>
+</div>
+</div>
+</div>
+<!-- Quick Operational Actions for Selected PO -->
+<div class="space-y-2 pt-2">
+<div class="flex items-center justify-between font-label-xs text-label-xs uppercase text-text-muted tracking-wider">
+<span>Actions Opérationnelles Directes</span>
+</div>
+<div class="grid grid-cols-2 gap-2">
+<button class="h-9 px-3 rounded-lg bg-surface-panel hover:bg-surface-variant text-text-primary font-label-xs text-label-xs uppercase font-semibold flex items-center justify-center gap-1.5 transition-colors" onclick="recordReceipt()">
+<span class="material-symbols-outlined text-[16px] text-signal-cyan">fact_check</span>
+<span>Saisir Réception</span>
+</button>
+<button class="h-9 px-3 rounded-lg bg-surface-panel hover:bg-surface-variant text-text-primary font-label-xs text-label-xs uppercase font-semibold flex items-center justify-center gap-1.5 transition-colors" onclick="contactSupplier()">
+<span class="material-symbols-outlined text-[16px] text-accent-electric">outgoing_mail</span>
+<span>Relancer Fournisseur</span>
+</button>
+<button class="h-9 px-3 rounded-lg bg-surface-panel hover:bg-surface-variant text-text-primary font-label-xs text-label-xs uppercase font-semibold flex items-center justify-center gap-1.5 transition-colors" onclick="downloadPDF('PO-2025-0940')">
+<span class="material-symbols-outlined text-[16px]">print</span>
+<span>Imprimer Bon PDF</span>
+</button>
+<button class="h-9 px-3 rounded-lg bg-surface-panel hover:bg-error-container/40 text-alert-coral font-label-xs text-label-xs uppercase font-semibold flex items-center justify-center gap-1.5 transition-colors" onclick="openDispute()">
+<span class="material-symbols-outlined text-[16px]">report_problem</span>
+<span>Ouvrir Litige</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Modal: Create New Purchase Order (PO) -->
+<div class="fixed inset-0 z-50 bg-background/80 backdrop-blur-sm flex items-center justify-center p-space-md hidden" id="modal-create-po">
+<div class="w-full max-w-3xl bg-surface-depth rounded-xl shadow-2xl overflow-hidden flex flex-col">
+<!-- Modal Header -->
+<div class="p-space-md bg-surface-panel flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-9 h-9 rounded-lg bg-accent-electric/20 text-accent-electric flex items-center justify-center">
+<span class="material-symbols-outlined text-[22px]">post_add</span>
+</div>
+<div class="flex flex-col">
+<h3 class="font-headline-sm text-headline-sm font-bold text-text-primary">Créer un Bon de Commande Fournisseur (PO)</h3>
+<span class="font-label-xs text-label-xs text-text-muted">Transmission automatique vers ERP SAP S/4HANA &amp; EDI</span>
+</div>
+</div>
+<button class="p-1 rounded text-text-muted hover:text-text-primary hover:bg-surface-variant transition-colors" onclick="toggleCreationModal(false)">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<!-- Modal Body -->
+<div class="p-space-md space-y-space-md max-h-[768px] overflow-y-auto">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<!-- Fournisseur -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-xs text-label-xs uppercase text-text-muted tracking-wider font-semibold">Fournisseur Titulaire</label>
+<select class="h-10 px-3 rounded bg-surface-space text-text-primary font-body-sm text-body-sm focus:outline-none focus:ring-1 focus:ring-accent-electric">
+<option value="stm">STMicroelectronics NV (FR-Crolles)</option>
+<option value="bosch">Bosch Rexroth AG (DE-Lohr)</option>
+<option value="eaton">Eaton Power Solutions (NL-Rotterdam)</option>
+<option value="amphenol">Amphenol Aerospace (FR-Dole)</option>
+<option value="schneider">Schneider Electric (FR-Grenoble)</option>
+</select>
+</div>
+<!-- DA Liée -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-xs text-label-xs uppercase text-text-muted tracking-wider font-semibold">Référence DA d'Origine</label>
+<input class="h-10 px-3 rounded bg-surface-space text-text-primary font-body-sm text-body-sm focus:outline-none focus:ring-1 focus:ring-accent-electric" placeholder="ex: DA-2025-0412" type="text" value="DA-2025-0402"/>
+</div>
+<!-- Entrepôt Destination -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-xs text-label-xs uppercase text-text-muted tracking-wider font-semibold">Entrepôt de Réception</label>
+<select class="h-10 px-3 rounded bg-surface-space text-text-primary font-body-sm text-body-sm focus:outline-none focus:ring-1 focus:ring-accent-electric">
+<option>CDG Roissy - Hub Central Europe</option>
+<option>Lyon Sud Platform - Zone Industrielle</option>
+<option>Rotterdam Port Gateway - Quai 14</option>
+<option>Toulouse Aéro Hub</option>
+</select>
+</div>
+<!-- Incoterm -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-xs text-label-xs uppercase text-text-muted tracking-wider font-semibold">Incoterm &amp; Modalités</label>
+<select class="h-10 px-3 rounded bg-surface-space text-text-primary font-body-sm text-body-sm focus:outline-none focus:ring-1 focus:ring-accent-electric">
+<option>DAP Entrepôt (Frais vendeur)</option>
+<option>FCA Usine Déportée (Frais acheteur)</option>
+<option>DDP Destination (Droits payés)</option>
+<option>CIF Port d'Arrivée</option>
+</select>
+</div>
+<!-- Date Promesse de Livraison -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-xs text-label-xs uppercase text-text-muted tracking-wider font-semibold">Date de Livraison Souhaitée</label>
+<input class="h-10 px-3 rounded bg-surface-space text-text-primary font-body-sm text-body-sm focus:outline-none focus:ring-1 focus:ring-accent-electric" type="date" value="2025-06-15"/>
+</div>
+<!-- Modalité de transmission -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-xs text-label-xs uppercase text-text-muted tracking-wider font-semibold">Vecteur d'Émission</label>
+<select class="h-10 px-3 rounded bg-surface-space text-text-primary font-body-sm text-body-sm focus:outline-none focus:ring-1 focus:ring-accent-electric">
+<option>Automatique par Passerelle EDI EDIFACT</option>
+<option>Portail Fournisseur Sécurisé (API)</option>
+<option>Courriel PDF Certifié avec Accusé ARC</option>
+</select>
+</div>
+</div>
+<!-- Add Items Mini-Block -->
+<div class="space-y-2 pt-2">
+<div class="flex items-center justify-between font-label-xs text-label-xs uppercase text-text-muted tracking-wider">
+<span>Articles à commander</span>
+<button class="text-signal-cyan font-semibold flex items-center gap-1 hover:underline" type="button">
+<span class="material-symbols-outlined text-[14px]">add</span> Ajouter une ligne
+            </button>
+</div>
+<div class="p-3 rounded-lg bg-surface-space space-y-2">
+<div class="flex items-center justify-between text-body-sm">
+<div class="flex flex-col">
+<span class="font-semibold text-text-primary">Capteur inductif haute précision IFM 12V</span>
+<span class="font-data-mono text-label-xs text-text-muted">Quantité: 450 unités • Prix unitaire: 82,40 € HT</span>
+</div>
+<span class="font-data-mono font-bold text-text-primary">37 080,00 € HT</span>
+</div>
+</div>
+</div>
+<!-- AI Assistant Recommendation in Modal -->
+<div class="p-3 rounded-lg bg-surface-panel flex items-center gap-3">
+<span class="material-symbols-outlined text-signal-cyan text-[24px]">auto_awesome</span>
+<div class="flex flex-col leading-tight font-body-sm text-body-sm">
+<span class="text-text-primary font-semibold">Conseil StockMind Copilot</span>
+<span class="text-text-muted">Ce fournisseur offre un escompte de 2.5% pour tout règlement sous 10 jours. L'option a été pré-configurée.</span>
+</div>
+</div>
+</div>
+<!-- Modal Footer -->
+<div class="p-space-md bg-surface-panel flex items-center justify-between">
+<button class="px-4 py-2 rounded-lg bg-surface-space text-text-muted hover:text-text-primary font-body-sm text-body-sm font-semibold transition-colors" onclick="toggleCreationModal(false)">
+          Annuler
+        </button>
+<div class="flex items-center gap-2">
+<button class="px-4 py-2 rounded-lg bg-surface-space hover:bg-surface-variant text-text-primary font-body-sm text-body-sm font-semibold transition-colors" onclick="saveDraftPO()">
+            Enregistrer Brouillon
+          </button>
+<button class="px-5 py-2 rounded-lg bg-accent-electric hover:bg-secondary-container text-text-primary font-body-sm text-body-sm font-semibold flex items-center gap-1.5 transition-all shadow-md shadow-accent-electric/20" onclick="submitPO()">
+<span class="material-symbols-outlined text-[18px]">send</span>
+<span>Valider et Émettre le PO</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Notification Toast Container -->
+<div class="fixed bottom-6 right-6 z-50 bg-surface-panel text-text-primary px-4 py-3 rounded-xl shadow-xl flex items-center gap-3 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none" id="toast">
+<span class="material-symbols-outlined text-signal-cyan text-[20px]" id="toast-icon">check_circle</span>
+<span class="font-body-sm text-body-sm font-medium" id="toast-message">Notification</span>
+</div>
+</div>
+<script>
+  // Simple state management and micro-interactions
+  function triggerSync() {
+    const icon = document.getElementById('sync-icon');
+    icon.classList.add('animate-spin');
+    showToast('Synchronisation ERP SAP S/4HANA & EDI en cours...', 'sync');
+    setTimeout(() => {
+      icon.classList.remove('animate-spin');
+      showToast('Flux EDI synchronisé. 4 nouveaux accusés (ARC) reçus.', 'cloud_done');
+    }, 1200);
+  }
+
+  function setFilter(type, element) {
+    document.querySelectorAll('.filter-tab').forEach(el => {
+      el.className = 'filter-tab px-3 py-1.5 rounded-lg bg-surface-panel hover:bg-surface-variant text-text-muted hover:text-on-surface font-label-xs text-label-xs uppercase tracking-wider font-semibold transition-all';
+    });
+    element.className = 'filter-tab px-3 py-1.5 rounded-lg bg-accent-electric text-text-primary font-label-xs text-label-xs uppercase tracking-wider font-semibold transition-all shadow-sm';
+    showToast('Filtre appliqué : Vue ' + element.innerText.trim(), 'filter_alt');
+  }
+
+  function filterTable() {
+    const input = document.getElementById("table-search");
+    const filter = input.value.toUpperCase();
+    const rows = document.getElementById("po-table").getElementsByClassName("po-row");
+
+    for (let i = 0; i < rows.length; i++) {
+      const text = rows[i].textContent || rows[i].innerText;
+      if (text.toUpperCase().indexOf(filter) > -1) {
+        rows[i].style.display = "";
+      } else {
+        rows[i].style.display = "none";
+      }
+    }
+  }
+
+  function selectPO(poNumber) {
+    // Highlight table row
+    const rows = document.querySelectorAll('.po-row');
+    rows.forEach(r => {
+      r.classList.remove('border-l-signal-cyan', 'bg-surface-panel/30');
+      r.classList.add('border-l-transparent');
+    });
+
+    event.currentTarget.classList.remove('border-l-transparent');
+    event.currentTarget.classList.add('border-l-signal-cyan', 'bg-surface-panel/30');
+
+    // Update drawer preview data
+    const title = document.getElementById('drawer-po-id');
+    title.innerText = poNumber;
+
+    if (poNumber === 'PO-2025-0940') {
+      document.getElementById('drawer-supplier').innerText = "STMicroelectronics NV • Contrat-Cadre #STM-2024-FR";
+      document.getElementById('drawer-tracking-no').innerText = "AWB: DHL-0092144820";
+    } else if (poNumber === 'PO-2025-0938') {
+      document.getElementById('drawer-supplier').innerText = "Bosch Rexroth AG • Commande Cadre #BR-2025-ALL";
+      document.getElementById('drawer-tracking-no').innerText = "WAYBILL: GEO-88910443";
+    } else if (poNumber === 'PO-2025-0935') {
+      document.getElementById('drawer-supplier').innerText = "Eaton Power Solutions • Import USA via Rotterdam";
+      document.getElementById('drawer-tracking-no').innerText = "CONTAINER: MAE-33829910";
+    }
+
+    const drawer = document.getElementById('po-drawer');
+    drawer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  function toggleCreationModal(show) {
+    const modal = document.getElementById('modal-create-po');
+    if (show) {
+      modal.classList.remove('hidden');
+    } else {
+      modal.classList.add('hidden');
+    }
+  }
+
+  function submitPO() {
+    toggleCreationModal(false);
+    showToast('Bon de Commande PO-2025-0946 créé et transmis via EDI.', 'verified');
+  }
+
+  function saveDraftPO() {
+    toggleCreationModal(false);
+    showToast('Bon de commande enregistré en statut Brouillon.', 'save');
+  }
+
+  function downloadPDF(poNum) {
+    showToast('Génération du bon officiel certifié ' + poNum + '.pdf...', 'download');
+  }
+
+  function openTracking(trackingNo) {
+    showToast('Ouverture du télé-suivi en direct : ' + trackingNo, 'local_shipping');
+  }
+
+  function inspectPO(poNum) {
+    selectPO(poNum);
+    showToast('Inspection détaillée du bon ' + poNum, 'info');
+  }
+
+  function recordReceipt() {
+    showToast('Redirection vers le module de Réception & Contrôle colis...', 'qr_code_scanner');
+  }
+
+  function contactSupplier() {
+    showToast('Envoi d\'une relance automatisée au contact logistique...', 'outgoing_mail');
+  }
+
+  function openDispute() {
+    showToast('Création d\'un ticket de litige transport/qualité...', 'gavel');
+  }
+
+  function copyTracking() {
+    showToast('Numéro de suivi copié dans le presse-papier !', 'content_copy');
+  }
+
+  function showToast(message, iconName = 'check_circle') {
+    const toast = document.getElementById('toast');
+    const toastMsg = document.getElementById('toast-message');
+    const toastIcon = document.getElementById('toast-icon');
+
+    toastMsg.innerText = message;
+    toastIcon.innerText = iconName;
+
+    toast.classList.remove('translate-y-24', 'opacity-0');
+    toast.classList.add('translate-y-0', 'opacity-100');
+
+    setTimeout(() => {
+      toast.classList.remove('translate-y-0', 'opacity-100');
+      toast.classList.add('translate-y-24', 'opacity-0');
+    }, 3200);
+  }
+</script></main></div></body></html>

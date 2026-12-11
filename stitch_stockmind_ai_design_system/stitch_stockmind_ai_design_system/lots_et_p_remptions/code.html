@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="fr"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={"darkMode":"class","theme":{"extend":{"colors":{"on-secondary-fixed":"#00174b","surface-space":"#0B1224","accent-electric":"#3678FF","surface-tint":"#bbc6e7","on-secondary-container":"#cdd7ff","outline":"#8f9098","on-tertiary-fixed":"#002021","on-surface":"#d4e4fa","on-error-container":"#ffdad6","inverse-on-surface":"#233143","on-error":"#690005","inverse-primary":"#535e7b","inverse-surface":"#d4e4fa","surface-container-highest":"#273647","surface-container-lowest":"#010f1f","border-subtle":"#1E293B","tertiary-fixed":"#65f7ff","text-primary":"#F8FAFC","on-primary-fixed-variant":"#3b4662","surface":"#051424","primary-container":"#0b1730","border-interactive":"#334155","background":"#051424","tertiary-container":"#001c1e","primary":"#bbc6e7","surface-panel":"#14233F","on-primary-fixed":"#0f1b34","surface-bright":"#2c3a4c","error":"#ffb4ab","on-secondary":"#002a78","on-primary-container":"#76819f","secondary-fixed-dim":"#b4c5ff","secondary-fixed":"#dbe1ff","on-tertiary":"#003739","surface-container":"#122131","primary-fixed":"#d9e2ff","surface-depth":"#0B1730","status-success":"#10B981","on-surface-variant":"#c6c6ce","signal-cyan":"#48E0E8","surface-container-low":"#0d1c2d","on-tertiary-fixed-variant":"#004f53","on-background":"#d4e4fa","text-muted":"#64748B","tertiary-fixed-dim":"#3fdae2","secondary-container":"#0053db","secondary":"#b4c5ff","primary-fixed-dim":"#bbc6e7","on-primary":"#25304a","on-secondary-fixed-variant":"#003ea8","surface-variant":"#273647","surface-dim":"#051424","error-container":"#93000a","on-tertiary-container":"#009096","outline-variant":"#45464d","status-warning":"#F59E0B","surface-container-high":"#1c2b3c","alert-coral":"#FF855E","tertiary":"#3fdae2","status-danger":"#EF4444"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"space-md":"1rem","space-lg":"1.5rem","space-2xl":"3rem","margin":"1rem","gutter-desktop":"1.5rem","gutter":"1rem","space-sm":"0.5rem","space-xl":"2rem","space-xs":"0.25rem","margin-desktop":"2rem"},"fontFamily":{"headline-lg":["Manrope"],"label-md":["Inter"],"body-sm":["Inter"],"display-lg-mobile":["Manrope"],"headline-xl":["Manrope"],"label-xs":["Inter"],"data-mono":["Inter"],"headline-sm":["Manrope"],"display-lg":["Manrope"],"body-lg":["Inter"],"body-md":["Inter"],"kpi-value":["Manrope"]},"fontSize":{"headline-lg":["20px",{"lineHeight":"28px","letterSpacing":"-0.01em","fontWeight":"600"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"600"}],"body-sm":["13px",{"lineHeight":"18px","fontWeight":"400"}],"display-lg-mobile":["26px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"700"}],"headline-xl":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"600"}],"label-xs":["11px",{"lineHeight":"14px","letterSpacing":"0.04em","fontWeight":"600"}],"data-mono":["13px",{"lineHeight":"18px","letterSpacing":"0.01em","fontWeight":"500"}],"headline-sm":["16px",{"lineHeight":"24px","letterSpacing":"-0.005em","fontWeight":"600"}],"display-lg":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"700"}],"body-lg":["16px",{"lineHeight":"24px","fontWeight":"400"}],"body-md":["14px",{"lineHeight":"20px","fontWeight":"400"}],"kpi-value":["28px",{"lineHeight":"34px","letterSpacing":"-0.02em","fontWeight":"700"}]}}}};</script></head><body class="bg-background font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-72 bg-surface-depth z-50 flex flex-col"><div class="h-14 px-space-md flex items-center gap-space-sm bg-surface-space/60"><div class="w-2.5 h-2.5 rounded-full bg-signal-cyan animate-pulse"></div><span class="font-headline-sm text-headline-sm text-text-primary tracking-tight">StockMind<span class="text-signal-cyan">.AI</span></span><span class="px-1.5 py-0.5 rounded bg-surface-panel text-signal-cyan font-label-xs text-label-xs">SCM</span></div><div class="flex-1 overflow-y-auto px-space-sm py-space-sm space-y-space-md"><nav class="space-y-space-xs" data-active-classes="bg-surface-panel text-signal-cyan font-semibold"><div class="px-space-sm py-space-xs font-label-xs text-label-xs text-text-muted uppercase tracking-wider">Catalogue Produits</div><a class="group flex items-center gap-space-sm px-space-sm py-2 rounded text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="catalogue-et-fiches-articles" href="#"><span class="material-symbols-outlined text-[18px] text-text-muted group-hover:text-signal-cyan transition-colors">inventory_2</span><span>Catalogue &amp; Fiches Articles</span></a><a class="group flex items-center gap-space-sm px-space-sm py-2 rounded text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="categories-et-taxonomie" href="#"><span class="material-symbols-outlined text-[18px] text-text-muted group-hover:text-signal-cyan transition-colors">account_tree</span><span>Catégories &amp; Taxonomie</span></a><a class="group flex items-center gap-space-sm px-space-sm py-2 rounded text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="marques-et-fabricants" href="#"><span class="material-symbols-outlined text-[18px] text-text-muted group-hover:text-signal-cyan transition-colors">verified</span><span>Marques &amp; Fabricants</span></a><a class="group flex items-center gap-space-sm px-space-sm py-2 rounded text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="variantes-et-matrice-attributs" href="#"><span class="material-symbols-outlined text-[18px] text-text-muted group-hover:text-signal-cyan transition-colors">tune</span><span>Variantes &amp; Matrice Attributs</span></a><a class="group flex items-center gap-space-sm px-space-sm py-2 rounded text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="unites-et-regles-de-conversion" href="#"><span class="material-symbols-outlined text-[18px] text-text-muted group-hover:text-signal-cyan transition-colors">swap_horiz</span><span>Unités &amp; Règles de Conversion</span></a></nav><nav class="space-y-space-xs" data-active-classes="bg-surface-panel text-signal-cyan font-semibold"><div class="px-space-sm py-space-xs font-label-xs text-label-xs text-text-muted uppercase tracking-wider">Traçabilité &amp; Sérialisation</div><a class="group flex items-center gap-space-sm px-space-sm py-2 rounded text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="lots-et-peremptions" href="#"><span class="material-symbols-outlined text-[18px] text-text-muted group-hover:text-signal-cyan transition-colors">timelapse</span><span>Lots &amp; Péremptions</span></a><a class="group flex items-center gap-space-sm px-space-sm py-2 rounded text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="numeros-de-serie" href="#"><span class="material-symbols-outlined text-[18px] text-text-muted group-hover:text-signal-cyan transition-colors">qr_code_2</span><span>Numéros de Série (S/N)</span></a></nav><nav class="space-y-space-xs" data-active-classes="bg-surface-panel text-signal-cyan font-semibold"><div class="px-space-sm py-space-xs font-label-xs text-label-xs text-text-muted uppercase tracking-wider">Tiers &amp; Partenaires</div><a class="group flex items-center gap-space-sm px-space-sm py-2 rounded text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="fournisseurs-master-data" href="#"><span class="material-symbols-outlined text-[18px] text-text-muted group-hover:text-signal-cyan transition-colors">factory</span><span>Fournisseurs (Master Data)</span></a><a class="group flex items-center gap-space-sm px-space-sm py-2 rounded text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="comptes-clients-et-adresses" href="#"><span class="material-symbols-outlined text-[18px] text-text-muted group-hover:text-signal-cyan transition-colors">storefront</span><span>Comptes Clients &amp; Adresses</span></a></nav><nav class="space-y-space-xs" data-active-classes="bg-surface-panel text-signal-cyan font-semibold"><div class="px-space-sm py-space-xs font-label-xs text-label-xs text-text-muted uppercase tracking-wider">Topologie &amp; Infrastructure</div><a class="group flex items-center gap-space-sm px-space-sm py-2 rounded text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="entrepots-et-sites" href="#"><span class="material-symbols-outlined text-[18px] text-text-muted group-hover:text-signal-cyan transition-colors">warehouse</span><span>Entrepôts &amp; Sites</span></a><a class="group flex items-center gap-space-sm px-space-sm py-2 rounded text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="zones-logistiques" href="#"><span class="material-symbols-outlined text-[18px] text-text-muted group-hover:text-signal-cyan transition-colors">grid_view</span><span>Zones Logistiques</span></a><a class="group flex items-center gap-space-sm px-space-sm py-2 rounded text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="allees-et-racks-3d" href="#"><span class="material-symbols-outlined text-[18px] text-text-muted group-hover:text-signal-cyan transition-colors">view_in_ar</span><span>Allées &amp; Racks 3D</span></a><a class="group flex items-center gap-space-sm px-space-sm py-2 rounded text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="emplacements-et-bins" href="#"><span class="material-symbols-outlined text-[18px] text-text-muted group-hover:text-signal-cyan transition-colors">dataset</span><span>Emplacements &amp; Bins</span></a></nav><nav class="space-y-space-xs" data-active-classes="bg-surface-panel text-signal-cyan font-semibold"><div class="px-space-sm py-space-xs font-label-xs text-label-xs text-text-muted uppercase tracking-wider">Gouvernance &amp; Data Quality</div><a class="group flex items-center gap-space-sm px-space-sm py-2 rounded text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="detection-doublons-et-incoherences" href="#"><span class="material-symbols-outlined text-[18px] text-status-warning group-hover:text-signal-cyan transition-colors">auto_fix_high</span><span>Détection Doublons &amp; Incohérences</span><span class="ml-auto px-1.5 py-0.5 rounded-full bg-status-warning/10 text-status-warning font-label-xs text-label-xs font-semibold">14</span></a></nav></div><div class="p-space-sm bg-surface-space/80 flex items-center justify-between text-text-muted font-label-xs text-label-xs"><span>Sync Node EMEA-01</span><span class="flex items-center gap-1 text-status-success font-semibold"><span class="w-1.5 h-1.5 rounded-full bg-status-success"></span>OK (4ms)</span></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-14 bg-surface-space/95 backdrop-blur-xl z-40 px-space-md flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-md flex-1 min-w-0"><img alt="Logo futuriste StockMind-AI lumineux.png" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1WqqYSpOXuq114xsTzTt-J-dfNsthQDOJLAWALZ-PNTyGEcR23GE3Z4r7S7KAwF0elgfDyx_JHFg-zyPj6zRa85hCe5eyld1Ag-R7eJ44_w-_dELoXxrruzr2ebHX82OqUmMYMnewMoY1pkEawYbXZp8gWkekUYr4fuQpfeXGtkVnfhYP3IP4AMisVw3NFWi46OidSSg1MNrfDheefi5vPA5TCZ30ImHIeEdf16LhauIOGG0HTdEQMhF0o8jBV2EyLhhkbAEKTmtQ"/><span class="hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-surface-panel text-signal-cyan font-label-xs text-label-xs uppercase tracking-wider whitespace-nowrap"><span class="material-symbols-outlined text-[14px]">database</span>MASTER DATA REPOSITORY v4.9</span><div class="hidden lg:flex items-center gap-1.5 px-2 py-1.5 rounded bg-surface-depth text-on-surface font-body-sm text-body-sm"><span class="material-symbols-outlined text-[16px] text-signal-cyan">apartment</span><span class="font-medium">Global Logistics Corp</span><span class="material-symbols-outlined text-[16px] text-text-muted">expand_more</span></div><div class="relative flex-1 max-w-md hidden md:block"><span class="material-symbols-outlined absolute left-2.5 top-1/2 -translate-y-1/2 text-[18px] text-text-muted">search</span><input class="w-full h-8 pl-8 pr-3 rounded bg-surface-depth text-text-primary placeholder:text-text-muted font-body-sm text-body-sm focus:outline-none focus:ring-1 focus:ring-accent-electric" placeholder="Recherche universelle (SKU, Lot, N° Série, Emplacement)..." type="text"/></div></div><div class="flex items-center gap-space-md"><div class="hidden 2xl:flex items-center gap-2 px-2.5 py-1 rounded bg-surface-depth font-label-xs text-label-xs"><span class="relative flex h-2 w-2"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-status-success opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-status-success"></span></span><span class="text-on-surface-variant">Multi-Hubs :</span><span class="text-status-success font-semibold">12/12 Synchronisés</span></div><div class="hidden xl:flex items-center gap-1.5 px-2.5 py-1 rounded bg-tertiary-container text-tertiary font-label-xs text-label-xs"><span class="material-symbols-outlined text-[14px] text-tertiary animate-spin">sync</span><span class="font-medium">IA Rapprochement Actif</span></div><button aria-label="Notifications" class="relative p-1.5 text-on-surface-variant hover:text-on-surface hover:bg-surface-panel rounded transition-colors"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-1 right-1 w-2 h-2 rounded-full bg-alert-coral"></span></button><div class="flex items-center gap-2 pl-space-xs"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><div class="hidden sm:flex flex-col text-left"><span class="font-label-md text-label-md text-text-primary leading-none">Alexandre V.</span><span class="font-label-xs text-label-xs text-text-muted leading-none mt-1">Lead Data Steward</span></div></div></div></header><main class="w-full pt-14 bg-background min-h-screen px-margin-desktop py-space-lg"><div class="flex flex-col w-full gap-space-lg">
+<!-- TOP CONTEXT STRIP -->
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md pb-space-xs">
+<div class="flex flex-col">
+<div class="flex items-center gap-space-sm mb-1">
+<span class="px-2 py-0.5 rounded bg-tertiary-container text-signal-cyan font-label-xs text-label-xs uppercase tracking-wider font-semibold">
+          Gouvernance &amp; Compliance FEFO/FIFO
+        </span>
+<span class="text-text-muted text-label-xs font-label-xs">• Hub EMEA Central / Multi-Régions</span>
+</div>
+<h1 class="text-text-primary font-headline-xl text-headline-xl tracking-tight">
+        Traçabilité des Lots, Dates Limites &amp; Péremptions (FEFO/FIFO)
+      </h1>
+<p class="text-on-surface-variant font-body-sm text-body-sm mt-0.5">
+        Contrôle sérialisé des numéros de batch, surveillance dynamique de dégradation chimique et séquestre automatisé.
+      </p>
+</div>
+<!-- ACTION BUTTON GROUP -->
+<div class="flex items-center flex-wrap gap-2.5">
+<button class="flex items-center gap-2 px-3.5 py-2 rounded-lg bg-surface-panel hover:bg-surface-bright text-text-primary font-label-md text-label-md transition-all shadow-sm">
+<span class="material-symbols-outlined text-[18px] text-signal-cyan">account_tree</span>
+<span>Rapport Traçabilité Asc./Desc.</span>
+</button>
+<button class="flex items-center gap-2 px-3.5 py-2 rounded-lg bg-error-container/40 hover:bg-error-container/70 text-error font-label-md text-label-md transition-all shadow-sm">
+<span class="material-symbols-outlined text-[18px] text-error">gavel</span>
+<span>Bloquer / Quarantaine Lot</span>
+</button>
+<button class="flex items-center gap-2 px-4 py-2 rounded-lg bg-accent-electric hover:bg-accent-electric/90 text-text-primary font-label-md text-label-md transition-all shadow-md hover:shadow-accent-electric/20">
+<span class="material-symbols-outlined text-[18px]">add_box</span>
+<span>Créer un Lot</span>
+</button>
+</div>
+</div>
+<!-- KPI TELEMETRY GRID -->
+<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-desktop">
+<!-- KPI 1 -->
+<div class="relative overflow-hidden rounded-xl bg-surface-depth p-space-md shadow-sm">
+<div class="flex items-center justify-between">
+<span class="text-text-muted font-label-xs text-label-xs uppercase tracking-wider">Lots Actifs en Stock</span>
+<div class="w-8 h-8 rounded-lg bg-surface-panel flex items-center justify-center text-signal-cyan">
+<span class="material-symbols-outlined text-[20px]">layers</span>
+</div>
+</div>
+<div class="mt-3 flex items-baseline gap-2">
+<span class="font-kpi-value text-kpi-value text-text-primary">1 840</span>
+<span class="text-status-success font-label-xs text-label-xs font-semibold flex items-center">
+<span class="material-symbols-outlined text-[14px]">trending_up</span> +3.8%
+        </span>
+</div>
+<div class="mt-3 flex items-center justify-between text-on-surface-variant font-label-xs text-label-xs">
+<span>Répartis sur 12 entrepôts</span>
+<span class="text-signal-cyan font-data-mono text-data-mono">100% FEFO</span>
+</div>
+<div class="w-full bg-surface-panel h-1 rounded-full mt-2 overflow-hidden">
+<div class="bg-signal-cyan h-full rounded-full" style="width: 78%"></div>
+</div>
+</div>
+<!-- KPI 2 -->
+<div class="relative overflow-hidden rounded-xl bg-surface-depth p-space-md shadow-sm">
+<div class="flex items-center justify-between">
+<span class="text-text-muted font-label-xs text-label-xs uppercase tracking-wider">Valeur sous Gestion Lots</span>
+<div class="w-8 h-8 rounded-lg bg-surface-panel flex items-center justify-center text-accent-electric">
+<span class="material-symbols-outlined text-[20px]">payments</span>
+</div>
+</div>
+<div class="mt-3 flex items-baseline gap-2">
+<span class="font-kpi-value text-kpi-value text-text-primary">24.8 M€</span>
+<span class="text-on-surface-variant font-label-xs text-label-xs">Captif SCM</span>
+</div>
+<div class="mt-3 flex items-center justify-between text-on-surface-variant font-label-xs text-label-xs">
+<span>Assurance Qualité Pharma/Aéro</span>
+<span class="text-text-primary font-semibold">99.1% CoA OK</span>
+</div>
+<div class="w-full bg-surface-panel h-1 rounded-full mt-2 overflow-hidden">
+<div class="bg-accent-electric h-full rounded-full" style="width: 86%"></div>
+</div>
+</div>
+<!-- KPI 3 -->
+<div class="relative overflow-hidden rounded-xl bg-surface-depth p-space-md shadow-sm">
+<div class="flex items-center justify-between">
+<span class="text-text-muted font-label-xs text-label-xs uppercase tracking-wider">Alerte Péremption &lt; 60j</span>
+<div class="w-8 h-8 rounded-lg bg-status-warning/10 flex items-center justify-center text-status-warning">
+<span class="material-symbols-outlined text-[20px]">timelapse</span>
+</div>
+</div>
+<div class="mt-3 flex items-baseline gap-2">
+<span class="font-kpi-value text-kpi-value text-status-warning">14</span>
+<span class="px-1.5 py-0.5 rounded bg-status-warning/15 text-status-warning font-label-xs text-label-xs font-semibold">Priorité Déstockage</span>
+</div>
+<div class="mt-3 flex items-center justify-between text-on-surface-variant font-label-xs text-label-xs">
+<span>Impact financier : 312 k€</span>
+<span class="text-alert-coral font-semibold">4 &lt; 15 jours</span>
+</div>
+<div class="w-full bg-surface-panel h-1 rounded-full mt-2 overflow-hidden">
+<div class="bg-status-warning h-full rounded-full" style="width: 42%"></div>
+</div>
+</div>
+<!-- KPI 4 -->
+<div class="relative overflow-hidden rounded-xl bg-surface-depth p-space-md shadow-sm">
+<div class="flex items-center justify-between">
+<span class="text-text-muted font-label-xs text-label-xs uppercase tracking-wider">Séquestre Sanitaire/Qualité</span>
+<div class="w-8 h-8 rounded-lg bg-status-danger/10 flex items-center justify-center text-status-danger">
+<span class="material-symbols-outlined text-[20px]">block</span>
+</div>
+</div>
+<div class="mt-3 flex items-baseline gap-2">
+<span class="font-kpi-value text-kpi-value text-status-danger">2 Lots</span>
+<span class="px-1.5 py-0.5 rounded bg-status-danger/15 text-status-danger font-label-xs text-label-xs font-semibold">Isolation Active</span>
+</div>
+<div class="mt-3 flex items-center justify-between text-on-surface-variant font-label-xs text-label-xs">
+<span>Site Lyon &amp; Hambourg</span>
+<span class="text-text-muted font-data-mono text-data-mono">NC-772 / NC-809</span>
+</div>
+<div class="w-full bg-surface-panel h-1 rounded-full mt-2 overflow-hidden">
+<div class="bg-status-danger h-full rounded-full" style="width: 15%"></div>
+</div>
+</div>
+</div>
+<!-- MAIN OPERATIONAL WORKSPACE (SPLIT SCREEN: TABLE + DEEP DIVE INVESTIGATION SLAB) -->
+<div class="grid grid-cols-1 2xl:grid-cols-12 gap-gutter-desktop items-start">
+<!-- LEFT 8 COLS: FILTERS & DENSE BATCH LEDGER -->
+<div class="2xl:col-span-8 flex flex-col gap-space-md">
+<!-- FILTER PILLS & TOOLS -->
+<div class="bg-surface-depth rounded-xl p-3 flex flex-col md:flex-row md:items-center justify-between gap-3 shadow-sm">
+<!-- Quick Filters -->
+<div class="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0" id="filter-container">
+<button class="px-3 py-1.5 rounded-lg bg-surface-panel text-signal-cyan font-label-xs text-label-xs uppercase tracking-wider font-semibold whitespace-nowrap">
+            Tous les lots (1 840)
+          </button>
+<button class="px-3 py-1.5 rounded-lg hover:bg-surface-panel text-on-surface-variant hover:text-text-primary font-label-xs text-label-xs uppercase tracking-wider font-semibold transition-colors whitespace-nowrap flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-status-warning"></span>
+            Périmant &lt; 30j (9)
+          </button>
+<button class="px-3 py-1.5 rounded-lg hover:bg-surface-panel text-on-surface-variant hover:text-text-primary font-label-xs text-label-xs uppercase tracking-wider font-semibold transition-colors whitespace-nowrap flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-status-danger"></span>
+            En quarantaine (2)
+          </button>
+<button class="px-3 py-1.5 rounded-lg hover:bg-surface-panel text-on-surface-variant hover:text-text-primary font-label-xs text-label-xs uppercase tracking-wider font-semibold transition-colors whitespace-nowrap">
+            Libérés (1 812)
+          </button>
+<button class="px-3 py-1.5 rounded-lg hover:bg-surface-panel text-on-surface-variant hover:text-text-primary font-label-xs text-label-xs uppercase tracking-wider font-semibold transition-colors whitespace-nowrap">
+            Épuisés (420)
+          </button>
+</div>
+<!-- Secondary controls -->
+<div class="flex items-center gap-2 self-end md:self-auto">
+<button class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-surface-panel text-on-surface-variant hover:text-text-primary font-label-xs text-label-xs transition-colors">
+<span class="material-symbols-outlined text-[16px]">tune</span>
+<span>Règles FEFO</span>
+</button>
+<button class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-surface-panel text-on-surface-variant hover:text-text-primary font-label-xs text-label-xs transition-colors">
+<span class="material-symbols-outlined text-[16px]">file_download</span>
+<span>Export CSV</span>
+</button>
+</div>
+</div>
+<!-- DENSE BATCH LEDGER TABLE -->
+<div class="bg-surface-depth rounded-xl overflow-hidden shadow-sm flex flex-col">
+<div class="px-space-md py-3 bg-surface-panel/40 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-headline-sm text-text-primary">Registre Central des Lots</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-depth text-text-muted font-label-xs text-label-xs font-semibold">6 lots affichés sur 1 840</span>
+</div>
+<div class="flex items-center gap-2 text-text-muted font-label-xs text-label-xs">
+<span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-status-success"></span>Conforme</span>
+<span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-status-warning"></span>En Contrôle</span>
+<span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-status-danger"></span>Quarantaine</span>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left font-body-sm text-body-sm">
+<thead class="bg-surface-space text-text-muted font-label-xs text-label-xs uppercase tracking-wider">
+<tr>
+<th class="py-3 px-3 pl-4">N° de Lot</th>
+<th class="py-3 px-3">SKU &amp; Désignation</th>
+<th class="py-3 px-3">Entrepôt / Bin</th>
+<th class="py-3 px-3">Fab. &amp; DLUO/DLC</th>
+<th class="py-3 px-3">Statut Qualité</th>
+<th class="py-3 px-3 text-right">Qté Restante</th>
+<th class="py-3 px-3 text-center">CoA (PDF)</th>
+<th class="py-3 px-3 pr-4 text-center">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border-subtle/40 font-body-sm">
+<!-- ACTIVE SELECTED ROW (LOT-2024-TITAN-88) -->
+<tr class="bg-surface-panel/70 text-text-primary cursor-pointer hover:bg-surface-panel transition-colors relative">
+<td class="py-3.5 px-3 pl-4 whitespace-nowrap">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-6 rounded bg-signal-cyan"></span>
+<div>
+<span class="font-data-mono text-data-mono font-bold text-signal-cyan">LOT-2024-TITAN-88</span>
+<span class="block text-label-xs font-label-xs text-text-muted">Aérospatiale Grade-A</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<span class="font-data-mono text-data-mono text-text-primary block font-medium">SKU-AERO-4491</span>
+<span class="text-on-surface-variant font-body-sm text-body-sm truncate block max-w-[190px]">Résine Époxy Haute Température 220°C</span>
+</td>
+<td class="py-3.5 px-3 whitespace-nowrap">
+<span class="text-text-primary font-medium block">HUB Lyon St-Exupéry</span>
+<span class="font-data-mono text-label-xs text-signal-cyan bg-surface-depth px-1.5 py-0.5 rounded">Z-FRIGO-B04</span>
+</td>
+<td class="py-3.5 px-3 whitespace-nowrap">
+<span class="text-text-muted font-data-mono text-label-xs block">Fab: 12/01/2024</span>
+<span class="text-status-warning font-data-mono text-label-xs font-semibold block flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">alarm</span> 22/04/2025 (48j)
+                  </span>
+</td>
+<td class="py-3.5 px-3 whitespace-nowrap">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-status-danger/15 text-status-danger font-label-xs text-label-xs font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-status-danger animate-pulse"></span>
+                    Quarantaine
+                  </span>
+</td>
+<td class="py-3.5 px-3 text-right whitespace-nowrap font-data-mono text-data-mono">
+<span class="text-text-primary font-bold">1 420 kg</span>
+<span class="block text-label-xs text-text-muted font-normal">Sur 3 000 kg init.</span>
+</td>
+<td class="py-3.5 px-3 text-center whitespace-nowrap">
+<a class="inline-flex items-center justify-center w-7 h-7 rounded bg-surface-depth hover:bg-surface-bright text-accent-electric transition-colors" href="#" title="Télécharger CoA n° CoA-FR-9918">
+<span class="material-symbols-outlined text-[18px]">picture_as_pdf</span>
+</a>
+</td>
+<td class="py-3.5 px-3 pr-4 text-center whitespace-nowrap">
+<button class="p-1 rounded hover:bg-surface-depth text-signal-cyan transition-colors" title="Voir l'arbre généalogique">
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</button>
+</td>
+</tr>
+<!-- ROW 2 -->
+<tr class="hover:bg-surface-panel/30 text-on-surface transition-colors cursor-pointer">
+<td class="py-3 px-3 pl-4 whitespace-nowrap">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-6 rounded bg-transparent"></span>
+<div>
+<span class="font-data-mono text-data-mono text-text-primary">LOT-2024-BIO-109</span>
+<span class="block text-label-xs font-label-xs text-text-muted">Biochimie Sterile</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<span class="font-data-mono text-data-mono text-text-primary block font-medium">SKU-BIO-0982</span>
+<span class="text-on-surface-variant font-body-sm text-body-sm truncate block max-w-[190px]">Substrat Culture Cellulaire V3</span>
+</td>
+<td class="py-3.5 px-3 whitespace-nowrap">
+<span class="text-text-primary font-medium block">HUB Paris Nord 02</span>
+<span class="font-data-mono text-label-xs text-on-surface-variant bg-surface-depth px-1.5 py-0.5 rounded">A-PHARMA-C12</span>
+</td>
+<td class="py-3.5 px-3 whitespace-nowrap">
+<span class="text-text-muted font-data-mono text-label-xs block">Fab: 04/10/2024</span>
+<span class="text-status-success font-data-mono text-label-xs font-semibold block">DLC: 15/11/2026</span>
+</td>
+<td class="py-3.5 px-3 whitespace-nowrap">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-status-success/15 text-status-success font-label-xs text-label-xs font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-status-success"></span>
+                    Conforme
+                  </span>
+</td>
+<td class="py-3.5 px-3 text-right whitespace-nowrap font-data-mono text-data-mono">
+<span class="text-text-primary font-bold">5 000 flacons</span>
+<span class="block text-label-xs text-text-muted font-normal">Sur 5 000 init.</span>
+</td>
+<td class="py-3.5 px-3 text-center whitespace-nowrap">
+<a class="inline-flex items-center justify-center w-7 h-7 rounded bg-surface-depth hover:bg-surface-bright text-text-muted hover:text-signal-cyan transition-colors" href="#" title="Certificat CoA-FR-8812">
+<span class="material-symbols-outlined text-[18px]">picture_as_pdf</span>
+</a>
+</td>
+<td class="py-3.5 px-3 pr-4 text-center whitespace-nowrap">
+<button class="p-1 rounded hover:bg-surface-panel text-text-muted hover:text-text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</button>
+</td>
+</tr>
+<!-- ROW 3 -->
+<tr class="hover:bg-surface-panel/30 text-on-surface transition-colors cursor-pointer">
+<td class="py-3 px-3 pl-4 whitespace-nowrap">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-6 rounded bg-transparent"></span>
+<div>
+<span class="font-data-mono text-data-mono text-text-primary">LOT-2023-POLY-901</span>
+<span class="block text-label-xs font-label-xs text-text-muted">Polymères Isolants</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<span class="font-data-mono text-data-mono text-text-primary block font-medium">SKU-IND-7782</span>
+<span class="text-on-surface-variant font-body-sm text-body-sm truncate block max-w-[190px]">Granulés Polyamide PA66 Ignifugé</span>
+</td>
+<td class="py-3.5 px-3 whitespace-nowrap">
+<span class="text-text-primary font-medium block">HUB Hambourg Docks</span>
+<span class="font-data-mono text-label-xs text-on-surface-variant bg-surface-depth px-1.5 py-0.5 rounded">Z-SILO-09</span>
+</td>
+<td class="py-3.5 px-3 whitespace-nowrap">
+<span class="text-text-muted font-data-mono text-label-xs block">Fab: 18/08/2023</span>
+<span class="text-status-warning font-data-mono text-label-xs font-semibold block flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">alarm</span> 15/03/2025 (11j)
+                  </span>
+</td>
+<td class="py-3.5 px-3 whitespace-nowrap">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-status-warning/15 text-status-warning font-label-xs text-label-xs font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-status-warning"></span>
+                    En Contrôle
+                  </span>
+</td>
+<td class="py-3.5 px-3 text-right whitespace-nowrap font-data-mono text-data-mono">
+<span class="text-text-primary font-bold">850 kg</span>
+<span class="block text-label-xs text-text-muted font-normal">Sur 12 000 kg init.</span>
+</td>
+<td class="py-3.5 px-3 text-center whitespace-nowrap">
+<a class="inline-flex items-center justify-center w-7 h-7 rounded bg-surface-depth hover:bg-surface-bright text-text-muted hover:text-signal-cyan transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">picture_as_pdf</span>
+</a>
+</td>
+<td class="py-3.5 px-3 pr-4 text-center whitespace-nowrap">
+<button class="p-1 rounded hover:bg-surface-panel text-text-muted hover:text-text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</button>
+</td>
+</tr>
+<!-- ROW 4 -->
+<tr class="hover:bg-surface-panel/30 text-on-surface transition-colors cursor-pointer">
+<td class="py-3 px-3 pl-4 whitespace-nowrap">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-6 rounded bg-transparent"></span>
+<div>
+<span class="font-data-mono text-data-mono text-text-primary">LOT-2024-SOLV-512</span>
+<span class="block text-label-xs font-label-xs text-text-muted">Solvant Ultra-Pur</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<span class="font-data-mono text-data-mono text-text-primary block font-medium">SKU-CHIM-3301</span>
+<span class="text-on-surface-variant font-body-sm text-body-sm truncate block max-w-[190px]">Acétone Grade Électronique 99.9%</span>
+</td>
+<td class="py-3.5 px-3 whitespace-nowrap">
+<span class="text-text-primary font-medium block">HUB Anvers Port</span>
+<span class="font-data-mono text-label-xs text-on-surface-variant bg-surface-depth px-1.5 py-0.5 rounded">HAZMAT-E03</span>
+</td>
+<td class="py-3.5 px-3 whitespace-nowrap">
+<span class="text-text-muted font-data-mono text-label-xs block">Fab: 02/02/2024</span>
+<span class="text-status-success font-data-mono text-label-xs font-semibold block">DLUO: 02/02/2027</span>
+</td>
+<td class="py-3.5 px-3 whitespace-nowrap">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-status-success/15 text-status-success font-label-xs text-label-xs font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-status-success"></span>
+                    Conforme
+                  </span>
+</td>
+<td class="py-3.5 px-3 text-right whitespace-nowrap font-data-mono text-data-mono">
+<span class="text-text-primary font-bold">18 400 L</span>
+<span class="block text-label-xs text-text-muted font-normal">Sur 20 000 L init.</span>
+</td>
+<td class="py-3.5 px-3 text-center whitespace-nowrap">
+<a class="inline-flex items-center justify-center w-7 h-7 rounded bg-surface-depth hover:bg-surface-bright text-text-muted hover:text-signal-cyan transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">picture_as_pdf</span>
+</a>
+</td>
+<td class="py-3.5 px-3 pr-4 text-center whitespace-nowrap">
+<button class="p-1 rounded hover:bg-surface-panel text-text-muted hover:text-text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</button>
+</td>
+</tr>
+<!-- ROW 5 -->
+<tr class="hover:bg-surface-panel/30 text-on-surface transition-colors cursor-pointer">
+<td class="py-3 px-3 pl-4 whitespace-nowrap">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-6 rounded bg-transparent"></span>
+<div>
+<span class="font-data-mono text-data-mono text-text-primary">LOT-2023-CATAL-14</span>
+<span class="block text-label-xs font-label-xs text-text-muted">Réactifs Nobles</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<span class="font-data-mono text-data-mono text-text-primary block font-medium">SKU-CAT-1100</span>
+<span class="text-on-surface-variant font-body-sm text-body-sm truncate block max-w-[190px]">Catalyseur Platine Activé 5% sur Carbone</span>
+</td>
+<td class="py-3.5 px-3 whitespace-nowrap">
+<span class="text-text-primary font-medium block">HUB Lyon St-Exupéry</span>
+<span class="font-data-mono text-label-xs text-on-surface-variant bg-surface-depth px-1.5 py-0.5 rounded">SECURE-SAFE-01</span>
+</td>
+<td class="py-3.5 px-3 whitespace-nowrap">
+<span class="text-text-muted font-data-mono text-label-xs block">Fab: 11/11/2023</span>
+<span class="text-status-danger font-data-mono text-label-xs font-semibold block flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">warning</span> Périmé (15/01/25)
+                  </span>
+</td>
+<td class="py-3.5 px-3 whitespace-nowrap">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-error/15 text-error font-label-xs text-label-xs font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+                    Rebut
+                  </span>
+</td>
+<td class="py-3.5 px-3 text-right whitespace-nowrap font-data-mono text-data-mono">
+<span class="text-text-primary font-bold">12 kg</span>
+<span class="block text-label-xs text-text-muted font-normal">Destruction planifiée</span>
+</td>
+<td class="py-3.5 px-3 text-center whitespace-nowrap">
+<a class="inline-flex items-center justify-center w-7 h-7 rounded bg-surface-depth hover:bg-surface-bright text-text-muted hover:text-signal-cyan transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">picture_as_pdf</span>
+</a>
+</td>
+<td class="py-3.5 px-3 pr-4 text-center whitespace-nowrap">
+<button class="p-1 rounded hover:bg-surface-panel text-text-muted hover:text-text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- TABLE FOOTER PAGINATION -->
+<div class="px-space-md py-3 bg-surface-space flex items-center justify-between text-text-muted font-label-xs text-label-xs">
+<div class="flex items-center gap-2">
+<span>Affichage de 1-5 sur 1 840 éléments</span>
+<span class="text-on-surface-variant">• Tri actif : FEFO (Échéance imminente)</span>
+</div>
+<div class="flex items-center gap-1">
+<button class="p-1 rounded bg-surface-depth hover:bg-surface-panel text-on-surface-variant disabled:opacity-30">
+<span class="material-symbols-outlined text-[16px]">chevron_left</span>
+</button>
+<span class="px-2 py-0.5 rounded bg-surface-panel text-signal-cyan font-semibold">1</span>
+<span class="px-2 py-0.5 rounded hover:bg-surface-depth cursor-pointer">2</span>
+<span class="px-2 py-0.5 rounded hover:bg-surface-depth cursor-pointer">3</span>
+<span class="text-text-muted">... 368</span>
+<button class="p-1 rounded bg-surface-depth hover:bg-surface-panel text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- INFORMATIVE BANNER / AI CO-PILOT LOT INSIGHT -->
+<div class="rounded-xl bg-surface-depth p-space-md flex flex-col md:flex-row items-start md:items-center justify-between gap-space-md shadow-sm">
+<div class="flex items-start gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-panel flex items-center justify-center text-signal-cyan shrink-0">
+<span class="material-symbols-outlined text-[24px]">auto_awesome</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-headline-sm text-text-primary">Optimisation FEFO &amp; Alerte de Ségrégation IA</span>
+<span class="px-2 py-0.5 rounded bg-signal-cyan/15 text-signal-cyan font-label-xs text-label-xs font-semibold uppercase">Modèle Prédictif</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+              4 ordres de fabrication (OF-2025-081 à 084) consomment actuellement le lot LOT-2023-POLY-901 expirant dans 11 jours. Risque de non-conformité aéronautique nul si complété avant le 10 mars.
+            </p>
+</div>
+</div>
+<button class="whitespace-nowrap px-3.5 py-2 rounded-lg bg-surface-panel hover:bg-surface-bright text-signal-cyan font-label-md text-label-md transition-colors shrink-0">
+          Replanifier les OFs
+        </button>
+</div>
+</div>
+<!-- RIGHT 4 COLS: INVESTIGATION SLAB (LOT-2024-TITAN-88) -->
+<div class="2xl:col-span-4 flex flex-col gap-space-md">
+<div class="bg-surface-depth rounded-xl overflow-hidden shadow-lg flex flex-col">
+<!-- Header of the investigation drawer -->
+<div class="p-space-md bg-surface-panel flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<span class="px-2 py-0.5 rounded bg-status-danger/20 text-status-danger font-label-xs text-label-xs uppercase tracking-wider font-semibold flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-status-danger"></span>
+              Enquête de Lot Active
+            </span>
+<span class="font-data-mono text-label-xs text-text-muted">ID-REF: 8849-TITAN</span>
+</div>
+<div class="mt-1">
+<h2 class="text-text-primary font-headline-lg text-headline-lg font-bold flex items-center gap-2">
+<span>LOT-2024-TITAN-88</span>
+<span class="material-symbols-outlined text-signal-cyan text-[20px]" title="Validé Blockchain Ledger">verified</span>
+</h2>
+<p class="text-on-surface-variant font-body-sm text-body-sm">
+              Résine Époxy Aérospatiale Haute Résistance (Thermodurcissable)
+            </p>
+</div>
+</div>
+<!-- COUNTDOWN & SHELF-LIFE TELEMETRY COMPONENT -->
+<div class="p-space-md bg-surface-space flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<span class="text-text-primary font-label-md text-label-md">Compte à Rebours DLUO / DLC</span>
+<span class="text-status-warning font-data-mono text-label-md font-bold">48 Jours Restants</span>
+</div>
+<!-- Visual Countdown Bar with Segments -->
+<div class="relative w-full">
+<div class="w-full h-3 bg-surface-panel rounded-full overflow-hidden flex">
+<div class="bg-status-success h-full" style="width: 65%" title="Période Optimale Validée (65%)"></div>
+<div class="bg-status-warning h-full" style="width: 25%" title="Phase d'Usure / Surveillance (25%)"></div>
+<div class="bg-status-danger h-full" style="width: 10%" title="Zone Critique (10%)"></div>
+</div>
+<!-- Marker cursor -->
+<div class="absolute top-0 bottom-0 w-1 bg-text-primary rounded shadow-md" style="left: 88%;" title="Position Temporelle Actuelle (88% du cycle)"></div>
+</div>
+<div class="grid grid-cols-3 text-center gap-2 pt-1 font-data-mono text-label-xs">
+<div class="bg-surface-depth p-2 rounded">
+<span class="block text-text-muted">Fabrication</span>
+<span class="text-text-primary font-semibold">12/01/24</span>
+</div>
+<div class="bg-surface-depth p-2 rounded">
+<span class="block text-text-muted">Entrée Stock</span>
+<span class="text-text-primary font-semibold">15/01/24</span>
+</div>
+<div class="bg-surface-depth p-2 rounded">
+<span class="block text-status-warning">DLUO Limite</span>
+<span class="text-status-warning font-semibold">22/04/25</span>
+</div>
+</div>
+</div>
+<!-- GENEALOGY TREE (Ascendante / Descendante) -->
+<div class="p-space-md flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<span class="font-headline-sm text-headline-sm text-text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-signal-cyan text-[18px]">account_tree</span>
+              Généalogie Complète (End-to-End)
+            </span>
+<span class="text-label-xs font-label-xs text-signal-cyan font-semibold">Arbre Dynamique</span>
+</div>
+<div class="relative pl-6 space-y-4 before:absolute before:left-2.5 before:top-3 before:bottom-3 before:w-0.5 before:bg-surface-panel">
+<!-- STEP 1: UPSTREAM (FOURNISSEUR) -->
+<div class="relative group">
+<span class="absolute -left-6 top-1.5 w-4 h-4 rounded-full bg-surface-depth flex items-center justify-center">
+<span class="w-2 h-2 rounded-full bg-signal-cyan"></span>
+</span>
+<div class="bg-surface-panel/50 p-2.5 rounded-lg hover:bg-surface-panel transition-colors">
+<div class="flex items-center justify-between text-label-xs font-label-xs">
+<span class="text-signal-cyan font-semibold uppercase">Fournisseur d'Origine</span>
+<span class="font-data-mono text-text-muted">08/01/2024</span>
+</div>
+<div class="font-headline-sm text-body-md text-text-primary font-medium mt-0.5">Toray Composite Materials Inc.</div>
+<div class="text-label-xs font-label-xs text-on-surface-variant flex items-center gap-2 mt-1">
+<span>PO-2024-998</span>
+<span>• Site Nagoya, JP</span>
+</div>
+</div>
+</div>
+<!-- STEP 2: RECEPTION & COA -->
+<div class="relative group">
+<span class="absolute -left-6 top-1.5 w-4 h-4 rounded-full bg-surface-depth flex items-center justify-center">
+<span class="w-2 h-2 rounded-full bg-accent-electric"></span>
+</span>
+<div class="bg-surface-panel/50 p-2.5 rounded-lg hover:bg-surface-panel transition-colors">
+<div class="flex items-center justify-between text-label-xs font-label-xs">
+<span class="text-accent-electric font-semibold uppercase">Bon de Réception &amp; CoA</span>
+<span class="font-data-mono text-text-muted">15/01/2024</span>
+</div>
+<div class="font-headline-sm text-body-md text-text-primary font-medium mt-0.5">BR-LYON-2024-00431</div>
+<div class="text-label-xs font-label-xs text-on-surface-variant flex items-center justify-between mt-1">
+<span>Contrôle thermo: Conforme (182°C)</span>
+<span class="text-signal-cyan font-data-mono flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[13px]">attach_file</span> CoA #9918
+                  </span>
+</div>
+</div>
+</div>
+<!-- STEP 3: PRODUCTION / ORDERS USED (OF) -->
+<div class="relative group">
+<span class="absolute -left-6 top-1.5 w-4 h-4 rounded-full bg-surface-depth flex items-center justify-center">
+<span class="w-2 h-2 rounded-full bg-status-warning"></span>
+</span>
+<div class="bg-surface-panel/50 p-2.5 rounded-lg hover:bg-surface-panel transition-colors">
+<div class="flex items-center justify-between text-label-xs font-label-xs">
+<span class="text-status-warning font-semibold uppercase">Consommation en Production</span>
+<span class="font-data-mono text-text-muted">1 580 kg utilisés</span>
+</div>
+<div class="font-headline-sm text-body-md text-text-primary font-medium mt-0.5">2 Ordres de Fabrication (OF)</div>
+<div class="mt-1 space-y-1">
+<div class="flex items-center justify-between bg-surface-depth px-2 py-1 rounded text-label-xs font-label-xs">
+<span class="font-data-mono text-text-primary">OF-AERO-2024-811</span>
+<span class="text-text-muted">800 kg • Voilures Composites</span>
+</div>
+<div class="flex items-center justify-between bg-surface-depth px-2 py-1 rounded text-label-xs font-label-xs">
+<span class="font-data-mono text-text-primary">OF-AERO-2024-845</span>
+<span class="text-text-muted">780 kg • Bord d'attaque T3</span>
+</div>
+</div>
+</div>
+</div>
+<!-- STEP 4: DOWNSTREAM (CLIENTS FINAUX LIVRÉS) -->
+<div class="relative group">
+<span class="absolute -left-6 top-1.5 w-4 h-4 rounded-full bg-surface-depth flex items-center justify-center">
+<span class="w-2 h-2 rounded-full bg-status-danger"></span>
+</span>
+<div class="bg-surface-panel/50 p-2.5 rounded-lg hover:bg-surface-panel transition-colors">
+<div class="flex items-center justify-between text-label-xs font-label-xs">
+<span class="text-status-danger font-semibold uppercase">Clients Finaux Livrés</span>
+<span class="font-data-mono text-status-danger font-semibold">Alerte Recall</span>
+</div>
+<div class="font-headline-sm text-body-md text-text-primary font-medium mt-0.5">Airbus Commercial Aircraft (Toulouse)</div>
+<div class="text-label-xs font-label-xs text-on-surface-variant flex items-center justify-between mt-1">
+<span>BL-2024-11894 (36 pièces finies)</span>
+<span class="text-text-primary font-semibold">Livré le 02/09/24</span>
+</div>
+</div>
+</div>
+</div>
+<!-- AUDIT METADATA CARD -->
+<div class="bg-surface-space p-3 rounded-lg flex flex-col gap-1.5 text-label-xs font-label-xs text-on-surface-variant">
+<div class="flex items-center justify-between">
+<span>Motif Quarantaine :</span>
+<span class="text-status-danger font-semibold">Excursion Température (-4°C détectée)</span>
+</div>
+<div class="flex items-center justify-between">
+<span>Rapporteur :</span>
+<span class="text-text-primary">Capteur IoT Sensor-LY-482 (LoRaWAN)</span>
+</div>
+<div class="flex items-center justify-between">
+<span>Audit Hash SHA-256 :</span>
+<span class="font-data-mono text-text-muted truncate max-w-[170px]">e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</span>
+</div>
+</div>
+<!-- CRITICAL ACTION: CASCADE LOCK -->
+<div class="pt-2 flex flex-col gap-2">
+<button class="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg bg-status-danger hover:bg-status-danger/90 text-text-primary font-label-md text-label-md font-semibold transition-all shadow-md shadow-status-danger/25">
+<span class="material-symbols-outlined text-[18px]">lock_reset</span>
+<span>Bloquer en Cascade sur TOUS les Sites</span>
+</button>
+<p class="text-center text-label-xs font-label-xs text-text-muted">
+              Cette action verrouillera instantanément les 1 420 kg en stock et notifiera le service Qualité &amp; Achats.
+            </p>
+</div>
+</div>
+</div>
+<!-- CoA PREVIEW THUMBNAIL MODULE -->
+<div class="bg-surface-depth rounded-xl p-space-md shadow-sm flex items-center justify-between gap-space-sm">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-lg bg-surface-panel flex items-center justify-center text-status-success shrink-0">
+<span class="material-symbols-outlined text-[22px]">verified_user</span>
+</div>
+<div class="min-w-0">
+<span class="font-headline-sm text-body-md text-text-primary block truncate font-medium">CoA-2024-TITAN-88-FINAL.pdf</span>
+<span class="text-label-xs font-label-xs text-text-muted">Signé électroniquement • 1.8 Mo</span>
+</div>
+</div>
+<button class="px-3 py-1.5 rounded-lg bg-surface-panel hover:bg-surface-bright text-signal-cyan font-label-xs text-label-xs uppercase font-semibold transition-colors shrink-0">
+          Consulter
+        </button>
+</div>
+</div>
+</div>
+</div>
+<!-- INTERACTIVE SCRIPTS FOR REAL-TIME SIMULATION -->
+<script>
+  (function() {
+    // Quick interactive filter state simulator
+    const filterButtons = document.querySelectorAll('#filter-container button');
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => {
+          b.className = 'px-3 py-1.5 rounded-lg hover:bg-surface-panel text-on-surface-variant hover:text-text-primary font-label-xs text-label-xs uppercase tracking-wider font-semibold transition-colors whitespace-nowrap flex items-center gap-1';
+        });
+        btn.className = 'px-3 py-1.5 rounded-lg bg-surface-panel text-signal-cyan font-label-xs text-label-xs uppercase tracking-wider font-semibold whitespace-nowrap flex items-center gap-1';
+      });
+    });
+  })();
+</script></main></div></body></html>

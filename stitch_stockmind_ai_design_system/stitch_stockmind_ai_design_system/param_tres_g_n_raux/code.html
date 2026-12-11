@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="fr"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: 'class', theme: { extend: { colors: { 'on-primary': '#25304a', 'secondary-fixed': '#dbe1ff', 'on-surface': '#d4e4fa', 'inverse-on-surface': '#233143', 'on-background': '#d4e4fa', 'surface-depth': '#0B1730', 'signal-cyan': '#48E0E8', 'surface-container-low': '#0d1c2d', 'tertiary-container': '#001c1e', 'text-primary': '#F8FAFC', 'on-primary-fixed-variant': '#3b4662', 'surface-tint': '#bbc6e7', 'on-error': '#690005', 'border-subtle': '#1E293B', 'surface-container-high': '#1c2b3c', 'surface-container-highest': '#273647', 'status-warning': '#F59E0B', 'primary': '#bbc6e7', 'on-tertiary-fixed': '#002021', 'surface-container-lowest': '#010f1f', 'surface-container': '#122131', 'outline-variant': '#45464d', 'surface': '#051424', 'on-primary-fixed': '#0f1b34', 'tertiary-fixed-dim': '#3fdae2', 'on-secondary-container': '#cdd7ff', 'secondary-fixed-dim': '#b4c5ff', 'surface-space': '#0B1224', 'alert-coral': '#FF855E', 'inverse-surface': '#d4e4fa', 'tertiary-fixed': '#65f7ff', 'status-danger': '#EF4444', 'primary-fixed': '#d9e2ff', 'border-interactive': '#334155', 'tertiary': '#3fdae2', 'status-success': '#10B981', 'on-secondary-fixed': '#00174b', 'surface-variant': '#273647', 'outline': '#8f9098', 'primary-fixed-dim': '#bbc6e7', 'on-tertiary': '#003739', 'secondary-container': '#0053db', 'on-tertiary-fixed-variant': '#004f53', 'surface-panel': '#14233F', 'accent-electric': '#3678FF', 'surface-bright': '#2c3a4c', 'secondary': '#b4c5ff', 'on-tertiary-container': '#009096', 'on-primary-container': '#76819f', 'error': '#ffb4ab', 'on-secondary-fixed-variant': '#003ea8', 'on-surface-variant': '#c6c6ce', 'background': '#051424', 'primary-container': '#0b1730', 'on-secondary': '#002a78', 'on-error-container': '#ffdad6', 'text-muted': '#64748B', 'surface-dim': '#051424', 'error-container': '#93000a', 'inverse-primary': '#535e7b' }, borderRadius: { 'DEFAULT': '0.25rem', 'lg': '0.5rem', 'xl': '0.75rem', 'full': '9999px' }, spacing: { 'space-xl': '2rem', 'space-2xl': '3rem', 'space-md': '1rem', 'gutter-desktop': '1.5rem', 'space-sm': '0.5rem', 'gutter': '1rem', 'space-xs': '0.25rem', 'margin-desktop': '2rem', 'margin': '1rem', 'space-lg': '1.5rem' }, fontFamily: { 'body-sm': ['Inter'], 'label-md': ['Inter'], 'headline-sm': ['Manrope'], 'display-lg': ['Manrope'], 'data-mono': ['Inter'], 'body-lg': ['Inter'], 'headline-xl': ['Manrope'], 'display-lg-mobile': ['Manrope'], 'body-md': ['Inter'], 'kpi-value': ['Manrope'], 'headline-lg': ['Manrope'], 'label-xs': ['Inter'] }, fontSize: { 'body-sm': ['13px', { lineHeight: '18px', fontWeight: '400' }], 'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '600' }], 'headline-sm': ['16px', { lineHeight: '24px', letterSpacing: '-0.005em', fontWeight: '600' }], 'display-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.02em', fontWeight: '700' }], 'data-mono': ['13px', { lineHeight: '18px', letterSpacing: '0.01em', fontWeight: '500' }], 'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }], 'headline-xl': ['24px', { lineHeight: '32px', letterSpacing: '-0.015em', fontWeight: '600' }], 'display-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.015em', fontWeight: '700' }], 'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }], 'kpi-value': ['28px', { lineHeight: '34px', letterSpacing: '-0.02em', fontWeight: '700' }], 'headline-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.01em', fontWeight: '600' }], 'label-xs': ['11px', { lineHeight: '14px', letterSpacing: '0.04em', fontWeight: '600' }] } } } };</script></head><body class="bg-background font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-72 bg-surface-container-lowest z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.4)]"><div class="flex flex-col"><div class="h-14 px-space-md flex items-center justify-between bg-surface-container-low"><div class="flex items-center gap-space-xs"><span class="w-2 h-2 rounded-full bg-status-success animate-pulse"></span><span class="font-label-xs text-label-xs uppercase text-text-primary tracking-wider">RÉSEAU GLOBAL • PROD-PARIS-01</span></div><span class="px-2 py-0.5 rounded font-label-xs text-label-xs uppercase bg-surface-container text-signal-cyan font-bold tracking-widest">SYNC</span></div><div class="px-space-md pt-space-md pb-space-sm"><div class="flex items-center justify-between px-space-sm py-space-xs rounded bg-surface-depth"><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-signal-cyan text-[16px]">memory</span><span class="font-label-xs text-label-xs text-on-surface-variant font-medium">CLUSTER STATUS</span></div><span class="font-data-mono text-data-mono text-status-success">STABLE</span></div></div><nav class="px-space-md py-space-xs space-y-space-md overflow-y-auto" data-active-classes="bg-primary-container text-signal-cyan font-bold rounded-lg shadow-[0_0_8px_rgba(72,224,232,0.25)]"><div class="space-y-1"><div class="px-space-sm py-1 font-label-xs text-label-xs uppercase tracking-wider text-text-muted font-bold">ACCÈS &amp; SÉCURITÉ</div><a class="flex items-center gap-3 px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="gestion-des-utilisateurs" href="#"><span class="material-symbols-outlined text-[18px]">group</span><span>Gestion des Utilisateurs</span></a><a class="flex items-center gap-3 px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="roles-et-hierarchie" href="#"><span class="material-symbols-outlined text-[18px]">verified_user</span><span>Rôles &amp; Hiérarchie</span></a><a class="flex items-center gap-3 px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="permissions-et-rbac" href="#"><span class="material-symbols-outlined text-[18px]">lock</span><span>Permissions &amp; RBAC</span></a><a class="flex items-center gap-3 px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="cles-api-et-variables-denv" href="#"><span class="material-symbols-outlined text-[18px]">vpn_key</span><span>Clés API &amp; Variables d'Env</span></a></div><div class="space-y-1"><div class="px-space-sm py-1 font-label-xs text-label-xs uppercase tracking-wider text-text-muted font-bold">AUDIT &amp; GOUVERNANCE</div><a class="flex items-center gap-3 px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="journal-daudit-et-conformite" href="#"><span class="material-symbols-outlined text-[18px]">fact_check</span><span>Journal d'Audit &amp; Conformité</span></a><a class="flex items-center gap-3 px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="sauvegardes-et-reprise-pra" href="#"><span class="material-symbols-outlined text-[18px]">database</span><span>Sauvegardes &amp; Reprise PRA</span></a></div><div class="space-y-1"><div class="px-space-sm py-1 font-label-xs text-label-xs uppercase tracking-wider text-text-muted font-bold">SYSTÈME &amp; PARAMÈTRES</div><a class="flex items-center gap-3 px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="configuration-systeme" href="#"><span class="material-symbols-outlined text-[18px]">developer_board</span><span>Configuration Système</span></a><a class="flex items-center gap-3 px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="parametres-generaux" href="#"><span class="material-symbols-outlined text-[18px]">settings</span><span>Paramètres Généraux</span></a></div></nav></div><div class="p-space-md m-space-md rounded-xl bg-surface-depth shadow-[0_0_12px_rgba(72,224,232,0.08)] space-y-space-xs"><div class="flex items-center justify-between"><div class="flex items-center gap-space-xs"><span class="w-2 h-2 rounded-full bg-signal-cyan animate-ping"></span><span class="font-label-xs text-label-xs uppercase font-bold text-signal-cyan tracking-wider">AI SENTINEL</span></div><span class="font-label-xs text-label-xs text-status-success font-medium">24/7 ACTIVE</span></div><p class="font-body-sm text-body-sm text-text-primary font-medium leading-snug">Zéro faille détectée</p><div class="pt-1 space-y-1"><div class="flex items-center justify-between font-label-xs text-label-xs text-text-muted"><span>SAP S/4HANA</span><span class="text-status-success">SYNCHRONISÉ</span></div><div class="flex items-center justify-between font-label-xs text-label-xs text-text-muted"><span>SSO SAML 2.0</span><span class="text-status-success">VALIDE</span></div></div></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-14 bg-surface-container-lowest/90 backdrop-blur-xl z-40 px-space-lg flex items-center justify-between shadow-[0_1px_8px_rgba(0,0,0,0.3)]"><div class="flex items-center gap-space-md"><div class="flex items-center gap-3"><img alt="Logo futuriste StockMind-AI lumineux.png" class="h-8 w-auto object-contain filter drop-shadow-[0_0_8px_rgba(72,224,232,0.4)]" src="https://lh3.googleusercontent.com/aida/AEtjO1WqqYSpOXuq114xsTzTt-J-dfNsthQDOJLAWALZ-PNTyGEcR23GE3Z4r7S7KAwF0elgfDyx_JHFg-zyPj6zRa85hCe5eyld1Ag-R7eJ44_w-_dELoXxrruzr2ebHX82OqUmMYMnewMoY1pkEawYbXZp8gWkekUYr4fuQpfeXGtkVnfhYP3IP4AMisVw3NFWi46OidSSg1MNrfDheefi5vPA5TCZ30ImHIeEdf16LhauIOGG0HTdEQMhF0o8jBV2EyLhhkbAEKTmtQ"/><div class="flex flex-col"><div class="flex items-center gap-2"><span class="font-headline-sm text-headline-sm font-bold tracking-tight text-text-primary">StockMind-AI</span><span class="px-1.5 py-0.5 rounded bg-secondary-container text-on-secondary-container font-label-xs text-label-xs font-bold">v4.8 PROD</span></div><span class="font-label-xs text-label-xs text-text-muted uppercase tracking-wider">SYSTEM GOVERNANCE &amp; SEC-OPS</span></div></div><div class="h-6 w-[1px] bg-surface-container-high hidden xl:block"></div><div class="hidden xl:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container"><span class="material-symbols-outlined text-signal-cyan text-[14px]">cloud_done</span><span class="font-label-xs text-label-xs font-medium text-on-surface">CLUSTER EU-WEST (PARIS)</span></div></div><div class="flex-1 max-w-xl mx-space-lg hidden lg:block"><div class="relative flex items-center"><span class="material-symbols-outlined absolute left-3 text-text-muted text-[18px]">search</span><input class="w-full h-9 pl-9 pr-12 rounded-lg bg-surface-space text-text-primary placeholder-text-muted font-body-sm text-body-sm focus:outline-none focus:ring-1 focus:ring-accent-electric transition-all shadow-inner" placeholder="Rechercher utilisateur, rôle, clé API, log d'audit (Ctrl+K)" type="text"/><kbd class="absolute right-2.5 px-1.5 py-0.5 rounded bg-surface-container font-data-mono text-label-xs text-text-muted">⌘K</kbd></div></div><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-sm"><div class="hidden md:flex items-center gap-2 px-2.5 py-1 rounded bg-surface-container"><span class="w-2 h-2 rounded-full bg-status-success"></span><span class="font-label-xs text-label-xs text-text-primary font-medium">Cluster OK • 99.99%</span></div><div class="hidden md:flex items-center gap-1.5 px-2.5 py-1 rounded bg-surface-container text-signal-cyan"><span class="material-symbols-outlined text-[16px]">shield</span><span class="font-label-xs text-label-xs font-medium">SIEM Sync Actif</span></div></div><div class="flex items-center gap-space-xs"><button class="relative p-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-1.5 right-1.5 w-4 h-4 rounded-full bg-alert-coral text-white font-label-xs text-[10px] flex items-center justify-center font-bold">2</span></button><button class="p-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[20px]">settings</span></button></div><div class="flex items-center gap-3 pl-2 border-l border-surface-container-high"><div class="flex flex-col text-right hidden sm:block"><span class="font-headline-sm text-[13px] font-bold text-text-primary leading-tight">Alexandre Meyer</span><span class="font-label-xs text-label-xs text-signal-cyan font-medium leading-tight">SecOps Lead &amp; Admin Global</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="relative pt-14 w-full bg-background min-h-screen px-gutter-desktop py-space-lg"><div class="flex flex-col w-full space-y-space-lg text-text-primary">
+<!-- Header & Metadata Bar -->
+<div class="flex flex-col xl:flex-row xl:items-end justify-between gap-space-md">
+<div class="space-y-space-xs">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-signal-cyan animate-pulse"></span>
+<span class="font-label-xs text-label-xs uppercase tracking-widest text-signal-cyan font-bold">PARAMÈTRES GLOBAUX • PRÉFÉRENCES PLATEFORME ENTERPRISE</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-data-mono text-label-xs">ID: CFG-PARIS-882</span>
+</div>
+<h1 class="font-display-lg text-display-lg font-bold tracking-tight text-text-primary">
+        Paramètres Généraux de l'Entreprise
+      </h1>
+<p class="font-body-md text-body-md text-text-muted max-w-4xl">
+        Configuration globale de la société, devises de référence, unités logistiques de mesure, fuseaux horaires et règles de gouvernance des sessions opérationnelles.
+      </p>
+</div>
+<!-- Global Actions -->
+<div class="flex items-center flex-wrap gap-space-sm pt-2 xl:pt-0">
+<button class="flex items-center gap-2 px-3 py-2 rounded-lg bg-surface-depth text-text-muted hover:text-on-surface hover:bg-surface-container-high transition-colors font-body-sm text-body-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">terminal</span>
+<span>Exporter Configuration (YAML)</span>
+</button>
+<button class="flex items-center gap-2 px-3.5 py-2 rounded-lg bg-surface-panel hover:bg-surface-container-high text-on-surface transition-colors font-body-sm text-body-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">history</span>
+<span>Réinitialiser aux Réglages Précédents</span>
+</button>
+<button class="flex items-center gap-2 px-4 py-2 rounded-lg bg-accent-electric text-white font-label-md text-label-md font-semibold hover:bg-secondary-container transition-all shadow-[0_0_12px_rgba(54,120,255,0.4)]" type="button">
+<span class="material-symbols-outlined text-[18px]">save</span>
+<span>Enregistrer les Préférences</span>
+</button>
+</div>
+</div>
+<!-- Telemetry Bar -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-space-sm">
+<div class="p-space-md rounded-xl bg-surface-depth flex items-center justify-between">
+<div>
+<span class="font-label-xs text-label-xs text-text-muted uppercase">Statut Cluster Configuration</span>
+<p class="font-headline-sm text-headline-sm text-status-success font-bold flex items-center gap-1.5 mt-0.5">
+<span class="material-symbols-outlined text-[18px]">verified</span> Synchronisé (3/3 nodes)
+        </p>
+</div>
+<span class="material-symbols-outlined text-signal-cyan text-[28px] opacity-80">dns</span>
+</div>
+<div class="p-space-md rounded-xl bg-surface-depth flex items-center justify-between">
+<div>
+<span class="font-label-xs text-label-xs text-text-muted uppercase">Devise Principale</span>
+<p class="font-headline-sm text-headline-sm text-text-primary font-bold mt-0.5">EUR (€) <span class="text-signal-cyan font-normal text-body-sm">• BCE Sync 16:30</span></p>
+</div>
+<span class="material-symbols-outlined text-accent-electric text-[28px] opacity-80">currency_exchange</span>
+</div>
+<div class="p-space-md rounded-xl bg-surface-depth flex items-center justify-between">
+<div>
+<span class="font-label-xs text-label-xs text-text-muted uppercase">Conformité Sécurité WMS</span>
+<p class="font-headline-sm text-headline-sm text-status-success font-bold mt-0.5">Niveau Tier-3 High</p>
+</div>
+<span class="material-symbols-outlined text-status-success text-[28px] opacity-80">security</span>
+</div>
+<div class="p-space-md rounded-xl bg-surface-depth flex items-center justify-between">
+<div>
+<span class="font-label-xs text-label-xs text-text-muted uppercase">Dernière Archivage Master</span>
+<p class="font-data-mono text-data-mono text-on-surface font-medium mt-0.5">14 Mai 2025 • 11:20:04</p>
+</div>
+<span class="material-symbols-outlined text-text-muted text-[28px] opacity-80">schedule</span>
+</div>
+</div>
+<!-- Navigation Tabs -->
+<div class="flex items-center gap-2 overflow-x-auto pb-1 bg-surface-depth p-1.5 rounded-xl">
+<button class="flex items-center gap-2 px-4 py-2 rounded-lg bg-primary-container text-signal-cyan font-label-md text-label-md font-bold shadow-[0_0_8px_rgba(72,224,232,0.2)]">
+<span class="material-symbols-outlined text-[18px]">corporate_fare</span>
+<span>Organisation &amp; Société</span>
+</button>
+<button class="flex items-center gap-2 px-4 py-2 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-label-md text-label-md transition-colors">
+<span class="material-symbols-outlined text-[18px]">payments</span>
+<span>Devises &amp; Comptabilité</span>
+</button>
+<button class="flex items-center gap-2 px-4 py-2 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-label-md text-label-md transition-colors">
+<span class="material-symbols-outlined text-[18px]">square_foot</span>
+<span>Unités &amp; Mesures WMS</span>
+</button>
+<button class="flex items-center gap-2 px-4 py-2 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-label-md text-label-md transition-colors">
+<span class="material-symbols-outlined text-[18px]">password</span>
+<span>Politiques de Sécurité &amp; Mot de Passe</span>
+</button>
+<button class="flex items-center gap-2 px-4 py-2 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-label-md text-label-md transition-colors">
+<span class="material-symbols-outlined text-[18px]">notifications_active</span>
+<span>Notifications &amp; Alertes</span>
+</button>
+</div>
+<!-- Main Multi-section Settings Grid -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-space-lg">
+<!-- Left / Center Primary Form Content (Col 8) -->
+<div class="xl:col-span-8 space-y-space-lg">
+<!-- SECTION 1: Identité de l'Organisation -->
+<section class="p-space-lg rounded-xl bg-surface-depth shadow-md space-y-space-md">
+<div class="flex items-start justify-between">
+<div class="space-y-1">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-signal-cyan text-[20px]">badge</span>
+<h2 class="font-headline-lg text-headline-lg font-bold text-text-primary">
+                Identité de l'Organisation &amp; Informations Légales
+              </h2>
+</div>
+<p class="font-body-sm text-body-sm text-text-muted">
+              Données administratives utilisées sur les manifestes d'expédition, bordereaux de livraison et réquisitions d'achats SAP.
+            </p>
+</div>
+<span class="px-2.5 py-1 rounded bg-surface-container-high text-status-success font-label-xs text-label-xs font-bold uppercase tracking-wider">
+            Vérifié Kbis
+          </span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md pt-2">
+<div class="space-y-1.5 md:col-span-2">
+<label class="font-label-md text-label-md text-on-surface-variant flex items-center justify-between">
+<span>Raison Sociale Officielle (Entité Déclarative)</span>
+<span class="text-text-muted font-normal font-label-xs text-label-xs">ID Registre : R.C.S. 849 201 840</span>
+</label>
+<div class="relative">
+<input class="w-full h-10 px-3 rounded-lg bg-surface-space text-text-primary font-body-md text-body-md focus:outline-none focus:bg-surface-container-low transition-colors" type="text" value="StockMind Global Logistics Group SAS"/>
+<span class="material-symbols-outlined absolute right-3 top-2.5 text-status-success text-[18px]">check_circle</span>
+</div>
+</div>
+<div class="space-y-1.5">
+<label class="font-label-md text-label-md text-on-surface-variant">Identifiant SIRET / Numéro Unique</label>
+<input class="w-full h-10 px-3 rounded-lg bg-surface-space font-data-mono text-data-mono text-text-primary focus:outline-none focus:bg-surface-container-low transition-colors" type="text" value="849 201 840 00291"/>
+</div>
+<div class="space-y-1.5">
+<label class="font-label-md text-label-md text-on-surface-variant">TVA Intracommunautaire Logistique</label>
+<input class="w-full h-10 px-3 rounded-lg bg-surface-space font-data-mono text-data-mono text-text-primary focus:outline-none focus:bg-surface-container-low transition-colors" type="text" value="FR 84 920 184 00291"/>
+</div>
+<div class="space-y-1.5 md:col-span-2">
+<label class="font-label-md text-label-md text-on-surface-variant">Siège Opérationnel &amp; Dépôt Central Master</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-2.5 text-text-muted text-[18px]">location_on</span>
+<input class="w-full h-10 pl-9 pr-3 rounded-lg bg-surface-space font-body-md text-body-md text-text-primary focus:outline-none focus:bg-surface-container-low transition-colors" type="text" value="Zone Cargo 4, Hub Paris-Charles de Gaulle, 95700 Roissy, France"/>
+</div>
+</div>
+<div class="space-y-1.5">
+<label class="font-label-md text-label-md text-on-surface-variant">Fuseau Horaire de Référence du Groupe</label>
+<div class="relative">
+<select class="w-full h-10 px-3 rounded-lg bg-surface-space font-body-sm text-body-sm text-text-primary focus:outline-none appearance-none cursor-pointer">
+<option selected="">Europe/Paris (UTC+01:00 CET / UTC+02:00 CEST)</option>
+<option>UTC / GMT (Temps Universel Coordonné)</option>
+<option>America/New_York (UTC-05:00 EST)</option>
+<option>Asia/Tokyo (UTC+09:00 JST)</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-2.5 text-text-muted pointer-events-none text-[18px]">expand_more</span>
+</div>
+</div>
+<div class="space-y-1.5">
+<label class="font-label-md text-label-md text-on-surface-variant">Langue Principale de l'Interface</label>
+<div class="relative">
+<select class="w-full h-10 px-3 rounded-lg bg-surface-space font-body-sm text-body-sm text-text-primary focus:outline-none appearance-none cursor-pointer">
+<option selected="">Français (France) - Standard Industrie</option>
+<option>English (International Warehouse Ops)</option>
+<option>Deutsch (DACH Logistik Standard)</option>
+<option>Español (Operaciones Globales)</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-2.5 text-text-muted pointer-events-none text-[18px]">expand_more</span>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 2: Paramètres Comptables & Devises Logistiques -->
+<section class="p-space-lg rounded-xl bg-surface-depth shadow-md space-y-space-md">
+<div class="flex items-start justify-between">
+<div class="space-y-1">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-signal-cyan text-[20px]">account_balance_wallet</span>
+<h2 class="font-headline-lg text-headline-lg font-bold text-text-primary">
+                Paramètres Comptables &amp; Devises Logistiques
+              </h2>
+</div>
+<p class="font-body-sm text-body-sm text-text-muted">
+              Règles d'évaluation financière des inventaires physiques, conversion automatisée et synchronisation monétaire.
+            </p>
+</div>
+<span class="px-2.5 py-1 rounded bg-secondary-container text-on-secondary-container font-label-xs text-label-xs font-bold uppercase">
+            Norme IFRS-15
+          </span>
+</div>
+<div class="space-y-space-md pt-2">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<div class="space-y-1.5">
+<label class="font-label-md text-label-md text-on-surface-variant">Devise Principale d'Évaluation des Stocks</label>
+<div class="p-3 rounded-lg bg-surface-space flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="w-8 h-8 rounded-full bg-surface-panel flex items-center justify-center font-headline-sm text-headline-sm font-bold text-signal-cyan">€</span>
+<div>
+<span class="font-headline-sm text-headline-sm font-bold text-text-primary">Euro (EUR)</span>
+<span class="block font-label-xs text-label-xs text-text-muted">Devise légale et pivot consolidé</span>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded font-label-xs text-label-xs bg-surface-container text-signal-cyan uppercase font-bold">Fixé Master</span>
+</div>
+</div>
+<div class="space-y-1.5">
+<label class="font-label-md text-label-md text-on-surface-variant">Devises Secondaires Multi-Hubs Autorisées</label>
+<div class="p-2.5 rounded-lg bg-surface-space flex flex-wrap items-center gap-1.5 min-h-[58px]">
+<span class="inline-flex items-center gap-1 px-2 py-1 rounded bg-surface-panel font-data-mono text-label-xs text-on-surface">USD ($) <span class="material-symbols-outlined text-[14px] text-text-muted hover:text-alert-coral cursor-pointer">close</span></span>
+<span class="inline-flex items-center gap-1 px-2 py-1 rounded bg-surface-panel font-data-mono text-label-xs text-on-surface">GBP (£) <span class="material-symbols-outlined text-[14px] text-text-muted hover:text-alert-coral cursor-pointer">close</span></span>
+<span class="inline-flex items-center gap-1 px-2 py-1 rounded bg-surface-panel font-data-mono text-label-xs text-on-surface">JPY (¥) <span class="material-symbols-outlined text-[14px] text-text-muted hover:text-alert-coral cursor-pointer">close</span></span>
+<span class="inline-flex items-center gap-1 px-2 py-1 rounded bg-surface-panel font-data-mono text-label-xs text-on-surface">CHF (CHF) <span class="material-symbols-outlined text-[14px] text-text-muted hover:text-alert-coral cursor-pointer">close</span></span>
+<button class="px-2 py-1 rounded bg-surface-container-high text-signal-cyan hover:bg-surface-container font-label-xs text-label-xs font-semibold" type="button">+ Ajouter</button>
+</div>
+</div>
+</div>
+<div class="p-space-md rounded-lg bg-surface-space flex flex-col md:flex-row md:items-center justify-between gap-space-sm">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-primary-container flex items-center justify-center text-signal-cyan">
+<span class="material-symbols-outlined text-[20px]">sync</span>
+</div>
+<div>
+<span class="font-label-md text-label-md text-text-primary font-bold">Source du Taux de Change Temps Réel</span>
+<p class="font-body-sm text-body-sm text-text-muted">Banque Centrale Européenne (BCE) - Synchronisation quotidienne automatique à 16:30 CET</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-2.5 py-1 rounded-full bg-surface-container text-status-success font-label-xs text-label-xs font-bold uppercase tracking-wider flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-status-success animate-ping"></span> Actif &amp; Conforme
+              </span>
+</div>
+</div>
+<!-- Méthode de Valorisation des Stocks -->
+<div class="space-y-space-xs">
+<label class="font-label-md text-label-md text-on-surface-variant">Méthode de Valorisation des Stocks par Défaut</label>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-sm">
+<label class="flex flex-col p-space-md rounded-lg bg-surface-panel shadow-sm cursor-pointer hover:bg-surface-container transition-all">
+<div class="flex items-center justify-between">
+<span class="font-headline-sm text-headline-sm font-bold text-signal-cyan">PUMP</span>
+<input checked="" class="w-4 h-4 text-accent-electric bg-surface-space border-0 focus:ring-0" name="valorisation" type="radio"/>
+</div>
+<span class="font-label-md text-label-md text-text-primary font-semibold mt-2">Prix Unitaire Moyen Pondéré</span>
+<p class="font-body-sm text-body-sm text-text-muted mt-1">Recommandé pour la logistique omnicanale et l'équilibrage des coûts d'approvisionnement.</p>
+</label>
+<label class="flex flex-col p-space-md rounded-lg bg-surface-space cursor-pointer hover:bg-surface-container transition-all">
+<div class="flex items-center justify-between">
+<span class="font-headline-sm text-headline-sm font-bold text-text-muted">FIFO</span>
+<input class="w-4 h-4 text-accent-electric bg-surface-space border-0 focus:ring-0" name="valorisation" type="radio"/>
+</div>
+<span class="font-label-md text-label-md text-text-primary font-semibold mt-2">First In, First Out</span>
+<p class="font-body-sm text-body-sm text-text-muted mt-1">Priorité aux lots anciens, idéal denrées ou composants à obsolescence accélérée.</p>
+</label>
+<label class="flex flex-col p-space-md rounded-lg bg-surface-space cursor-pointer hover:bg-surface-container transition-all">
+<div class="flex items-center justify-between">
+<span class="font-headline-sm text-headline-sm font-bold text-text-muted">LIFO</span>
+<input class="w-4 h-4 text-accent-electric bg-surface-space border-0 focus:ring-0" name="valorisation" type="radio"/>
+</div>
+<span class="font-label-md text-label-md text-text-primary font-semibold mt-2">Last In, First Out</span>
+<p class="font-body-sm text-body-sm text-text-muted mt-1">Dernier entré, premier sorti. Réservé aux contextes fiscaux internationaux spécifiques.</p>
+</label>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 3: Unités Logistiques & Standards d'Entrepôt -->
+<section class="p-space-lg rounded-xl bg-surface-depth shadow-md space-y-space-md">
+<div class="flex items-start justify-between">
+<div class="space-y-1">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-signal-cyan text-[20px]">pallet</span>
+<h2 class="font-headline-lg text-headline-lg font-bold text-text-primary">
+                Unités Logistiques &amp; Standards d'Entrepôt (WMS)
+              </h2>
+</div>
+<p class="font-body-sm text-body-sm text-text-muted">
+              Gabarits volumétriques, standards de manutention et encodage automatisé pour terminaux mobiles Zebra/Honeywell.
+            </p>
+</div>
+<span class="px-2.5 py-1 rounded bg-surface-container-high text-signal-cyan font-label-xs text-label-xs font-bold uppercase">
+            Norme GS1 Global
+          </span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md pt-2">
+<div class="space-y-1.5">
+<label class="font-label-md text-label-md text-on-surface-variant">Système d'Unités de Masse</label>
+<div class="p-3 rounded-lg bg-surface-space flex items-center justify-between">
+<div>
+<span class="font-body-md text-body-md font-bold text-text-primary">Métrique (Kilogrammes / Tonnes)</span>
+<span class="block font-label-xs text-label-xs text-text-muted">kg (décimales: 2) • t (décimales: 3)</span>
+</div>
+<span class="material-symbols-outlined text-signal-cyan text-[20px]">scale</span>
+</div>
+</div>
+<div class="space-y-1.5">
+<label class="font-label-md text-label-md text-on-surface-variant">Unité de Volume Standard WMS</label>
+<div class="p-3 rounded-lg bg-surface-space flex items-center justify-between">
+<div>
+<span class="font-body-md text-body-md font-bold text-text-primary">Mètres cubes (m³) et Litres (L)</span>
+<span class="block font-label-xs text-label-xs text-text-muted">Calcul 3D de cubage de rack automatique</span>
+</div>
+<span class="material-symbols-outlined text-signal-cyan text-[20px]">view_in_ar</span>
+</div>
+</div>
+<div class="space-y-1.5">
+<label class="font-label-md text-label-md text-on-surface-variant">Format des Palettes de Référence</label>
+<div class="relative">
+<select class="w-full h-11 px-3 rounded-lg bg-surface-space font-body-sm text-body-sm text-text-primary focus:outline-none appearance-none cursor-pointer">
+<option selected="">Palette EUR EPAL 1 (1200 × 800 mm, charge max 1500 kg)</option>
+<option>Palette EUR 2 (1200 × 1000 mm, charge max 1250 kg)</option>
+<option>Palette ISO Industrielle (1000 × 1200 mm)</option>
+<option>Roll Container Métallique (800 × 600 × 1800 mm)</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-3 text-text-muted pointer-events-none text-[18px]">expand_more</span>
+</div>
+</div>
+<div class="space-y-1.5">
+<label class="font-label-md text-label-md text-on-surface-variant">Norme de Code-Barres par Défaut</label>
+<div class="relative">
+<select class="w-full h-11 px-3 rounded-lg bg-surface-space font-body-sm text-body-sm text-text-primary focus:outline-none appearance-none cursor-pointer">
+<option selected="">GS1-128 / Code Datamatrix 2D / SSCC Serial</option>
+<option>EAN-13 / EAN-8 (Grande Consommation)</option>
+<option>Code 39 Full ASCII (Militaire / Aéronautique)</option>
+<option>QR Code GS1 Digital Link</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-3 text-text-muted pointer-events-none text-[18px]">expand_more</span>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 4: Politiques de Sécurité & Sessions -->
+<section class="p-space-lg rounded-xl bg-surface-depth shadow-md space-y-space-md">
+<div class="flex items-start justify-between">
+<div class="space-y-1">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-signal-cyan text-[20px]">admin_panel_settings</span>
+<h2 class="font-headline-lg text-headline-lg font-bold text-text-primary">
+                Politiques de Sécurité des Mots de Passe &amp; Sessions
+              </h2>
+</div>
+<p class="font-body-sm text-body-sm text-text-muted">
+              Contrôles cryptographiques, durcissement des accès terminaux et règles d'expiration des authentifications.
+            </p>
+</div>
+<span class="px-2.5 py-1 rounded bg-surface-container-high text-alert-coral font-label-xs text-label-xs font-bold uppercase">
+            Audit SecOps : Valide
+          </span>
+</div>
+<div class="space-y-space-md pt-2">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<div class="p-space-md rounded-lg bg-surface-space space-y-2">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-text-primary font-bold">Durée de Vie Maximale du Mot de Passe</span>
+<span class="font-data-mono text-signal-cyan font-bold">90 Jours</span>
+</div>
+<input class="w-full accent-signal-cyan bg-surface-container h-1.5 rounded-lg appearance-none cursor-pointer" max="180" min="30" step="15" type="range" value="90"/>
+<div class="flex justify-between font-label-xs text-label-xs text-text-muted">
+<span>30 jours</span>
+<span>90 jours (Standard ANSSI)</span>
+<span>180 jours</span>
+</div>
+</div>
+<div class="p-space-md rounded-lg bg-surface-space space-y-2">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-text-primary font-bold">Timeout d'Inactivité de Session</span>
+<span class="font-data-mono text-signal-cyan font-bold">30 Minutes</span>
+</div>
+<input class="w-full accent-signal-cyan bg-surface-container h-1.5 rounded-lg appearance-none cursor-pointer" max="120" min="10" step="5" type="range" value="30"/>
+<div class="flex justify-between font-label-xs text-label-xs text-text-muted">
+<span>10 min</span>
+<span>30 min (Reconnexion requise)</span>
+<span>120 min</span>
+</div>
+</div>
+</div>
+<!-- Strict password rule card -->
+<div class="p-space-md rounded-lg bg-surface-space flex flex-col md:flex-row md:items-center justify-between gap-space-sm">
+<div class="space-y-1">
+<span class="font-label-md text-label-md text-text-primary font-bold">Exigences de Complexité Passphrase Enterprise</span>
+<p class="font-body-sm text-body-sm text-text-muted">Longueur minimale de 14 caractères combinant majuscules, minuscules, chiffres et symboles spécifiques non consécutifs.</p>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-3 py-1 rounded bg-surface-container-high text-status-success font-label-xs text-label-xs font-bold uppercase tracking-wider">Actif</span>
+</div>
+</div>
+<!-- MFA Switch Item -->
+<div class="p-space-md rounded-lg bg-surface-panel flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-primary-container text-signal-cyan flex items-center justify-center">
+<span class="material-symbols-outlined text-[22px]">phonelink_lock</span>
+</div>
+<div>
+<span class="font-headline-sm text-headline-sm font-bold text-text-primary">Authentification Double Facteur (MFA / 2FA)</span>
+<p class="font-body-sm text-body-sm text-text-muted">Obligatoire pour l'ensemble des collaborateurs, opérateurs de quai et consultants extérieurs.</p>
+</div>
+</div>
+<!-- Interactive Switch -->
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-status-success"></div>
+</label>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Rail: Summary, Quick Audit, AI Copilot Status (Col 4) -->
+<div class="xl:col-span-4 space-y-space-lg">
+<!-- Configuration Card Snapshot -->
+<div class="p-space-lg rounded-xl bg-surface-depth shadow-md space-y-space-md">
+<div class="flex items-center justify-between">
+<span class="font-label-xs text-label-xs uppercase tracking-wider font-bold text-text-muted">VUE CONSOLIDÉE</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-signal-cyan font-data-mono text-label-xs">REV: 4.8.19</span>
+</div>
+<div class="space-y-space-sm">
+<div class="flex items-center justify-between py-2 border-b border-surface-container-high/40">
+<span class="font-body-sm text-body-sm text-text-muted">Raison Sociale</span>
+<span class="font-body-sm text-body-sm font-semibold text-text-primary text-right truncate max-w-[200px]">StockMind Global SAS</span>
+</div>
+<div class="flex items-center justify-between py-2 border-b border-surface-container-high/40">
+<span class="font-body-sm text-body-sm text-text-muted">Hub Central</span>
+<span class="font-body-sm text-body-sm font-semibold text-text-primary">Paris CDG (Hub 4)</span>
+</div>
+<div class="flex items-center justify-between py-2 border-b border-surface-container-high/40">
+<span class="font-body-sm text-body-sm text-text-muted">Valorisation WMS</span>
+<span class="font-body-sm text-body-sm font-semibold text-signal-cyan">PUMP Automatisé</span>
+</div>
+<div class="flex items-center justify-between py-2 border-b border-surface-container-high/40">
+<span class="font-body-sm text-body-sm text-text-muted">Règle de Palette</span>
+<span class="font-body-sm text-body-sm font-semibold text-text-primary">EUR EPAL 1 (1200x800)</span>
+</div>
+<div class="flex items-center justify-between py-2">
+<span class="font-body-sm text-body-sm text-text-muted">Conformité MFA</span>
+<span class="font-body-sm text-body-sm font-bold text-status-success">100% Forcé Global</span>
+</div>
+</div>
+<div class="pt-2">
+<button class="w-full py-2.5 rounded-lg bg-surface-panel hover:bg-surface-container text-signal-cyan font-label-md text-label-md font-semibold transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+<span>Vérifier Conformité ERP &amp; Douanes</span>
+</button>
+</div>
+</div>
+<!-- Quick Operational Warehouse Visual Card -->
+<div class="relative overflow-hidden rounded-xl bg-surface-depth shadow-md">
+<div class="h-36 bg-cover bg-center" data-alt="Modern high-tech automated logistics fulfillment center interior with robotic autonomous mobile robots, illuminated blue LED pathways, high bay racks, and clean minimalist industrial design under soft cyan lighting." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAcMHGg8gKFrlYQKWshvupmSfoQsZQ7gyhNVSkE9OYzr9ynx6fqZRi39RmDWDt6FN-vYoQYv1Sibli76VJuR68UZLM_CO03S5UrSZiYzaGbUcUOQTCLjGHbNtnpMDbNJTHoxHJR-_hV8OZPuXRg6206dhaDhQ5-erV3aK4mityN0QTVlLuhEhLH-E7ag_7nYxBu8V8hl7Go4cGpDrH7E4liM1v_HajNXImwucR1ZjKmcnqvv0TPfhH_')"></div>
+<div class="p-space-md space-y-2">
+<div class="flex items-center justify-between">
+<span class="font-label-xs text-label-xs text-signal-cyan uppercase font-bold tracking-wider">CENTRE OPÉRATIONNEL MAÎTRE</span>
+<span class="font-data-mono text-label-xs text-text-muted">HUB-CDG-A1</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm font-bold text-text-primary">Zone Fret Cargo 4 • Terminal Alpha</h3>
+<p class="font-body-sm text-body-sm text-text-muted">
+            Toutes les modifications appliquées ici répliquent en temps réel vers les terminaux tactiles des caristes et chariots filoguidés.
+          </p>
+</div>
+</div>
+<!-- Historical Audit Trail Mini Ledger -->
+<div class="p-space-lg rounded-xl bg-surface-depth shadow-md space-y-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-signal-cyan text-[18px]">history_edu</span>
+<h3 class="font-headline-sm text-headline-sm font-bold text-text-primary">Journal des Révisions</h3>
+</div>
+<a class="font-label-xs text-label-xs text-signal-cyan hover:underline uppercase font-bold" href="#">Voir tout</a>
+</div>
+<div class="space-y-space-sm font-body-sm text-body-sm">
+<div class="p-2.5 rounded-lg bg-surface-space space-y-1">
+<div class="flex items-center justify-between">
+<span class="font-headline-sm text-label-md font-bold text-text-primary">Mise à jour des devises</span>
+<span class="font-data-mono text-label-xs text-text-muted">14 Mai • 11:20</span>
+</div>
+<p class="text-text-muted font-body-sm text-[12px]">Ajout de CHF et alignement PUMP par Alexandre Meyer</p>
+</div>
+<div class="p-2.5 rounded-lg bg-surface-space space-y-1">
+<div class="flex items-center justify-between">
+<span class="font-headline-sm text-label-md font-bold text-text-primary">Contrôle MFA forcé</span>
+<span class="font-data-mono text-label-xs text-text-muted">08 Mai • 09:14</span>
+</div>
+<p class="text-text-muted font-body-sm text-[12px]">Politique de sécurité validée suite à l'audit ANSSI</p>
+</div>
+<div class="p-2.5 rounded-lg bg-surface-space space-y-1">
+<div class="flex items-center justify-between">
+<span class="font-headline-sm text-label-md font-bold text-text-primary">Remplacement gabarit palette</span>
+<span class="font-data-mono text-label-xs text-text-muted">29 Avr • 17:45</span>
+</div>
+<p class="text-text-muted font-body-sm text-[12px]">Activation du standard EPAL 1 pour l'ensemble des dépôts</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Persistent Bottom Confirmation Toast / Notification Bar -->
+<div class="sticky bottom-4 z-30 p-space-md rounded-xl bg-surface-panel shadow-[0_8px_24px_-4px_rgba(2,6,23,0.85)] flex flex-col md:flex-row items-center justify-between gap-space-sm">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-status-success/20 text-status-success flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">check_circle</span>
+</div>
+<div>
+<p class="font-body-md text-body-md font-semibold text-text-primary">
+          Dernière modification enregistrée avec succès le 14 Mai à 11:20 par Alexandre Meyer
+        </p>
+<span class="font-label-xs text-label-xs text-text-muted">
+          Identifiant de validation cryptographique : SHA256-7fa918b... • Déploiement actif sur 12 entrepôts connectés
+        </span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container text-on-surface hover:text-white font-label-md text-label-md transition-colors" type="button">
+        Détails de signature
+      </button>
+<button class="px-4 py-1.5 rounded-lg bg-accent-electric text-white font-label-md text-label-md font-semibold hover:bg-secondary-container transition-all" type="button">
+        Synchroniser les WMS
+      </button>
+</div>
+</div>
+</div></main></div></body></html>

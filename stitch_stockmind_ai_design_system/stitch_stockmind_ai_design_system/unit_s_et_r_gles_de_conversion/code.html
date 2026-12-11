@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="fr"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={"darkMode":"class","theme":{"extend":{"colors":{"on-secondary-fixed":"#00174b","surface-space":"#0B1224","accent-electric":"#3678FF","surface-tint":"#bbc6e7","on-secondary-container":"#cdd7ff","outline":"#8f9098","on-tertiary-fixed":"#002021","on-surface":"#d4e4fa","on-error-container":"#ffdad6","inverse-on-surface":"#233143","on-error":"#690005","inverse-primary":"#535e7b","inverse-surface":"#d4e4fa","surface-container-highest":"#273647","surface-container-lowest":"#010f1f","border-subtle":"#1E293B","tertiary-fixed":"#65f7ff","text-primary":"#F8FAFC","on-primary-fixed-variant":"#3b4662","surface":"#051424","primary-container":"#0b1730","border-interactive":"#334155","background":"#051424","tertiary-container":"#001c1e","primary":"#bbc6e7","surface-panel":"#14233F","on-primary-fixed":"#0f1b34","surface-bright":"#2c3a4c","error":"#ffb4ab","on-secondary":"#002a78","on-primary-container":"#76819f","secondary-fixed-dim":"#b4c5ff","secondary-fixed":"#dbe1ff","on-tertiary":"#003739","surface-container":"#122131","primary-fixed":"#d9e2ff","surface-depth":"#0B1730","status-success":"#10B981","on-surface-variant":"#c6c6ce","signal-cyan":"#48E0E8","surface-container-low":"#0d1c2d","on-tertiary-fixed-variant":"#004f53","on-background":"#d4e4fa","text-muted":"#64748B","tertiary-fixed-dim":"#3fdae2","secondary-container":"#0053db","secondary":"#b4c5ff","primary-fixed-dim":"#bbc6e7","on-primary":"#25304a","on-secondary-fixed-variant":"#003ea8","surface-variant":"#273647","surface-dim":"#051424","error-container":"#93000a","on-tertiary-container":"#009096","outline-variant":"#45464d","status-warning":"#F59E0B","surface-container-high":"#1c2b3c","alert-coral":"#FF855E","tertiary":"#3fdae2","status-danger":"#EF4444"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"space-md":"1rem","space-lg":"1.5rem","space-2xl":"3rem","margin":"1rem","gutter-desktop":"1.5rem","gutter":"1rem","space-sm":"0.5rem","space-xl":"2rem","space-xs":"0.25rem","margin-desktop":"2rem"},"fontFamily":{"headline-lg":["Manrope"],"label-md":["Inter"],"body-sm":["Inter"],"display-lg-mobile":["Manrope"],"headline-xl":["Manrope"],"label-xs":["Inter"],"data-mono":["Inter"],"headline-sm":["Manrope"],"display-lg":["Manrope"],"body-lg":["Inter"],"body-md":["Inter"],"kpi-value":["Manrope"]},"fontSize":{"headline-lg":["20px",{"lineHeight":"28px","letterSpacing":"-0.01em","fontWeight":"600"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"600"}],"body-sm":["13px",{"lineHeight":"18px","fontWeight":"400"}],"display-lg-mobile":["26px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"700"}],"headline-xl":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"600"}],"label-xs":["11px",{"lineHeight":"14px","letterSpacing":"0.04em","fontWeight":"600"}],"data-mono":["13px",{"lineHeight":"18px","letterSpacing":"0.01em","fontWeight":"500"}],"headline-sm":["16px",{"lineHeight":"24px","letterSpacing":"-0.005em","fontWeight":"600"}],"display-lg":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"700"}],"body-lg":["16px",{"lineHeight":"24px","fontWeight":"400"}],"body-md":["14px",{"lineHeight":"20px","fontWeight":"400"}],"kpi-value":["28px",{"lineHeight":"34px","letterSpacing":"-0.02em","fontWeight":"700"}]}}}};</script></head><body class="bg-background font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-72 bg-surface-depth z-50 flex flex-col"><div class="h-14 px-space-md flex items-center gap-space-sm bg-surface-space/60"><div class="w-2.5 h-2.5 rounded-full bg-signal-cyan animate-pulse"></div><span class="font-headline-sm text-headline-sm text-text-primary tracking-tight">StockMind<span class="text-signal-cyan">.AI</span></span><span class="px-1.5 py-0.5 rounded bg-surface-panel text-signal-cyan font-label-xs text-label-xs">SCM</span></div><div class="flex-1 overflow-y-auto px-space-sm py-space-sm space-y-space-md"><nav class="space-y-space-xs" data-active-classes="bg-surface-panel text-signal-cyan font-semibold"><div class="px-space-sm py-space-xs font-label-xs text-label-xs text-text-muted uppercase tracking-wider">Catalogue Produits</div><a class="group flex items-center gap-space-sm px-space-sm py-2 rounded text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="catalogue-et-fiches-articles" href="#"><span class="material-symbols-outlined text-[18px] text-text-muted group-hover:text-signal-cyan transition-colors">inventory_2</span><span>Catalogue &amp; Fiches Articles</span></a><a class="group flex items-center gap-space-sm px-space-sm py-2 rounded text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="categories-et-taxonomie" href="#"><span class="material-symbols-outlined text-[18px] text-text-muted group-hover:text-signal-cyan transition-colors">account_tree</span><span>Catégories &amp; Taxonomie</span></a><a class="group flex items-center gap-space-sm px-space-sm py-2 rounded text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="marques-et-fabricants" href="#"><span class="material-symbols-outlined text-[18px] text-text-muted group-hover:text-signal-cyan transition-colors">verified</span><span>Marques &amp; Fabricants</span></a><a class="group flex items-center gap-space-sm px-space-sm py-2 rounded text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="variantes-et-matrice-attributs" href="#"><span class="material-symbols-outlined text-[18px] text-text-muted group-hover:text-signal-cyan transition-colors">tune</span><span>Variantes &amp; Matrice Attributs</span></a><a class="group flex items-center gap-space-sm px-space-sm py-2 rounded text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="unites-et-regles-de-conversion" href="#"><span class="material-symbols-outlined text-[18px] text-text-muted group-hover:text-signal-cyan transition-colors">swap_horiz</span><span>Unités &amp; Règles de Conversion</span></a></nav><nav class="space-y-space-xs" data-active-classes="bg-surface-panel text-signal-cyan font-semibold"><div class="px-space-sm py-space-xs font-label-xs text-label-xs text-text-muted uppercase tracking-wider">Traçabilité &amp; Sérialisation</div><a class="group flex items-center gap-space-sm px-space-sm py-2 rounded text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="lots-et-peremptions" href="#"><span class="material-symbols-outlined text-[18px] text-text-muted group-hover:text-signal-cyan transition-colors">timelapse</span><span>Lots &amp; Péremptions</span></a><a class="group flex items-center gap-space-sm px-space-sm py-2 rounded text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="numeros-de-serie" href="#"><span class="material-symbols-outlined text-[18px] text-text-muted group-hover:text-signal-cyan transition-colors">qr_code_2</span><span>Numéros de Série (S/N)</span></a></nav><nav class="space-y-space-xs" data-active-classes="bg-surface-panel text-signal-cyan font-semibold"><div class="px-space-sm py-space-xs font-label-xs text-label-xs text-text-muted uppercase tracking-wider">Tiers &amp; Partenaires</div><a class="group flex items-center gap-space-sm px-space-sm py-2 rounded text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="fournisseurs-master-data" href="#"><span class="material-symbols-outlined text-[18px] text-text-muted group-hover:text-signal-cyan transition-colors">factory</span><span>Fournisseurs (Master Data)</span></a><a class="group flex items-center gap-space-sm px-space-sm py-2 rounded text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="comptes-clients-et-adresses" href="#"><span class="material-symbols-outlined text-[18px] text-text-muted group-hover:text-signal-cyan transition-colors">storefront</span><span>Comptes Clients &amp; Adresses</span></a></nav><nav class="space-y-space-xs" data-active-classes="bg-surface-panel text-signal-cyan font-semibold"><div class="px-space-sm py-space-xs font-label-xs text-label-xs text-text-muted uppercase tracking-wider">Topologie &amp; Infrastructure</div><a class="group flex items-center gap-space-sm px-space-sm py-2 rounded text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="entrepots-et-sites" href="#"><span class="material-symbols-outlined text-[18px] text-text-muted group-hover:text-signal-cyan transition-colors">warehouse</span><span>Entrepôts &amp; Sites</span></a><a class="group flex items-center gap-space-sm px-space-sm py-2 rounded text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="zones-logistiques" href="#"><span class="material-symbols-outlined text-[18px] text-text-muted group-hover:text-signal-cyan transition-colors">grid_view</span><span>Zones Logistiques</span></a><a class="group flex items-center gap-space-sm px-space-sm py-2 rounded text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="allees-et-racks-3d" href="#"><span class="material-symbols-outlined text-[18px] text-text-muted group-hover:text-signal-cyan transition-colors">view_in_ar</span><span>Allées &amp; Racks 3D</span></a><a class="group flex items-center gap-space-sm px-space-sm py-2 rounded text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="emplacements-et-bins" href="#"><span class="material-symbols-outlined text-[18px] text-text-muted group-hover:text-signal-cyan transition-colors">dataset</span><span>Emplacements &amp; Bins</span></a></nav><nav class="space-y-space-xs" data-active-classes="bg-surface-panel text-signal-cyan font-semibold"><div class="px-space-sm py-space-xs font-label-xs text-label-xs text-text-muted uppercase tracking-wider">Gouvernance &amp; Data Quality</div><a class="group flex items-center gap-space-sm px-space-sm py-2 rounded text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="detection-doublons-et-incoherences" href="#"><span class="material-symbols-outlined text-[18px] text-status-warning group-hover:text-signal-cyan transition-colors">auto_fix_high</span><span>Détection Doublons &amp; Incohérences</span><span class="ml-auto px-1.5 py-0.5 rounded-full bg-status-warning/10 text-status-warning font-label-xs text-label-xs font-semibold">14</span></a></nav></div><div class="p-space-sm bg-surface-space/80 flex items-center justify-between text-text-muted font-label-xs text-label-xs"><span>Sync Node EMEA-01</span><span class="flex items-center gap-1 text-status-success font-semibold"><span class="w-1.5 h-1.5 rounded-full bg-status-success"></span>OK (4ms)</span></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-14 bg-surface-space/95 backdrop-blur-xl z-40 px-space-md flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-md flex-1 min-w-0"><img alt="Logo futuriste StockMind-AI lumineux.png" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1WqqYSpOXuq114xsTzTt-J-dfNsthQDOJLAWALZ-PNTyGEcR23GE3Z4r7S7KAwF0elgfDyx_JHFg-zyPj6zRa85hCe5eyld1Ag-R7eJ44_w-_dELoXxrruzr2ebHX82OqUmMYMnewMoY1pkEawYbXZp8gWkekUYr4fuQpfeXGtkVnfhYP3IP4AMisVw3NFWi46OidSSg1MNrfDheefi5vPA5TCZ30ImHIeEdf16LhauIOGG0HTdEQMhF0o8jBV2EyLhhkbAEKTmtQ"/><span class="hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-surface-panel text-signal-cyan font-label-xs text-label-xs uppercase tracking-wider whitespace-nowrap"><span class="material-symbols-outlined text-[14px]">database</span>MASTER DATA REPOSITORY v4.9</span><div class="hidden lg:flex items-center gap-1.5 px-2 py-1.5 rounded bg-surface-depth text-on-surface font-body-sm text-body-sm"><span class="material-symbols-outlined text-[16px] text-signal-cyan">apartment</span><span class="font-medium">Global Logistics Corp</span><span class="material-symbols-outlined text-[16px] text-text-muted">expand_more</span></div><div class="relative flex-1 max-w-md hidden md:block"><span class="material-symbols-outlined absolute left-2.5 top-1/2 -translate-y-1/2 text-[18px] text-text-muted">search</span><input class="w-full h-8 pl-8 pr-3 rounded bg-surface-depth text-text-primary placeholder:text-text-muted font-body-sm text-body-sm focus:outline-none focus:ring-1 focus:ring-accent-electric" placeholder="Recherche universelle (SKU, Lot, N° Série, Emplacement)..." type="text"/></div></div><div class="flex items-center gap-space-md"><div class="hidden 2xl:flex items-center gap-2 px-2.5 py-1 rounded bg-surface-depth font-label-xs text-label-xs"><span class="relative flex h-2 w-2"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-status-success opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-status-success"></span></span><span class="text-on-surface-variant">Multi-Hubs :</span><span class="text-status-success font-semibold">12/12 Synchronisés</span></div><div class="hidden xl:flex items-center gap-1.5 px-2.5 py-1 rounded bg-tertiary-container text-tertiary font-label-xs text-label-xs"><span class="material-symbols-outlined text-[14px] text-tertiary animate-spin">sync</span><span class="font-medium">IA Rapprochement Actif</span></div><button aria-label="Notifications" class="relative p-1.5 text-on-surface-variant hover:text-on-surface hover:bg-surface-panel rounded transition-colors"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-1 right-1 w-2 h-2 rounded-full bg-alert-coral"></span></button><div class="flex items-center gap-2 pl-space-xs"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><div class="hidden sm:flex flex-col text-left"><span class="font-label-md text-label-md text-text-primary leading-none">Alexandre V.</span><span class="font-label-xs text-label-xs text-text-muted leading-none mt-1">Lead Data Steward</span></div></div></div></header><main class="w-full pt-14 bg-background min-h-screen px-margin-desktop py-space-lg"><div class="flex flex-col w-full space-y-space-xl">
+<!-- Top Command & Action Bar -->
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md">
+<div class="space-y-space-xs">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded bg-surface-panel text-signal-cyan font-label-xs text-label-xs uppercase tracking-wider">UoM Registry • WMS Spec 8.2</span>
+<span class="flex items-center gap-1.5 text-status-success font-label-xs text-label-xs">
+<span class="w-1.5 h-1.5 rounded-full bg-status-success animate-pulse"></span>
+          Synchronisé au Moteur Volumétrique
+        </span>
+</div>
+<h1 class="font-headline-xl text-headline-xl text-text-primary tracking-tight">Système d'Unités de Mesure (UoM) &amp; Coefficients de Conversion</h1>
+<p class="font-body-sm text-body-sm text-text-muted">Gouvernance des ratios dimensionnels, standardisation ISO et matrices d'emboîtement multi-paliers.</p>
+</div>
+<div class="flex items-center gap-space-sm flex-wrap">
+<button class="h-10 px-4 rounded bg-surface-panel text-text-primary hover:bg-surface-bright flex items-center gap-2 shadow-sm transition-transform active:scale-95 font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[18px] text-signal-cyan">verified_user</span>
+<span>Audit Dimensionnel WMS</span>
+</button>
+<button class="h-10 px-4 rounded bg-accent-electric text-white flex items-center gap-2 shadow-md hover:opacity-95 transition-transform active:scale-95 font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[18px]">add_box</span>
+<span>Nouvelle Règle de Conversion</span>
+</button>
+</div>
+</div>
+<!-- Telemetry KPIs -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md">
+<div class="p-space-md rounded-xl bg-surface-depth shadow-sm relative overflow-hidden flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-xs text-label-xs text-text-muted uppercase tracking-wider">Unités Référencées</span>
+<span class="p-1.5 rounded bg-surface-panel text-signal-cyan">
+<span class="material-symbols-outlined text-[18px]">balance</span>
+</span>
+</div>
+<div class="mt-space-sm flex items-baseline gap-2">
+<span class="font-kpi-value text-kpi-value text-text-primary tracking-tight">36</span>
+<span class="font-label-xs text-label-xs text-signal-cyan">ISO 80000</span>
+</div>
+<div class="mt-space-xs font-body-sm text-body-sm text-text-muted">Masse, Volume, Longueur &amp; Colisage</div>
+<div class="mt-3 w-full bg-surface-panel h-1 rounded-full overflow-hidden">
+<div class="bg-signal-cyan h-full w-full"></div>
+</div>
+</div>
+<div class="p-space-md rounded-xl bg-surface-depth shadow-sm relative overflow-hidden flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-xs text-label-xs text-text-muted uppercase tracking-wider">Règles Actives</span>
+<span class="p-1.5 rounded bg-surface-panel text-accent-electric">
+<span class="material-symbols-outlined text-[18px]">sync_alt</span>
+</span>
+</div>
+<div class="mt-space-sm flex items-baseline gap-2">
+<span class="font-kpi-value text-kpi-value text-text-primary tracking-tight">142</span>
+<span class="font-label-xs text-label-xs text-status-success font-semibold flex items-center">
+<span class="material-symbols-outlined text-[14px]">arrow_upward</span>+8 ce mois
+        </span>
+</div>
+<div class="mt-space-xs font-body-sm text-body-sm text-text-muted">Coefficients d'arrondi stricts 10⁻⁶</div>
+<div class="mt-3 w-full bg-surface-panel h-1 rounded-full overflow-hidden">
+<div class="bg-accent-electric h-full w-4/5"></div>
+</div>
+</div>
+<div class="p-space-md rounded-xl bg-surface-depth shadow-sm relative overflow-hidden flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-xs text-label-xs text-text-muted uppercase tracking-wider">Incohérences Détectées</span>
+<span class="p-1.5 rounded bg-surface-panel text-status-success">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+</span>
+</div>
+<div class="mt-space-sm flex items-baseline gap-2">
+<span class="font-kpi-value text-kpi-value text-status-success tracking-tight">0</span>
+<span class="font-label-xs text-label-xs px-1.5 py-0.5 rounded bg-status-success/10 text-status-success">100% Validé</span>
+</div>
+<div class="mt-space-xs font-body-sm text-body-sm text-text-muted">Tolérance dimensionnelle rack &lt; 0.05%</div>
+<div class="mt-3 w-full bg-surface-panel h-1 rounded-full overflow-hidden">
+<div class="bg-status-success h-full w-full"></div>
+</div>
+</div>
+<div class="p-space-md rounded-xl bg-surface-depth shadow-sm relative overflow-hidden flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-xs text-label-xs text-text-muted uppercase tracking-wider">Calcul Cubage 3D</span>
+<span class="p-1.5 rounded bg-surface-panel text-tertiary">
+<span class="material-symbols-outlined text-[18px]">view_in_ar</span>
+</span>
+</div>
+<div class="mt-space-sm flex items-baseline gap-2">
+<span class="font-kpi-value text-kpi-value text-text-primary tracking-tight">Actif</span>
+<span class="font-label-xs text-label-xs text-tertiary flex items-center gap-1 font-semibold">
+<span class="material-symbols-outlined text-[14px] animate-spin">cyclone</span> Temps Réel
+        </span>
+</div>
+<div class="mt-space-xs font-body-sm text-body-sm text-text-muted">Matrice inertielle &amp; géométrie bin</div>
+<div class="mt-3 w-full bg-surface-panel h-1 rounded-full overflow-hidden">
+<div class="bg-tertiary h-full w-full"></div>
+</div>
+</div>
+</div>
+<!-- Physical Domains Matrix (Tabs + Visual Registry Cards) -->
+<div class="p-space-lg rounded-xl bg-surface-depth shadow-md space-y-space-md">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-sm pb-space-xs">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-text-primary">Domaines Physiques Référencés</h2>
+<p class="font-body-sm text-body-sm text-text-muted">Standards dimensionnels SI, impériaux et structures d'emballage unifié.</p>
+</div>
+<!-- Tab Controller -->
+<div class="flex items-center p-1 rounded-lg bg-surface-space gap-1" id="uom-tabs">
+<button class="px-3 py-1.5 rounded font-label-md text-label-md text-text-primary bg-surface-panel shadow-sm transition-all flex items-center gap-1.5" id="tab-btn-conditionnement" onclick="switchTab('conditionnement')">
+<span class="material-symbols-outlined text-[16px] text-signal-cyan">package_2</span> Conditionnement (Logistique)
+        </button>
+<button class="px-3 py-1.5 rounded font-label-md text-label-md text-text-muted hover:text-text-primary transition-all flex items-center gap-1.5" id="tab-btn-masse" onclick="switchTab('masse')">
+<span class="material-symbols-outlined text-[16px]">scale</span> Masse
+        </button>
+<button class="px-3 py-1.5 rounded font-label-md text-label-md text-text-muted hover:text-text-primary transition-all flex items-center gap-1.5" id="tab-btn-volume" onclick="switchTab('volume')">
+<span class="material-symbols-outlined text-[16px]">view_in_ar</span> Volume
+        </button>
+<button class="px-3 py-1.5 rounded font-label-md text-label-md text-text-muted hover:text-text-primary transition-all flex items-center gap-1.5" id="tab-btn-longueur" onclick="switchTab('longueur')">
+<span class="material-symbols-outlined text-[16px]">straighten</span> Longueur
+        </button>
+</div>
+</div>
+<!-- Tab Pane: Conditionnement -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-space-sm" id="pane-conditionnement">
+<div class="p-space-md rounded-lg bg-surface-panel shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between">
+<span class="font-label-xs text-label-xs text-signal-cyan uppercase tracking-wider">Unité Base</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-space text-text-muted font-label-xs text-label-xs">PC</span>
+</div>
+<div class="font-headline-sm text-headline-sm text-text-primary mt-2">Pièce (PCE)</div>
+<div class="font-body-sm text-body-sm text-text-muted mt-1">Élément unitaire indivisible de référence.</div>
+</div>
+<div class="mt-4 pt-3 bg-surface-space/50 p-2 rounded flex items-center justify-between">
+<span class="font-label-xs text-label-xs text-text-muted">Stockage :</span>
+<span class="font-data-mono text-data-mono text-signal-cyan">1 PCE = Base</span>
+</div>
+</div>
+<div class="p-space-md rounded-lg bg-surface-panel shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between">
+<span class="font-label-xs text-label-xs text-text-muted uppercase tracking-wider">Niveau 1</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-space text-text-muted font-label-xs text-label-xs">BOX</span>
+</div>
+<div class="font-headline-sm text-headline-sm text-text-primary mt-2">Boîte (BOI)</div>
+<div class="font-body-sm text-body-sm text-text-muted mt-1">Sous-lot d'emballage consommateur.</div>
+</div>
+<div class="mt-4 pt-3 bg-surface-space/50 p-2 rounded flex items-center justify-between">
+<span class="font-label-xs text-label-xs text-text-muted">Multiplicateur :</span>
+<span class="font-data-mono text-data-mono text-text-primary">12 PCE</span>
+</div>
+</div>
+<div class="p-space-md rounded-lg bg-surface-panel shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between">
+<span class="font-label-xs text-label-xs text-text-muted uppercase tracking-wider">Niveau 2</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-space text-text-muted font-label-xs text-label-xs">CTN</span>
+</div>
+<div class="font-headline-sm text-headline-sm text-text-primary mt-2">Carton (CTN)</div>
+<div class="font-body-sm text-body-sm text-text-muted mt-1">Colis d'expédition standard manutention.</div>
+</div>
+<div class="mt-4 pt-3 bg-surface-space/50 p-2 rounded flex items-center justify-between">
+<span class="font-label-xs text-label-xs text-text-muted">Multiplicateur :</span>
+<span class="font-data-mono text-data-mono text-text-primary">144 PCE</span>
+</div>
+</div>
+<div class="p-space-md rounded-lg bg-surface-panel shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between">
+<span class="font-label-xs text-label-xs text-text-muted uppercase tracking-wider">Niveau 3</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-space text-text-muted font-label-xs text-label-xs">LYR</span>
+</div>
+<div class="font-headline-sm text-headline-sm text-text-primary mt-2">Sous-palette (COU)</div>
+<div class="font-body-sm text-body-sm text-text-muted mt-1">Lit / Couche de palettisation unitaire.</div>
+</div>
+<div class="mt-4 pt-3 bg-surface-space/50 p-2 rounded flex items-center justify-between">
+<span class="font-label-xs text-label-xs text-text-muted">Multiplicateur :</span>
+<span class="font-data-mono text-data-mono text-text-primary">8 CTN</span>
+</div>
+</div>
+<div class="p-space-md rounded-lg bg-surface-panel shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between">
+<span class="font-label-xs text-label-xs text-signal-cyan uppercase tracking-wider">Master Logistique</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-space text-signal-cyan font-label-xs text-label-xs">EPAL1</span>
+</div>
+<div class="font-headline-sm text-headline-sm text-text-primary mt-2">Palette EUR (PAL)</div>
+<div class="font-body-sm text-body-sm text-text-muted mt-1">800 × 1200 mm normée UIC 435-2.</div>
+</div>
+<div class="mt-4 pt-3 bg-surface-space/50 p-2 rounded flex items-center justify-between">
+<span class="font-label-xs text-label-xs text-text-muted">Empreinte :</span>
+<span class="font-data-mono text-data-mono text-signal-cyan">48 CTN / 0.96m²</span>
+</div>
+</div>
+<div class="p-space-md rounded-lg bg-surface-panel shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between">
+<span class="font-label-xs text-label-xs text-text-muted uppercase tracking-wider">Fluide / Cuve</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-space text-text-muted font-label-xs text-label-xs">DRM</span>
+</div>
+<div class="font-headline-sm text-headline-sm text-text-primary mt-2">Fût Industriel (FUT)</div>
+<div class="font-body-sm text-body-sm text-text-muted mt-1">Baril acier étanche 200 Litres homologué.</div>
+</div>
+<div class="mt-4 pt-3 bg-surface-space/50 p-2 rounded flex items-center justify-between">
+<span class="font-label-xs text-label-xs text-text-muted">Contenance :</span>
+<span class="font-data-mono text-data-mono text-text-primary">200 L / 1 Drum</span>
+</div>
+</div>
+</div>
+<!-- Tab Pane: Masse (hidden by default) -->
+<div class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-sm" id="pane-masse">
+<div class="p-space-md rounded-lg bg-surface-panel">
+<span class="font-label-xs text-label-xs text-signal-cyan uppercase tracking-wider">Référence SI</span>
+<div class="font-headline-sm text-headline-sm text-text-primary mt-1">Kilogramme (kg)</div>
+<p class="font-body-sm text-body-sm text-text-muted mt-1">Pivot du WMS. Tolérance de pesée 0.001 kg.</p>
+<div class="font-data-mono text-data-mono text-signal-cyan mt-3">1.000000 kg</div>
+</div>
+<div class="p-space-md rounded-lg bg-surface-panel">
+<span class="font-label-xs text-label-xs text-text-muted uppercase tracking-wider">Sous-multiple</span>
+<div class="font-headline-sm text-headline-sm text-text-primary mt-1">Gramme (g)</div>
+<p class="font-body-sm text-body-sm text-text-muted mt-1">Composants micro-électroniques &amp; visserie.</p>
+<div class="font-data-mono text-data-mono text-text-primary mt-3">0.001000 kg</div>
+</div>
+<div class="p-space-md rounded-lg bg-surface-panel">
+<span class="font-label-xs text-label-xs text-text-muted uppercase tracking-wider">Lourd Fret</span>
+<div class="font-headline-sm text-headline-sm text-text-primary mt-1">Tonne Métrique (t)</div>
+<p class="font-body-sm text-body-sm text-text-muted mt-1">Chargement pont roulant &amp; conteneurs 40ft.</p>
+<div class="font-data-mono text-data-mono text-text-primary mt-3">1,000.000000 kg</div>
+</div>
+<div class="p-space-md rounded-lg bg-surface-panel">
+<span class="font-label-xs text-label-xs text-text-muted uppercase tracking-wider">Impérial US/UK</span>
+<div class="font-headline-sm text-headline-sm text-text-primary mt-1">Livre Avoirdupois (lb)</div>
+<p class="font-body-sm text-body-sm text-text-muted mt-1">Expéditions transatlantiques &amp; hubs USA.</p>
+<div class="font-data-mono text-data-mono text-text-primary mt-3">0.453592 kg</div>
+</div>
+</div>
+<!-- Tab Pane: Volume (hidden by default) -->
+<div class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-sm" id="pane-volume">
+<div class="p-space-md rounded-lg bg-surface-panel">
+<span class="font-label-xs text-label-xs text-signal-cyan uppercase tracking-wider">Référence SI</span>
+<div class="font-headline-sm text-headline-sm text-text-primary mt-1">Mètre Cube (m³)</div>
+<p class="font-body-sm text-body-sm text-text-muted mt-1">Pivot d'optimisation de chargement remorque.</p>
+<div class="font-data-mono text-data-mono text-signal-cyan mt-3">1.000000 m³</div>
+</div>
+<div class="p-space-md rounded-lg bg-surface-panel">
+<span class="font-label-xs text-label-xs text-text-muted uppercase tracking-wider">Fluides Logistiques</span>
+<div class="font-headline-sm text-headline-sm text-text-primary mt-1">Litre (L)</div>
+<p class="font-body-sm text-body-sm text-text-muted mt-1">Lubrifiants, encres et additifs industriels.</p>
+<div class="font-data-mono text-data-mono text-text-primary mt-3">0.001000 m³</div>
+</div>
+<div class="p-space-md rounded-lg bg-surface-panel">
+<span class="font-label-xs text-label-xs text-text-muted uppercase tracking-wider">Alvéoles Bins</span>
+<div class="font-headline-sm text-headline-sm text-text-primary mt-1">Décimètre Cube (dm³)</div>
+<p class="font-body-sm text-body-sm text-text-muted mt-1">Équivalent exact au Litre pour les bacs KLT.</p>
+<div class="font-data-mono text-data-mono text-text-primary mt-3">0.001000 m³</div>
+</div>
+<div class="p-space-md rounded-lg bg-surface-panel">
+<span class="font-label-xs text-label-xs text-text-muted uppercase tracking-wider">Impérial Liquide</span>
+<div class="font-headline-sm text-headline-sm text-text-primary mt-1">Gallon US (gal)</div>
+<p class="font-body-sm text-body-sm text-text-muted mt-1">Standard lubrifiant offshore &amp; aérospatiale.</p>
+<div class="font-data-mono text-data-mono text-text-primary mt-3">0.003785 m³ (3.785 L)</div>
+</div>
+</div>
+<!-- Tab Pane: Longueur (hidden by default) -->
+<div class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-space-sm" id="pane-longueur">
+<div class="p-space-md rounded-lg bg-surface-panel">
+<span class="font-label-xs text-label-xs text-signal-cyan uppercase tracking-wider">Référence SI</span>
+<div class="font-headline-sm text-headline-sm text-text-primary mt-1">Mètre (m)</div>
+<div class="font-data-mono text-data-mono text-signal-cyan mt-3">1.000000 m</div>
+</div>
+<div class="p-space-md rounded-lg bg-surface-panel">
+<span class="font-label-xs text-label-xs text-text-muted uppercase tracking-wider">Sous-Multiple</span>
+<div class="font-headline-sm text-headline-sm text-text-primary mt-1">Centimètre (cm)</div>
+<div class="font-data-mono text-data-mono text-text-primary mt-3">0.010000 m</div>
+</div>
+<div class="p-space-md rounded-lg bg-surface-panel">
+<span class="font-label-xs text-label-xs text-text-muted uppercase tracking-wider">Précision Rack</span>
+<div class="font-headline-sm text-headline-sm text-text-primary mt-1">Millimètre (mm)</div>
+<div class="font-data-mono text-data-mono text-text-primary mt-3">0.001000 m</div>
+</div>
+<div class="p-space-md rounded-lg bg-surface-panel">
+<span class="font-label-xs text-label-xs text-text-muted uppercase tracking-wider">Impérial Pied</span>
+<div class="font-headline-sm text-headline-sm text-text-primary mt-1">Pied (ft)</div>
+<div class="font-data-mono text-data-mono text-text-primary mt-3">0.304800 m</div>
+</div>
+<div class="p-space-md rounded-lg bg-surface-panel">
+<span class="font-label-xs text-label-xs text-text-muted uppercase tracking-wider">Impérial Pouce</span>
+<div class="font-headline-sm text-headline-sm text-text-primary mt-1">Pouce (in)</div>
+<div class="font-data-mono text-data-mono text-text-primary mt-3">0.025400 m</div>
+</div>
+</div>
+</div>
+<!-- Interactive Live Simulator / Converter Section -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-stretch">
+<!-- Simulator Engine (Col 1-7) -->
+<div class="lg:col-span-7 p-space-lg rounded-xl bg-surface-depth shadow-md flex flex-col justify-between">
+<div class="space-y-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-signal-cyan text-[22px]">calculate</span>
+<h3 class="font-headline-lg text-headline-lg text-text-primary">Simulateur d'Équivalences Logistiques</h3>
+</div>
+<span class="font-label-xs text-label-xs px-2 py-0.5 rounded bg-surface-panel text-signal-cyan font-mono">CALC_MODE: DYNAMIC_CASCADE</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-muted">Sélectionnez un SKU ou modifiez la charge unitaire pour projeter l'arbre de décomposition complet et les métriques physiques résultantes.</p>
+<!-- Dynamic Inputs -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-sm pt-2">
+<div class="space-y-1">
+<label class="font-label-xs text-label-xs text-text-muted uppercase">Référence Article (SKU)</label>
+<div class="relative">
+<select class="w-full h-10 px-3 rounded bg-surface-space text-text-primary font-data-mono text-data-mono focus:outline-none appearance-none" id="sim-sku-select" onchange="updateSimulatorSku()">
+<option value="SKU-8921-X">SKU-8921-X (Capteur Optique LiDAR)</option>
+<option value="SKU-4402-A">SKU-4402-A (Servomoteur Brushless 48V)</option>
+<option value="SKU-1090-K">SKU-1090-K (Fluide Calorifique Diélectrique)</option>
+</select>
+<span class="material-symbols-outlined absolute right-2.5 top-1/2 -translate-y-1/2 text-text-muted pointer-events-none text-[18px]">expand_more</span>
+</div>
+</div>
+<div class="space-y-1">
+<label class="font-label-xs text-label-xs text-text-muted uppercase">Quantité Palier</label>
+<div class="flex items-center rounded bg-surface-space h-10 px-3">
+<input class="w-full bg-transparent text-text-primary font-data-mono text-data-mono focus:outline-none" id="sim-qty" max="500" min="1" oninput="runLiveCalculation()" type="number" value="1"/>
+</div>
+</div>
+<div class="space-y-1">
+<label class="font-label-xs text-label-xs text-text-muted uppercase">Unité de Départ</label>
+<div class="relative">
+<select class="w-full h-10 px-3 rounded bg-surface-space text-text-primary font-data-mono text-data-mono focus:outline-none appearance-none" id="sim-unit" onchange="runLiveCalculation()">
+<option value="PAL">Palette EUR (PAL)</option>
+<option value="COU">Sous-palette (COU)</option>
+<option value="CTN">Carton (CTN)</option>
+<option value="BOI">Boîte (BOI)</option>
+<option value="PCE">Pièce (PCE)</option>
+</select>
+<span class="material-symbols-outlined absolute right-2.5 top-1/2 -translate-y-1/2 text-text-muted pointer-events-none text-[18px]">unfold_more</span>
+</div>
+</div>
+</div>
+<!-- Cascading Formula Visualization -->
+<div class="p-space-md rounded-lg bg-surface-space space-y-space-sm mt-space-md">
+<div class="flex items-center justify-between text-text-muted font-label-xs text-label-xs">
+<span>CASCADE D'ÉQUIVALENCE TEMPS RÉEL</span>
+<span class="text-signal-cyan font-mono" id="sim-formula-tag">Base SKU : LiDAR v4 Compact</span>
+</div>
+<!-- Formula Bar / Tree Chain -->
+<div class="flex flex-wrap items-center gap-2 font-data-mono text-data-mono text-text-primary py-1">
+<div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded bg-surface-panel shadow-sm">
+<span class="text-signal-cyan font-bold" id="res-pal">1</span>
+<span class="text-text-muted">PAL</span>
+</div>
+<span class="text-text-muted font-bold">=</span>
+<div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded bg-surface-panel shadow-sm">
+<span class="text-accent-electric font-bold" id="res-ctn">48</span>
+<span class="text-text-muted">Cartons</span>
+</div>
+<span class="text-text-muted font-bold">=</span>
+<div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded bg-surface-panel shadow-sm">
+<span class="text-text-primary font-bold" id="res-boi">576</span>
+<span class="text-text-muted">Boîtes</span>
+</div>
+<span class="text-text-muted font-bold">=</span>
+<div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded bg-surface-panel shadow-sm">
+<span class="text-signal-cyan font-bold" id="res-pce">6 912</span>
+<span class="text-text-muted">Pièces</span>
+</div>
+</div>
+<!-- Dual Telemetry Pods (Weight & Volume) -->
+<div class="grid grid-cols-2 gap-space-sm pt-2">
+<div class="p-space-sm rounded bg-surface-depth flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-accent-electric">weight</span>
+<div>
+<div class="font-label-xs text-label-xs text-text-muted">Masse Totale Calculée</div>
+<div class="font-headline-sm text-headline-sm text-text-primary font-mono tracking-tight" id="res-mass">482.40 kg</div>
+</div>
+</div>
+<span class="font-label-xs text-label-xs text-status-success font-mono">Tare Incluse</span>
+</div>
+<div class="p-space-sm rounded bg-surface-depth flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-signal-cyan">deployed_code</span>
+<div>
+<div class="font-label-xs text-label-xs text-text-muted">Cubage Hors-Tout (3D)</div>
+<div class="font-headline-sm text-headline-sm text-text-primary font-mono tracking-tight" id="res-vol">1.344 m³</div>
+</div>
+</div>
+<span class="font-label-xs text-label-xs text-signal-cyan font-mono">1.12 m Hauteur</span>
+</div>
+</div>
+</div>
+</div>
+<div class="pt-space-md flex items-center justify-between font-label-xs text-label-xs text-text-muted">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px] text-signal-cyan">verified</span> Règle certifiée GS1-128 &amp; ANSI MH1
+        </span>
+<button class="text-signal-cyan hover:underline flex items-center gap-1 font-semibold" onclick="applySimToWms()">
+<span>Pousser cette configuration au WMS</span>
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- AI Packaging Anomaly & Rack Breaching Detector (Col 8-12) -->
+<div class="lg:col-span-5 p-space-lg rounded-xl bg-surface-depth shadow-md flex flex-col justify-between relative overflow-hidden">
+<!-- Decorative ambient halo -->
+<div class="absolute -right-12 -top-12 w-48 h-48 rounded-full bg-signal-cyan/5 pointer-events-none"></div>
+<div class="space-y-space-md relative z-10">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="p-1 rounded bg-surface-panel text-signal-cyan">
+<span class="material-symbols-outlined text-[20px]">smart_toy</span>
+</span>
+<h3 class="font-headline-lg text-headline-lg text-text-primary">Copilote IA : Détection Gabarit</h3>
+</div>
+<span class="px-2 py-0.5 rounded bg-tertiary-container text-tertiary font-label-xs text-label-xs uppercase font-mono">Surveillance Rack 3D</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-muted">L'IA compare en temps réel les dimensions théoriques des colisages aux matrices géométriques des alvéoles de stockage.</p>
+<!-- Anomaly Simulation Item Card -->
+<div class="p-space-sm rounded-lg bg-surface-panel space-y-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-label-xs text-label-xs font-semibold text-alert-coral flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px]">report_problem</span> ALERTE GABARIT CRITIQUE (Simulée)
+            </span>
+<span class="font-data-mono text-data-mono text-text-muted">Zone B-14 / Allée 03</span>
+</div>
+<div class="flex items-start gap-space-sm pt-1">
+<div class="w-10 h-10 rounded bg-surface-space flex items-center justify-center shrink-0 text-alert-coral font-bold font-mono">
+              +14%
+            </div>
+<div class="space-y-0.5">
+<div class="font-headline-sm text-headline-sm text-text-primary">Dépassement de Hauteur Palier</div>
+<div class="font-body-sm text-body-sm text-text-muted">Le gerbage de 6 couches (1 680 mm) excède la hauteur utile de la baie (1 500 mm) de 180 mm.</div>
+</div>
+</div>
+<div class="mt-2 p-2 rounded bg-surface-space text-on-surface flex items-center justify-between font-label-xs text-label-xs">
+<span>Recommandation IA : Passer à 5 couches (1 400 mm) soit 40 CTN/pal</span>
+<button class="px-2 py-1 rounded bg-accent-electric text-white font-semibold hover:opacity-90">Corriger</button>
+</div>
+</div>
+<!-- 3D Volumetric Mini Visualizer SVG -->
+<div class="p-space-sm rounded-lg bg-surface-panel flex items-center gap-space-md">
+<svg class="w-20 h-20 text-signal-cyan shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 100 100">
+<!-- Pallet base -->
+<polygon fill="rgba(72, 224, 232, 0.1)" points="10,65 50,85 90,65 50,45" stroke="currentColor"></polygon>
+<!-- Stack Layer 1 -->
+<polygon fill="rgba(54, 120, 255, 0.2)" points="15,55 50,72 85,55 50,38" stroke="#3678FF"></polygon>
+<!-- Stack Layer 2 -->
+<polygon fill="rgba(54, 120, 255, 0.3)" points="20,45 50,60 80,45 50,30" stroke="#3678FF"></polygon>
+<!-- Clearance line (Rack ceiling) -->
+<line stroke="#FF855E" stroke-dasharray="3 3" x1="5" x2="95" y1="26" y2="26"></line>
+<text fill="#FF855E" font-family="Inter" font-size="7" x="60" y="22">PLAFOND RACK 1 500mm</text>
+</svg>
+<div class="space-y-1">
+<div class="font-label-md text-label-md text-text-primary">Vérification Volumétrique Instantanée</div>
+<div class="font-body-sm text-body-sm text-text-muted">Tous les ratios SKU respectent le gabarit d'encombrement ISO à l'exception des dérogations validées par le Data Steward.</div>
+</div>
+</div>
+</div>
+<div class="pt-space-md flex items-center justify-between font-label-xs text-label-xs text-text-muted">
+<span>Précision Moteur : 99.98%</span>
+<span class="text-status-success font-semibold flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-status-success"></span> Modèle IA v4.9 Stable
+        </span>
+</div>
+</div>
+</div>
+<!-- Master Conversion Registry High-Density Table -->
+<div class="p-space-lg rounded-xl bg-surface-depth shadow-md space-y-space-md">
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-sm">
+<div class="space-y-space-xs">
+<h2 class="font-headline-lg text-headline-lg text-text-primary">Matrice des Règles de Conversion Spécifiques</h2>
+<p class="font-body-sm text-body-sm text-text-muted">Alignement des unités d'achat fournisseur, unités de gestion stock et formats de vente client.</p>
+</div>
+<!-- Table Toolbar -->
+<div class="flex items-center gap-space-sm flex-wrap">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-2.5 top-1/2 -translate-y-1/2 text-text-muted text-[18px]">search</span>
+<input class="h-9 pl-8 pr-3 rounded bg-surface-space text-text-primary placeholder:text-text-muted font-body-sm text-body-sm focus:outline-none focus:ring-1 focus:ring-accent-electric w-64" id="rule-search" oninput="filterRulesTable()" placeholder="Filtrer SKU, famille ou unité..." type="text"/>
+</div>
+<button class="h-9 px-3 rounded bg-surface-panel text-on-surface hover:bg-surface-bright flex items-center gap-1.5 font-label-md text-label-md">
+<span class="material-symbols-outlined text-[16px]">tune</span>
+<span>Filtres Familles</span>
+</button>
+<button class="h-9 px-3 rounded bg-surface-panel text-on-surface hover:bg-surface-bright flex items-center gap-1.5 font-label-md text-label-md">
+<span class="material-symbols-outlined text-[16px]">file_download</span>
+<span>Exporter CSV</span>
+</button>
+</div>
+</div>
+<!-- Table Container -->
+<div class="overflow-x-auto rounded-lg">
+<table class="w-full text-left" id="uom-rules-table">
+<thead>
+<tr class="bg-surface-space text-text-muted font-label-xs text-label-xs uppercase tracking-wider">
+<th class="py-3 px-4">Article / Famille</th>
+<th class="py-3 px-4">Unité Stock (Base)</th>
+<th class="py-3 px-4">Unité Achat Fournisseur</th>
+<th class="py-3 px-4">Unité Vente Client</th>
+<th class="py-3 px-4">Ratio Logistique (Master)</th>
+<th class="py-3 px-4 text-center">Tolérance</th>
+<th class="py-3 px-4 text-center">Arrondi</th>
+<th class="py-3 px-4 text-right">Statut Validation</th>
+<th class="py-3 px-4 text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border-subtle font-body-sm text-body-sm">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-panel transition-colors group">
+<td class="py-3 px-4">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-signal-cyan"></span>
+<div>
+<div class="font-headline-sm text-headline-sm text-text-primary">SKU-8921-X</div>
+<div class="font-label-xs text-label-xs text-text-muted">Capteurs Optiques LiDAR • Électronique</div>
+</div>
+</div>
+</td>
+<td class="py-3 px-4 font-data-mono text-data-mono text-signal-cyan">PCE (Pièce)</td>
+<td class="py-3 px-4">
+<span class="px-2 py-0.5 rounded bg-surface-space text-text-primary font-mono text-label-xs">1 CTN = 144 PCE</span>
+</td>
+<td class="py-3 px-4">
+<span class="px-2 py-0.5 rounded bg-surface-space text-text-primary font-mono text-label-xs">1 BOI = 12 PCE</span>
+</td>
+<td class="py-3 px-4 font-data-mono text-data-mono text-text-primary">1 PAL = 48 CTN (6 912 PCE)</td>
+<td class="py-3 px-4 text-center font-data-mono text-data-mono text-text-muted">± 0.00%</td>
+<td class="py-3 px-4 text-center font-data-mono text-data-mono text-text-muted">Entier (1.0)</td>
+<td class="py-3 px-4 text-right">
+<span class="inline-flex items-center px-2 py-0.5 rounded font-label-xs text-label-xs bg-status-success/10 text-status-success uppercase font-semibold">
+                Validé WMS
+              </span>
+</td>
+<td class="py-3 px-4 text-right">
+<button class="p-1 text-text-muted hover:text-signal-cyan rounded hover:bg-surface-space transition-colors" title="Éditer">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-panel transition-colors group">
+<td class="py-3 px-4">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-accent-electric"></span>
+<div>
+<div class="font-headline-sm text-headline-sm text-text-primary">SKU-4402-A</div>
+<div class="font-label-xs text-label-xs text-text-muted">Servomoteurs 48V • Entraînement</div>
+</div>
+</div>
+</td>
+<td class="py-3 px-4 font-data-mono text-data-mono text-signal-cyan">PCE (Pièce)</td>
+<td class="py-3 px-4">
+<span class="px-2 py-0.5 rounded bg-surface-space text-text-primary font-mono text-label-xs">1 CTN = 6 PCE</span>
+</td>
+<td class="py-3 px-4">
+<span class="px-2 py-0.5 rounded bg-surface-space text-text-primary font-mono text-label-xs">1 PCE = 1 Unit</span>
+</td>
+<td class="py-3 px-4 font-data-mono text-data-mono text-text-primary">1 PAL = 32 CTN (192 PCE)</td>
+<td class="py-3 px-4 text-center font-data-mono text-data-mono text-text-muted">± 0.01%</td>
+<td class="py-3 px-4 text-center font-data-mono text-data-mono text-text-muted">Entier (1.0)</td>
+<td class="py-3 px-4 text-right">
+<span class="inline-flex items-center px-2 py-0.5 rounded font-label-xs text-label-xs bg-status-success/10 text-status-success uppercase font-semibold">
+                Validé WMS
+              </span>
+</td>
+<td class="py-3 px-4 text-right">
+<button class="p-1 text-text-muted hover:text-signal-cyan rounded hover:bg-surface-space transition-colors" title="Éditer">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-panel transition-colors group">
+<td class="py-3 px-4">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+<div>
+<div class="font-headline-sm text-headline-sm text-text-primary">SKU-1090-K</div>
+<div class="font-label-xs text-label-xs text-text-muted">Fluide Calorifique • Chimique / Cuve</div>
+</div>
+</div>
+</td>
+<td class="py-3 px-4 font-data-mono text-data-mono text-signal-cyan">L (Litre)</td>
+<td class="py-3 px-4">
+<span class="px-2 py-0.5 rounded bg-surface-space text-text-primary font-mono text-label-xs">1 FUT = 200 L</span>
+</td>
+<td class="py-3 px-4">
+<span class="px-2 py-0.5 rounded bg-surface-space text-text-primary font-mono text-label-xs">1 BID = 20 L</span>
+</td>
+<td class="py-3 px-4 font-data-mono text-data-mono text-text-primary">1 PAL = 4 FUT (800 L)</td>
+<td class="py-3 px-4 text-center font-data-mono text-data-mono text-status-warning">± 0.50% (Masse Vol)</td>
+<td class="py-3 px-4 text-center font-data-mono text-data-mono text-text-muted">Décimal (0.01)</td>
+<td class="py-3 px-4 text-right">
+<span class="inline-flex items-center px-2 py-0.5 rounded font-label-xs text-label-xs bg-status-success/10 text-status-success uppercase font-semibold">
+                Validé WMS
+              </span>
+</td>
+<td class="py-3 px-4 text-right">
+<button class="p-1 text-text-muted hover:text-signal-cyan rounded hover:bg-surface-space transition-colors" title="Éditer">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-panel transition-colors group">
+<td class="py-3 px-4">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-status-warning"></span>
+<div>
+<div class="font-headline-sm text-headline-sm text-text-primary">FAM-CABLE-PRO</div>
+<div class="font-label-xs text-label-xs text-text-muted">Faisceaux Câblage Robuste • Quincaillerie</div>
+</div>
+</div>
+</td>
+<td class="py-3 px-4 font-data-mono text-data-mono text-signal-cyan">m (Mètre)</td>
+<td class="py-3 px-4">
+<span class="px-2 py-0.5 rounded bg-surface-space text-text-primary font-mono text-label-xs">1 TOU = 500 m</span>
+</td>
+<td class="py-3 px-4">
+<span class="px-2 py-0.5 rounded bg-surface-space text-text-primary font-mono text-label-xs">1 ROU = 25 m</span>
+</td>
+<td class="py-3 px-4 font-data-mono text-data-mono text-text-primary">1 PAL = 6 TOU (3 000 m)</td>
+<td class="py-3 px-4 text-center font-data-mono text-data-mono text-text-muted">± 0.10%</td>
+<td class="py-3 px-4 text-center font-data-mono text-data-mono text-text-muted">Décimal (0.1)</td>
+<td class="py-3 px-4 text-right">
+<span class="inline-flex items-center px-2 py-0.5 rounded font-label-xs text-label-xs bg-status-success/10 text-status-success uppercase font-semibold">
+                Validé WMS
+              </span>
+</td>
+<td class="py-3 px-4 text-right">
+<button class="p-1 text-text-muted hover:text-signal-cyan rounded hover:bg-surface-space transition-colors" title="Éditer">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-surface-panel transition-colors group">
+<td class="py-3 px-4">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-text-muted"></span>
+<div>
+<div class="font-headline-sm text-headline-sm text-text-primary">SKU-7720-M</div>
+<div class="font-label-xs text-label-xs text-text-muted">Poudre Polymère SLS • Fabrication Additive</div>
+</div>
+</div>
+</td>
+<td class="py-3 px-4 font-data-mono text-data-mono text-signal-cyan">kg (Kilogramme)</td>
+<td class="py-3 px-4">
+<span class="px-2 py-0.5 rounded bg-surface-space text-text-primary font-mono text-label-xs">1 TON = 1 000 kg</span>
+</td>
+<td class="py-3 px-4">
+<span class="px-2 py-0.5 rounded bg-surface-space text-text-primary font-mono text-label-xs">1 SAC = 20 kg</span>
+</td>
+<td class="py-3 px-4 font-data-mono text-data-mono text-text-primary">1 PAL = 40 SAC (800 kg)</td>
+<td class="py-3 px-4 text-center font-data-mono text-data-mono text-text-muted">± 0.02%</td>
+<td class="py-3 px-4 text-center font-data-mono text-data-mono text-text-muted">Décimal (0.001)</td>
+<td class="py-3 px-4 text-right">
+<span class="inline-flex items-center px-2 py-0.5 rounded font-label-xs text-label-xs bg-status-success/10 text-status-success uppercase font-semibold">
+                Validé WMS
+              </span>
+</td>
+<td class="py-3 px-4 text-right">
+<button class="p-1 text-text-muted hover:text-signal-cyan rounded hover:bg-surface-space transition-colors" title="Éditer">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Table Pagination / Footer Summary -->
+<div class="flex flex-col sm:flex-row items-center justify-between gap-space-sm pt-space-xs font-body-sm text-body-sm text-text-muted">
+<div class="font-label-xs text-label-xs">
+        Affichage de 5 règles sur 142 • Modèle certifié conforme ANSI X12 856 &amp; GS1 XML
+      </div>
+<div class="flex items-center gap-1 font-label-xs text-label-xs">
+<button class="px-2.5 py-1 rounded bg-surface-panel hover:bg-surface-bright text-text-primary font-medium">Précédent</button>
+<span class="px-2 text-signal-cyan font-bold">1</span>
+<button class="px-2.5 py-1 rounded bg-surface-panel hover:bg-surface-bright text-text-muted hover:text-text-primary">2</button>
+<button class="px-2.5 py-1 rounded bg-surface-panel hover:bg-surface-bright text-text-muted hover:text-text-primary">3</button>
+<button class="px-2.5 py-1 rounded bg-surface-panel hover:bg-surface-bright text-text-muted hover:text-text-primary">4</button>
+<button class="px-2.5 py-1 rounded bg-surface-panel hover:bg-surface-bright text-text-primary font-medium">Suivant</button>
+</div>
+</div>
+</div>
+</div>
+<script>
+  // Tab switcher for physical domains
+  function switchTab(domainId) {
+    const tabs = ['conditionnement', 'masse', 'volume', 'longueur'];
+    tabs.forEach(tab => {
+      const pane = document.getElementById('pane-' + tab);
+      const btn = document.getElementById('tab-btn-' + tab);
+      if (tab === domainId) {
+        pane.classList.remove('hidden');
+        btn.classList.add('bg-surface-panel', 'text-text-primary', 'shadow-sm');
+        btn.classList.remove('text-text-muted');
+      } else {
+        pane.classList.add('hidden');
+        btn.classList.remove('bg-surface-panel', 'text-text-primary', 'shadow-sm');
+        btn.classList.add('text-text-muted');
+      }
+    });
+  }
+
+  // SKU Database dictionary for dynamic calculations
+  const skuRatios = {
+    'SKU-8921-X': {
+      title: 'Base SKU : LiDAR v4 Compact',
+      palCtn: 48,
+      ctnBoi: 12,
+      boiPce: 12,
+      unitWeightKg: 0.065, // per PCE
+      tarePalKg: 33.12,
+      unitVolM3: 0.00018, // per PCE
+      tarePalM3: 0.098
+    },
+    'SKU-4402-A': {
+      title: 'Base SKU : Servomoteur Brushless 48V',
+      palCtn: 32,
+      ctnBoi: 3,
+      boiPce: 2,
+      unitWeightKg: 3.200,
+      tarePalKg: 25.0,
+      unitVolM3: 0.0042,
+      tarePalM3: 0.12
+    },
+    'SKU-1090-K': {
+      title: 'Base SKU : Fluide Calorifique (Cuves)',
+      palCtn: 4, // Represents Drums (FUT)
+      ctnBoi: 10,
+      boiPce: 20, // 800 Litres total
+      unitWeightKg: 0.940, // 0.94 kg per Litre
+      tarePalKg: 48.0,
+      unitVolM3: 0.0011,
+      tarePalM3: 0.15
+    }
+  };
+
+  function updateSimulatorSku() {
+    const skuKey = document.getElementById('sim-sku-select').value;
+    const data = skuRatios[skuKey];
+    document.getElementById('sim-formula-tag').innerText = data.title;
+    runLiveCalculation();
+  }
+
+  function runLiveCalculation() {
+    const skuKey = document.getElementById('sim-sku-select').value;
+    const qtyInput = parseFloat(document.getElementById('sim-qty').value) || 1;
+    const unit = document.getElementById('sim-unit').value;
+    const data = skuRatios[skuKey];
+
+    // Compute multiplier relative to 1 PAL
+    let palFactor = 1;
+    if (unit === 'PAL') {
+      palFactor = qtyInput;
+    } else if (unit === 'COU') {
+      palFactor = qtyInput / 6;
+    } else if (unit === 'CTN') {
+      palFactor = qtyInput / data.palCtn;
+    } else if (unit === 'BOI') {
+      palFactor = qtyInput / (data.palCtn * data.ctnBoi);
+    } else if (unit === 'PCE') {
+      palFactor = qtyInput / (data.palCtn * data.ctnBoi * data.boiPce);
+    }
+
+    const totalPal = palFactor;
+    const totalCtn = palFactor * data.palCtn;
+    const totalBoi = totalCtn * data.ctnBoi;
+    const totalPce = totalBoi * data.boiPce;
+
+    const totalWeight = (totalPce * data.unitWeightKg) + (totalPal * data.tarePalKg);
+    const totalVol = (totalPce * data.unitVolM3) + (totalPal * data.tarePalM3);
+
+    // Update DOM
+    document.getElementById('res-pal').innerText = formatNum(totalPal);
+    document.getElementById('res-ctn').innerText = formatNum(totalCtn);
+    document.getElementById('res-boi').innerText = formatNum(totalBoi);
+    document.getElementById('res-pce').innerText = formatNum(totalPce);
+
+    document.getElementById('res-mass').innerText = totalWeight.toFixed(2) + ' kg';
+    document.getElementById('res-vol').innerText = totalVol.toFixed(3) + ' m³';
+  }
+
+  function formatNum(val) {
+    if (val >= 1000) {
+      return Math.round(val).toLocaleString('fr-FR');
+    }
+    return val % 1 === 0 ? val.toString() : val.toFixed(2);
+  }
+
+  function filterRulesTable() {
+    const query = document.getElementById('rule-search').value.toLowerCase();
+    const table = document.getElementById('uom-rules-table');
+    const trs = table.getElementsByTagName('tr');
+
+    for (let i = 1; i < trs.length; i++) {
+      const text = trs[i].innerText.toLowerCase();
+      trs[i].style.display = text.includes(query) ? '' : 'none';
+    }
+  }
+
+  function applySimToWms() {
+    alert("Configuration de décomposition logistique validée et synchronisée avec le moteur de routage WMS !");
+  }
+
+  // Initial calculation trigger
+  runLiveCalculation();
+</script></main></div></body></html>

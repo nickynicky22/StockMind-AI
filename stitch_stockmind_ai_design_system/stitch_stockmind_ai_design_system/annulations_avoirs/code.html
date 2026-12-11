@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="fr"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-secondary-fixed-variant": "#003ea8", "on-error-container": "#ffdad6", "on-primary-container": "#76819f", "on-error": "#690005", "signal-cyan": "#48E0E8", "surface-tint": "#bbc6e7", "on-background": "#d4e4fa", "on-tertiary-fixed": "#002021", "on-secondary-container": "#cdd7ff", "secondary-fixed": "#dbe1ff", "on-secondary-fixed": "#00174b", "surface-panel": "#14233F", "inverse-on-surface": "#233143", "text-primary": "#F8FAFC", "inverse-primary": "#535e7b", "status-success": "#10B981", "on-surface-variant": "#c6c6ce", "error": "#ffb4ab", "surface-space": "#0B1224", "on-tertiary-container": "#009096", "on-secondary": "#002a78", "secondary-container": "#0053db", "surface-dim": "#051424", "surface-container-lowest": "#010f1f", "on-primary-fixed-variant": "#3b4662", "tertiary-fixed": "#65f7ff", "text-muted": "#64748B", "primary": "#bbc6e7", "background": "#051424", "outline-variant": "#45464d", "on-surface": "#d4e4fa", "border-interactive": "#334155", "tertiary": "#3fdae2", "alert-coral": "#FF855E", "surface-depth": "#0B1730", "surface-container-highest": "#273647", "on-primary": "#25304a", "surface-variant": "#273647", "accent-electric": "#3678FF", "outline": "#8f9098", "inverse-surface": "#d4e4fa", "on-tertiary": "#003739", "error-container": "#93000a", "tertiary-container": "#001c1e", "primary-fixed": "#d9e2ff", "surface": "#051424", "status-danger": "#EF4444", "surface-container-high": "#1c2b3c", "surface-container": "#122131", "on-primary-fixed": "#0f1b34", "primary-fixed-dim": "#bbc6e7", "primary-container": "#0b1730", "secondary-fixed-dim": "#b4c5ff", "tertiary-fixed-dim": "#3fdae2", "border-subtle": "#1E293B", "surface-container-low": "#0d1c2d", "on-tertiary-fixed-variant": "#004f53", "surface-bright": "#2c3a4c", "status-warning": "#F59E0B", "secondary": "#b4c5ff" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "margin-desktop": "2rem", "space-xs": "0.25rem", "space-md": "1rem", "space-2xl": "3rem", "space-lg": "1.5rem", "gutter": "1rem", "space-sm": "0.5rem", "gutter-desktop": "1.5rem", "space-xl": "2rem", "margin": "1rem" }, "fontFamily": { "kpi-value": [ "Manrope" ], "data-mono": [ "Inter" ], "body-lg": [ "Inter" ], "headline-xl": [ "Manrope" ], "label-md": [ "Inter" ], "headline-lg": [ "Manrope" ], "headline-sm": [ "Manrope" ], "label-xs": [ "Inter" ], "body-md": [ "Inter" ], "body-sm": [ "Inter" ], "display-lg-mobile": [ "Manrope" ], "display-lg": [ "Manrope" ] }, "fontSize": { "kpi-value": [ "28px", { "lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "700" } ], "data-mono": [ "13px", { "lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "500" } ], "body-lg": [ "16px", { "lineHeight": "24px", "fontWeight": "400" } ], "headline-xl": [ "24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600" } ], "label-md": [ "12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" } ], "headline-lg": [ "20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" } ], "headline-sm": [ "16px", { "lineHeight": "24px", "letterSpacing": "-0.005em", "fontWeight": "600" } ], "label-xs": [ "11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600" } ], "body-md": [ "14px", { "lineHeight": "20px", "fontWeight": "400" } ], "body-sm": [ "13px", { "lineHeight": "18px", "fontWeight": "400" } ], "display-lg-mobile": [ "26px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "700" } ], "display-lg": [ "32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" } ] } } } }</script></head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-72 bg-surface-depth z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.3)]"><div class="flex flex-col min-h-0"><div class="h-14 px-space-md flex items-center justify-between bg-surface-space"><div class="flex items-center gap-space-sm"><div class="w-2 h-2 rounded-full bg-signal-cyan animate-pulse"></div><span class="font-headline-sm text-headline-sm text-on-surface tracking-tight uppercase">StockMind-AI</span></div><span class="px-space-xs py-0.5 rounded bg-surface-panel text-signal-cyan font-label-xs text-label-xs uppercase tracking-wider">v4.2 PROD</span></div><div class="px-space-md py-space-sm bg-surface-container-low"><div class="flex items-center justify-between px-space-sm py-1.5 rounded-lg bg-surface-panel cursor-pointer hover:bg-surface-bright transition-colors"><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[16px] text-accent-electric">domain</span><div class="flex flex-col"><span class="font-label-xs text-label-xs text-on-surface-variant uppercase leading-none">Filiale &amp; Entrepôt</span><span class="font-body-sm text-body-sm text-on-surface font-semibold leading-tight">Europe Ouest • HUB CDG</span></div></div><span class="material-symbols-outlined text-[18px] text-on-surface-variant">unfold_more</span></div></div><div class="flex-1 overflow-y-auto px-space-sm py-space-md space-y-space-md"><div class="space-y-space-xs"><span class="px-space-sm font-label-xs text-label-xs uppercase tracking-wider text-on-surface-variant font-semibold">Pilotage Commercial</span><nav class="flex flex-col gap-0.5" data-active-classes="bg-secondary-container text-on-secondary-container font-semibold shadow-[inset_3px_0_0_0_#3678FF]"><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-all" data-path="tableau-de-bord-commercial" href="#"><span class="material-symbols-outlined text-[18px]">monitoring</span><span class="font-body-sm text-body-sm">Tableau de bord Commercial</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-all" data-path="commandes-clients-so" href="#"><span class="material-symbols-outlined text-[18px]">receipt_long</span><span class="font-body-sm text-body-sm">Commandes Clients (SO)</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-all" data-path="consultation-disponibilite-atp" href="#"><span class="material-symbols-outlined text-[18px]">event_available</span><span class="font-body-sm text-body-sm">Disponibilité ATP &amp; Stocks</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-all" data-path="reservations-allocations" href="#"><span class="material-symbols-outlined text-[18px]">lock_clock</span><span class="font-body-sm text-body-sm">Réservations &amp; Allocations</span></a></nav></div><div class="space-y-space-xs"><span class="px-space-sm font-label-xs text-label-xs uppercase tracking-wider text-on-surface-variant font-semibold">Expéditions &amp; Clients</span><nav class="flex flex-col gap-0.5" data-active-classes="bg-secondary-container text-on-secondary-container font-semibold shadow-[inset_3px_0_0_0_#3678FF]"><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-all" data-path="suivi-des-livraisons-sla" href="#"><span class="material-symbols-outlined text-[18px]">local_shipping</span><span class="font-body-sm text-body-sm">Suivi Livraisons &amp; SLA</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-all" data-path="gestion-des-backorders" href="#"><span class="material-symbols-outlined text-[18px]">pending_actions</span><span class="font-body-sm text-body-sm">Gestion des Backorders</span></a></nav></div><div class="space-y-space-xs"><span class="px-space-sm font-label-xs text-label-xs uppercase tracking-wider text-on-surface-variant font-semibold">SAV &amp; Régularisations</span><nav class="flex flex-col gap-0.5" data-active-classes="bg-secondary-container text-on-secondary-container font-semibold shadow-[inset_3px_0_0_0_#3678FF]"><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-all" data-path="gestion-des-retours-rma" href="#"><span class="material-symbols-outlined text-[18px]">assignment_return</span><span class="font-body-sm text-body-sm">Gestion des Retours (RMA)</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-all" data-path="annulations-avoirs" href="#"><span class="material-symbols-outlined text-[18px]">cancel_presentation</span><span class="font-body-sm text-body-sm">Annulations &amp; Avoirs</span></a></nav></div></div></div><div class="p-space-sm space-y-space-sm bg-surface-space"><div class="p-space-sm rounded-lg bg-surface-depth"><div class="flex items-center justify-between mb-1.5"><span class="font-label-xs text-label-xs uppercase tracking-wider text-signal-cyan font-semibold flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">psychology</span> Copilote IA Ventes</span><span class="w-1.5 h-1.5 rounded-full bg-signal-cyan animate-ping"></span></div><p class="font-body-sm text-body-sm text-on-surface-variant leading-tight">3 anomalies de sur-allocation détectées sur le canal B2B.</p><a class="mt-2 inline-flex items-center gap-1 font-label-xs text-label-xs text-signal-cyan hover:underline" data-path="commandes-clients-so" href="#">Résoudre les écarts →</a></div><div class="flex items-center justify-between px-space-sm py-1.5 rounded-lg bg-surface-container-low font-label-xs text-label-xs text-on-surface-variant"><div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-status-success"></span><span>SAP SD: Sync 100%</span></div><div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-status-success"></span><span>SFDC: 12ms</span></div></div></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-14 bg-surface-space/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.3)] z-40 px-space-lg flex items-center justify-between"><div class="flex items-center gap-space-md flex-1 max-w-xl"><img alt="Logo futuriste StockMind-AI lumineux.png" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1WqqYSpOXuq114xsTzTt-J-dfNsthQDOJLAWALZ-PNTyGEcR23GE3Z4r7S7KAwF0elgfDyx_JHFg-zyPj6zRa85hCe5eyld1Ag-R7eJ44_w-_dELoXxrruzr2ebHX82OqUmMYMnewMoY1pkEawYbXZp8gWkekUYr4fuQpfeXGtkVnfhYP3IP4AMisVw3NFWi46OidSSg1MNrfDheefi5vPA5TCZ30ImHIeEdf16LhauIOGG0HTdEQMhF0o8jBV2EyLhhkbAEKTmtQ"/><div class="relative w-full"><span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]">search</span><input class="w-full h-9 pl-9 pr-4 rounded-lg bg-surface-depth text-on-surface font-body-sm text-body-sm placeholder:text-text-muted focus:outline-none focus:ring-1 focus:ring-accent-electric transition-all" placeholder="Rechercher SO-2024-X, Compte Client, BL, SKU ou N° Tracking..." type="text"/></div></div><div class="flex items-center gap-space-md"><div class="hidden xl:flex items-center gap-space-sm px-space-sm py-1 rounded bg-surface-container font-label-xs text-label-xs text-on-surface-variant"><span class="material-symbols-outlined text-[16px] text-signal-cyan">hub</span><span>Orchestrateur Omnicanal</span><span class="px-1.5 py-0.5 rounded bg-surface-panel text-status-success font-semibold">Actif</span></div><div class="flex items-center gap-space-xs"><button class="w-9 h-9 flex items-center justify-center rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface transition-colors relative" type="button"><span class="material-symbols-outlined text-[18px]">notifications</span><span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-alert-coral"></span></button><button class="w-9 h-9 flex items-center justify-center rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-[18px]">tune</span></button></div><div class="h-6 w-px bg-surface-panel"></div><div class="flex items-center gap-space-sm"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><div class="hidden md:flex flex-col text-left"><span class="font-body-sm text-body-sm text-on-surface font-semibold leading-tight">Alexandre Meyer</span><span class="font-label-xs text-label-xs text-on-surface-variant leading-none">Lead Pilotage Supply &amp; Ventes</span></div></div></div></header><main class="relative pt-14 bg-surface min-h-screen"><div class="flex flex-col w-full">
+<div class="px-space-md lg:px-margin-desktop py-space-lg space-y-space-lg">
+<!-- Header Section with Telemetry Accents -->
+<div class="flex flex-col xl:flex-row xl:items-center justify-between gap-space-md">
+<div>
+<div class="flex items-center gap-space-xs mb-1.5">
+<span class="px-2 py-0.5 rounded bg-surface-panel text-signal-cyan font-label-xs text-label-xs uppercase tracking-wider flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-signal-cyan animate-pulse"></span>
+            SAP FI/SD Gateway
+          </span>
+<span class="text-on-surface-variant font-label-xs text-label-xs tracking-wider uppercase">• ISO-27001 AUDITABLE</span>
+</div>
+<h1 class="font-headline-xl text-headline-xl text-text-primary tracking-tight">Annulations de Commandes &amp; Émission des Avoirs</h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-4xl mt-1">
+          Traitement des ruptures contractuelles, gestion des dérogations commerciales, annulations totales ou partielles et régularisation comptable des avoirs clients.
+        </p>
+</div>
+<div class="flex items-center gap-space-sm flex-wrap">
+<button class="h-10 px-space-md rounded-lg bg-surface-panel hover:bg-surface-bright text-text-primary font-body-sm text-body-sm flex items-center gap-2 transition-all shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px] text-signal-cyan">download</span>
+          Export Grand Livre des Avoirs (SAP FI)
+        </button>
+<button class="h-10 px-space-md rounded-lg bg-accent-electric hover:bg-accent-electric/90 text-text-primary font-body-sm text-body-sm flex items-center gap-2 transition-all shadow-md active:scale-95" id="openModalBtn" type="button">
+<span class="material-symbols-outlined text-[20px]">add_circle</span>
+          + Déclarer une Annulation de Commande
+        </button>
+</div>
+</div>
+<!-- Filter Bar & Search Well -->
+<div class="p-space-sm rounded-xl bg-surface-container-low flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-space-sm">
+<div class="flex items-center gap-1.5 overflow-x-auto py-0.5">
+<button class="filter-tab active h-9 px-space-md rounded-lg bg-surface-panel text-signal-cyan font-label-md text-label-md whitespace-nowrap flex items-center gap-2">
+<span>Toutes les opérations</span>
+<span class="px-1.5 py-0.2 rounded-full bg-surface-depth text-signal-cyan text-[11px] font-semibold">46</span>
+</button>
+<button class="filter-tab h-9 px-space-md rounded-lg hover:bg-surface-panel text-on-surface-variant hover:text-text-primary font-label-md text-label-md whitespace-nowrap flex items-center gap-2 transition-colors">
+<span>Annulations avant préparation</span>
+<span class="px-1.5 py-0.2 rounded-full bg-surface-container text-on-surface-variant text-[11px]">24</span>
+</button>
+<button class="filter-tab h-9 px-space-md rounded-lg hover:bg-surface-panel text-on-surface-variant hover:text-text-primary font-label-md text-label-md whitespace-nowrap flex items-center gap-2 transition-colors">
+<span>Annulations en cours de picking</span>
+<span class="px-1.5 py-0.2 rounded-full bg-surface-container text-alert-coral text-[11px] font-semibold">6</span>
+</button>
+<button class="filter-tab h-9 px-space-md rounded-lg hover:bg-surface-panel text-on-surface-variant hover:text-text-primary font-label-md text-label-md whitespace-nowrap flex items-center gap-2 transition-colors">
+<span>Avoirs financiers émis</span>
+<span class="px-1.5 py-0.2 rounded-full bg-surface-container text-on-surface-variant text-[11px]">16</span>
+</button>
+</div>
+<div class="flex items-center gap-space-xs min-w-[320px]">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]">search</span>
+<input class="w-full h-9 pl-9 pr-3 rounded-lg bg-surface-space text-text-primary font-body-sm text-body-sm placeholder:text-text-muted focus:outline-none focus:ring-1 focus:ring-accent-electric transition-all" id="journalSearch" placeholder="Recherche par N° Commande / Client / Avoir..." type="text"/>
+</div>
+<button class="h-9 w-9 flex items-center justify-center rounded-lg bg-surface-panel text-on-surface-variant hover:text-text-primary" type="button">
+<span class="material-symbols-outlined text-[18px]">filter_list</span>
+</button>
+</div>
+</div>
+<!-- 4 KPI Cards Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-space-md">
+<!-- KPI 1 -->
+<div class="p-space-md rounded-xl bg-surface-depth relative overflow-hidden group hover:bg-surface-panel transition-colors">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-xs text-label-xs uppercase tracking-wider text-on-surface-variant">Montant Total Annulé (Mois)</span>
+<span class="p-1 rounded bg-surface-space text-alert-coral">
+<span class="material-symbols-outlined text-[18px]">remove_shopping_cart</span>
+</span>
+</div>
+<div class="flex items-baseline gap-2 mb-1">
+<span class="font-kpi-value text-kpi-value text-text-primary">84 200 €</span>
+<span class="px-1.5 py-0.5 rounded text-[11px] font-semibold bg-alert-coral/15 text-alert-coral">0.98% du CA</span>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant font-label-xs text-label-xs">
+<span>Volume brut SO annulé</span>
+<span class="text-status-success font-medium">-14.2% vs M-1</span>
+</div>
+<div class="w-full bg-surface-space h-1 rounded-full mt-3 overflow-hidden">
+<div class="bg-alert-coral h-full rounded-full" style="width: 28%"></div>
+</div>
+</div>
+<!-- KPI 2 -->
+<div class="p-space-md rounded-xl bg-surface-depth relative overflow-hidden group hover:bg-surface-panel transition-colors">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-xs text-label-xs uppercase tracking-wider text-on-surface-variant">Rétablissement ATP Immédiat</span>
+<span class="p-1 rounded bg-surface-space text-signal-cyan">
+<span class="material-symbols-outlined text-[18px]">bolt</span>
+</span>
+</div>
+<div class="flex items-baseline gap-2 mb-1">
+<span class="font-kpi-value text-kpi-value text-signal-cyan">100%</span>
+<span class="font-label-xs text-label-xs text-on-surface-variant">temps moy: &lt; 12s</span>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant font-label-xs text-label-xs">
+<span>Re-disponibilité omnicanale</span>
+<span class="text-status-success font-medium">Zéro décalage</span>
+</div>
+<div class="w-full bg-surface-space h-1 rounded-full mt-3 overflow-hidden">
+<div class="bg-signal-cyan h-full rounded-full" style="width: 100%"></div>
+</div>
+</div>
+<!-- KPI 3 -->
+<div class="p-space-md rounded-xl bg-surface-depth relative overflow-hidden group hover:bg-surface-panel transition-colors">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-xs text-label-xs uppercase tracking-wider text-on-surface-variant">Frais Transport Évités</span>
+<span class="p-1 rounded bg-surface-space text-status-success">
+<span class="material-symbols-outlined text-[18px]">savings</span>
+</span>
+</div>
+<div class="flex items-baseline gap-2 mb-1">
+<span class="font-kpi-value text-kpi-value text-text-primary">14 600 €</span>
+<span class="px-1.5 py-0.5 rounded text-[11px] font-semibold bg-status-success/15 text-status-success">38 expéditions</span>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant font-label-xs text-label-xs">
+<span>Interception pré-quai 100%</span>
+<span class="text-on-surface-variant font-medium">Coût navette : 0€</span>
+</div>
+<div class="w-full bg-surface-space h-1 rounded-full mt-3 overflow-hidden">
+<div class="bg-status-success h-full rounded-full" style="width: 82%"></div>
+</div>
+</div>
+<!-- KPI 4 -->
+<div class="p-space-md rounded-xl bg-surface-depth relative overflow-hidden group hover:bg-surface-panel transition-colors">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-xs text-label-xs uppercase tracking-wider text-on-surface-variant">Avoirs Financiers Émis</span>
+<span class="p-1 rounded bg-surface-space text-accent-electric">
+<span class="material-symbols-outlined text-[18px]">account_balance_wallet</span>
+</span>
+</div>
+<div class="flex items-baseline gap-2 mb-1">
+<span class="font-kpi-value text-kpi-value text-text-primary">52 400 €</span>
+<span class="px-1.5 py-0.5 rounded text-[11px] font-semibold bg-accent-electric/15 text-secondary">18 validés</span>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant font-label-xs text-label-xs">
+<span>Lettrage SAP FI certifié</span>
+<span class="text-signal-cyan font-medium">100% rapproché</span>
+</div>
+<div class="w-full bg-surface-space h-1 rounded-full mt-3 overflow-hidden">
+<div class="bg-accent-electric h-full rounded-full" style="width: 65%"></div>
+</div>
+</div>
+</div>
+<!-- Kill-Switch Logistique / Interception Banner -->
+<div class="p-space-lg rounded-xl bg-surface-depth relative overflow-hidden shadow-xl">
+<div class="absolute -right-16 -top-16 w-64 h-64 bg-accent-electric/10 rounded-full blur-3xl pointer-events-none"></div>
+<div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-space-lg">
+<div class="space-y-1.5 max-w-3xl">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-alert-coral animate-ping"></span>
+<span class="font-label-xs text-label-xs uppercase tracking-wider text-alert-coral font-semibold">Protocole d'Interception Rapide de Commande (Kill-Switch Logistique)</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-space text-[10px] text-signal-cyan font-data-mono">LATENCE 120ms</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-text-primary tracking-tight">Interruption active des flux physiques d'entrepôt</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+            Permet d'annuler une commande et d'envoyer instantanément un ordre d'interruption aux douchettes PDA des préparateurs et convoyeurs WMS pour stopper net le prélèvement d'un colis avant sa mise en quai de départ. Déstockage automatique et réinjection immédiate dans le carnet d'allocation ATP.
+          </p>
+</div>
+<div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-space-sm bg-surface-space p-space-sm rounded-lg">
+<div class="flex items-center gap-2 px-space-sm">
+<span class="material-symbols-outlined text-[20px] text-signal-cyan">sensors</span>
+<div class="flex flex-col">
+<span class="font-label-xs text-label-xs text-on-surface-variant uppercase">Douchettes Actives</span>
+<span class="font-data-mono text-data-mono text-text-primary">42 PDA En Ligne</span>
+</div>
+</div>
+<button class="h-10 px-space-md rounded-lg bg-surface-panel hover:bg-error-container text-alert-coral hover:text-on-error font-body-sm text-body-sm flex items-center justify-center gap-2 transition-all" id="triggerEmergencyStop" type="button">
+<span class="material-symbols-outlined text-[18px]">stop_circle</span>
+            Urgence Interception Picking
+          </button>
+</div>
+</div>
+</div>
+<!-- Main Table Container: Historique & Journal des Annulations -->
+<div class="rounded-xl bg-surface-depth overflow-hidden shadow-xl">
+<div class="p-space-md bg-surface-panel flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-signal-cyan text-[20px]">receipt_long</span>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-text-primary">Historique &amp; Journal des Annulations de Commandes</h3>
+<span class="font-label-xs text-label-xs text-on-surface-variant">Mises à jour consolidées SAP SD • Réseau Hub CDG</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-label-xs text-label-xs text-on-surface-variant">Affichage 1 à 6 sur 46 opérations</span>
+<button class="h-8 w-8 flex items-center justify-center rounded bg-surface-depth text-on-surface-variant hover:text-text-primary">
+<span class="material-symbols-outlined text-[16px]">chevron_left</span>
+</button>
+<button class="h-8 w-8 flex items-center justify-center rounded bg-surface-depth text-text-primary hover:bg-surface-bright">
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left font-body-sm text-body-sm border-collapse">
+<thead>
+<tr class="bg-surface-space/60 text-on-surface-variant font-label-xs text-label-xs uppercase tracking-wider">
+<th class="py-3 px-space-md font-semibold">N° Annulation &amp; Date</th>
+<th class="py-3 px-space-md font-semibold">N° SO &amp; Client</th>
+<th class="py-3 px-space-md font-semibold">Commercial</th>
+<th class="py-3 px-space-md font-semibold">Motif d'Annulation</th>
+<th class="py-3 px-space-md font-semibold">Stade Interception</th>
+<th class="py-3 px-space-md font-semibold text-right">Impact Financier</th>
+<th class="py-3 px-space-md font-semibold text-center">Déblocage ATP</th>
+<th class="py-3 px-space-md font-semibold text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y-0" id="cancellationTableBody">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-panel/70 transition-colors group">
+<td class="py-3 px-space-md">
+<div class="flex flex-col">
+<span class="font-data-mono text-data-mono font-semibold text-signal-cyan">ANN-2024-8902</span>
+<span class="font-label-xs text-label-xs text-on-surface-variant">Aujourd'hui, 11:42:04</span>
+</div>
+</td>
+<td class="py-3 px-space-md">
+<div class="flex flex-col">
+<span class="font-data-mono text-data-mono font-semibold text-text-primary">SO-FR-982140</span>
+<span class="font-body-sm text-body-sm text-on-surface truncate max-w-[200px]">Carrefour Supply Chain S.A.</span>
+</div>
+</td>
+<td class="py-3 px-space-md text-on-surface-variant">L. Beaumont</td>
+<td class="py-3 px-space-md">
+<span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-surface-space text-signal-cyan">
+                  Annulation client sans frais
+                </span>
+</td>
+<td class="py-3 px-space-md">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-label-xs font-label-xs uppercase bg-status-success/15 text-status-success font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-status-success"></span>
+                  Avant préparation
+                </span>
+</td>
+<td class="py-3 px-space-md text-right font-data-mono text-data-mono text-text-primary font-bold">
+                24 500,00 €
+              </td>
+<td class="py-3 px-space-md text-center">
+<span class="inline-flex items-center gap-1 text-label-xs font-label-xs text-status-success">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+                  Réinjecté (4s)
+                </span>
+</td>
+<td class="py-3 px-space-md text-right">
+<div class="flex items-center justify-end gap-1.5">
+<button class="px-2 py-1 rounded bg-surface-panel hover:bg-surface-bright text-signal-cyan text-label-xs font-label-xs transition-colors" onclick="showAvoirDetails('AV-2024-4410')" type="button">
+                    Avoir AV-4410
+                  </button>
+<button class="p-1 rounded hover:bg-surface-bright text-on-surface-variant hover:text-text-primary transition-colors" title="Historique d'audit" type="button">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-panel/70 transition-colors group">
+<td class="py-3 px-space-md">
+<div class="flex flex-col">
+<span class="font-data-mono text-data-mono font-semibold text-signal-cyan">ANN-2024-8901</span>
+<span class="font-label-xs text-label-xs text-on-surface-variant">Aujourd'hui, 09:15:32</span>
+</div>
+</td>
+<td class="py-3 px-space-md">
+<div class="flex flex-col">
+<span class="font-data-mono text-data-mono font-semibold text-text-primary">SO-FR-982112</span>
+<span class="font-body-sm text-body-sm text-on-surface truncate max-w-[200px]">TechData France Distribution</span>
+</div>
+</td>
+<td class="py-3 px-space-md text-on-surface-variant">M. Vasseur</td>
+<td class="py-3 px-space-md">
+<span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-surface-space text-alert-coral">
+                  Pendant picking (PDA 18)
+                </span>
+</td>
+<td class="py-3 px-space-md">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-label-xs font-label-xs uppercase bg-alert-coral/15 text-alert-coral font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-alert-coral animate-pulse"></span>
+                  Pendant picking
+                </span>
+</td>
+<td class="py-3 px-space-md text-right font-data-mono text-data-mono text-text-primary font-bold">
+                12 180,00 €
+              </td>
+<td class="py-3 px-space-md text-center">
+<span class="inline-flex items-center gap-1 text-label-xs font-label-xs text-status-success">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+                  Réinjecté (9s)
+                </span>
+</td>
+<td class="py-3 px-space-md text-right">
+<div class="flex items-center justify-end gap-1.5">
+<button class="px-2 py-1 rounded bg-surface-panel hover:bg-surface-bright text-signal-cyan text-label-xs font-label-xs transition-colors" onclick="showAvoirDetails('AV-2024-4408')" type="button">
+                    Avoir AV-4408
+                  </button>
+<button class="p-1 rounded hover:bg-surface-bright text-on-surface-variant hover:text-text-primary transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-panel/70 transition-colors group">
+<td class="py-3 px-space-md">
+<div class="flex flex-col">
+<span class="font-data-mono text-data-mono font-semibold text-signal-cyan">ANN-2024-8898</span>
+<span class="font-label-xs text-label-xs text-on-surface-variant">Hier, 17:34:10</span>
+</div>
+</td>
+<td class="py-3 px-space-md">
+<div class="flex flex-col">
+<span class="font-data-mono text-data-mono font-semibold text-text-primary">SO-DE-310928</span>
+<span class="font-body-sm text-body-sm text-on-surface truncate max-w-[200px]">Siemens Logistics AG</span>
+</div>
+</td>
+<td class="py-3 px-space-md text-on-surface-variant">K. Schultze</td>
+<td class="py-3 px-space-md">
+<span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-surface-space text-status-warning">
+                  Défaut paiement / Risque crédit
+                </span>
+</td>
+<td class="py-3 px-space-md">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-label-xs font-label-xs uppercase bg-status-success/15 text-status-success font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-status-success"></span>
+                  Avant préparation
+                </span>
+</td>
+<td class="py-3 px-space-md text-right font-data-mono text-data-mono text-text-primary font-bold">
+                19 820,00 €
+              </td>
+<td class="py-3 px-space-md text-center">
+<span class="inline-flex items-center gap-1 text-label-xs font-label-xs text-status-success">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+                  Réinjecté (3s)
+                </span>
+</td>
+<td class="py-3 px-space-md text-right">
+<div class="flex items-center justify-end gap-1.5">
+<button class="px-2 py-1 rounded bg-surface-container hover:bg-surface-panel text-on-surface-variant text-label-xs font-label-xs" type="button">
+                    Non facturé
+                  </button>
+<button class="p-1 rounded hover:bg-surface-bright text-on-surface-variant hover:text-text-primary transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-panel/70 transition-colors group">
+<td class="py-3 px-space-md">
+<div class="flex flex-col">
+<span class="font-data-mono text-data-mono font-semibold text-signal-cyan">ANN-2024-8895</span>
+<span class="font-label-xs text-label-xs text-on-surface-variant">Hier, 14:02:19</span>
+</div>
+</td>
+<td class="py-3 px-space-md">
+<div class="flex flex-col">
+<span class="font-data-mono text-data-mono font-semibold text-text-primary">SO-FR-981880</span>
+<span class="font-body-sm text-body-sm text-on-surface truncate max-w-[200px]">Fnac Darty Pro IDF</span>
+</div>
+</td>
+<td class="py-3 px-space-md text-on-surface-variant">A. Faure</td>
+<td class="py-3 px-space-md">
+<span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-surface-space text-signal-cyan">
+                  Erreur de saisie ADV
+                </span>
+</td>
+<td class="py-3 px-space-md">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-label-xs font-label-xs uppercase bg-status-warning/15 text-status-warning font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-status-warning"></span>
+                  Avant départ camion
+                </span>
+</td>
+<td class="py-3 px-space-md text-right font-data-mono text-data-mono text-text-primary font-bold">
+                8 700,00 €
+              </td>
+<td class="py-3 px-space-md text-center">
+<span class="inline-flex items-center gap-1 text-label-xs font-label-xs text-status-success">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+                  Réinjecté (12s)
+                </span>
+</td>
+<td class="py-3 px-space-md text-right">
+<div class="flex items-center justify-end gap-1.5">
+<button class="px-2 py-1 rounded bg-surface-panel hover:bg-surface-bright text-signal-cyan text-label-xs font-label-xs transition-colors" onclick="showAvoirDetails('AV-2024-4395')" type="button">
+                    Avoir AV-4395
+                  </button>
+<button class="p-1 rounded hover:bg-surface-bright text-on-surface-variant hover:text-text-primary transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-surface-panel/70 transition-colors group">
+<td class="py-3 px-space-md">
+<div class="flex flex-col">
+<span class="font-data-mono text-data-mono font-semibold text-signal-cyan">ANN-2024-8890</span>
+<span class="font-label-xs text-label-xs text-on-surface-variant">21 Oct, 16:50:00</span>
+</div>
+</td>
+<td class="py-3 px-space-md">
+<div class="flex flex-col">
+<span class="font-data-mono text-data-mono font-semibold text-text-primary">SO-IT-119280</span>
+<span class="font-body-sm text-body-sm text-on-surface truncate max-w-[200px]">Barilla G. e R. Fratelli S.p.A.</span>
+</div>
+</td>
+<td class="py-3 px-space-md text-on-surface-variant">G. Rossi</td>
+<td class="py-3 px-space-md">
+<span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-surface-space text-alert-coral">
+                  Incapacité de respect du délai
+                </span>
+</td>
+<td class="py-3 px-space-md">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-label-xs font-label-xs uppercase bg-status-success/15 text-status-success font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-status-success"></span>
+                  Avant préparation
+                </span>
+</td>
+<td class="py-3 px-space-md text-right font-data-mono text-data-mono text-text-primary font-bold">
+                15 000,00 €
+              </td>
+<td class="py-3 px-space-md text-center">
+<span class="inline-flex items-center gap-1 text-label-xs font-label-xs text-status-success">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+                  Réinjecté (2s)
+                </span>
+</td>
+<td class="py-3 px-space-md text-right">
+<div class="flex items-center justify-end gap-1.5">
+<button class="px-2 py-1 rounded bg-surface-panel hover:bg-surface-bright text-signal-cyan text-label-xs font-label-xs transition-colors" onclick="showAvoirDetails('AV-2024-4390')" type="button">
+                    Avoir AV-4390
+                  </button>
+<button class="p-1 rounded hover:bg-surface-bright text-on-surface-variant hover:text-text-primary transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 6 -->
+<tr class="hover:bg-surface-panel/70 transition-colors group">
+<td class="py-3 px-space-md">
+<div class="flex flex-col">
+<span class="font-data-mono text-data-mono font-semibold text-signal-cyan">ANN-2024-8884</span>
+<span class="font-label-xs text-label-xs text-on-surface-variant">20 Oct, 10:22:45</span>
+</div>
+</td>
+<td class="py-3 px-space-md">
+<div class="flex flex-col">
+<span class="font-data-mono text-data-mono font-semibold text-text-primary">SO-ES-440192</span>
+<span class="font-body-sm text-body-sm text-on-surface truncate max-w-[200px]">Inditex Logística S.A.</span>
+</div>
+</td>
+<td class="py-3 px-space-md text-on-surface-variant">P. Almodovar</td>
+<td class="py-3 px-space-md">
+<span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-surface-space text-signal-cyan">
+                  Annulation client sans frais
+                </span>
+</td>
+<td class="py-3 px-space-md">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-label-xs font-label-xs uppercase bg-status-success/15 text-status-success font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-status-success"></span>
+                  Avant préparation
+                </span>
+</td>
+<td class="py-3 px-space-md text-right font-data-mono text-data-mono text-text-primary font-bold">
+                4 000,00 €
+              </td>
+<td class="py-3 px-space-md text-center">
+<span class="inline-flex items-center gap-1 text-label-xs font-label-xs text-status-success">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+                  Réinjecté (5s)
+                </span>
+</td>
+<td class="py-3 px-space-md text-right">
+<div class="flex items-center justify-end gap-1.5">
+<button class="px-2 py-1 rounded bg-surface-panel hover:bg-surface-bright text-signal-cyan text-label-xs font-label-xs transition-colors" onclick="showAvoirDetails('AV-2024-4384')" type="button">
+                    Avoir AV-4384
+                  </button>
+<button class="p-1 rounded hover:bg-surface-bright text-on-surface-variant hover:text-text-primary transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-space-sm bg-surface-space/40 flex items-center justify-between text-on-surface-variant font-label-xs text-label-xs">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-status-success"></span>
+<span>Protocole d'annulation automatique vérifié : 0 stock bloqué en suspens</span>
+</div>
+<div class="flex items-center gap-space-md">
+<span>Temps de propagation WMS : <strong>98ms</strong></span>
+<span>Clôture des lignes ATP : <strong>Immédiate</strong></span>
+</div>
+</div>
+</div>
+<!-- Volet Inférieur : Registre des Avoirs & Règlements (SAP FI Synchronisé) -->
+<div class="grid grid-cols-1 xl:grid-cols-3 gap-space-lg">
+<!-- 2 Columns: Table of Financial Credit Notes -->
+<div class="xl:col-span-2 rounded-xl bg-surface-depth overflow-hidden shadow-xl flex flex-col justify-between">
+<div>
+<div class="p-space-md bg-surface-panel flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-signal-cyan text-[20px]">account_balance</span>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-text-primary">Registre des Avoirs &amp; Règlements</h3>
+<span class="font-label-xs text-label-xs text-on-surface-variant">Factures d'avoir générées &amp; rapprochement bancaire automatique</span>
+</div>
+</div>
+<span class="px-2 py-1 rounded bg-surface-space text-status-success font-label-xs text-label-xs font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">cloud_done</span>
+              SAP FI Sync 100%
+            </span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left font-body-sm text-body-sm">
+<thead>
+<tr class="bg-surface-space/50 text-on-surface-variant font-label-xs text-label-xs uppercase tracking-wider">
+<th class="py-2.5 px-space-md font-semibold">N° Avoir (Credit Note)</th>
+<th class="py-2.5 px-space-md font-semibold">Facture d'Origine</th>
+<th class="py-2.5 px-space-md font-semibold">Client</th>
+<th class="py-2.5 px-space-md font-semibold text-right">Montant TTC</th>
+<th class="py-2.5 px-space-md font-semibold">Visa Contrôleur</th>
+<th class="py-2.5 px-space-md font-semibold text-center">Statut ERP</th>
+</tr>
+</thead>
+<tbody class="divide-y-0">
+<tr class="hover:bg-surface-panel transition-colors">
+<td class="py-3 px-space-md font-data-mono text-data-mono font-semibold text-signal-cyan">AV-2024-4410</td>
+<td class="py-3 px-space-md font-data-mono text-data-mono text-on-surface-variant">INV-FR-2024-1189</td>
+<td class="py-3 px-space-md text-text-primary truncate max-w-[160px]">Carrefour Supply Chain</td>
+<td class="py-3 px-space-md text-right font-data-mono text-data-mono text-text-primary font-bold">29 400,00 €</td>
+<td class="py-3 px-space-md">
+<span class="inline-flex items-center gap-1 text-label-xs font-label-xs text-status-success">
+<span class="material-symbols-outlined text-[14px]">verified</span> H. Dang (DAF)
+                    </span>
+</td>
+<td class="py-3 px-space-md text-center">
+<span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-status-success/15 text-status-success">Transmis SEPA</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-panel transition-colors">
+<td class="py-3 px-space-md font-data-mono text-data-mono font-semibold text-signal-cyan">AV-2024-4408</td>
+<td class="py-3 px-space-md font-data-mono text-data-mono text-on-surface-variant">INV-FR-2024-1175</td>
+<td class="py-3 px-space-md text-text-primary truncate max-w-[160px]">TechData France Dist.</td>
+<td class="py-3 px-space-md text-right font-data-mono text-data-mono text-text-primary font-bold">14 616,00 €</td>
+<td class="py-3 px-space-md">
+<span class="inline-flex items-center gap-1 text-label-xs font-label-xs text-status-success">
+<span class="material-symbols-outlined text-[14px]">verified</span> H. Dang (DAF)
+                    </span>
+</td>
+<td class="py-3 px-space-md text-center">
+<span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-accent-electric/15 text-secondary">Rapprochement auto</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-panel transition-colors">
+<td class="py-3 px-space-md font-data-mono text-data-mono font-semibold text-signal-cyan">AV-2024-4395</td>
+<td class="py-3 px-space-md font-data-mono text-data-mono text-on-surface-variant">INV-FR-2024-1142</td>
+<td class="py-3 px-space-md text-text-primary truncate max-w-[160px]">Fnac Darty Pro IDF</td>
+<td class="py-3 px-space-md text-right font-data-mono text-data-mono text-text-primary font-bold">10 440,00 €</td>
+<td class="py-3 px-space-md">
+<span class="inline-flex items-center gap-1 text-label-xs font-label-xs text-status-warning">
+<span class="material-symbols-outlined text-[14px]">pending</span> En attente DG
+                    </span>
+</td>
+<td class="py-3 px-space-md text-center">
+<span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-status-warning/15 text-status-warning">Validation N+2</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="p-space-sm bg-surface-panel/50 flex items-center justify-between text-on-surface-variant font-label-xs text-label-xs">
+<span>Grand Livre SAP FI : Pièces de régularisation type DG / VF01</span>
+<a class="text-signal-cyan hover:underline flex items-center gap-1" href="#">
+            Consulter les 18 pièces comptables
+            <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- 1 Column: Telemetry & Copilote Décisionnel Section -->
+<div class="rounded-xl bg-surface-depth p-space-md flex flex-col justify-between shadow-xl">
+<div class="space-y-space-md">
+<div class="flex items-center justify-between">
+<span class="font-label-xs text-label-xs uppercase tracking-wider text-signal-cyan font-semibold flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">psychology</span>
+              StockMind AI • Anti-Attrition
+            </span>
+<span class="px-1.5 py-0.5 rounded bg-surface-panel text-signal-cyan text-[10px] font-data-mono">SURVEILLANCE</span>
+</div>
+<div class="p-space-sm rounded-lg bg-surface-panel space-y-2">
+<div class="flex items-start gap-2">
+<span class="material-symbols-outlined text-alert-coral text-[18px] shrink-0 mt-0.5">warning</span>
+<p class="font-body-sm text-body-sm text-text-primary leading-tight">
+<strong>Anomalie Détectée :</strong> 4 annulations consécutives ce mois sur le compte <strong>TechData France</strong> pour motif "Délai de livraison".
+              </p>
+</div>
+<p class="font-label-xs text-label-xs text-on-surface-variant">
+              Recommandation IA : Réajuster l'ATP tampon sur le transporteur DHL Express pour garantir un engagement de livraison standard à J+1 au lieu de J+2.
+            </p>
+</div>
+<div class="space-y-2">
+<div class="flex items-center justify-between text-label-xs font-label-xs">
+<span class="text-on-surface-variant">Taux de résolution sans contentieux</span>
+<span class="text-status-success font-semibold">99.4%</span>
+</div>
+<div class="w-full bg-surface-panel h-1.5 rounded-full overflow-hidden">
+<div class="bg-status-success h-full rounded-full" style="width: 99.4%"></div>
+</div>
+<div class="flex items-center justify-between text-label-xs font-label-xs pt-1">
+<span class="text-on-surface-variant">Délai moyen d'émission avoir</span>
+<span class="text-signal-cyan font-semibold">2h 14m</span>
+</div>
+<div class="w-full bg-surface-panel h-1.5 rounded-full overflow-hidden">
+<div class="bg-signal-cyan h-full rounded-full" style="width: 84%"></div>
+</div>
+</div>
+</div>
+<div class="pt-space-md">
+<div class="p-3 rounded-lg bg-surface-space flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-label-xs text-label-xs text-on-surface-variant">Rapprochement SEPA Direct</span>
+<span class="font-data-mono text-data-mono text-text-primary font-semibold">Compte Crédit 411000</span>
+</div>
+<button class="px-space-sm py-1.5 rounded bg-surface-panel hover:bg-surface-bright text-text-primary font-body-sm text-body-sm transition-all text-xs" type="button">
+              Consigner
+            </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Modal Déclaration d'Annulation de Commande (Hidden by default) -->
+<div class="fixed inset-0 z-50 bg-surface-space/80 backdrop-blur-sm flex items-center justify-center p-space-md hidden" id="cancellationModal">
+<div class="bg-surface-depth rounded-xl shadow-2xl max-w-2xl w-full overflow-hidden animate-in fade-in zoom-in-95 duration-150">
+<div class="p-space-md bg-surface-panel flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-alert-coral text-[24px]">cancel</span>
+<div>
+<h3 class="font-headline-lg text-headline-lg text-text-primary">Déclarer une Annulation de Commande</h3>
+<span class="font-label-xs text-label-xs text-on-surface-variant">Arrêt logistique immédiat &amp; réinjection du stock dans l'ATP</span>
+</div>
+</div>
+<button class="w-8 h-8 rounded-lg bg-surface-depth hover:bg-surface-space text-on-surface-variant hover:text-text-primary flex items-center justify-center transition-colors" id="closeModalBtn" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<form class="p-space-lg space-y-space-md" id="cancelOrderForm">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<div>
+<label class="block font-label-xs text-label-xs text-on-surface-variant uppercase tracking-wider mb-1">Numéro de Commande Client (SO)*</label>
+<input class="w-full h-10 px-3 rounded-lg bg-surface-space text-text-primary font-body-sm text-body-sm placeholder:text-text-muted focus:outline-none focus:ring-1 focus:ring-accent-electric transition-all" placeholder="ex: SO-FR-982145" required="" type="text"/>
+</div>
+<div>
+<label class="block font-label-xs text-label-xs text-on-surface-variant uppercase tracking-wider mb-1">Client Rattaché</label>
+<input class="w-full h-10 px-3 rounded-lg bg-surface-space text-text-primary font-body-sm text-body-sm placeholder:text-text-muted focus:outline-none focus:ring-1 focus:ring-accent-electric transition-all" placeholder="Détection auto via ERP..." type="text"/>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<div>
+<label class="block font-label-xs text-label-xs text-on-surface-variant uppercase tracking-wider mb-1">Motif d'Annulation*</label>
+<select class="w-full h-10 px-3 rounded-lg bg-surface-space text-text-primary font-body-sm text-body-sm focus:outline-none focus:ring-1 focus:ring-accent-electric transition-all">
+<option value="client_sans_frais">Annulation client sans frais</option>
+<option value="rupture_delai">Incapacité de respect du délai (Rupture)</option>
+<option value="defaut_credit">Défaut de paiement / Risque crédit bloqué</option>
+<option value="erreur_adv">Erreur de saisie ADV / Doublon</option>
+<option value="force_majeure">Cas de force majeure / Litige transport</option>
+</select>
+</div>
+<div>
+<label class="block font-label-xs text-label-xs text-on-surface-variant uppercase tracking-wider mb-1">Stade Logistique Actuel</label>
+<select class="w-full h-10 px-3 rounded-lg bg-surface-space text-text-primary font-body-sm text-body-sm focus:outline-none focus:ring-1 focus:ring-accent-electric transition-all">
+<option value="pre_picking">Avant préparation (File d'attente WMS)</option>
+<option value="picking">En cours de picking (PDA Préparateur)</option>
+<option value="pre_dock">Avant départ camion (Sur quai de chargement)</option>
+</select>
+</div>
+</div>
+<div>
+<label class="block font-label-xs text-label-xs text-on-surface-variant uppercase tracking-wider mb-1">Type d'Annulation</label>
+<div class="grid grid-cols-2 gap-space-sm">
+<label class="p-space-sm rounded-lg bg-surface-space cursor-pointer flex items-center gap-2">
+<input checked="" class="accent-accent-electric" name="cancelType" type="radio"/>
+<div>
+<span class="block font-body-sm text-body-sm font-semibold text-text-primary">Annulation Totale</span>
+<span class="block font-label-xs text-label-xs text-on-surface-variant">Libération de 100% des lignes d'articles</span>
+</div>
+</label>
+<label class="p-space-sm rounded-lg bg-surface-space cursor-pointer flex items-center gap-2">
+<input class="accent-accent-electric" name="cancelType" type="radio"/>
+<div>
+<span class="block font-body-sm text-body-sm font-semibold text-text-primary">Annulation Partielle</span>
+<span class="block font-label-xs text-label-xs text-on-surface-variant">Sélection manuelle des SKUs impactés</span>
+</div>
+</label>
+</div>
+</div>
+<div class="p-space-sm rounded-lg bg-surface-space space-y-2">
+<div class="flex items-center gap-2">
+<input checked="" class="w-4 h-4 rounded bg-surface-depth border-subtle text-accent-electric" id="generateCredit" type="checkbox"/>
+<label class="font-body-sm text-body-sm text-text-primary cursor-pointer select-none" for="generateCredit">
+              Générer immédiatement l'Avoir Financier correspondant dans SAP FI (Pièce DG)
+            </label>
+</div>
+<div class="flex items-center gap-2">
+<input checked="" class="w-4 h-4 rounded bg-surface-depth border-subtle text-signal-cyan" id="immediateRestock" type="checkbox"/>
+<label class="font-body-sm text-body-sm text-text-primary cursor-pointer select-none" for="immediateRestock">
+              Réinjecter immédiatement le stock réservé dans la disponibilité commerciale ATP (Automatique &lt; 10s)
+            </label>
+</div>
+</div>
+<div class="flex items-center justify-end gap-space-sm pt-space-xs">
+<button class="h-10 px-space-md rounded-lg bg-surface-panel hover:bg-surface-bright text-text-primary font-body-sm text-body-sm transition-colors" id="cancelModalCloseBtn" type="button">
+            Abandonner
+          </button>
+<button class="h-10 px-space-lg rounded-lg bg-status-danger hover:bg-status-danger/90 text-text-primary font-body-sm text-body-sm font-semibold flex items-center gap-2 shadow-lg" type="submit">
+<span class="material-symbols-outlined text-[18px]">gavel</span>
+            Confirmer l'Interception &amp; Déblocage
+          </button>
+</div>
+</form>
+</div>
+</div>
+<!-- Notification Toast (Hidden by default) -->
+<div class="fixed bottom-6 right-6 z-50 bg-surface-panel p-space-md rounded-xl shadow-2xl flex items-center gap-3 transition-transform translate-y-24 duration-200" id="toastNotification">
+<span class="material-symbols-outlined text-signal-cyan text-[24px]">verified</span>
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm font-semibold text-text-primary" id="toastTitle">Ordre d'arrêt transmis</span>
+<span class="font-label-xs text-label-xs text-on-surface-variant" id="toastMessage">Stock réinjecté dans l'ATP sous 6 secondes.</span>
+</div>
+</div>
+<script>
+    // Modal toggle behavior
+    const openModalBtn = document.getElementById('openModalBtn');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const cancelModalCloseBtn = document.getElementById('cancelModalCloseBtn');
+    const cancellationModal = document.getElementById('cancellationModal');
+    const cancelOrderForm = document.getElementById('cancelOrderForm');
+    const toastNotification = document.getElementById('toastNotification');
+    const toastTitle = document.getElementById('toastTitle');
+    const toastMessage = document.getElementById('toastMessage');
+
+    function openModal() {
+      cancellationModal.classList.remove('hidden');
+    }
+
+    function closeModal() {
+      cancellationModal.classList.add('hidden');
+    }
+
+    function showToast(title, message) {
+      toastTitle.textContent = title;
+      toastMessage.textContent = message;
+      toastNotification.classList.remove('translate-y-24');
+      setTimeout(() => {
+        toastNotification.classList.add('translate-y-24');
+      }, 4000);
+    }
+
+    if (openModalBtn) openModalBtn.addEventListener('click', openModal);
+    if (closeModalBtn) closeModalBtn.addEventListener('click', closeModal);
+    if (cancelModalCloseBtn) cancelModalCloseBtn.addEventListener('click', closeModal);
+
+    // Form submission simulation
+    if (cancelOrderForm) {
+      cancelOrderForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        closeModal();
+        showToast('Interception déclenchée avec succès', 'Ordre WMS kill-switch propagé sur les douchettes PDA. Stock réinjecté dans l\'ATP.');
+      });
+    }
+
+    // Emergency kill switch quick action
+    const triggerEmergencyStop = document.getElementById('triggerEmergencyStop');
+    if (triggerEmergencyStop) {
+      triggerEmergencyStop.addEventListener('click', () => {
+        showToast('Kill-Switch Logistique Engagé', 'Diffusion radio envoyée aux préparateurs des zones A, B et C.');
+      });
+    }
+
+    // Filter tabs interaction
+    const filterTabs = document.querySelectorAll('.filter-tab');
+    filterTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        filterTabs.forEach(t => {
+          t.classList.remove('active', 'bg-surface-panel', 'text-signal-cyan');
+          t.classList.add('text-on-surface-variant');
+        });
+        tab.classList.add('active', 'bg-surface-panel', 'text-signal-cyan');
+        tab.classList.remove('text-on-surface-variant');
+      });
+    });
+
+    // Simple table search filter simulation
+    const journalSearch = document.getElementById('journalSearch');
+    const tableBody = document.getElementById('cancellationTableBody');
+    if (journalSearch && tableBody) {
+      journalSearch.addEventListener('input', (e) => {
+        const query = e.target.value.toLowerCase();
+        const rows = tableBody.querySelectorAll('tr');
+        rows.forEach(row => {
+          const text = row.innerText.toLowerCase();
+          row.style.display = text.includes(query) ? '' : 'none';
+        });
+      });
+    }
+
+    // Helper for showing Avoir modal/notification
+    function showAvoirDetails(ref) {
+      showToast(`Facture d'Avoir ${ref}`, 'Pièce comptable certifiée conforme SAP FI. Téléchargement de la fiche PDF initié.');
+    }
+  </script>
+</div></main></div></body></html>

@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="fr"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={"darkMode":"class","theme":{"extend":{"colors":{"inverse-on-surface":"#233143","on-error-container":"#ffdad6","on-secondary-fixed":"#00174b","on-tertiary-fixed":"#002021","on-error":"#690005","on-primary-container":"#76819f","alert-coral":"#FF855E","on-surface-variant":"#c6c6ce","text-muted":"#64748B","surface-container":"#122131","secondary-fixed-dim":"#b4c5ff","surface-container-high":"#1c2b3c","inverse-surface":"#d4e4fa","status-success":"#10B981","background":"#051424","secondary-container":"#0053db","primary":"#bbc6e7","accent-electric":"#3678FF","outline":"#8f9098","tertiary":"#3fdae2","surface-tint":"#bbc6e7","surface":"#051424","error":"#ffb4ab","on-secondary":"#002a78","on-tertiary":"#003739","secondary-fixed":"#dbe1ff","outline-variant":"#45464d","inverse-primary":"#535e7b","tertiary-fixed":"#65f7ff","on-surface":"#d4e4fa","on-secondary-fixed-variant":"#003ea8","status-warning":"#F59E0B","primary-fixed":"#d9e2ff","surface-bright":"#2c3a4c","error-container":"#93000a","on-tertiary-fixed-variant":"#004f53","on-secondary-container":"#cdd7ff","text-primary":"#F8FAFC","signal-cyan":"#48E0E8","surface-dim":"#051424","on-primary":"#25304a","surface-variant":"#273647","tertiary-fixed-dim":"#3fdae2","on-primary-fixed":"#0f1b34","on-primary-fixed-variant":"#3b4662","primary-container":"#0b1730","surface-container-low":"#0d1c2d","on-tertiary-container":"#009096","surface-panel":"#14233F","surface-depth":"#0B1730","primary-fixed-dim":"#bbc6e7","surface-space":"#0B1224","tertiary-container":"#001c1e","border-subtle":"#1E293B","status-danger":"#EF4444","surface-container-lowest":"#010f1f","on-background":"#d4e4fa","surface-container-highest":"#273647","secondary":"#b4c5ff","border-interactive":"#334155"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"gutter":"1rem","space-2xl":"3rem","space-md":"1rem","margin-desktop":"2rem","margin":"1rem","space-xs":"0.25rem","gutter-desktop":"1.5rem","space-xl":"2rem","space-lg":"1.5rem","space-sm":"0.5rem"},"fontFamily":{"body-sm":["Inter"],"label-xs":["Inter"],"kpi-value":["Manrope"],"headline-sm":["Manrope"],"headline-xl":["Manrope"],"display-lg":["Manrope"],"body-lg":["Inter"],"label-md":["Inter"],"data-mono":["Inter"],"headline-lg":["Manrope"],"display-lg-mobile":["Manrope"],"body-md":["Inter"]},"fontSize":{"body-sm":["13px",{"lineHeight":"18px","fontWeight":"400"}],"label-xs":["11px",{"lineHeight":"14px","letterSpacing":"0.04em","fontWeight":"600"}],"kpi-value":["28px",{"lineHeight":"34px","letterSpacing":"-0.02em","fontWeight":"700"}],"headline-sm":["16px",{"lineHeight":"24px","letterSpacing":"-0.005em","fontWeight":"600"}],"headline-xl":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"600"}],"display-lg":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"700"}],"body-lg":["16px",{"lineHeight":"24px","fontWeight":"400"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"600"}],"data-mono":["13px",{"lineHeight":"18px","letterSpacing":"0.01em","fontWeight":"500"}],"headline-lg":["20px",{"lineHeight":"28px","letterSpacing":"-0.01em","fontWeight":"600"}],"display-lg-mobile":["26px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"700"}],"body-md":["14px",{"lineHeight":"20px","fontWeight":"400"}]}}}}</script></head><body class="bg-background font-body-md text-on-surface antialiased selection:bg-accent-electric selection:text-text-primary"><aside class="fixed left-0 top-0 h-full w-72 bg-surface-depth z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.35)]"><div class="flex flex-col h-full"><div class="h-14 px-gutter flex items-center gap-space-sm bg-surface-container-lowest"><img alt="Logo futuriste StockMind-AI lumineux.png" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1WqqYSpOXuq114xsTzTt-J-dfNsthQDOJLAWALZ-PNTyGEcR23GE3Z4r7S7KAwF0elgfDyx_JHFg-zyPj6zRa85hCe5eyld1Ag-R7eJ44_w-_dELoXxrruzr2ebHX82OqUmMYMnewMoY1pkEawYbXZp8gWkekUYr4fuQpfeXGtkVnfhYP3IP4AMisVw3NFWi46OidSSg1MNrfDheefi5vPA5TCZ30ImHIeEdf16LhauIOGG0HTdEQMhF0o8jBV2EyLhhkbAEKTmtQ"/><div class="flex flex-col leading-none"><span class="font-headline-sm text-headline-sm font-bold tracking-tight text-text-primary">StockMind<span class="text-signal-cyan">.AI</span></span><span class="font-label-xs text-label-xs text-text-muted tracking-widest uppercase">SCM Control Tower</span></div></div><div class="overflow-y-auto flex-1 py-space-sm px-space-xs space-y-space-md"><div class="space-y-space-xs"><div class="px-space-md py-space-xs font-label-xs text-label-xs uppercase text-text-muted font-bold tracking-wider">Supervision Globale</div><nav class="space-y-space-xs" data-active-classes="bg-surface-panel text-signal-cyan font-bold"><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-all font-body-md text-body-md" data-path="tableau-de-bord" href="#"><span class="material-symbols-outlined text-[18px]">grid_view</span>Tableau de bord</a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-all font-body-md text-body-md" data-path="stocks-et-inventaires" href="#"><span class="material-symbols-outlined text-[18px]">inventory_2</span>Stocks &amp; Inventaires</a></nav></div><div class="space-y-space-xs"><div class="px-space-md py-space-xs font-label-xs text-label-xs uppercase text-text-muted font-bold tracking-wider">IoT, Edge &amp; Vision</div><nav class="space-y-space-xs" data-active-classes="bg-surface-panel text-signal-cyan font-bold"><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-all font-body-md text-body-md" data-path="capteurs-iot-et-scanners-rfid" href="#"><span class="material-symbols-outlined text-[18px]">sensors</span>Capteurs IoT &amp; Scanners</a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-all font-body-md text-body-md" data-path="computer-vision-et-flux-cameras" href="#"><span class="material-symbols-outlined text-[18px]">videocam</span>Computer Vision &amp; Flux</a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-all font-body-md text-body-md" data-path="tracabilite-flotte-et-gps" href="#"><span class="material-symbols-outlined text-[18px]">local_shipping</span>Traçabilité Flotte &amp; GPS</a></nav></div><div class="space-y-space-xs"><div class="px-space-md py-space-xs font-label-xs text-label-xs uppercase text-text-muted font-bold tracking-wider">Digital Twin &amp; AGV</div><nav class="space-y-space-xs" data-active-classes="bg-surface-panel text-signal-cyan font-bold"><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-all font-body-md text-body-md" data-path="jumeau-numerique-entrepot-3d" href="#"><span class="material-symbols-outlined text-[18px]">view_in_ar</span>Jumeau Numérique 3D</a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-all font-body-md text-body-md" data-path="moteur-d-automatisation-et-agv" href="#"><span class="material-symbols-outlined text-[18px]">smart_toy</span>Automatisation &amp; AGV</a></nav></div><div class="space-y-space-xs"><div class="px-space-md py-space-xs font-label-xs text-label-xs uppercase text-text-muted font-bold tracking-wider">Infrastructure &amp; Telemetrie</div><nav class="space-y-space-xs" data-active-classes="bg-surface-panel text-signal-cyan font-bold"><a aria-current="page" class="flex items-center gap-space-sm px-space-md py-space-sm rounded transition-all bg-surface-panel text-signal-cyan font-bold" data-path="suivi-des-jobs-et-files-mqtt-kafka" href="#"><span class="material-symbols-outlined text-[18px]">alt_route</span>Files MQTT / Kafka</a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-all font-body-md text-body-md" data-path="ia-predictive-et-telemetrie-scm" href="#"><span class="material-symbols-outlined text-[18px]">batch_prediction</span>IA Prédictive SCM</a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-all font-body-md text-body-md" data-path="gouvernance-et-systeme" href="#"><span class="material-symbols-outlined text-[18px]">shield</span>Gouvernance &amp; Système</a></nav></div></div><div class="p-space-sm bg-surface-container-lowest m-space-xs rounded flex items-center justify-between"><div class="flex items-center gap-space-sm"><div class="w-2 h-2 rounded-full bg-status-success animate-pulse"></div><div class="flex flex-col"><span class="font-label-xs text-label-xs text-text-primary uppercase">Telemetry Engine</span><span class="font-data-mono text-data-mono text-[10px] text-text-muted">4ms latency</span></div></div><span class="material-symbols-outlined text-signal-cyan text-[18px]">hub</span></div></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-14 bg-surface-depth/95 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.35)] z-40 flex items-center justify-between px-gutter-desktop"><div class="flex items-center gap-space-md flex-1 max-w-xl"><div class="relative w-full"><span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-text-muted text-[18px]">search</span><input class="w-full h-9 pl-9 pr-space-md bg-surface-space text-text-primary placeholder:text-text-muted font-body-sm text-body-sm rounded focus:outline-none focus:ring-1 focus:ring-accent-electric" placeholder="Recherche globale balises IoT, capteurs, caméras, flux..." type="text"/></div></div><div class="flex items-center gap-space-md"><div class="hidden xl:flex items-center gap-space-sm"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-surface-panel text-signal-cyan font-label-xs text-label-xs tracking-wider uppercase"><span class="w-1.5 h-1.5 rounded-full bg-signal-cyan animate-ping"></span>Edge Telemetry Active • MQTT Online</span><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-surface-panel text-status-success font-label-xs text-label-xs tracking-wider uppercase"><span class="w-1.5 h-1.5 rounded-full bg-status-success"></span>Cluster K8s Live</span></div><div class="flex items-center gap-space-xs"><button class="w-9 h-9 flex items-center justify-center rounded hover:bg-surface-panel text-on-surface-variant hover:text-signal-cyan transition-colors" title="Console Terminal" type="button"><span class="material-symbols-outlined text-[19px]">terminal</span></button><button class="relative w-9 h-9 flex items-center justify-center rounded hover:bg-surface-panel text-on-surface-variant hover:text-alert-coral transition-colors" title="Alertes Système" type="button"><span class="material-symbols-outlined text-[19px]">notifications</span><span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-alert-coral"></span></button><button class="w-9 h-9 flex items-center justify-center rounded hover:bg-surface-panel text-on-surface-variant hover:text-on-surface transition-colors" title="Configuration" type="button"><span class="material-symbols-outlined text-[19px]">settings</span></button></div><div class="flex items-center gap-space-sm pl-space-xs"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="relative pt-14 bg-background min-h-screen"><div class="flex flex-col w-full">
+<!-- Command Header & Breadcrumb Strip -->
+<div class="px-gutter-desktop py-space-md bg-surface-space border-b border-border-subtle flex flex-col xl:flex-row xl:items-center justify-between gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center gap-2">
+<span class="font-data-mono text-label-xs uppercase tracking-wider text-signal-cyan">Infrastructure &amp; Messagerie</span>
+<span class="text-text-muted font-data-mono text-label-xs">/</span>
+<span class="font-data-mono text-label-xs uppercase tracking-wider text-text-muted">Distributed Pipelines</span>
+</div>
+<div class="flex items-baseline gap-space-sm flex-wrap">
+<h1 class="font-headline-xl text-headline-xl text-text-primary tracking-tight">Supervision des Jobs d'Arrière-Plan &amp; Files de Messages</h1>
+<span class="px-2 py-0.5 rounded bg-surface-panel text-signal-cyan font-data-mono text-label-xs tracking-wide">KAFKA • MQTT • RABBITMQ</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-muted max-w-4xl">Observabilité en temps réel du streaming d'événements logistiques, métriques de lag des consumers, files de traitement asynchrones et Dead Letter Queues (DLQ).</p>
+</div>
+<!-- Live Cluster Telemetry Quick Actions -->
+<div class="flex items-center gap-space-sm self-start xl:self-auto">
+<div class="flex items-center gap-2 px-3 py-1.5 rounded bg-surface-depth border border-border-subtle">
+<div class="w-2 h-2 rounded-full bg-status-success animate-ping"></div>
+<span class="font-data-mono text-label-xs text-text-primary">BROKERS: 8/8 ONLINE</span>
+</div>
+<button class="px-3 py-1.5 rounded bg-surface-panel hover:bg-surface-container-high border border-border-interactive text-text-primary font-label-md text-label-md flex items-center gap-1.5 transition-all active:scale-95" id="btn-refresh">
+<span class="material-symbols-outlined text-[16px] text-signal-cyan">sync</span>
+        Auto-Sync (1s)
+      </button>
+<button class="px-3 py-1.5 rounded bg-accent-electric hover:bg-secondary-container text-text-primary font-label-md text-label-md flex items-center gap-1.5 transition-all shadow-[0_0_12px_rgba(54,120,255,0.35)] active:scale-95">
+<span class="material-symbols-outlined text-[16px]">tune</span>
+        Config Broker
+      </button>
+</div>
+</div>
+<div class="p-gutter-desktop space-y-space-lg">
+<!-- Top Cluster Metrics Bar (High-Density KPIs) -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-desktop">
+<!-- Metric 1: Throughput -->
+<div class="p-space-md rounded-xl bg-surface-depth border border-border-subtle relative overflow-hidden group hover:border-signal-cyan/50 transition-all">
+<div class="flex items-start justify-between">
+<div class="flex flex-col">
+<span class="font-label-xs text-label-xs text-text-muted uppercase tracking-wider">Débit Streaming Kafka / MQTT</span>
+<div class="flex items-baseline gap-2 mt-1">
+<span class="font-kpi-value text-kpi-value text-text-primary font-bold">28 400</span>
+<span class="font-data-mono text-label-xs text-signal-cyan">msg/s</span>
+</div>
+</div>
+<div class="p-2 rounded bg-surface-panel text-signal-cyan">
+<span class="material-symbols-outlined text-[20px]">speed</span>
+</div>
+</div>
+<div class="mt-3 flex items-center justify-between font-data-mono text-label-xs text-text-muted">
+<span>Débit: <strong class="text-text-primary">42 MB/s</strong></span>
+<span class="text-status-success flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-status-success"></span> P99: 4.2ms
+          </span>
+</div>
+<!-- Micro-telemetry bar -->
+<div class="w-full bg-surface-container h-1 rounded-full mt-3 overflow-hidden">
+<div class="bg-gradient-to-r from-accent-electric to-signal-cyan h-full rounded-full w-[74%]"></div>
+</div>
+</div>
+<!-- Metric 2: Consumer Lag -->
+<div class="p-space-md rounded-xl bg-surface-depth border border-border-subtle relative overflow-hidden group hover:border-status-success/50 transition-all">
+<div class="flex items-start justify-between">
+<div class="flex flex-col">
+<span class="font-label-xs text-label-xs text-text-muted uppercase tracking-wider">Consumers Lag Global</span>
+<div class="flex items-baseline gap-2 mt-1">
+<span class="font-kpi-value text-kpi-value text-status-success font-bold">12</span>
+<span class="font-data-mono text-label-xs text-text-muted">msgs en attente</span>
+</div>
+</div>
+<div class="p-2 rounded bg-surface-panel text-status-success">
+<span class="material-symbols-outlined text-[20px]">low_priority</span>
+</div>
+</div>
+<div class="mt-3 flex items-center justify-between font-data-mono text-label-xs text-text-muted">
+<span>Nominal (Tous groupes synchronisés)</span>
+<span class="text-status-success font-semibold">0 décrochage</span>
+</div>
+<div class="w-full bg-surface-container h-1 rounded-full mt-3 overflow-hidden">
+<div class="bg-status-success h-full rounded-full w-[4%]"></div>
+</div>
+</div>
+<!-- Metric 3: Active Jobs -->
+<div class="p-space-md rounded-xl bg-surface-depth border border-border-subtle relative overflow-hidden group hover:border-accent-electric/50 transition-all">
+<div class="flex items-start justify-between">
+<div class="flex flex-col">
+<span class="font-label-xs text-label-xs text-text-muted uppercase tracking-wider">Jobs Asynchrones Actifs</span>
+<div class="flex items-baseline gap-2 mt-1">
+<span class="font-kpi-value text-kpi-value text-text-primary font-bold">14</span>
+<span class="font-data-mono text-label-xs text-accent-electric">en exécution</span>
+</div>
+</div>
+<div class="p-2 rounded bg-surface-panel text-accent-electric">
+<span class="material-symbols-outlined text-[20px]">smart_toy</span>
+</div>
+</div>
+<div class="mt-3 flex items-center justify-between font-data-mono text-label-xs text-text-muted">
+<span>820 terminés (24h)</span>
+<span class="text-status-success font-semibold">99.98% succès</span>
+</div>
+<div class="w-full bg-surface-container h-1 rounded-full mt-3 overflow-hidden">
+<div class="bg-accent-electric h-full rounded-full w-[65%]"></div>
+</div>
+</div>
+<!-- Metric 4: Dead Letter Queue (DLQ) -->
+<div class="p-space-md rounded-xl bg-surface-depth border border-alert-coral/40 relative overflow-hidden shadow-[0_0_15px_rgba(255,133,94,0.15)] group hover:border-alert-coral transition-all">
+<div class="flex items-start justify-between">
+<div class="flex flex-col">
+<span class="font-label-xs text-label-xs text-alert-coral uppercase tracking-wider flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-alert-coral animate-pulse"></span>
+              Dead Letter Queue (DLQ)
+            </span>
+<div class="flex items-baseline gap-2 mt-1">
+<span class="font-kpi-value text-kpi-value text-alert-coral font-bold">3</span>
+<span class="font-data-mono text-label-xs text-text-muted">rejets protobuf</span>
+</div>
+</div>
+<div class="p-2 rounded bg-alert-coral/10 text-alert-coral">
+<span class="material-symbols-outlined text-[20px]">error_outline</span>
+</div>
+</div>
+<div class="mt-3 flex items-center justify-between font-data-mono text-label-xs">
+<span class="text-text-muted">Besoin intervention manuelle</span>
+<a class="text-alert-coral hover:underline font-semibold flex items-center gap-0.5" href="#dlq-inspector">Inspecter <span class="material-symbols-outlined text-[14px]">arrow_downward</span></a>
+</div>
+<div class="w-full bg-surface-container h-1 rounded-full mt-3 overflow-hidden">
+<div class="bg-alert-coral h-full rounded-full w-[25%]"></div>
+</div>
+</div>
+</div>
+<!-- Telemetry Topology & Ingestion Rate Sparklines -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-desktop">
+<!-- High Density Sparkline Vector Visualizer -->
+<div class="lg:col-span-2 p-space-md rounded-xl bg-surface-depth border border-border-subtle flex flex-col justify-between">
+<div class="flex items-center justify-between pb-space-sm border-b border-border-subtle">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-signal-cyan text-[18px]">show_chart</span>
+<h2 class="font-headline-sm text-headline-sm text-text-primary">Débit Ingestion &amp; Agrégation Pipeline (Dernière heure)</h2>
+</div>
+<div class="flex items-center gap-2 font-data-mono text-label-xs">
+<span class="flex items-center gap-1 text-signal-cyan"><span class="w-2 h-2 rounded-full bg-signal-cyan"></span> MQTT Ingest</span>
+<span class="flex items-center gap-1 text-accent-electric"><span class="w-2 h-2 rounded-full bg-accent-electric"></span> Kafka Event Hub</span>
+</div>
+</div>
+<!-- Inline Telemetry SVG Stream -->
+<div class="py-space-md">
+<svg class="w-full h-36" fill="none" preserveaspectratio="none" viewbox="0 0 700 140">
+<defs>
+<lineargradient id="cyanGrad" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#48E0E8" stop-opacity="0.25"></stop>
+<stop offset="100%" stop-color="#48E0E8" stop-opacity="0.0"></stop>
+</lineargradient>
+<lineargradient id="blueGrad" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#3678FF" stop-opacity="0.2"></stop>
+<stop offset="100%" stop-color="#3678FF" stop-opacity="0.0"></stop>
+</lineargradient>
+</defs>
+<!-- Grid Lines -->
+<line stroke="#1E293B" stroke-dasharray="3 3" x1="0" x2="700" y1="20" y2="20"></line>
+<line stroke="#1E293B" stroke-dasharray="3 3" x1="0" x2="700" y1="60" y2="60"></line>
+<line stroke="#1E293B" stroke-dasharray="3 3" x1="0" x2="700" y1="100" y2="100"></line>
+<!-- Area 1: MQTT -->
+<path d="M0,90 Q40,40 90,65 T180,45 T270,75 T360,35 T450,55 T540,25 T630,45 T700,30 L700,140 L0,140 Z" fill="url(#cyanGrad)"></path>
+<!-- Line 1: MQTT -->
+<path d="M0,90 Q40,40 90,65 T180,45 T270,75 T360,35 T450,55 T540,25 T630,45 T700,30" fill="none" stroke="#48E0E8" stroke-linecap="round" stroke-width="2"></path>
+<!-- Area 2: Kafka -->
+<path d="M0,110 Q50,90 110,80 T220,95 T330,70 T440,85 T550,60 T640,65 T700,50 L700,140 L0,140 Z" fill="url(#blueGrad)"></path>
+<!-- Line 2: Kafka -->
+<path d="M0,110 Q50,90 110,80 T220,95 T330,70 T440,85 T550,60 T640,65 T700,50" fill="none" stroke="#3678FF" stroke-dasharray="4 2" stroke-linecap="round" stroke-width="2"></path>
+<!-- Live point marker -->
+<circle class="animate-pulse" cx="700" cy="30" fill="#48E0E8" r="4"></circle>
+</svg>
+<div class="flex justify-between font-data-mono text-[10px] text-text-muted mt-2">
+<span>T -60m</span>
+<span>T -45m</span>
+<span>T -30m</span>
+<span>T -15m</span>
+<span class="text-signal-cyan">Temps Réel (0s)</span>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-2 pt-2 border-t border-border-subtle text-center font-data-mono">
+<div class="p-2 rounded bg-surface-space">
+<span class="text-[11px] text-text-muted">Broker Commit Rate</span>
+<p class="text-body-sm font-semibold text-text-primary">99.994%</p>
+</div>
+<div class="p-2 rounded bg-surface-space">
+<span class="text-[11px] text-text-muted">Backpressure Index</span>
+<p class="text-body-sm font-semibold text-status-success">0.02 (Optimal)</p>
+</div>
+<div class="p-2 rounded bg-surface-space">
+<span class="text-[11px] text-text-muted">Replication In-Sync (ISR)</span>
+<p class="text-body-sm font-semibold text-signal-cyan">100% (24/24)</p>
+</div>
+</div>
+</div>
+<!-- Edge IoT Ingestion Node Overview -->
+<div class="p-space-md rounded-xl bg-surface-depth border border-border-subtle flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between pb-space-sm border-b border-border-subtle">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-signal-cyan text-[18px]">hub</span>
+<h2 class="font-headline-sm text-headline-sm text-text-primary">Nœuds Edge Gateway</h2>
+</div>
+<span class="px-2 py-0.5 rounded bg-status-success/10 text-status-success font-data-mono text-[10px] border border-status-success/30">K3s CLUSTER</span>
+</div>
+<div class="mt-4 space-y-3 font-data-mono text-body-sm">
+<div class="p-2.5 rounded bg-surface-space border border-border-subtle flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-status-success"></span>
+<span class="text-text-primary text-[12px]">edge-hub-lyon-01</span>
+</div>
+<span class="text-signal-cyan text-[12px]">MQTT Broker • 1.4ms</span>
+</div>
+<div class="p-2.5 rounded bg-surface-space border border-border-subtle flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-status-success"></span>
+<span class="text-text-primary text-[12px]">edge-hub-paris-nord</span>
+</div>
+<span class="text-signal-cyan text-[12px]">MQTT Broker • 2.1ms</span>
+</div>
+<div class="p-2.5 rounded bg-surface-space border border-border-subtle flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-status-success"></span>
+<span class="text-text-primary text-[12px]">kafka-broker-strasbourg</span>
+</div>
+<span class="text-accent-electric text-[12px]">Kafka MirrorMaker • 4.8ms</span>
+</div>
+</div>
+</div>
+<div class="p-3 rounded bg-surface-panel border border-border-interactive mt-4">
+<div class="flex items-center justify-between">
+<span class="font-label-xs text-label-xs uppercase text-text-muted">Flink Stream Processing</span>
+<span class="text-status-success font-data-mono text-[11px] font-semibold">Healthy</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-primary mt-1">Fenêtre temporelle glissante (5 min) : Détection d'anomalies thermodynamiques continue.</p>
+</div>
+</div>
+</div>
+<!-- MODULE 1: High Density Topics & Queues Telemetry Table -->
+<div class="p-space-md rounded-xl bg-surface-depth border border-border-subtle space-y-space-md">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-sm pb-space-sm border-b border-border-subtle">
+<div class="flex items-center gap-space-sm">
+<div class="w-2.5 h-2.5 rounded-full bg-signal-cyan animate-pulse"></div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-text-primary">Télémétrie des Topics Kafka &amp; Files MQTT Actives</h2>
+<p class="font-body-sm text-body-sm text-text-muted">Débit, partitions, rétention et assignation des consumer groups distribués.</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-2.5 top-1/2 -translate-y-1/2 text-text-muted text-[16px]">filter_list</span>
+<input class="h-8 pl-8 pr-3 bg-surface-space border border-border-subtle rounded font-data-mono text-[12px] text-text-primary focus:outline-none focus:border-accent-electric w-56" placeholder="Filtrer topic (ex: scm.*)..." type="text"/>
+</div>
+<button class="h-8 px-3 rounded bg-surface-panel hover:bg-surface-container-high border border-border-interactive text-text-primary font-data-mono text-label-xs flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">refresh</span> Re-fetch
+          </button>
+</div>
+</div>
+<!-- High-Density Data Matrix -->
+<div class="overflow-x-auto">
+<table class="w-full text-left font-data-mono text-body-sm border-collapse">
+<thead>
+<tr class="text-text-muted text-label-xs uppercase tracking-wider border-b border-border-subtle bg-surface-space/50">
+<th class="py-2.5 px-3">Nom du Topic / Queue</th>
+<th class="py-2.5 px-3">Type / Protocole</th>
+<th class="py-2.5 px-3 text-right">Débit Actuel</th>
+<th class="py-2.5 px-3 text-center">Partitions</th>
+<th class="py-2.5 px-3">Consumer Group Principal</th>
+<th class="py-2.5 px-3 text-right">Rétention</th>
+<th class="py-2.5 px-3 text-right">Lag Consumer</th>
+<th class="py-2.5 px-3 text-center">Statut</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border-subtle">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-panel/40 transition-colors group">
+<td class="py-2.5 px-3 font-semibold text-text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-signal-cyan text-[16px]">sensors</span>
+<span class="text-signal-cyan group-hover:underline cursor-pointer">scm.telemetry.rfid.v1</span>
+</td>
+<td class="py-2.5 px-3">
+<span class="px-2 py-0.5 rounded bg-surface-space text-text-muted text-[11px] border border-border-subtle">Kafka Event Hub</span>
+</td>
+<td class="py-2.5 px-3 text-right text-text-primary font-bold tabular-nums">12 840 msg/s</td>
+<td class="py-2.5 px-3 text-center text-text-muted">16</td>
+<td class="py-2.5 px-3 text-text-muted">rfid-batch-ingest-cg</td>
+<td class="py-2.5 px-3 text-right text-text-muted">7 jours</td>
+<td class="py-2.5 px-3 text-right text-status-success font-semibold tabular-nums">0 msg</td>
+<td class="py-2.5 px-3 text-center">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-status-success/10 text-status-success border border-status-success/30 uppercase">Nominal</span>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-panel/40 transition-colors group">
+<td class="py-2.5 px-3 font-semibold text-text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-accent-electric text-[16px]">swap_horiz</span>
+<span class="text-accent-electric group-hover:underline cursor-pointer">scm.events.stock.movements</span>
+</td>
+<td class="py-2.5 px-3">
+<span class="px-2 py-0.5 rounded bg-surface-space text-text-muted text-[11px] border border-border-subtle">Kafka Streaming</span>
+</td>
+<td class="py-2.5 px-3 text-right text-text-primary font-bold tabular-nums">4 210 msg/s</td>
+<td class="py-2.5 px-3 text-center text-text-muted">8</td>
+<td class="py-2.5 px-3 text-text-primary">wms-sync-engine</td>
+<td class="py-2.5 px-3 text-right text-text-muted">14 jours</td>
+<td class="py-2.5 px-3 text-right text-status-success font-semibold tabular-nums">4 msgs</td>
+<td class="py-2.5 px-3 text-center">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-status-success/10 text-status-success border border-status-success/30 uppercase">Nominal</span>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-panel/40 transition-colors group">
+<td class="py-2.5 px-3 font-semibold text-text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-signal-cyan text-[16px]">thermostat</span>
+<span class="text-signal-cyan group-hover:underline cursor-pointer">scm.iot.sensors.temperature</span>
+</td>
+<td class="py-2.5 px-3">
+<span class="px-2 py-0.5 rounded bg-surface-space text-text-muted text-[11px] border border-border-subtle">MQTT v5.0 Broker</span>
+</td>
+<td class="py-2.5 px-3 text-right text-text-primary font-bold tabular-nums">6 120 msg/s</td>
+<td class="py-2.5 px-3 text-center text-text-muted">12</td>
+<td class="py-2.5 px-3 text-text-muted">flink-coldchain-audit</td>
+<td class="py-2.5 px-3 text-right text-text-muted">3 jours</td>
+<td class="py-2.5 px-3 text-right text-status-success font-semibold tabular-nums">0 msg</td>
+<td class="py-2.5 px-3 text-center">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-status-success/10 text-status-success border border-status-success/30 uppercase">Nominal</span>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-panel/40 transition-colors group">
+<td class="py-2.5 px-3 font-semibold text-text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-signal-cyan text-[16px]">psychology</span>
+<span class="text-signal-cyan group-hover:underline cursor-pointer">scm.ai.predictions.inference</span>
+</td>
+<td class="py-2.5 px-3">
+<span class="px-2 py-0.5 rounded bg-surface-space text-text-muted text-[11px] border border-border-subtle">Kafka Log</span>
+</td>
+<td class="py-2.5 px-3 text-right text-text-primary font-bold tabular-nums">3 890 msg/s</td>
+<td class="py-2.5 px-3 text-center text-text-muted">16</td>
+<td class="py-2.5 px-3 text-text-muted">snowflake-sink-connector</td>
+<td class="py-2.5 px-3 text-right text-text-muted">30 jours</td>
+<td class="py-2.5 px-3 text-right text-status-success font-semibold tabular-nums">8 msgs</td>
+<td class="py-2.5 px-3 text-center">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-status-success/10 text-status-success border border-status-success/30 uppercase">Nominal</span>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-surface-panel/40 transition-colors group">
+<td class="py-2.5 px-3 font-semibold text-text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-accent-electric text-[16px]">cloud_sync</span>
+<span class="text-accent-electric group-hover:underline cursor-pointer">scm.orders.integration.sap</span>
+</td>
+<td class="py-2.5 px-3">
+<span class="px-2 py-0.5 rounded bg-surface-space text-text-muted text-[11px] border border-border-subtle">Kafka Connect S/4HANA</span>
+</td>
+<td class="py-2.5 px-3 text-right text-text-primary font-bold tabular-nums">1 340 msg/s</td>
+<td class="py-2.5 px-3 text-center text-text-muted">4</td>
+<td class="py-2.5 px-3 text-text-muted">sap-s4-cdc-worker</td>
+<td class="py-2.5 px-3 text-right text-text-muted">60 jours</td>
+<td class="py-2.5 px-3 text-right text-status-success font-semibold tabular-nums">0 msg</td>
+<td class="py-2.5 px-3 text-center">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-status-success/10 text-status-success border border-status-success/30 uppercase">Nominal</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- MODULE 2 & MODULE 3: Asynchronous Job Runner & DLQ Inspector (Bento Layout) -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-desktop">
+<!-- MODULE 2: Ordonnanceur & Workers de Traitement Asynchrones (BullMQ / Celery) -->
+<div class="xl:col-span-7 p-space-md rounded-xl bg-surface-depth border border-border-subtle space-y-space-md">
+<div class="flex items-center justify-between pb-space-sm border-b border-border-subtle">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-accent-electric text-[20px]">schedule_send</span>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-text-primary">File d'Exécution &amp; Workers Asynchrones</h2>
+<span class="font-label-xs text-label-xs text-text-muted">Runner: BullMQ / Celery Distributed Cluster (Node 20 / Python 3.11)</span>
+</div>
+</div>
+<div class="flex items-center gap-1.5 font-data-mono text-label-xs">
+<span class="px-2 py-0.5 rounded bg-status-success/10 text-status-success border border-status-success/30">12 WORKERS UP</span>
+</div>
+</div>
+<!-- Task List Items -->
+<div class="space-y-space-sm">
+<!-- Job 1 (Active) -->
+<div class="p-space-sm rounded-lg bg-surface-space border border-signal-cyan/40 hover:border-signal-cyan transition-all">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-2">
+<span class="font-data-mono text-label-xs font-bold text-signal-cyan bg-signal-cyan/10 px-1.5 py-0.5 rounded">#JB-9021</span>
+<span class="font-body-sm text-body-sm font-semibold text-text-primary">Recalcul du Stock de Sécurité Stochastique (Niveau Global)</span>
+</div>
+<span class="px-2 py-0.5 rounded bg-signal-cyan/15 text-signal-cyan font-data-mono text-[10px] uppercase font-bold flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-signal-cyan animate-spin"></span> En cours (78%)
+              </span>
+</div>
+<div class="mt-2.5 flex items-center justify-between font-data-mono text-label-xs text-text-muted">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">memory</span> Worker: <strong class="text-text-primary">worker-gpu-04</strong></span>
+<span>Durée écoulée: <strong class="text-text-primary">1m 24s</strong></span>
+<span>Priorité: <strong class="text-accent-electric">HIGH</strong></span>
+</div>
+<!-- Progress bar -->
+<div class="w-full bg-surface-container h-1.5 rounded-full mt-2.5 overflow-hidden">
+<div class="bg-gradient-to-r from-accent-electric to-signal-cyan h-full rounded-full w-[78%]"></div>
+</div>
+</div>
+<!-- Job 2 (Completed) -->
+<div class="p-space-sm rounded-lg bg-surface-space border border-border-subtle hover:border-border-interactive transition-all">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-2">
+<span class="font-data-mono text-label-xs font-bold text-text-muted bg-surface-panel px-1.5 py-0.5 rounded">#JB-9020</span>
+<span class="font-body-sm text-body-sm font-semibold text-text-primary">Indexation Vectorielle RAG des Contrats Fournisseurs</span>
+</div>
+<span class="px-2 py-0.5 rounded bg-status-success/15 text-status-success font-data-mono text-[10px] uppercase font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">done</span> Terminé (Succès)
+              </span>
+</div>
+<div class="mt-2 flex items-center justify-between font-data-mono text-label-xs text-text-muted">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">layers</span> 1 200 chunks créés • Qdrant</span>
+<span>Worker: <strong class="text-text-primary">worker-cpu-08</strong></span>
+<span>Durée: 42s</span>
+</div>
+</div>
+<!-- Job 3 (Pending Scheduled) -->
+<div class="p-space-sm rounded-lg bg-surface-space border border-border-subtle hover:border-border-interactive transition-all">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-2">
+<span class="font-data-mono text-label-xs font-bold text-text-muted bg-surface-panel px-1.5 py-0.5 rounded">#JB-9019</span>
+<span class="font-body-sm text-body-sm font-semibold text-text-primary">Génération automatique des bordereaux EDI expédition nuit</span>
+</div>
+<span class="px-2 py-0.5 rounded bg-surface-panel text-text-muted font-data-mono text-[10px] uppercase font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">schedule</span> Planifié 22:00 UTC
+              </span>
+</div>
+<div class="mt-2 flex items-center justify-between font-data-mono text-label-xs text-text-muted">
+<span>Cron: <code class="text-signal-cyan">0 22 * * *</code></span>
+<span>Queue: <strong class="text-text-primary">edi-export-pipeline</strong></span>
+<span>Trigger: Timer Système</span>
+</div>
+</div>
+<!-- Job 4 (Completed Delta Sync) -->
+<div class="p-space-sm rounded-lg bg-surface-space border border-border-subtle hover:border-border-interactive transition-all">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-2">
+<span class="font-data-mono text-label-xs font-bold text-text-muted bg-surface-panel px-1.5 py-0.5 rounded">#JB-9018</span>
+<span class="font-body-sm text-body-sm font-semibold text-text-primary">Synchronisation Delta Base PostgreSQL ➔ Data Lake Iceberg</span>
+</div>
+<span class="px-2 py-0.5 rounded bg-status-success/15 text-status-success font-data-mono text-[10px] uppercase font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">done</span> Terminé
+              </span>
+</div>
+<div class="mt-2 flex items-center justify-between font-data-mono text-label-xs text-text-muted">
+<span>340 000 lignes upsertées</span>
+<span>Worker: <strong class="text-text-primary">worker-io-02</strong></span>
+<span>Durée: 3m 12s</span>
+</div>
+</div>
+</div>
+<!-- Job Controls Bar -->
+<div class="flex items-center justify-between pt-space-xs border-t border-border-subtle">
+<button class="px-3 py-1.5 rounded bg-surface-panel hover:bg-surface-container-high border border-border-interactive text-text-primary font-data-mono text-label-xs flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">add_circle</span> Soumettre un Job Manuel
+          </button>
+<div class="flex items-center gap-2 font-data-mono text-label-xs text-text-muted">
+<span>Pool concurrency: 32 threads</span>
+</div>
+</div>
+</div>
+<!-- MODULE 3: Module de Résolution des Dead Letter Queues (DLQ Inspector) -->
+<div class="xl:col-span-5 p-space-md rounded-xl bg-surface-depth border border-alert-coral/40 space-y-space-md relative" id="dlq-inspector">
+<div class="flex items-center justify-between pb-space-sm border-b border-border-subtle">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-alert-coral text-[20px]">bug_report</span>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-alert-coral font-bold">Inspecteur de Dead Letter Queue (DLQ)</h2>
+<span class="font-label-xs text-label-xs text-text-muted">Analyse de rejets &amp; Incompatibilité Protobuf / JSON</span>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded bg-alert-coral/20 text-alert-coral font-data-mono text-[10px] font-bold">
+            MSG 1 / 3
+          </span>
+</div>
+<!-- Failure Metadata -->
+<div class="p-3 rounded-lg bg-surface-space border border-border-subtle space-y-1.5 font-data-mono text-label-xs">
+<div class="flex items-center justify-between">
+<span class="text-text-muted">Message ID:</span>
+<span class="text-text-primary font-bold">0xFA789-98B-004</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-text-muted">Topic Source:</span>
+<span class="text-signal-cyan">scm.events.stock.movements</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-text-muted">Timestamp Échec:</span>
+<span class="text-text-primary">2025-05-18 14:32:08.412 UTC</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-text-muted">Partition / Offset:</span>
+<span class="text-text-primary">Partition #4 / Offset 984019</span>
+</div>
+<div class="pt-1 text-alert-coral flex items-start gap-1">
+<span class="material-symbols-outlined text-[14px] shrink-0 mt-0.5">error</span>
+<span class="font-bold">SchemaValidationException: Missing mandatory field 'warehouse_id'</span>
+</div>
+</div>
+<!-- Payload Editor / Viewer with Syntax Colors -->
+<div class="space-y-1">
+<div class="flex items-center justify-between">
+<span class="font-label-xs text-label-xs uppercase text-text-muted font-bold tracking-wider">Payload Rejeté (JSON éditable)</span>
+<span class="font-data-mono text-[10px] text-signal-cyan cursor-pointer hover:underline" id="format-json-btn">Formater JSON</span>
+</div>
+<div class="p-3 rounded-lg bg-surface-container-lowest border border-border-interactive font-data-mono text-[12px] leading-relaxed text-on-surface overflow-x-auto relative">
+<textarea class="w-full bg-transparent resize-none focus:outline-none text-text-primary font-data-mono text-[12px] leading-relaxed" id="dlq-payload-editor" rows="7">{
+  "event_id": "evt-778841-dx",
+  "sku": "PRD-ROB-4410",
+  "quantity": 120,
+  "movement_type": "TRANSFER_INBOUND",
+  "carrier_ref": "UPS-FREIGHT-9981",
+  "warehouse_id": null,
+  "timestamp": 1716042728
+}</textarea>
+</div>
+<p class="font-data-mono text-[10px] text-text-muted">Conseil SCM : Attribuez <code class="text-signal-cyan">"warehouse_id": "WH-IDF-01"</code> pour corriger la rupture de schéma avant le replay.</p>
+</div>
+<!-- DLQ Technical Actions -->
+<div class="pt-space-xs border-t border-border-subtle flex flex-col sm:flex-row gap-2">
+<button class="flex-1 px-3 py-2 rounded bg-signal-cyan hover:bg-signal-cyan/90 text-surface-depth font-data-mono text-label-xs font-bold flex items-center justify-center gap-1.5 transition-all shadow-[0_0_12px_rgba(72,224,232,0.3)] active:scale-95" id="btn-replay">
+<span class="material-symbols-outlined text-[16px]">replay</span>
+            Éditer &amp; Rejouer (Replay)
+          </button>
+<button class="px-3 py-2 rounded bg-surface-panel hover:bg-surface-container-high border border-border-interactive text-text-muted hover:text-text-primary font-data-mono text-label-xs flex items-center justify-center gap-1 transition-all" id="btn-archive">
+<span class="material-symbols-outlined text-[16px]">archive</span>
+            Archiver Audit
+          </button>
+<button class="px-3 py-2 rounded bg-status-danger/10 hover:bg-status-danger/20 border border-status-danger/40 text-status-danger font-data-mono text-label-xs flex items-center justify-center gap-1 transition-all" id="btn-purge">
+<span class="material-symbols-outlined text-[16px]">delete_forever</span>
+            Purger
+          </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<script>
+  (function() {
+    const replayBtn = document.getElementById('btn-replay');
+    const purgeBtn = document.getElementById('btn-purge');
+    const archiveBtn = document.getElementById('btn-archive');
+    const payloadEditor = document.getElementById('dlq-payload-editor');
+    const refreshBtn = document.getElementById('btn-refresh');
+
+    if (replayBtn) {
+      replayBtn.addEventListener('click', () => {
+        replayBtn.innerHTML = '<span class="material-symbols-outlined text-[16px] animate-spin">refresh</span> Re-injection en cours...';
+        setTimeout(() => {
+          replayBtn.innerHTML = '<span class="material-symbols-outlined text-[16px]">check_circle</span> Message réinjecté avec succès!';
+          replayBtn.classList.remove('bg-signal-cyan');
+          replayBtn.classList.add('bg-status-success', 'text-text-primary');
+          setTimeout(() => {
+            replayBtn.innerHTML = '<span class="material-symbols-outlined text-[16px]">replay</span> Éditer & Rejouer (Replay)';
+            replayBtn.classList.add('bg-signal-cyan');
+            replayBtn.classList.remove('bg-status-success', 'text-text-primary');
+          }, 2500);
+        }, 1200);
+      });
+    }
+
+    if (purgeBtn) {
+      purgeBtn.addEventListener('click', () => {
+        if (confirm("Confirmer la suppression définitive du message DLQ #0xFA789-98B-004 ?")) {
+          payloadEditor.value = "/* Message purgé de la file DLQ */";
+          purgeBtn.disabled = true;
+          purgeBtn.classList.add('opacity-50');
+        }
+      });
+    }
+
+    if (archiveBtn) {
+      archiveBtn.addEventListener('click', () => {
+        archiveBtn.innerHTML = '<span class="material-symbols-outlined text-[16px]">check</span> Archivé';
+        setTimeout(() => {
+          archiveBtn.innerHTML = '<span class="material-symbols-outlined text-[16px]">archive</span> Archiver Audit';
+        }, 2000);
+      });
+    }
+
+    if (refreshBtn) {
+      refreshBtn.addEventListener('click', () => {
+        refreshBtn.classList.add('text-signal-cyan');
+        setTimeout(() => {
+          refreshBtn.classList.remove('text-signal-cyan');
+        }, 600);
+      });
+    }
+  })();
+</script></main></div></body></html>

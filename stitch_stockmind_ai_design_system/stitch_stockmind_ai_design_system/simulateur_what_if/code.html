@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="fr"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"primary-fixed-dim":"#bbc6e7","outline-variant":"#45464d","surface-depth":"#0B1730","on-tertiary-fixed-variant":"#004f53","tertiary-container":"#001c1e","secondary-fixed":"#dbe1ff","status-warning":"#F59E0B","surface-container-low":"#0d1c2d","error":"#ffb4ab","surface-panel":"#14233F","signal-cyan":"#48E0E8","on-surface":"#d4e4fa","alert-coral":"#FF855E","secondary-fixed-dim":"#b4c5ff","surface-dim":"#051424","on-secondary-container":"#cdd7ff","on-secondary-fixed-variant":"#003ea8","background":"#051424","primary-container":"#0b1730","surface-tint":"#bbc6e7","on-primary":"#25304a","on-error":"#690005","error-container":"#93000a","surface-container-lowest":"#010f1f","on-tertiary-container":"#009096","primary":"#bbc6e7","inverse-primary":"#535e7b","on-primary-fixed-variant":"#3b4662","on-primary-fixed":"#0f1b34","on-secondary":"#002a78","outline":"#8f9098","secondary":"#b4c5ff","surface-container-highest":"#273647","on-tertiary-fixed":"#002021","tertiary-fixed":"#65f7ff","on-secondary-fixed":"#00174b","tertiary-fixed-dim":"#3fdae2","on-primary-container":"#76819f","surface-container":"#122131","primary-fixed":"#d9e2ff","surface-container-high":"#1c2b3c","on-tertiary":"#003739","text-muted":"#64748B","inverse-surface":"#d4e4fa","accent-electric":"#3678FF","secondary-container":"#0053db","surface-bright":"#2c3a4c","tertiary":"#3fdae2","surface-space":"#0B1224","status-danger":"#EF4444","inverse-on-surface":"#233143","status-success":"#10B981","on-background":"#d4e4fa","surface-variant":"#273647","on-surface-variant":"#c6c6ce","surface":"#051424","border-subtle":"#1E293B","on-error-container":"#ffdad6","border-interactive":"#334155","text-primary":"#F8FAFC"},borderRadius:{DEFAULT:"0.25rem",lg:"0.5rem",xl:"0.75rem",full:"9999px"},spacing:{"space-md":"1rem","space-xl":"2rem","space-sm":"0.5rem","margin-desktop":"2rem",gutter:"1rem","space-lg":"1.5rem","space-xs":"0.25rem","space-2xl":"3rem",margin:"1rem","gutter-desktop":"1.5rem"},fontFamily:{"headline-xl":["Manrope"],"kpi-value":["Manrope"],"display-lg":["Manrope"],"label-md":["Inter"],"headline-lg":["Manrope"],"headline-sm":["Manrope"],"label-xs":["Inter"],"body-lg":["Inter"],"data-mono":["Inter"],"body-md":["Inter"],"display-lg-mobile":["Manrope"],"body-sm":["Inter"]},fontSize:{"headline-xl":["24px",{lineHeight:"32px",letterSpacing:"-0.015em",fontWeight:"600"}],"kpi-value":["28px",{lineHeight:"34px",letterSpacing:"-0.02em",fontWeight:"700"}],"display-lg":["32px",{lineHeight:"40px",letterSpacing:"-0.02em",fontWeight:"700"}],"label-md":["12px",{lineHeight:"16px",letterSpacing:"0.02em",fontWeight:"600"}],"headline-lg":["20px",{lineHeight:"28px",letterSpacing:"-0.01em",fontWeight:"600"}],"headline-sm":["16px",{lineHeight:"24px",letterSpacing:"-0.005em",fontWeight:"600"}],"label-xs":["11px",{lineHeight:"14px",letterSpacing:"0.04em",fontWeight:"600"}],"body-lg":["16px",{lineHeight:"24px",fontWeight:"400"}],"data-mono":["13px",{lineHeight:"18px",letterSpacing:"0.01em",fontWeight:"500"}],"body-md":["14px",{lineHeight:"20px",fontWeight:"400"}],"display-lg-mobile":["26px",{lineHeight:"32px",letterSpacing:"-0.015em",fontWeight:"700"}],"body-sm":["13px",{lineHeight:"18px",fontWeight:"400"}]}}}};</script></head><body class="bg-surface font-body-md text-on-surface antialiased selection:bg-accent-electric selection:text-text-primary"><aside class="fixed left-0 top-0 h-full w-72 bg-surface-container-lowest z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.4)]"><div class="flex flex-col"><div class="h-14 px-space-lg flex items-center justify-between bg-surface-depth"><div class="flex items-center gap-space-sm"><div class="w-7 h-7 rounded-lg bg-surface-panel flex items-center justify-center"><span class="material-symbols-outlined text-signal-cyan text-[18px]">neurology</span></div><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-text-primary tracking-tight leading-none">StockMind<span class="text-signal-cyan">.AI</span></span><span class="font-label-xs text-label-xs text-text-muted uppercase tracking-widest">BI &amp; Telemetry</span></div></div><div class="flex items-center gap-space-xs px-space-xs py-[2px] rounded-full bg-surface-space"><span class="w-1.5 h-1.5 rounded-full bg-status-success"></span><span class="font-label-xs text-label-xs text-status-success font-semibold">V3.4</span></div></div><nav class="px-space-sm py-space-md space-y-space-md overflow-y-auto" data-active-classes="bg-surface-panel text-signal-cyan font-semibold shadow-[inset_3px_0_0_0_#48E0E8]"><div class="space-y-space-xs"><div class="px-space-sm py-space-xs flex items-center justify-between"><span class="font-label-xs text-label-xs text-text-muted uppercase tracking-wider">Pilotage Analytics &amp; BI</span><span class="material-symbols-outlined text-text-muted text-[14px]">query_stats</span></div><a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="vue-densemble-kpis" href="#"><span class="material-symbols-outlined text-[18px]">dashboard</span><span class="font-body-sm text-body-sm truncate">Vue d'ensemble &amp; KPIs</span></a><a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="analyse-abc-xyz" href="#"><span class="material-symbols-outlined text-[18px]">grid_view</span><span class="font-body-sm text-body-sm truncate">Analyse ABC / XYZ</span></a><a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="exploration-donnees-historique" href="#"><span class="material-symbols-outlined text-[18px]">manage_search</span><span class="font-body-sm text-body-sm truncate">Exploration &amp; Historique</span></a></div><div class="space-y-space-xs"><div class="px-space-sm py-space-xs flex items-center justify-between"><span class="font-label-xs text-label-xs text-text-muted uppercase tracking-wider">IA Prédictive &amp; Forecasting</span><span class="material-symbols-outlined text-signal-cyan text-[14px]">auto_awesome</span></div><a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="prevision-de-la-demande" href="#"><span class="material-symbols-outlined text-[18px]">trending_up</span><span class="font-body-sm text-body-sm truncate">Prévision de la Demande</span></a><a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="prediction-ruptures-surstock" href="#"><span class="material-symbols-outlined text-[18px]">warning_amber</span><span class="font-body-sm text-body-sm truncate">Prédiction Ruptures &amp; Surstock</span></a><a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="detection-danomalies" href="#"><span class="material-symbols-outlined text-[18px]">troubleshoot</span><span class="font-body-sm text-body-sm truncate">Détection d'Anomalies</span></a><a aria-current="page" class="flex items-center gap-space-sm px-space-sm py-space-xs rounded transition-all bg-surface-panel text-signal-cyan font-semibold shadow-[inset_3px_0_0_0_#48E0E8]" data-path="simulateur-what-if" href="#"><span class="material-symbols-outlined text-[18px]">tune</span><span class="font-body-sm text-body-sm truncate">Simulateur What-if</span></a></div><div class="space-y-space-xs"><div class="px-space-sm py-space-xs flex items-center justify-between"><span class="font-label-xs text-label-xs text-text-muted uppercase tracking-wider">Reporting &amp; Intel</span><span class="material-symbols-outlined text-text-muted text-[14px]">monitoring</span></div><a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="generateur-de-rapports-exports" href="#"><span class="material-symbols-outlined text-[18px]">receipt_long</span><span class="font-body-sm text-body-sm truncate">Générateur &amp; Exports</span></a><a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="vue-power-bi-embedded" href="#"><span class="material-symbols-outlined text-[18px]">analytics</span><span class="font-body-sm text-body-sm truncate">Power BI Embedded</span></a></div></nav></div><div class="p-space-sm m-space-sm bg-surface-depth rounded-lg"><div class="flex items-center justify-between mb-space-xs"><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-signal-cyan text-[16px]">memory</span><span class="font-label-xs text-label-xs text-text-primary uppercase tracking-wide">Inférence IA</span></div><span class="font-data-mono text-data-mono text-signal-cyan">99.8%</span></div><div class="w-full bg-surface-container-high h-1 rounded-full overflow-hidden"><div class="bg-signal-cyan h-full w-[82%]"></div></div><div class="mt-space-xs flex justify-between items-center text-text-muted"><span class="font-label-xs text-label-xs">Latence: 18ms</span><span class="font-label-xs text-label-xs text-status-success">Optimal</span></div></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-14 bg-surface-depth/90 backdrop-blur-xl z-40 px-space-lg flex items-center justify-between shadow-[0_1px_8px_rgba(0,0,0,0.3)]"><div class="flex items-center gap-space-md"><div class="relative flex items-center"><span class="material-symbols-outlined absolute left-space-sm text-text-muted text-[18px]">search</span><input class="w-80 h-9 pl-9 pr-space-md bg-surface-space rounded text-text-primary placeholder:text-text-muted font-body-sm text-body-sm focus:outline-none focus:ring-1 focus:ring-accent-electric transition-all" placeholder="Rechercher SKU, entrepôt, prévision..." type="text"/></div><div class="flex items-center gap-space-xs px-space-sm py-[6px] rounded bg-surface-space text-text-primary"><span class="material-symbols-outlined text-secondary text-[16px]">date_range</span><span class="font-label-md text-label-md">Derniers 90 jours (S2)</span><span class="material-symbols-outlined text-text-muted text-[16px]">arrow_drop_down</span></div></div><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-sm px-space-sm py-[6px] rounded bg-surface-space"><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-accent-electric text-[16px]">database</span><span class="font-label-xs text-label-xs text-text-muted uppercase tracking-wider">Snowflake DWH</span></div><div class="w-1.5 h-1.5 rounded-full bg-status-success animate-pulse"></div><span class="font-label-xs text-label-xs text-status-success font-medium">Connecté</span></div><div class="h-4 w-px bg-surface-container-high"></div><button class="relative p-space-xs rounded hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-1 right-1 w-2 h-2 rounded-full bg-alert-coral"></span></button><button class="p-space-xs rounded hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[20px]">settings</span></button><div class="flex items-center gap-space-sm pl-space-xs"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><div class="flex flex-col text-left"><span class="font-label-md text-label-md text-text-primary leading-none">Alexandre D.</span><span class="font-label-xs text-label-xs text-text-muted leading-tight">Lead Supply Data</span></div></div></div></header><main class="relative w-full pt-14 bg-surface min-h-screen"><div class="flex flex-col w-full p-space-md lg:p-space-xl space-y-space-lg text-on-surface">
+<!-- Entête de Commande & Métadonnées -->
+<div class="flex flex-col xl:flex-row xl:items-end justify-between gap-space-md pb-space-xs">
+<div class="space-y-space-xs max-w-4xl">
+<div class="flex items-center gap-space-xs">
+<span class="px-space-xs py-[2px] rounded bg-surface-container-high text-signal-cyan font-label-xs text-label-xs tracking-widest uppercase flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">model_training</span>
+          Monte Carlo Engine v4.1
+        </span>
+<span class="text-text-muted font-label-xs text-label-xs">•</span>
+<span class="text-text-muted font-label-xs text-label-xs">Synchronisation temps réel avec ERP &amp; Snowflake</span>
+</div>
+<h1 class="font-headline-xl text-headline-xl text-text-primary tracking-tight">
+        Simulateur de Scénarios 'What-if' &amp; Stress-Testing Supply Chain
+      </h1>
+<p class="font-body-sm text-body-sm text-text-muted leading-relaxed">
+        Modélisation prospective des impacts financiers et opérationnels face aux crises géopolitiques, hausses des taux, défaillances fournisseurs et variations de la demande.
+      </p>
+</div>
+<!-- Scénarios & Actions Globales -->
+<div class="flex flex-wrap items-center gap-space-sm">
+<div class="relative min-w-[260px]">
+<label class="sr-only" for="scenarioSelector">Sélectionner un scénario</label>
+<select class="w-full h-10 pl-3 pr-8 bg-surface-container rounded-lg text-text-primary font-body-sm text-body-sm border-0 focus:outline-none focus:ring-1 focus:ring-signal-cyan cursor-pointer appearance-none" id="scenarioSelector">
+<option selected="" value="suez">Crise Canal de Suez &amp; Fret Maritime</option>
+<option value="semiconductor">Pénurie de Composants Électroniques</option>
+<option value="surge">Hausse Soudaine Demande +25%</option>
+<option value="blank">+ Nouveau Scénario Vierge</option>
+</select>
+<span class="material-symbols-outlined pointer-events-none absolute right-3 top-2.5 text-text-muted text-[18px]">expand_more</span>
+</div>
+<button class="h-10 px-space-md rounded-lg bg-surface-panel hover:bg-surface-container-highest text-text-primary font-label-md text-label-md flex items-center gap-space-xs transition-all shadow-sm" id="btnSaveSimulation">
+<span class="material-symbols-outlined text-secondary text-[18px]">bookmark_add</span>
+<span>Sauvegarder la Simulation</span>
+</button>
+<button class="h-10 w-10 rounded-lg bg-surface-container hover:bg-surface-container-high flex items-center justify-center text-on-surface-variant transition-colors" id="btnExportBrief" title="Exporter le rapport de stress-test">
+<span class="material-symbols-outlined text-[18px]">ios_share</span>
+</button>
+</div>
+</div>
+<!-- Grille Principale 12 Colonnes -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-space-lg">
+<!-- Colonne Gauche : Console de Paramétrage des Variables de Choc (5 cols) -->
+<section class="xl:col-span-5 bg-surface-container-low rounded-xl p-space-lg flex flex-col justify-between space-y-space-lg shadow-xl relative overflow-hidden">
+<!-- Ambient Glow Decorator -->
+<div class="absolute -top-16 -left-16 w-48 h-48 rounded-full bg-accent-electric/10 blur-3xl pointer-events-none"></div>
+<div class="space-y-space-md relative z-10">
+<div class="flex items-center justify-between pb-space-xs">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-signal-cyan text-[20px]">tune</span>
+<h2 class="font-headline-sm text-headline-sm text-text-primary">Console de Paramétrage des Variables</h2>
+</div>
+<span class="px-space-xs py-0.5 rounded bg-surface-container-highest text-text-muted font-data-mono text-label-xs">
+            STATUS: ACTIF
+          </span>
+</div>
+<div class="space-y-space-md">
+<!-- Curseur 1 : Choc sur la Demande Globale -->
+<div class="bg-surface-space p-space-sm rounded-lg space-y-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-tertiary">trending_up</span>
+                Choc Demande Globale
+              </span>
+<span class="font-data-mono text-data-mono font-semibold text-signal-cyan" id="labelDemand">+20%</span>
+</div>
+<input class="w-full accent-signal-cyan h-1.5 bg-surface-container-highest rounded-lg appearance-none cursor-ew-resize" id="inputDemand" max="50" min="-30" step="1" type="range" value="20"/>
+<div class="flex justify-between font-label-xs text-label-xs text-text-muted">
+<span>-30%</span>
+<span class="text-text-primary">Nominal (0%)</span>
+<span>+50%</span>
+</div>
+</div>
+<!-- Curseur 2 : Hausse des Délais Fournisseurs -->
+<div class="bg-surface-space p-space-sm rounded-lg space-y-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-status-warning">schedule</span>
+                Délai Fournisseur Additionnel
+              </span>
+<span class="font-data-mono text-data-mono font-semibold text-status-warning" id="labelLeadTime">+14 jours</span>
+</div>
+<input class="w-full accent-status-warning h-1.5 bg-surface-container-highest rounded-lg appearance-none cursor-ew-resize" id="inputLeadTime" max="60" min="0" step="1" type="range" value="14"/>
+<div class="flex justify-between font-label-xs text-label-xs text-text-muted">
+<span>+0j</span>
+<span>+30j</span>
+<span>+60j</span>
+</div>
+</div>
+<!-- Toggle 3 : Défaillance Fournisseur Stratégique -->
+<div class="bg-surface-space p-space-sm rounded-lg flex items-center justify-between">
+<div class="flex flex-col pr-space-sm">
+<span class="font-label-md text-label-md text-text-primary flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-status-danger">domain_disabled</span>
+                Défaut STMicroelectronics (Tier-1)
+              </span>
+<span class="font-body-sm text-body-sm text-text-muted mt-0.5">
+                Force majeure, interruption totale de livraison sur site Grenoble
+              </span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" id="toggleStm" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-text-primary after:border-surface-panel after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-status-danger"></div>
+</label>
+</div>
+<!-- Curseur 4 : Inflation Coûts de Transport & Stockage -->
+<div class="bg-surface-space p-space-sm rounded-lg space-y-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-secondary">local_shipping</span>
+                Inflation Fret &amp; Entreposage
+              </span>
+<span class="font-data-mono text-data-mono font-semibold text-secondary" id="labelInflation">+12%</span>
+</div>
+<input class="w-full accent-secondary h-1.5 bg-surface-container-highest rounded-lg appearance-none cursor-ew-resize" id="inputInflation" max="40" min="0" step="1" type="range" value="12"/>
+<div class="flex justify-between font-label-xs text-label-xs text-text-muted">
+<span>+0%</span>
+<span>+20%</span>
+<span>+40%</span>
+</div>
+</div>
+<!-- Curseur 5 : Objectif Taux de Service Garanti -->
+<div class="bg-surface-space p-space-sm rounded-lg space-y-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-status-success">verified</span>
+                Cible SLA / Taux de Service
+              </span>
+<span class="font-data-mono text-data-mono font-semibold text-status-success" id="labelSla">98.0%</span>
+</div>
+<input class="w-full accent-status-success h-1.5 bg-surface-container-highest rounded-lg appearance-none cursor-ew-resize" id="inputSla" max="99.5" min="90" step="0.5" type="range" value="98.0"/>
+<div class="flex justify-between font-label-xs text-label-xs text-text-muted">
+<span>90.0%</span>
+<span>95.0%</span>
+<span>99.5%</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Action de Calcul Monte Carlo -->
+<div class="pt-space-xs relative z-10">
+<button class="w-full h-11 bg-accent-electric hover:bg-secondary-container active:scale-[0.99] text-text-primary rounded-lg font-headline-sm text-headline-sm flex items-center justify-center gap-space-xs transition-all shadow-[0_4px_16px_rgba(54,120,255,0.35)]" id="btnRunMonteCarlo">
+<span class="material-symbols-outlined text-[20px]" id="calcIcon">play_circle</span>
+<span id="calcText">Lancer la Simulation Monte Carlo (10 000 itérations)</span>
+</button>
+<p class="text-center font-label-xs text-label-xs text-text-muted mt-2">
+          Convergence stochastique : seuil de confiance 95% calculé en ~840ms
+        </p>
+</div>
+</section>
+<!-- Colonne Droite : Visualisation & Indicateurs d'Impacts (7 cols) -->
+<div class="xl:col-span-7 flex flex-col space-y-space-md">
+<!-- 3 Indicateurs de Résultats Clés -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-sm">
+<!-- Carte 1 : BFR Impact -->
+<div class="bg-surface-container-low rounded-xl p-space-md flex flex-col justify-between space-y-space-sm shadow-md">
+<div class="flex items-center justify-between">
+<span class="font-label-xs text-label-xs uppercase tracking-wider text-text-muted">Impact sur le BFR</span>
+<div class="w-7 h-7 rounded-lg bg-surface-panel flex items-center justify-center text-status-warning">
+<span class="material-symbols-outlined text-[16px]">account_balance</span>
+</div>
+</div>
+<div>
+<div class="flex items-baseline gap-1.5">
+<span class="font-kpi-value text-kpi-value text-text-primary" id="kpiBfr">+1.85</span>
+<span class="font-headline-sm text-headline-sm text-text-muted">M€</span>
+</div>
+<p class="font-label-xs text-label-xs text-status-warning mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">north_east</span>
+              Immobilisation de trésorerie
+            </p>
+</div>
+<div class="w-full bg-surface-container-high h-1.5 rounded-full overflow-hidden">
+<div class="bg-status-warning h-full w-[68%] transition-all duration-700" id="barBfr"></div>
+</div>
+</div>
+<!-- Carte 2 : Risque Rupture -->
+<div class="bg-surface-container-low rounded-xl p-space-md flex flex-col justify-between space-y-space-sm shadow-md">
+<div class="flex items-center justify-between">
+<span class="font-label-xs text-label-xs uppercase tracking-wider text-text-muted">Risque de Rupture</span>
+<div class="w-7 h-7 rounded-lg bg-surface-panel flex items-center justify-center text-status-danger">
+<span class="material-symbols-outlined text-[16px]">warning</span>
+</div>
+</div>
+<div>
+<div class="flex items-baseline gap-1.5">
+<span class="font-kpi-value text-kpi-value text-status-danger" id="kpiRupture">14.2%</span>
+<span class="font-label-xs text-label-xs text-text-muted">commandes</span>
+</div>
+<p class="font-label-xs text-label-xs text-alert-coral mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">price_change</span>
+              Pénalités estimées 185 k€
+            </p>
+</div>
+<div class="w-full bg-surface-container-high h-1.5 rounded-full overflow-hidden">
+<div class="bg-status-danger h-full w-[54%] transition-all duration-700" id="barRupture"></div>
+</div>
+</div>
+<!-- Carte 3 : Score Résilience -->
+<div class="bg-surface-container-low rounded-xl p-space-md flex flex-col justify-between space-y-space-sm shadow-md">
+<div class="flex items-center justify-between">
+<span class="font-label-xs text-label-xs uppercase tracking-wider text-text-muted">Score Résilience</span>
+<div class="w-7 h-7 rounded-lg bg-surface-panel flex items-center justify-center text-signal-cyan">
+<span class="material-symbols-outlined text-[16px]">shield</span>
+</div>
+</div>
+<div>
+<div class="flex items-baseline gap-1.5">
+<span class="font-kpi-value text-kpi-value text-text-primary" id="kpiResilience">74</span>
+<span class="font-headline-sm text-headline-sm text-text-muted">/100</span>
+</div>
+<p class="font-label-xs text-label-xs text-status-warning mt-1 flex items-center gap-1" id="kpiStatusResilience">
+<span class="w-1.5 h-1.5 rounded-full bg-status-warning"></span>
+              Vulnérabilité Modérée
+            </p>
+</div>
+<div class="w-full bg-surface-container-high h-1.5 rounded-full overflow-hidden">
+<div class="bg-signal-cyan h-full w-[74%] transition-all duration-700" id="barResilience"></div>
+</div>
+</div>
+</div>
+<!-- Graphique Comparatif : Scénario Nominal vs Stressé -->
+<div class="bg-surface-container-low rounded-xl p-space-md flex-1 flex flex-col justify-between space-y-space-sm shadow-md">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-xs">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-text-primary">Trajectoire des Stocks &amp; Corridor de Risque</h3>
+<span class="font-label-xs text-label-xs text-text-muted">Projection sur 16 semaines • Horizon S37 à S52</span>
+</div>
+<!-- Légende interactive -->
+<div class="flex items-center gap-space-md text-label-xs font-label-xs">
+<div class="flex items-center gap-1.5">
+<span class="w-3 h-0.5 bg-signal-cyan rounded-full"></span>
+<span class="text-text-muted">Nominal (Baseline)</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-3 h-1 bg-alert-coral rounded-full"></span>
+<span class="text-text-primary">Simulé (Stressé)</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-3 h-2 bg-status-danger/20 rounded"></span>
+<span class="text-status-danger">Zone Rupture</span>
+</div>
+</div>
+</div>
+<!-- Canvas Visuel SVG Inline Dense -->
+<div class="relative w-full h-56 bg-surface-space rounded-lg p-2 overflow-hidden flex items-center justify-center">
+<svg class="w-full h-full text-on-surface" preserveaspectratio="none" viewbox="0 0 720 220">
+<defs>
+<!-- Gradient Corridor de Rupture -->
+<lineargradient id="ruptureZoneGrad" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#EF4444" stop-opacity="0.25"></stop>
+<stop offset="100%" stop-color="#EF4444" stop-opacity="0.02"></stop>
+</lineargradient>
+<!-- Gradient Sous Courbe Stressée -->
+<lineargradient id="stressedGrad" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#FF855E" stop-opacity="0.30"></stop>
+<stop offset="100%" stop-color="#FF855E" stop-opacity="0.00"></stop>
+</lineargradient>
+</defs>
+<!-- Lignes d'Échelle Horizontales -->
+<line stroke="#1E293B" stroke-dasharray="2 3" stroke-width="1" x1="50" x2="700" y1="30" y2="30"></line>
+<line stroke="#1E293B" stroke-dasharray="2 3" stroke-width="1" x1="50" x2="700" y1="80" y2="80"></line>
+<line stroke="#1E293B" stroke-dasharray="2 3" stroke-width="1" x1="50" x2="700" y1="130" y2="130"></line>
+<line stroke="#1E293B" stroke-dasharray="2 3" stroke-width="1" x1="50" x2="700" y1="180" y2="180"></line>
+<!-- Labels Axe Y -->
+<text fill="#64748B" font-family="Inter" font-size="10" text-anchor="end" x="40" y="34">120k</text>
+<text fill="#64748B" font-family="Inter" font-size="10" text-anchor="end" x="40" y="84">90k</text>
+<text fill="#64748B" font-family="Inter" font-size="10" text-anchor="end" x="40" y="134">60k</text>
+<text fill="#EF4444" font-family="Inter" font-size="10" font-weight="600" text-anchor="end" x="40" y="184">Secur. 30k</text>
+<!-- Zone de Seuil Critique / Rupture -->
+<rect fill="url(#ruptureZoneGrad)" height="35" width="650" x="50" y="180"></rect>
+<line stroke="#EF4444" stroke-dasharray="4 2" stroke-width="1.5" x1="50" x2="700" y1="180" y2="180"></line>
+<!-- Remplissage Sous Courbe Stressée -->
+<polygon fill="url(#stressedGrad)" points="50,90 90,88 140,82 190,95 240,120 290,145 340,175 390,190 440,195 490,188 540,165 590,140 640,135 690,130 690,215 50,215"></polygon>
+<!-- Courbe 1 : Nominal (Stable) -->
+<path d="M 50,90 C 130,85 200,90 280,80 C 360,72 440,78 520,85 C 600,92 650,80 690,75" fill="none" stroke="#48E0E8" stroke-width="2.5"></path>
+<!-- Courbe 2 : Scénario Stressé (Chute vers zone de rupture) -->
+<path d="M 50,90 C 110,92 180,98 240,120 C 300,145 350,182 400,192 C 450,200 480,185 530,168 C 600,140 650,135 690,130" fill="none" id="curveStressed" stroke="#FF855E" stroke-width="2.5"></path>
+<!-- Points d'Alerte Rupture S43 & S44 -->
+<circle cx="400" cy="192" fill="#EF4444" r="4.5" stroke="#051424" stroke-width="2"></circle>
+<circle cx="440" cy="195" fill="#EF4444" r="4.5" stroke="#051424" stroke-width="2"></circle>
+<!-- Callout Intervention IA à S42 -->
+<line stroke="#3678FF" stroke-dasharray="2 2" stroke-width="1" x1="370" x2="370" y1="50" y2="185"></line>
+<rect fill="#0B1730" height="24" rx="4" stroke="#3678FF" stroke-width="0.75" width="140" x="300" y="45"></rect>
+<text fill="#bbc6e7" font-family="Inter" font-size="10" font-weight="600" text-anchor="middle" x="370" y="61">Bascule Buffer S42</text>
+<!-- Axe X (Semaines) -->
+<text fill="#64748B" font-family="Inter" font-size="9" text-anchor="middle" x="50" y="210">S37</text>
+<text fill="#64748B" font-family="Inter" font-size="9" text-anchor="middle" x="140" y="210">S39</text>
+<text fill="#64748B" font-family="Inter" font-size="9" text-anchor="middle" x="240" y="210">S41</text>
+<text fill="#64748B" font-family="Inter" font-size="9" text-anchor="middle" x="340" y="210">S43</text>
+<text fill="#64748B" font-family="Inter" font-size="9" text-anchor="middle" x="440" y="210">S45</text>
+<text fill="#64748B" font-family="Inter" font-size="9" text-anchor="middle" x="540" y="210">S48</text>
+<text fill="#64748B" font-family="Inter" font-size="9" text-anchor="middle" x="640" y="210">S50</text>
+<text fill="#64748B" font-family="Inter" font-size="9" text-anchor="middle" x="690" y="210">S52</text>
+</svg>
+</div>
+<!-- Footer Métrique Graphique -->
+<div class="flex items-center justify-between text-label-xs font-label-xs text-text-muted px-1">
+<span class="flex items-center gap-1 text-alert-coral font-medium">
+<span class="material-symbols-outlined text-[14px]">crisis_alert</span>
+            Période critique détectée : S42 à S45 (4 semaines de déstockage sous sécurité)
+          </span>
+<span class="font-data-mono">Modèle: ARIMA-X + GNN</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Module : Scoring Fournisseurs & Optimisation IA -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg">
+<!-- Colonne Gauche : Scoring & Robustesse des Partenaires (7 cols) -->
+<section class="lg:col-span-7 bg-surface-container-low rounded-xl p-space-lg space-y-space-md shadow-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-signal-cyan text-[20px]">badge</span>
+<h2 class="font-headline-sm text-headline-sm text-text-primary">Scoring &amp; Robustesse des Fournisseurs face au Scénario</h2>
+</div>
+<span class="font-label-xs text-label-xs text-text-muted">3 Partenaires Stratégiques</span>
+</div>
+<div class="space-y-space-sm">
+<!-- Fournisseur 1 : STMicroelectronics -->
+<div class="bg-surface-space rounded-lg p-space-md flex flex-col md:flex-row md:items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-surface-panel flex items-center justify-center font-headline-sm text-headline-sm text-text-primary">
+              ST
+            </div>
+<div>
+<div class="flex items-center gap-space-xs">
+<span class="font-headline-sm text-headline-sm text-text-primary">STMicroelectronics</span>
+<span class="px-space-xs py-0.5 rounded bg-status-danger/15 text-status-danger font-label-xs text-label-xs uppercase">Choc Cible</span>
+</div>
+<span class="font-body-sm text-body-sm text-text-muted">Microcontrôleurs MCU 32-bit &amp; ASICs</span>
+</div>
+</div>
+<div class="flex items-center gap-space-md">
+<div class="flex flex-col text-right">
+<span class="font-data-mono text-data-mono text-text-primary font-bold">92<span class="text-text-muted font-normal">/100</span></span>
+<span class="font-label-xs text-label-xs text-status-success font-semibold">Résilience Forte</span>
+</div>
+<div class="w-24 bg-surface-container-high h-2 rounded-full overflow-hidden">
+<div class="bg-status-success h-full w-[92%]"></div>
+</div>
+</div>
+</div>
+<!-- Fournisseur 2 : Hansel Precision -->
+<div class="bg-surface-space rounded-lg p-space-md flex flex-col md:flex-row md:items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-surface-panel flex items-center justify-center font-headline-sm text-headline-sm text-status-warning">
+              HP
+            </div>
+<div>
+<div class="flex items-center gap-space-xs">
+<span class="font-headline-sm text-headline-sm text-text-primary">Hansel Precision GmbH</span>
+<span class="px-space-xs py-0.5 rounded bg-status-warning/15 text-status-warning font-label-xs text-label-xs uppercase">Sensibilité Fret</span>
+</div>
+<span class="font-body-sm text-body-sm text-text-muted">Usinage aluminium CNC &amp; Boîtiers IP68</span>
+</div>
+</div>
+<div class="flex items-center gap-space-md">
+<div class="flex flex-col text-right">
+<span class="font-data-mono text-data-mono text-text-primary font-bold">68<span class="text-text-muted font-normal">/100</span></span>
+<span class="font-label-xs text-label-xs text-status-warning font-semibold">Risque Délais</span>
+</div>
+<div class="w-24 bg-surface-container-high h-2 rounded-full overflow-hidden">
+<div class="bg-status-warning h-full w-[68%]"></div>
+</div>
+</div>
+</div>
+<!-- Fournisseur 3 : Amphenol -->
+<div class="bg-surface-space rounded-lg p-space-md flex flex-col md:flex-row md:items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-surface-panel flex items-center justify-center font-headline-sm text-headline-sm text-signal-cyan">
+              AP
+            </div>
+<div>
+<div class="flex items-center gap-space-xs">
+<span class="font-headline-sm text-headline-sm text-text-primary">Amphenol FCI</span>
+<span class="px-space-xs py-0.5 rounded bg-surface-container-high text-on-surface font-label-xs text-label-xs uppercase">Dual-Source</span>
+</div>
+<span class="font-body-sm text-body-sm text-text-muted">Connectique industrielle &amp; Faisceaux haute tension</span>
+</div>
+</div>
+<div class="flex items-center gap-space-md">
+<div class="flex flex-col text-right">
+<span class="font-data-mono text-data-mono text-text-primary font-bold">88<span class="text-text-muted font-normal">/100</span></span>
+<span class="font-label-xs text-label-xs text-status-success font-semibold">Résilience Élevée</span>
+</div>
+<div class="w-24 bg-surface-container-high h-2 rounded-full overflow-hidden">
+<div class="bg-status-success h-full w-[88%]"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Colonne Droite : Recommandation d'Optimisation IA & Décision (5 cols) -->
+<section class="lg:col-span-5 bg-surface-container-low rounded-xl p-space-lg flex flex-col justify-between space-y-space-md shadow-md relative overflow-hidden">
+<!-- Glow d'arrière-plan IA -->
+<div class="absolute -right-12 -bottom-12 w-48 h-48 rounded-full bg-signal-cyan/10 blur-3xl pointer-events-none"></div>
+<div class="space-y-space-md relative z-10">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<div class="w-6 h-6 rounded-full bg-signal-cyan/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-signal-cyan text-[16px]">auto_awesome</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-text-primary">Recommandation Copilot IA</h2>
+</div>
+<span class="font-label-xs text-label-xs text-signal-cyan bg-signal-cyan/10 px-2 py-0.5 rounded-full font-semibold">Score Confiance 94%</span>
+</div>
+<!-- Citation IA Mise en Avant -->
+<div class="bg-surface-depth p-space-md rounded-lg space-y-space-xs">
+<p class="font-body-md text-body-md text-on-surface leading-relaxed">
+            « Dans ce scénario, basculer <span class="text-signal-cyan font-semibold">30% des volumes</span> sur le sous-traitant européen de secours permet de maintenir le taux de service à <span class="text-status-success font-semibold">96.5%</span> pour un surcoût maîtrisé de <span class="text-secondary font-semibold">24 k€</span>. »
+          </p>
+<div class="flex items-center gap-space-sm pt-space-xs text-text-muted font-label-xs text-label-xs">
+<span class="flex items-center gap-1 text-status-success">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+              Défense du BFR
+            </span>
+<span>•</span>
+<span>Évite 161 k€ de pénalités client nettes</span>
+</div>
+</div>
+<!-- Micro Comparatif Avant / Après -->
+<div class="grid grid-cols-2 gap-space-xs pt-space-xs">
+<div class="p-space-sm bg-surface-space rounded-lg">
+<span class="font-label-xs text-label-xs text-text-muted uppercase">Statut Quo</span>
+<div class="font-data-mono text-status-danger font-semibold mt-1">14.2% Rupture</div>
+<span class="font-label-xs text-label-xs text-text-muted">-185 k€ pénalités</span>
+</div>
+<div class="p-space-sm bg-surface-space rounded-lg">
+<span class="font-label-xs text-label-xs text-signal-cyan uppercase">Avec Bascule IA</span>
+<div class="font-data-mono text-status-success font-semibold mt-1">3.5% Rupture</div>
+<span class="font-label-xs text-label-xs text-text-muted">+24 k€ coût routage</span>
+</div>
+</div>
+</div>
+<!-- Action d'application du plan -->
+<div class="pt-space-sm relative z-10">
+<button class="w-full h-10 bg-surface-depth hover:bg-surface-panel text-signal-cyan rounded-lg font-label-md text-label-md flex items-center justify-center gap-space-xs transition-all shadow-sm" id="btnApplyArbitration">
+<span class="material-symbols-outlined text-[18px]">alt_route</span>
+<span>Engager la Pré-Réservation Fournisseur Europe</span>
+</button>
+</div>
+</section>
+</div>
+<!-- Tableau comparatif des Plans de Continuité d'Activité (PCA) -->
+<section class="bg-surface-container-low rounded-xl p-space-lg space-y-space-md shadow-md">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-xs">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-text-primary">Plans de Continuité d'Activité (PCA) Recommandés</h2>
+<p class="font-body-sm text-body-sm text-text-muted">Arbitrage coût / résilience / vitesse de déploiement calculé par le moteur d'optimisation</p>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="font-label-xs text-label-xs text-text-muted">Tri par :</span>
+<span class="px-space-xs py-1 rounded bg-surface-container font-label-xs text-label-xs text-text-primary cursor-pointer hover:bg-surface-container-high transition-colors">
+          Ratio Efficacité / Coût
+        </span>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left font-body-sm text-body-sm">
+<thead>
+<tr class="bg-surface-space text-text-muted font-label-xs text-label-xs uppercase tracking-wider">
+<th class="py-space-sm px-space-md rounded-l">Identifiant &amp; Plan PCA</th>
+<th class="py-space-sm px-space-md">Mécanisme Déployé</th>
+<th class="py-space-sm px-space-md text-center">Délai Activation</th>
+<th class="py-space-sm px-space-md text-right">Surcoût Estimé</th>
+<th class="py-space-sm px-space-md text-center">SLA Garanti</th>
+<th class="py-space-sm px-space-md text-center">Indice Risque Résiduel</th>
+<th class="py-space-sm px-space-md rounded-r text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-space">
+<!-- Ligne PCA 1 (Recommandé) -->
+<tr class="hover:bg-surface-container-high/40 transition-colors">
+<td class="py-space-sm px-space-md">
+<div class="flex items-center gap-space-sm">
+<span class="w-2 h-2 rounded-full bg-signal-cyan animate-pulse"></span>
+<div>
+<span class="font-headline-sm text-headline-sm text-text-primary">PCA-Alpha : Dual-Sourcing Europe</span>
+<div class="font-label-xs text-label-xs text-signal-cyan">Option recommandée par le simulateur</div>
+</div>
+</div>
+</td>
+<td class="py-space-sm px-space-md text-on-surface-variant">
+              Bascule 30% des MCU critiques sur fonderie SilTerra / EU Foundry
+            </td>
+<td class="py-space-sm px-space-md text-center font-data-mono text-data-mono">
+              72 heures
+            </td>
+<td class="py-space-sm px-space-md text-right font-data-mono text-data-mono text-text-primary">
+              +24 000 €
+            </td>
+<td class="py-space-sm px-space-md text-center">
+<span class="px-space-xs py-0.5 rounded bg-status-success/15 text-status-success font-data-mono text-label-xs font-semibold">96.5%</span>
+</td>
+<td class="py-space-sm px-space-md text-center">
+<div class="inline-flex items-center gap-1 font-label-xs text-label-xs text-status-success">
+<span class="w-1.5 h-1.5 rounded-full bg-status-success"></span>
+                Faible (12/100)
+              </div>
+</td>
+<td class="py-space-sm px-space-md text-right">
+<button class="px-space-sm py-1.5 rounded-md bg-accent-electric text-text-primary font-label-xs text-label-xs hover:bg-secondary-container transition-all">
+                Activer
+              </button>
+</td>
+</tr>
+<!-- Ligne PCA 2 -->
+<tr class="hover:bg-surface-container-high/40 transition-colors">
+<td class="py-space-sm px-space-md">
+<div class="flex items-center gap-space-sm">
+<span class="w-2 h-2 rounded-full bg-status-warning"></span>
+<div>
+<span class="font-headline-sm text-headline-sm text-text-primary">PCA-Beta : Air-Freight Express</span>
+<div class="font-label-xs text-label-xs text-text-muted">Bypass maritime par pont aérien Shanghai-CDG</div>
+</div>
+</div>
+</td>
+<td class="py-space-sm px-space-md text-on-surface-variant">
+              Affrètement cargo 3x par semaine sur connecteurs &amp; faisceaux
+            </td>
+<td class="py-space-sm px-space-md text-center font-data-mono text-data-mono">
+              24 heures
+            </td>
+<td class="py-space-sm px-space-md text-right font-data-mono text-data-mono text-status-warning">
+              +78 500 €
+            </td>
+<td class="py-space-sm px-space-md text-center">
+<span class="px-space-xs py-0.5 rounded bg-status-success/15 text-status-success font-data-mono text-label-xs font-semibold">98.2%</span>
+</td>
+<td class="py-space-sm px-space-md text-center">
+<div class="inline-flex items-center gap-1 font-label-xs text-label-xs text-status-warning">
+<span class="w-1.5 h-1.5 rounded-full bg-status-warning"></span>
+                Moyen (34/100)
+              </div>
+</td>
+<td class="py-space-sm px-space-md text-right">
+<button class="px-space-sm py-1.5 rounded-md bg-surface-container-high text-on-surface font-label-xs text-label-xs hover:bg-surface-bright transition-all">
+                Activer
+              </button>
+</td>
+</tr>
+<!-- Ligne PCA 3 -->
+<tr class="hover:bg-surface-container-high/40 transition-colors">
+<td class="py-space-sm px-space-md">
+<div class="flex items-center gap-space-sm">
+<span class="w-2 h-2 rounded-full bg-outline"></span>
+<div>
+<span class="font-headline-sm text-headline-sm text-text-primary">PCA-Gamma : Rallongement SLA Client</span>
+<div class="font-label-xs text-label-xs text-text-muted">Négociation contractuelle de force majeure</div>
+</div>
+</div>
+</td>
+<td class="py-space-sm px-space-md text-on-surface-variant">
+              Gel des délais d'expédition +10j sans pénalité de retard
+            </td>
+<td class="py-space-sm px-space-md text-center font-data-mono text-data-mono">
+              5 jours
+            </td>
+<td class="py-space-sm px-space-md text-right font-data-mono text-data-mono text-text-muted">
+              +0 € (Impact image)
+            </td>
+<td class="py-space-sm px-space-md text-center">
+<span class="px-space-xs py-0.5 rounded bg-status-danger/15 text-status-danger font-data-mono text-label-xs font-semibold">91.0%</span>
+</td>
+<td class="py-space-sm px-space-md text-center">
+<div class="inline-flex items-center gap-1 font-label-xs text-label-xs text-status-danger">
+<span class="w-1.5 h-1.5 rounded-full bg-status-danger"></span>
+                Élevé (61/100)
+              </div>
+</td>
+<td class="py-space-sm px-space-md text-right">
+<button class="px-space-sm py-1.5 rounded-md bg-surface-container-high text-on-surface font-label-xs text-label-xs hover:bg-surface-bright transition-all">
+                Simuler
+              </button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+<script>
+  (function initSimulator() {
+    const demandInput = document.getElementById('inputDemand');
+    const leadTimeInput = document.getElementById('inputLeadTime');
+    const inflationInput = document.getElementById('inputInflation');
+    const slaInput = document.getElementById('inputSla');
+    const stmToggle = document.getElementById('toggleStm');
+
+    const demandLabel = document.getElementById('labelDemand');
+    const leadTimeLabel = document.getElementById('labelLeadTime');
+    const inflationLabel = document.getElementById('labelInflation');
+    const slaLabel = document.getElementById('labelSla');
+
+    const kpiBfr = document.getElementById('kpiBfr');
+    const kpiRupture = document.getElementById('kpiRupture');
+    const kpiResilience = document.getElementById('kpiResilience');
+    const kpiStatusResilience = document.getElementById('kpiStatusResilience');
+
+    const barBfr = document.getElementById('barBfr');
+    const barRupture = document.getElementById('barRupture');
+    const barResilience = document.getElementById('barResilience');
+
+    const btnRun = document.getElementById('btnRunMonteCarlo');
+    const calcIcon = document.getElementById('calcIcon');
+    const calcText = document.getElementById('calcText');
+
+    function updateSimulationValues() {
+      const demandVal = parseInt(demandInput.value, 10);
+      const leadTimeVal = parseInt(leadTimeInput.value, 10);
+      const inflationVal = parseInt(inflationInput.value, 10);
+      const slaVal = parseFloat(slaInput.value);
+      const stmDown = stmToggle.checked;
+
+      demandLabel.textContent = (demandVal >= 0 ? '+' : '') + demandVal + '%';
+      leadTimeLabel.textContent = '+' + leadTimeVal + ' jours';
+      inflationLabel.textContent = '+' + inflationVal + '%';
+      slaLabel.textContent = slaVal.toFixed(1) + '%';
+
+      // Calcul dynamique heuristique des impacts
+      let bfrFactor = 1.0 + (demandVal * 0.02) + (leadTimeVal * 0.04) + (inflationVal * 0.015);
+      if (stmDown) bfrFactor += 0.45;
+      const bfrComputed = Math.max(0.4, (bfrFactor)).toFixed(2);
+
+      let ruptureFactor = 4.0 + (demandVal * 0.25) + (leadTimeVal * 0.35) - ((slaVal - 90) * 0.4);
+      if (stmDown) ruptureFactor += 6.5;
+      const ruptureComputed = Math.min(65.0, Math.max(1.2, ruptureFactor)).toFixed(1);
+
+      let resilienceScore = 100 - (ruptureComputed * 1.8) - (leadTimeVal * 0.3) - (stmDown ? 12 : 0);
+      resilienceScore = Math.min(99, Math.max(18, Math.round(resilienceScore)));
+
+      kpiBfr.textContent = '+' + bfrComputed;
+      kpiRupture.textContent = ruptureComputed + '%';
+      kpiResilience.textContent = resilienceScore;
+
+      // Update Bar Widths
+      barBfr.style.width = Math.min(100, Math.max(15, bfrComputed * 28)) + '%';
+      barRupture.style.width = Math.min(100, Math.max(10, ruptureComputed * 2.5)) + '%';
+      barResilience.style.width = resilienceScore + '%';
+
+      // Status text
+      if (resilienceScore >= 80) {
+        kpiStatusResilience.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-status-success"></span> Résilience Élevée';
+        kpiStatusResilience.className = 'font-label-xs text-label-xs text-status-success mt-1 flex items-center gap-1';
+      } else if (resilienceScore >= 60) {
+        kpiStatusResilience.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-status-warning"></span> Vulnérabilité Modérée';
+        kpiStatusResilience.className = 'font-label-xs text-label-xs text-status-warning mt-1 flex items-center gap-1';
+      } else {
+        kpiStatusResilience.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-status-danger"></span> Risque Critique';
+        kpiStatusResilience.className = 'font-label-xs text-label-xs text-status-danger mt-1 flex items-center gap-1';
+      }
+    }
+
+    [demandInput, leadTimeInput, inflationInput, slaInput].forEach(inp => {
+      inp.addEventListener('input', updateSimulationValues);
+    });
+    stmToggle.addEventListener('change', updateSimulationValues);
+
+    // Simulation de calcul Monte Carlo avec micro-animation
+    btnRun.addEventListener('click', function() {
+      calcIcon.textContent = 'autorenew';
+      calcIcon.classList.add('animate-spin');
+      calcText.textContent = 'Calcul de 10 000 itérations stochastiques...';
+      btnRun.disabled = true;
+
+      setTimeout(() => {
+        calcIcon.classList.remove('animate-spin');
+        calcIcon.textContent = 'check_circle';
+        calcText.textContent = 'Simulation Convergence Validée (10 000 itér.)';
+        updateSimulationValues();
+
+        setTimeout(() => {
+          calcIcon.textContent = 'play_circle';
+          calcText.textContent = 'Lancer la Simulation Monte Carlo (10 000 itérations)';
+          btnRun.disabled = false;
+        }, 1800);
+      }, 700);
+    });
+
+    // Preset Scenarios
+    const selector = document.getElementById('scenarioSelector');
+    selector.addEventListener('change', (e) => {
+      const val = e.target.value;
+      if (val === 'suez') {
+        demandInput.value = 20;
+        leadTimeInput.value = 14;
+        inflationInput.value = 12;
+        slaInput.value = 98;
+        stmToggle.checked = true;
+      } else if (val === 'semiconductor') {
+        demandInput.value = 35;
+        leadTimeInput.value = 42;
+        inflationInput.value = 25;
+        slaInput.value = 95;
+        stmToggle.checked = true;
+      } else if (val === 'surge') {
+        demandInput.value = 25;
+        leadTimeInput.value = 6;
+        inflationInput.value = 8;
+        slaInput.value = 99;
+        stmToggle.checked = false;
+      } else if (val === 'blank') {
+        demandInput.value = 0;
+        leadTimeInput.value = 0;
+        inflationInput.value = 0;
+        slaInput.value = 95;
+        stmToggle.checked = false;
+      }
+      updateSimulationValues();
+    });
+
+    const btnSave = document.getElementById('btnSaveSimulation');
+    btnSave.addEventListener('click', () => {
+      btnSave.classList.add('bg-status-success/20', 'text-status-success');
+      btnSave.innerHTML = '<span class="material-symbols-outlined text-[18px]">done</span><span>Simulation Sauvegardée !</span>';
+      setTimeout(() => {
+        btnSave.classList.remove('bg-status-success/20', 'text-status-success');
+        btnSave.innerHTML = '<span class="material-symbols-outlined text-secondary text-[18px]">bookmark_add</span><span>Sauvegarder la Simulation</span>';
+      }, 2000);
+    });
+
+    const btnArbitration = document.getElementById('btnApplyArbitration');
+    btnArbitration.addEventListener('click', () => {
+      btnArbitration.innerHTML = '<span class="material-symbols-outlined text-[18px] text-status-success">verified</span><span>Pré-Réservation Europe Confirmée (S42-S45)</span>';
+      btnArbitration.classList.add('bg-status-success/10');
+    });
+
+  })();
+</script></main></div></body></html>

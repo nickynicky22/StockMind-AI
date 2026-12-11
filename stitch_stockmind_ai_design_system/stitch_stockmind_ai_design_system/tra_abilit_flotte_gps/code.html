@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="fr"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={"darkMode":"class","theme":{"extend":{"colors":{"inverse-on-surface":"#233143","on-error-container":"#ffdad6","on-secondary-fixed":"#00174b","on-tertiary-fixed":"#002021","on-error":"#690005","on-primary-container":"#76819f","alert-coral":"#FF855E","on-surface-variant":"#c6c6ce","text-muted":"#64748B","surface-container":"#122131","secondary-fixed-dim":"#b4c5ff","surface-container-high":"#1c2b3c","inverse-surface":"#d4e4fa","status-success":"#10B981","background":"#051424","secondary-container":"#0053db","primary":"#bbc6e7","accent-electric":"#3678FF","outline":"#8f9098","tertiary":"#3fdae2","surface-tint":"#bbc6e7","surface":"#051424","error":"#ffb4ab","on-secondary":"#002a78","on-tertiary":"#003739","secondary-fixed":"#dbe1ff","outline-variant":"#45464d","inverse-primary":"#535e7b","tertiary-fixed":"#65f7ff","on-surface":"#d4e4fa","on-secondary-fixed-variant":"#003ea8","status-warning":"#F59E0B","primary-fixed":"#d9e2ff","surface-bright":"#2c3a4c","error-container":"#93000a","on-tertiary-fixed-variant":"#004f53","on-secondary-container":"#cdd7ff","text-primary":"#F8FAFC","signal-cyan":"#48E0E8","surface-dim":"#051424","on-primary":"#25304a","surface-variant":"#273647","tertiary-fixed-dim":"#3fdae2","on-primary-fixed":"#0f1b34","on-primary-fixed-variant":"#3b4662","primary-container":"#0b1730","surface-container-low":"#0d1c2d","on-tertiary-container":"#009096","surface-panel":"#14233F","surface-depth":"#0B1730","primary-fixed-dim":"#bbc6e7","surface-space":"#0B1224","tertiary-container":"#001c1e","border-subtle":"#1E293B","status-danger":"#EF4444","surface-container-lowest":"#010f1f","on-background":"#d4e4fa","surface-container-highest":"#273647","secondary":"#b4c5ff","border-interactive":"#334155"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"gutter":"1rem","space-2xl":"3rem","space-md":"1rem","margin-desktop":"2rem","margin":"1rem","space-xs":"0.25rem","gutter-desktop":"1.5rem","space-xl":"2rem","space-lg":"1.5rem","space-sm":"0.5rem"},"fontFamily":{"body-sm":["Inter"],"label-xs":["Inter"],"kpi-value":["Manrope"],"headline-sm":["Manrope"],"headline-xl":["Manrope"],"display-lg":["Manrope"],"body-lg":["Inter"],"label-md":["Inter"],"data-mono":["Inter"],"headline-lg":["Manrope"],"display-lg-mobile":["Manrope"],"body-md":["Inter"]},"fontSize":{"body-sm":["13px",{"lineHeight":"18px","fontWeight":"400"}],"label-xs":["11px",{"lineHeight":"14px","letterSpacing":"0.04em","fontWeight":"600"}],"kpi-value":["28px",{"lineHeight":"34px","letterSpacing":"-0.02em","fontWeight":"700"}],"headline-sm":["16px",{"lineHeight":"24px","letterSpacing":"-0.005em","fontWeight":"600"}],"headline-xl":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"600"}],"display-lg":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"700"}],"body-lg":["16px",{"lineHeight":"24px","fontWeight":"400"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"600"}],"data-mono":["13px",{"lineHeight":"18px","letterSpacing":"0.01em","fontWeight":"500"}],"headline-lg":["20px",{"lineHeight":"28px","letterSpacing":"-0.01em","fontWeight":"600"}],"display-lg-mobile":["26px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"700"}],"body-md":["14px",{"lineHeight":"20px","fontWeight":"400"}]}}}}</script></head><body class="bg-background font-body-md text-on-surface antialiased selection:bg-accent-electric selection:text-text-primary"><aside class="fixed left-0 top-0 h-full w-72 bg-surface-depth z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.35)]"><div class="flex flex-col h-full"><div class="h-14 px-gutter flex items-center gap-space-sm bg-surface-container-lowest"><img alt="Logo futuriste StockMind-AI lumineux.png" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1WqqYSpOXuq114xsTzTt-J-dfNsthQDOJLAWALZ-PNTyGEcR23GE3Z4r7S7KAwF0elgfDyx_JHFg-zyPj6zRa85hCe5eyld1Ag-R7eJ44_w-_dELoXxrruzr2ebHX82OqUmMYMnewMoY1pkEawYbXZp8gWkekUYr4fuQpfeXGtkVnfhYP3IP4AMisVw3NFWi46OidSSg1MNrfDheefi5vPA5TCZ30ImHIeEdf16LhauIOGG0HTdEQMhF0o8jBV2EyLhhkbAEKTmtQ"/><div class="flex flex-col leading-none"><span class="font-headline-sm text-headline-sm font-bold tracking-tight text-text-primary">StockMind<span class="text-signal-cyan">.AI</span></span><span class="font-label-xs text-label-xs text-text-muted tracking-widest uppercase">SCM Control Tower</span></div></div><div class="overflow-y-auto flex-1 py-space-sm px-space-xs space-y-space-md"><div class="space-y-space-xs"><div class="px-space-md py-space-xs font-label-xs text-label-xs uppercase text-text-muted font-bold tracking-wider">Supervision Globale</div><nav class="space-y-space-xs" data-active-classes="bg-surface-panel text-signal-cyan font-bold"><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-all font-body-md text-body-md" data-path="tableau-de-bord" href="#"><span class="material-symbols-outlined text-[18px]">grid_view</span>Tableau de bord</a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-all font-body-md text-body-md" data-path="stocks-et-inventaires" href="#"><span class="material-symbols-outlined text-[18px]">inventory_2</span>Stocks &amp; Inventaires</a></nav></div><div class="space-y-space-xs"><div class="px-space-md py-space-xs font-label-xs text-label-xs uppercase text-text-muted font-bold tracking-wider">IoT, Edge &amp; Vision</div><nav class="space-y-space-xs" data-active-classes="bg-surface-panel text-signal-cyan font-bold"><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-all font-body-md text-body-md" data-path="capteurs-iot-et-scanners-rfid" href="#"><span class="material-symbols-outlined text-[18px]">sensors</span>Capteurs IoT &amp; Scanners</a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-all font-body-md text-body-md" data-path="computer-vision-et-flux-cameras" href="#"><span class="material-symbols-outlined text-[18px]">videocam</span>Computer Vision &amp; Flux</a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-all font-body-md text-body-md" data-path="tracabilite-flotte-et-gps" href="#"><span class="material-symbols-outlined text-[18px]">local_shipping</span>Traçabilité Flotte &amp; GPS</a></nav></div><div class="space-y-space-xs"><div class="px-space-md py-space-xs font-label-xs text-label-xs uppercase text-text-muted font-bold tracking-wider">Digital Twin &amp; AGV</div><nav class="space-y-space-xs" data-active-classes="bg-surface-panel text-signal-cyan font-bold"><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-all font-body-md text-body-md" data-path="jumeau-numerique-entrepot-3d" href="#"><span class="material-symbols-outlined text-[18px]">view_in_ar</span>Jumeau Numérique 3D</a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-all font-body-md text-body-md" data-path="moteur-d-automatisation-et-agv" href="#"><span class="material-symbols-outlined text-[18px]">smart_toy</span>Automatisation &amp; AGV</a></nav></div><div class="space-y-space-xs"><div class="px-space-md py-space-xs font-label-xs text-label-xs uppercase text-text-muted font-bold tracking-wider">Infrastructure &amp; Telemetrie</div><nav class="space-y-space-xs" data-active-classes="bg-surface-panel text-signal-cyan font-bold"><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-all font-body-md text-body-md" data-path="suivi-des-jobs-et-files-mqtt-kafka" href="#"><span class="material-symbols-outlined text-[18px]">alt_route</span>Files MQTT / Kafka</a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-all font-body-md text-body-md" data-path="ia-predictive-et-telemetrie-scm" href="#"><span class="material-symbols-outlined text-[18px]">batch_prediction</span>IA Prédictive SCM</a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-all font-body-md text-body-md" data-path="gouvernance-et-systeme" href="#"><span class="material-symbols-outlined text-[18px]">shield</span>Gouvernance &amp; Système</a></nav></div></div><div class="p-space-sm bg-surface-container-lowest m-space-xs rounded flex items-center justify-between"><div class="flex items-center gap-space-sm"><div class="w-2 h-2 rounded-full bg-status-success animate-pulse"></div><div class="flex flex-col"><span class="font-label-xs text-label-xs text-text-primary uppercase">Telemetry Engine</span><span class="font-data-mono text-data-mono text-[10px] text-text-muted">4ms latency</span></div></div><span class="material-symbols-outlined text-signal-cyan text-[18px]">hub</span></div></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-14 bg-surface-depth/95 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.35)] z-40 flex items-center justify-between px-gutter-desktop"><div class="flex items-center gap-space-md flex-1 max-w-xl"><div class="relative w-full"><span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-text-muted text-[18px]">search</span><input class="w-full h-9 pl-9 pr-space-md bg-surface-space text-text-primary placeholder:text-text-muted font-body-sm text-body-sm rounded focus:outline-none focus:ring-1 focus:ring-accent-electric" placeholder="Recherche globale balises IoT, capteurs, caméras, flux..." type="text"/></div></div><div class="flex items-center gap-space-md"><div class="hidden xl:flex items-center gap-space-sm"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-surface-panel text-signal-cyan font-label-xs text-label-xs tracking-wider uppercase"><span class="w-1.5 h-1.5 rounded-full bg-signal-cyan animate-ping"></span>Edge Telemetry Active • MQTT Online</span><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-surface-panel text-status-success font-label-xs text-label-xs tracking-wider uppercase"><span class="w-1.5 h-1.5 rounded-full bg-status-success"></span>Cluster K8s Live</span></div><div class="flex items-center gap-space-xs"><button class="w-9 h-9 flex items-center justify-center rounded hover:bg-surface-panel text-on-surface-variant hover:text-signal-cyan transition-colors" title="Console Terminal" type="button"><span class="material-symbols-outlined text-[19px]">terminal</span></button><button class="relative w-9 h-9 flex items-center justify-center rounded hover:bg-surface-panel text-on-surface-variant hover:text-alert-coral transition-colors" title="Alertes Système" type="button"><span class="material-symbols-outlined text-[19px]">notifications</span><span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-alert-coral"></span></button><button class="w-9 h-9 flex items-center justify-center rounded hover:bg-surface-panel text-on-surface-variant hover:text-on-surface transition-colors" title="Configuration" type="button"><span class="material-symbols-outlined text-[19px]">settings</span></button></div><div class="flex items-center gap-space-sm pl-space-xs"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="relative pt-14 bg-background min-h-screen"><div class="flex flex-col w-full">
+<!-- Command Header & Breadcrumb -->
+<div class="px-gutter-desktop py-space-md bg-surface-depth border-b border-subtle">
+<div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-space-sm">
+<div class="space-y-1">
+<div class="flex items-center gap-2">
+<span class="font-label-xs text-label-xs text-text-muted tracking-widest uppercase">IoT, EDGE &amp; COMPUTER VISION</span>
+<span class="text-text-muted text-[10px]">/</span>
+<span class="font-label-xs text-label-xs text-signal-cyan font-bold tracking-widest uppercase">LOGISTIQUE EXTERNE</span>
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-surface-container text-signal-cyan font-label-xs text-[10px] tracking-wider uppercase ml-2">
+<span class="w-1.5 h-1.5 rounded-full bg-signal-cyan animate-pulse"></span>
+            Télémétrie 5G/Sat Live
+          </span>
+</div>
+<h1 class="font-headline-xl text-headline-xl text-text-primary tracking-tight font-bold">
+          Tour de Contrôle Télématique, GPS &amp; Traçabilité Flotte
+        </h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant max-w-4xl">
+          Suivi en temps réel de la flotte de transport (camions, navettes inter-sites, conteneurs maritimes), télématique embarquée (température, chocs, géofencing) et estimation d'ETA prédictive par réseau bayésien.
+        </p>
+</div>
+<!-- Quick Global Actions -->
+<div class="flex items-center gap-space-xs self-start lg:self-center">
+<button class="flex items-center gap-2 px-3.5 h-9 rounded-lg bg-surface-panel hover:bg-surface-container-high text-text-primary font-label-md text-label-md transition-all shadow-sm" id="btn-export-cmr" type="button">
+<span class="material-symbols-outlined text-[17px] text-tertiary">description</span>
+<span>e-CMR &amp; Manifeste</span>
+</button>
+<button class="flex items-center gap-2 px-3.5 h-9 rounded-lg bg-surface-panel hover:bg-surface-container-high text-signal-cyan font-label-md text-label-md transition-all shadow-sm" id="btn-recalc-eta" type="button">
+<span class="material-symbols-outlined text-[17px] animate-spin">autorenew</span>
+<span>Régénérer ETA Client</span>
+</button>
+<button class="flex items-center gap-2 px-4 h-9 rounded-lg bg-accent-electric hover:brightness-110 active:scale-95 text-white font-label-md text-label-md transition-all shadow-md" id="btn-reroute" type="button">
+<span class="material-symbols-outlined text-[17px]">alt_route</span>
+<span>Dérouter Convoi</span>
+</button>
+</div>
+</div>
+<!-- 4 High Density Operational KPI Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-space-md mt-space-md">
+<!-- KPI 1 -->
+<div class="bg-surface-panel p-space-md rounded-xl relative overflow-hidden shadow-sm flex flex-col justify-between">
+<div class="flex items-start justify-between">
+<span class="font-label-xs text-label-xs uppercase text-text-muted font-bold tracking-wider">Véhicules en Mouvement</span>
+<span class="material-symbols-outlined text-signal-cyan text-[20px]">local_shipping</span>
+</div>
+<div class="my-2 flex items-baseline gap-2">
+<span class="font-kpi-value text-kpi-value font-bold text-text-primary">48</span>
+<span class="font-label-xs text-label-xs text-status-success font-semibold flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[14px]">speed</span> 100% actifs
+          </span>
+</div>
+<div class="flex items-center justify-between text-body-sm text-text-muted font-label-xs text-[11px] pt-1">
+<span>12 urbain (ZFE)</span>
+<span class="text-outline-variant">•</span>
+<span>36 autoroutes inter-sites</span>
+</div>
+<div class="absolute bottom-0 left-0 right-0 h-1 bg-surface-container-high">
+<div class="h-full bg-accent-electric w-3/4"></div>
+</div>
+</div>
+<!-- KPI 2 -->
+<div class="bg-surface-panel p-space-md rounded-xl relative overflow-hidden shadow-sm flex flex-col justify-between">
+<div class="flex items-start justify-between">
+<span class="font-label-xs text-label-xs uppercase text-text-muted font-bold tracking-wider">Exactitude ETA Prédictive</span>
+<span class="material-symbols-outlined text-tertiary text-[20px]">timer</span>
+</div>
+<div class="my-2 flex items-baseline gap-2">
+<span class="font-kpi-value text-kpi-value font-bold text-text-primary">96.8%</span>
+<span class="font-label-xs text-label-xs text-status-success font-semibold flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[14px]">trending_up</span> +1.4%
+          </span>
+</div>
+<div class="flex items-center justify-between text-body-sm text-text-muted font-label-xs text-[11px] pt-1">
+<span>Marge moyenne : ± 8 min</span>
+<span class="text-status-success font-semibold">Haute confiance</span>
+</div>
+<div class="absolute bottom-0 left-0 right-0 h-1 bg-surface-container-high">
+<div class="h-full bg-status-success w-[96.8%]"></div>
+</div>
+</div>
+<!-- KPI 3 -->
+<div class="bg-surface-panel p-space-md rounded-xl relative overflow-hidden shadow-sm flex flex-col justify-between">
+<div class="flex items-start justify-between">
+<span class="font-label-xs text-label-xs uppercase text-text-muted font-bold tracking-wider">Alertes Télématiques</span>
+<span class="material-symbols-outlined text-alert-coral text-[20px]">warning</span>
+</div>
+<div class="my-2 flex items-baseline gap-2">
+<span class="font-kpi-value text-kpi-value font-bold text-alert-coral">02</span>
+<span class="font-label-xs text-label-xs text-alert-coral font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded bg-alert-coral/10">
+            Critiques
+          </span>
+</div>
+<div class="flex items-center justify-between text-body-sm text-text-muted font-label-xs text-[11px] pt-1">
+<span class="truncate">#FR-88 (+1.8°C) • A1 (+24m)</span>
+<span class="text-alert-coral font-semibold">Action req.</span>
+</div>
+<div class="absolute bottom-0 left-0 right-0 h-1 bg-surface-container-high">
+<div class="h-full bg-alert-coral w-1/4"></div>
+</div>
+</div>
+<!-- KPI 4 -->
+<div class="bg-surface-panel p-space-md rounded-xl relative overflow-hidden shadow-sm flex flex-col justify-between">
+<div class="flex items-start justify-between">
+<span class="font-label-xs text-label-xs uppercase text-text-muted font-bold tracking-wider">Éco-Conduite &amp; Carbone</span>
+<span class="material-symbols-outlined text-signal-cyan text-[20px]">energy_savings_leaf</span>
+</div>
+<div class="my-2 flex items-baseline gap-2">
+<span class="font-kpi-value text-kpi-value font-bold text-text-primary">21.4</span>
+<span class="font-body-sm text-body-sm text-text-muted">L/100km</span>
+<span class="font-label-xs text-label-xs text-status-success font-semibold flex items-center gap-0.5 ml-auto">
+            -6.2% vs cible
+          </span>
+</div>
+<div class="flex items-center justify-between text-body-sm text-text-muted font-label-xs text-[11px] pt-1">
+<span>Score moyen flotte: 91/100</span>
+<span class="text-signal-cyan">Euro 6e • HVO100</span>
+</div>
+<div class="absolute bottom-0 left-0 right-0 h-1 bg-surface-container-high">
+<div class="h-full bg-signal-cyan w-[88%]"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Operational Work Area (Split Telemetry Map + Live Tracking Drawer) -->
+<div class="p-gutter-desktop grid grid-cols-1 2xl:grid-cols-12 gap-space-lg items-start">
+<!-- LEFT / MAIN: Interactive Western Europe Logistics Map (8 cols on 2xl) -->
+<div class="2xl:col-span-8 flex flex-col gap-space-md">
+<!-- Map Container Card -->
+<div class="bg-surface-depth rounded-xl overflow-hidden shadow-xl flex flex-col">
+<!-- Map Controls Bar -->
+<div class="px-space-md py- space-sm h-14 bg-surface-panel flex flex-wrap items-center justify-between gap-space-sm z-10">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-signal-cyan text-[18px]">satellite_alt</span>
+<span class="font-headline-sm text-headline-sm text-text-primary">Corridors Logistiques • Europe Occidentale</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-lowest text-text-muted font-data-mono text-[11px]">EPSG:3857 • Realtime</span>
+</div>
+<!-- Layer Switchers -->
+<div class="flex items-center gap-1.5 flex-wrap">
+<button class="layer-pill active flex items-center gap-1.5 px-2.5 py-1 rounded bg-surface-container-high text-signal-cyan font-label-xs text-[11px] uppercase tracking-wider transition-all" data-layer="traffic">
+<span class="w-1.5 h-1.5 rounded-full bg-signal-cyan"></span> Trafic Live
+            </button>
+<button class="layer-pill flex items-center gap-1.5 px-2.5 py-1 rounded bg-surface-container text-text-muted hover:text-text-primary font-label-xs text-[11px] uppercase tracking-wider transition-all" data-layer="meteo">
+<span class="w-1.5 h-1.5 rounded-full bg-outline-variant"></span> Météo / Givre
+            </button>
+<button class="layer-pill active flex items-center gap-1.5 px-2.5 py-1 rounded bg-surface-container-high text-tertiary font-label-xs text-[11px] uppercase tracking-wider transition-all" data-layer="coldchain">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span> Chaîne du Froid
+            </button>
+<button class="layer-pill flex items-center gap-1.5 px-2.5 py-1 rounded bg-surface-container text-text-muted hover:text-text-primary font-label-xs text-[11px] uppercase tracking-wider transition-all" data-layer="zfe">
+<span class="w-1.5 h-1.5 rounded-full bg-status-warning"></span> Zones ZFE
+            </button>
+<div class="h-4 w-px bg-border-interactive mx-1"></div>
+<button class="w-7 h-7 flex items-center justify-center rounded bg-surface-container text-on-surface-variant hover:text-text-primary" title="Recenter View">
+<span class="material-symbols-outlined text-[16px]">crop_free</span>
+</button>
+</div>
+</div>
+<!-- Vector Stylized Command Map Canvas -->
+<div class="relative w-full h-[540px] bg-surface-container-lowest overflow-hidden select-none">
+<!-- Static Dark Grid Background -->
+<svg class="absolute inset-0 w-full h-full opacity-20 pointer-events-none" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<pattern height="40" id="grid-pattern" patternunits="userSpaceOnUse" width="40">
+<path d="M 40 0 L 0 0 0 40" fill="none" stroke="#3678FF" stroke-dasharray="1 3" stroke-width="0.5"></path>
+</pattern>
+</defs>
+<rect fill="url(#grid-pattern)" height="100%" width="100%"></rect>
+</svg>
+<!-- European Coastlines / Borders Abstract Path Overlay -->
+<svg class="absolute inset-0 w-full h-full pointer-events-none" fill="none" viewbox="0 0 900 540" xmlns="http://www.w3.org/2000/svg">
+<!-- Simplified Western Europe coastlines / contour cues -->
+<path d="M 80,480 Q 140,430 200,430 T 260,350 T 290,260 T 310,210 T 360,180 T 420,150 T 520,140 T 600,100" fill="none" stroke="#1E293B" stroke-dasharray="4 4" stroke-width="1.5"></path>
+<path d="M 310,210 Q 240,190 220,150 T 290,90 T 360,110 T 410,130" fill="none" stroke="#1E293B" stroke-dasharray="2 3" stroke-width="1"></path>
+<!-- Continental Arteries / Corridors (Neon animated pulses) -->
+<!-- Corridor Paris - Lyon - Marseille -->
+<path class="animate-pulse" d="M 380,240 L 460,350 L 510,470" id="route-fr-south" opacity="0.6" stroke="#3678FF" stroke-dasharray="6 6" stroke-linecap="round" stroke-width="2.5"></path>
+<!-- Corridor Paris - Lille - Anvers - Duisbourg -->
+<path d="M 380,240 L 420,160 L 470,120 L 560,140" id="route-fr-benelux" stroke="#48E0E8" stroke-linecap="round" stroke-width="2.5"></path>
+<!-- Corridor Duisbourg - Francfort - Lyon -->
+<path d="M 560,140 L 610,210 L 460,350" id="route-rhine" opacity="0.7" stroke="#3fdae2" stroke-dasharray="3 3" stroke-width="1.5"></path>
+<!-- Multimodal Maritime Seine: Le Havre -> Paris -->
+<path d="M 270,190 L 380,240" id="route-seine" opacity="0.8" stroke="#3678FF" stroke-dasharray="8 4" stroke-linecap="round" stroke-width="3"></path>
+<!-- Geofences Polygons -->
+<!-- Geofence 1: Paris Hub CDG -->
+<polygon fill="rgba(54, 120, 255, 0.08)" points="360,225 405,220 415,255 370,260" stroke="#3678FF" stroke-dasharray="2 2" stroke-width="1"></polygon>
+<!-- Geofence 2: Lyon Satolas Intermodal -->
+<polygon fill="rgba(72, 224, 232, 0.08)" points="445,335 480,335 485,365 440,365" stroke="#48E0E8" stroke-dasharray="2 2" stroke-width="1"></polygon>
+<!-- Geofence 3: Duisbourg Inland Port -->
+<polygon fill="rgba(54, 120, 255, 0.08)" points="545,125 580,120 585,150 550,155" stroke="#3678FF" stroke-dasharray="2 2" stroke-width="1"></polygon>
+<!-- Geofence 4: Port Le Havre Multimodal -->
+<polygon fill="rgba(16, 185, 129, 0.08)" points="255,178 285,175 290,202 260,205" stroke="#10B981" stroke-width="1"></polygon>
+<!-- Critical Alert Hotspot: A1 Highway Congestion -->
+<circle class="animate-ping" cx="395" cy="200" fill="rgba(255, 133, 94, 0.2)" r="14" stroke="#FF855E" stroke-width="1"></circle>
+<circle cx="395" cy="200" fill="#FF855E" r="6"></circle>
+</svg>
+<!-- Interactive Node Beacons (Absolute HTML elements on map) -->
+<!-- Le Havre (Multimodal barge CT-991) -->
+<div class="absolute left-[270px] top-[185px] -translate-x-1/2 -translate-y-1/2 group cursor-pointer">
+<div class="relative flex items-center justify-center">
+<span class="w-4 h-4 rounded-full bg-status-success/30 animate-ping absolute"></span>
+<span class="w-2.5 h-2.5 rounded-full bg-status-success"></span>
+</div>
+<div class="absolute left-4 top-1/2 -translate-y-1/2 whitespace-nowrap bg-surface-panel/90 backdrop-blur px-2 py-0.5 rounded shadow text-[10px] font-data-mono text-text-primary border border-border-subtle group-hover:border-signal-cyan transition-colors">
+<span class="text-status-success font-bold">CT-991</span> • Le Havre Port
+            </div>
+</div>
+<!-- Truck TR-409 (Between Paris & Satolas/Lyon) -->
+<div class="absolute left-[425px] top-[295px] -translate-x-1/2 -translate-y-1/2 group cursor-pointer z-20">
+<div class="relative flex items-center justify-center">
+<span class="w-6 h-6 rounded-full bg-signal-cyan/25 animate-ping absolute"></span>
+<div class="w-7 h-7 rounded-full bg-surface-depth border border-signal-cyan flex items-center justify-center text-signal-cyan shadow-[0_0_12px_rgba(72,224,232,0.6)]">
+<span class="material-symbols-outlined text-[15px]">local_shipping</span>
+</div>
+</div>
+<!-- Card badge on hover / active -->
+<div class="absolute left-8 top-1/2 -translate-y-1/2 bg-surface-panel/95 backdrop-blur border border-signal-cyan px-2.5 py-1.5 rounded-md shadow-lg text-[11px] whitespace-nowrap font-data-mono">
+<div class="flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-signal-cyan"></span>
+<span class="text-text-primary font-bold">TR-409 (Volv-FH500)</span>
+<span class="text-status-success ml-1">4.1°C</span>
+</div>
+<div class="text-[10px] text-text-muted">Cap Satolas • 84 km/h • ETA 1h42</div>
+</div>
+</div>
+<!-- Truck TR-218 with Anomaly Alert (Between Lyon & CDG) -->
+<div class="absolute left-[450px] top-[260px] -translate-x-1/2 -translate-y-1/2 group cursor-pointer z-20">
+<div class="relative flex items-center justify-center">
+<span class="w-7 h-7 rounded-full bg-alert-coral/30 animate-ping absolute"></span>
+<div class="w-7 h-7 rounded-full bg-surface-depth border-2 border-alert-coral flex items-center justify-center text-alert-coral shadow-[0_0_12px_rgba(255,133,94,0.7)]">
+<span class="material-symbols-outlined text-[15px]">ac_unit</span>
+</div>
+</div>
+<div class="absolute left-8 top-1/2 -translate-y-1/2 bg-surface-panel/95 backdrop-blur border border-alert-coral px-2.5 py-1.5 rounded-md shadow-lg text-[11px] whitespace-nowrap font-data-mono">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-alert-coral text-[13px]">error</span>
+<span class="text-alert-coral font-bold">TR-218 • Excursion Thermique</span>
+</div>
+<div class="text-[10px] text-on-surface-variant font-medium">+1.8°C au-dessus de la consigne (Pharma)</div>
+</div>
+</div>
+<!-- Major Hub Indicators -->
+<!-- Paris CDG -->
+<div class="absolute left-[380px] top-[240px] -translate-x-1/2 -translate-y-1/2">
+<div class="w-3 h-3 rounded bg-accent-electric border border-white/40"></div>
+<span class="absolute top-3 left-1/2 -translate-x-1/2 font-label-xs text-[10px] font-bold text-on-surface tracking-wider uppercase bg-surface-space/80 px-1 rounded">PARIS-CDG</span>
+</div>
+<!-- Lyon Satolas -->
+<div class="absolute left-[460px] top-[350px] -translate-x-1/2 -translate-y-1/2">
+<div class="w-3 h-3 rounded bg-accent-electric border border-white/40"></div>
+<span class="absolute top-3 left-1/2 -translate-x-1/2 font-label-xs text-[10px] font-bold text-on-surface tracking-wider uppercase bg-surface-space/80 px-1 rounded">LYON-SAT</span>
+</div>
+<!-- Duisbourg -->
+<div class="absolute left-[560px] top-[140px] -translate-x-1/2 -translate-y-1/2">
+<div class="w-3 h-3 rounded bg-accent-electric border border-white/40"></div>
+<span class="absolute top-3 left-1/2 -translate-x-1/2 font-label-xs text-[10px] font-bold text-on-surface tracking-wider uppercase bg-surface-space/80 px-1 rounded">DUISBURG</span>
+</div>
+<!-- Anvers / Antwerp -->
+<div class="absolute left-[470px] top-[120px] -translate-x-1/2 -translate-y-1/2">
+<div class="w-2.5 h-2.5 rounded bg-tertiary"></div>
+<span class="absolute -top-4 left-1/2 -translate-x-1/2 font-label-xs text-[9px] text-text-muted uppercase">Anvers</span>
+</div>
+<!-- Frankfurt -->
+<div class="absolute left-[610px] top-[210px] -translate-x-1/2 -translate-y-1/2">
+<div class="w-2.5 h-2.5 rounded bg-tertiary"></div>
+<span class="absolute -top-4 left-1/2 -translate-x-1/2 font-label-xs text-[9px] text-text-muted uppercase">Francfort</span>
+</div>
+<!-- Marseille Hub -->
+<div class="absolute left-[510px] top-[470px] -translate-x-1/2 -translate-y-1/2">
+<div class="w-2.5 h-2.5 rounded bg-tertiary"></div>
+<span class="absolute top-3 left-1/2 -translate-x-1/2 font-label-xs text-[9px] text-text-muted uppercase">Marseille</span>
+</div>
+<!-- Map Geofence Legend & Dynamic Telemetry Hud Float -->
+<div class="absolute bottom-3 left-3 bg-surface-depth/90 backdrop-blur-md border border-subtle p-space-sm rounded-lg shadow-lg flex flex-col gap-1.5 text-[11px] font-label-xs text-text-muted">
+<div class="text-text-primary font-bold uppercase tracking-wider text-[10px] pb-0.5 border-b border-subtle flex items-center justify-between gap-3">
+<span>Géofences &amp; Hubs</span>
+<span class="text-signal-cyan">5 actifs</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded bg-accent-electric"></span>
+<span>Hub Principal • Auto-gate IN/OUT</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded bg-status-success"></span>
+<span>Terminal Multimodal Rail/Fluvial</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded bg-alert-coral"></span>
+<span>Point de Congestion Signalé (A1)</span>
+</div>
+</div>
+<!-- Bottom Right Mini Fleet Sat Stats -->
+<div class="absolute bottom-3 right-3 bg-surface-depth/90 backdrop-blur-md border border-subtle p-space-sm rounded-lg shadow-lg flex items-center gap-space-md text-[11px] font-data-mono">
+<div>
+<span class="text-text-muted block text-[9px] uppercase">Réseau Iridium/5G</span>
+<span class="text-status-success font-bold">99.98% Lock</span>
+</div>
+<div class="w-px h-6 bg-border-interactive"></div>
+<div>
+<span class="text-text-muted block text-[9px] uppercase">Ping Global</span>
+<span class="text-signal-cyan font-bold">38 ms</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Live Geofence Event Matrix (Dense Activity Bar) -->
+<div class="bg-surface-depth rounded-xl p-space-md border border-subtle shadow-md">
+<div class="flex items-center justify-between mb-space-sm">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-signal-cyan text-[18px]">fence</span>
+<span class="font-headline-sm text-headline-sm text-text-primary">Journal des Franchissements Géofence</span>
+</div>
+<span class="font-label-xs text-label-xs text-text-muted uppercase">Dernières 15 minutes</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-sm">
+<!-- Event 1 -->
+<div class="bg-surface-panel p-space-sm rounded-lg border border-subtle/80 flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded bg-status-success/15 text-status-success flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px]">login</span>
+</div>
+<div class="flex flex-col">
+<span class="font-data-mono text-[12px] font-bold text-text-primary">TR-312 • Quai #04</span>
+<span class="text-[11px] text-text-muted">Entrée Hub Satolas validée</span>
+</div>
+</div>
+<span class="font-data-mono text-[11px] text-signal-cyan">14:28:11</span>
+</div>
+<!-- Event 2 -->
+<div class="bg-surface-panel p-space-sm rounded-lg border border-subtle/80 flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded bg-accent-electric/15 text-accent-electric flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px]">verified</span>
+</div>
+<div class="flex flex-col">
+<span class="font-data-mono text-[12px] font-bold text-text-primary">CT-991 • Douane Le Havre</span>
+<span class="text-[11px] text-text-muted">Télétransmission e-CMR OK</span>
+</div>
+</div>
+<span class="font-data-mono text-[11px] text-text-muted">14:24:02</span>
+</div>
+<!-- Event 3 -->
+<div class="bg-surface-panel p-space-sm rounded-lg border border-subtle/80 flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded bg-status-warning/15 text-status-warning flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px]">logout</span>
+</div>
+<div class="flex flex-col">
+<span class="font-data-mono text-[12px] font-bold text-text-primary">TR-409 • Zone ZFE Paris</span>
+<span class="text-[11px] text-text-muted">Sortie corridor francilien</span>
+</div>
+</div>
+<span class="font-data-mono text-[11px] text-text-muted">14:19:40</span>
+</div>
+</div>
+</div>
+</div>
+<!-- RIGHT: Fleet Tracking Split-Panel / Live Telemetry Drawer (4 cols on 2xl) -->
+<div class="2xl:col-span-4 flex flex-col gap-space-md">
+<!-- Drawer Header with Active Fleet Cards -->
+<div class="bg-surface-depth rounded-xl border border-subtle p-space-md shadow-xl flex flex-col">
+<div class="flex items-center justify-between pb-space-sm border-b border-subtle mb-space-sm">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-signal-cyan text-[20px]">radar</span>
+<span class="font-headline-sm text-headline-sm text-text-primary">Unités de Transport Actives</span>
+</div>
+<span class="font-label-xs text-label-xs text-status-success font-semibold px-2 py-0.5 rounded bg-status-success/10">3 En Focus</span>
+</div>
+<!-- Vehicle Selection Tabs/Cards List -->
+<div class="flex flex-col gap-space-sm max-h-[380px] overflow-y-auto pr-1">
+<!-- Card 1: Selected / Truck TR-409 -->
+<div class="vehicle-card p-space-sm rounded-lg bg-surface-panel border-l-4 border-l-accent-electric border border-subtle cursor-pointer hover:border-interactive transition-all" data-id="tr409">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded bg-surface-space text-signal-cyan font-data-mono text-[11px] font-bold">TR-409</span>
+<span class="font-label-xs text-[10px] text-text-muted uppercase">Volv-FH500</span>
+</div>
+<span class="inline-flex items-center gap-1 text-[11px] font-label-xs text-status-success bg-status-success/10 px-2 py-0.5 rounded">
+<span class="w-1.5 h-1.5 rounded-full bg-status-success"></span> Transit Normal
+              </span>
+</div>
+<div class="mt-2 text-body-sm font-semibold text-text-primary flex items-center justify-between">
+<span>CDG → Duisbourg Hub</span>
+<span class="font-data-mono text-signal-cyan text-[12px]">ETA 1h42</span>
+</div>
+<div class="mt-2 grid grid-cols-3 gap-1 pt-2 border-t border-subtle/60 text-[11px] font-data-mono text-text-muted">
+<div>
+<span class="block text-[9px] uppercase">Temp. Frigo</span>
+<span class="text-status-success font-bold">4.1°C</span>
+</div>
+<div>
+<span class="block text-[9px] uppercase">Vitesse</span>
+<span class="text-text-primary font-bold">84 km/h</span>
+</div>
+<div>
+<span class="block text-[9px] uppercase">Choc Max</span>
+<span class="text-text-primary font-bold">0.12 g</span>
+</div>
+</div>
+</div>
+<!-- Card 2: Urgent / Truck TR-218 (Thermal Excursion) -->
+<div class="vehicle-card p-space-sm rounded-lg bg-surface-panel/80 border-l-4 border-l-alert-coral border border-subtle cursor-pointer hover:border-alert-coral transition-all" data-id="tr218">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded bg-surface-space text-alert-coral font-data-mono text-[11px] font-bold">TR-218</span>
+<span class="font-label-xs text-[10px] text-text-muted uppercase">Scania-R450</span>
+</div>
+<span class="inline-flex items-center gap-1 text-[11px] font-label-xs text-alert-coral bg-alert-coral/15 px-2 py-0.5 rounded font-bold animate-pulse">
+<span class="w-1.5 h-1.5 rounded-full bg-alert-coral"></span> Alerte Frigo
+              </span>
+</div>
+<div class="mt-2 text-body-sm font-semibold text-text-primary flex items-center justify-between">
+<span>Pharma Lyon → CDG Cargo</span>
+<span class="font-data-mono text-alert-coral text-[12px]">Retard +24m</span>
+</div>
+<div class="mt-2 grid grid-cols-3 gap-1 pt-2 border-t border-subtle/60 text-[11px] font-data-mono text-text-muted">
+<div>
+<span class="block text-[9px] uppercase text-alert-coral font-semibold">Frigo T°</span>
+<span class="text-alert-coral font-bold">+9.8°C (!)</span>
+</div>
+<div>
+<span class="block text-[9px] uppercase">Vitesse</span>
+<span class="text-text-primary font-bold">78 km/h</span>
+</div>
+<div>
+<span class="block text-[9px] uppercase">Groupe Froid</span>
+<span class="text-signal-cyan font-bold">Secours ON</span>
+</div>
+</div>
+</div>
+<!-- Card 3: Multimodal Barge CT-991 -->
+<div class="vehicle-card p-space-sm rounded-lg bg-surface-panel/80 border-l-4 border-l-status-success border border-subtle cursor-pointer hover:border-interactive transition-all" data-id="ct991">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded bg-surface-space text-tertiary font-data-mono text-[11px] font-bold">CT-991</span>
+<span class="font-label-xs text-[10px] text-text-muted uppercase">Rail/Barge Fluvial</span>
+</div>
+<span class="inline-flex items-center gap-1 text-[11px] font-label-xs text-status-success bg-status-success/10 px-2 py-0.5 rounded">
+<span class="w-1.5 h-1.5 rounded-full bg-status-success"></span> Multimodal
+              </span>
+</div>
+<div class="mt-2 text-body-sm font-semibold text-text-primary flex items-center justify-between">
+<span>Port Le Havre → Roissy Dépôt</span>
+<span class="font-data-mono text-signal-cyan text-[12px]">ETA 18:30</span>
+</div>
+<div class="mt-2 grid grid-cols-3 gap-1 pt-2 border-t border-subtle/60 text-[11px] font-data-mono text-text-muted">
+<div>
+<span class="block text-[9px] uppercase">Conteneurs</span>
+<span class="text-text-primary font-bold">42 EVP</span>
+</div>
+<div>
+<span class="block text-[9px] uppercase">Vitesse</span>
+<span class="text-text-primary font-bold">14.2 kn</span>
+</div>
+<div>
+<span class="block text-[9px] uppercase">Co2 Évité</span>
+<span class="text-status-success font-bold">-64%</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Telemetry Deep Dive Panel (Frigo Temperature, TPMS, Accelerometer) -->
+<div class="bg-surface-depth rounded-xl border border-subtle p-space-md shadow-xl flex flex-col">
+<div class="flex items-center justify-between pb-space-xs border-b border-subtle">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-signal-cyan text-[18px]">query_stats</span>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-text-primary">Télémétrie Véhicule #TR-409</h2>
+<span class="text-[11px] font-data-mono text-text-muted">Capteurs IoT CAN-bus &amp; BLE Beacon</span>
+</div>
+</div>
+<span class="font-label-xs text-label-xs text-status-success uppercase px-2 py-0.5 rounded bg-status-success/15 font-bold">
+            Consigne 2-8°C OK
+          </span>
+</div>
+<!-- 12h Temperature Excursion Vector Sparkline Chart -->
+<div class="mt-space-sm">
+<div class="flex items-center justify-between text-[11px] font-label-xs mb-1">
+<span class="text-text-muted uppercase">Historique Sonde Frigo (12 dernières heures)</span>
+<span class="font-data-mono text-signal-cyan">Actuel: 4.1°C</span>
+</div>
+<div class="relative bg-surface-space p-2 rounded-lg border border-subtle">
+<!-- Inline Mini Area/Line Chart (SVG under 2KB) -->
+<svg class="w-full h-24 overflow-visible" fill="none" viewbox="0 0 320 90" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<lineargradient id="frigoGrad" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#48E0E8" stop-opacity="0.3"></stop>
+<stop offset="100%" stop-color="#48E0E8" stop-opacity="0.0"></stop>
+</lineargradient>
+</defs>
+<!-- Safe Threshold Band (2°C to 8°C mapped) -->
+<rect fill="rgba(16, 185, 129, 0.05)" height="50" width="320" x="0" y="20"></rect>
+<line stroke="#10B981" stroke-dasharray="2 3" stroke-width="0.8" x1="0" x2="320" y1="20" y2="20"></line>
+<line stroke="#10B981" stroke-dasharray="2 3" stroke-width="0.8" x1="0" x2="320" y1="70" y2="70"></line>
+<text fill="#10B981" font-family="Inter" font-size="8" x="3" y="17">Max 8°C</text>
+<text fill="#10B981" font-family="Inter" font-size="8" x="3" y="80">Min 2°C</text>
+<!-- Temp curve path -->
+<path d="M 0,48 Q 40,42 80,45 T 160,38 T 240,42 T 320,44" fill="none" stroke="#48E0E8" stroke-width="2"></path>
+<path d="M 0,48 Q 40,42 80,45 T 160,38 T 240,42 T 320,44 L 320,85 L 0,85 Z" fill="url(#frigoGrad)"></path>
+<!-- Realtime current probe pulse -->
+<circle cx="320" cy="44" fill="#48E0E8" r="4" stroke="#051424" stroke-width="2"></circle>
+</svg>
+<div class="flex justify-between items-center text-[10px] font-data-mono text-text-muted mt-1 px-1">
+<span>-12h (Hub départ)</span>
+<span>-6h (Péage A6)</span>
+<span>En direct</span>
+</div>
+</div>
+</div>
+<!-- Gauges Grid: TPMS Tires, Fuel/Battery & Tri-axial Shock Accelerometer -->
+<div class="mt-space-sm grid grid-cols-2 gap-space-sm">
+<!-- TPMS Tires Status -->
+<div class="bg-surface-panel p-space-sm rounded-lg border border-subtle">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-xs text-[10px] uppercase text-text-muted font-bold">Pression Pneus (TPMS)</span>
+<span class="material-symbols-outlined text-signal-cyan text-[14px]">tire_repair</span>
+</div>
+<div class="flex items-center justify-around py-1">
+<div class="text-center font-data-mono">
+<span class="text-[9px] text-text-muted block">AV-G</span>
+<span class="text-[12px] font-bold text-status-success">8.8 bar</span>
+</div>
+<div class="text-center font-data-mono">
+<span class="text-[9px] text-text-muted block">AV-D</span>
+<span class="text-[12px] font-bold text-status-success">8.9 bar</span>
+</div>
+</div>
+<div class="flex items-center justify-around border-t border-subtle pt-1 mt-1 font-data-mono">
+<div class="text-center">
+<span class="text-[9px] text-text-muted block">ES-1</span>
+<span class="text-[12px] font-bold text-status-success">9.1 bar</span>
+</div>
+<div class="text-center">
+<span class="text-[9px] text-text-muted block">ES-2</span>
+<span class="text-[12px] font-bold text-status-success">9.0 bar</span>
+</div>
+</div>
+</div>
+<!-- Fuel / Battery & DEF Level -->
+<div class="bg-surface-panel p-space-sm rounded-lg border border-subtle flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-1">
+<span class="font-label-xs text-[10px] uppercase text-text-muted font-bold">Réservoir HVO / DEF</span>
+<span class="material-symbols-outlined text-accent-electric text-[14px]">local_gas_station</span>
+</div>
+<div class="flex items-baseline gap-1 my-1">
+<span class="font-kpi-value text-[20px] font-bold text-text-primary">74%</span>
+<span class="text-[11px] font-data-mono text-text-muted">(~620 km)</span>
+</div>
+</div>
+<div>
+<div class="w-full bg-surface-space h-1.5 rounded-full overflow-hidden">
+<div class="bg-accent-electric h-full w-[74%]"></div>
+</div>
+<div class="flex justify-between items-center text-[9px] text-text-muted mt-1 font-data-mono">
+<span>AdBlue: 88%</span>
+<span>Batterie CAN: 28.4V</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Tri-axial Shock Accelerometer -->
+<div class="mt-space-sm bg-surface-panel p-space-sm rounded-lg border border-subtle">
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-tertiary text-[15px]">vibration</span>
+<span class="font-label-xs text-[10px] uppercase text-text-muted font-bold">Accéléromètre Tri-axial (Chocs &amp; Nids-de-poule)</span>
+</div>
+<span class="font-data-mono text-[11px] text-status-success font-semibold">Tolérance OK (&lt; 0.50g)</span>
+</div>
+<div class="grid grid-cols-3 gap-2 text-center font-data-mono">
+<div class="bg-surface-space p-1.5 rounded border border-subtle/50">
+<span class="text-[9px] text-text-muted block">Axe X (Freinage)</span>
+<span class="text-[12px] font-bold text-text-primary">0.08 g</span>
+</div>
+<div class="bg-surface-space p-1.5 rounded border border-subtle/50">
+<span class="text-[9px] text-text-muted block">Axe Y (Virages)</span>
+<span class="text-[12px] font-bold text-text-primary">0.05 g</span>
+</div>
+<div class="bg-surface-space p-1.5 rounded border border-subtle/50">
+<span class="text-[9px] text-text-muted block">Axe Z (Secousses)</span>
+<span class="text-[12px] font-bold text-signal-cyan">0.12 g</span>
+</div>
+</div>
+</div>
+<!-- Quick Protocol Action Footer inside Drawer -->
+<div class="mt-space-md pt-space-sm border-t border-subtle flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-status-success animate-ping"></span>
+<span class="text-[11px] font-data-mono text-text-muted">Chauffeur: M. Legrand (ID: #DR-8812)</span>
+</div>
+<button class="flex items-center gap-1 text-[11px] font-label-md text-signal-cyan hover:underline" type="button">
+<span class="material-symbols-outlined text-[14px]">call</span>
+<span>Appel Cabine</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Client-side Interactive Behaviors -->
+<script>
+    // Layer Pill Toggle Interactive Logic
+    document.querySelectorAll('.layer-pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        pill.classList.toggle('active');
+        if (pill.classList.contains('active')) {
+          pill.classList.remove('bg-surface-container', 'text-text-muted');
+          pill.classList.add('bg-surface-container-high', 'text-signal-cyan');
+        } else {
+          pill.classList.remove('bg-surface-container-high', 'text-signal-cyan');
+          pill.classList.add('bg-surface-container', 'text-text-muted');
+        }
+      });
+    });
+
+    // Vehicle Card Active State Switcher
+    const vehicleCards = document.querySelectorAll('.vehicle-card');
+    vehicleCards.forEach(card => {
+      card.addEventListener('click', () => {
+        vehicleCards.forEach(c => c.classList.remove('ring-1', 'ring-accent-electric', 'bg-surface-panel'));
+        card.classList.add('ring-1', 'ring-accent-electric', 'bg-surface-panel');
+      });
+    });
+
+    // Simulated Reroute Action
+    const rerouteBtn = document.getElementById('btn-reroute');
+    if (rerouteBtn) {
+      rerouteBtn.addEventListener('click', () => {
+        const originalText = rerouteBtn.innerHTML;
+        rerouteBtn.innerHTML = '<span class="material-symbols-outlined text-[17px] animate-spin">sync</span><span>Calcul Nouvel Itinéraire...</span>';
+        setTimeout(() => {
+          rerouteBtn.innerHTML = '<span class="material-symbols-outlined text-[17px] text-status-success">check_circle</span><span>Convoi Redirigé via A5</span>';
+          setTimeout(() => {
+            rerouteBtn.innerHTML = originalText;
+          }, 2400);
+        }, 1200);
+      });
+    }
+
+    // Simulated ETA Recalculation
+    const recalcBtn = document.getElementById('btn-recalc-eta');
+    if (recalcBtn) {
+      recalcBtn.addEventListener('click', () => {
+        recalcBtn.classList.add('opacity-75');
+        setTimeout(() => {
+          recalcBtn.classList.remove('opacity-75');
+          alert('Prédiction d\'ETA rafraîchie : +4 min d\'optimisation recalculées avec le trafic A1.');
+        }, 800);
+      });
+    }
+
+    // Simulated e-CMR export
+    const cmrBtn = document.getElementById('btn-export-cmr');
+    if (cmrBtn) {
+      cmrBtn.addEventListener('click', () => {
+        alert('Génération de la e-CMR sécurisée par signature cryptographique (ID: CMR-2025-FR8812). Téléchargement initié.');
+      });
+    }
+  </script>
+</div></main></div></body></html>

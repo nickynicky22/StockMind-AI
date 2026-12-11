@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="fr"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-primary":"#25304a","on-tertiary-fixed-variant":"#004f53","surface-variant":"#273647","on-surface":"#d4e4fa","surface-panel":"#14233F","surface-container-high":"#1c2b3c","surface-container-lowest":"#010f1f","on-surface-variant":"#c6c6ce","on-error-container":"#ffdad6","on-tertiary-fixed":"#002021","on-primary-container":"#76819f","accent-electric":"#3678FF","on-error":"#690005","surface-container":"#122131","on-secondary-container":"#cdd7ff","alert-coral":"#FF855E","surface":"#051424","on-secondary-fixed":"#00174b","signal-cyan":"#48E0E8","on-tertiary-container":"#009096","inverse-primary":"#535e7b","surface-tint":"#bbc6e7","surface-bright":"#2c3a4c","error-container":"#93000a","tertiary":"#3fdae2","text-primary":"#F8FAFC","on-primary-fixed-variant":"#3b4662","primary":"#bbc6e7","secondary-container":"#0053db","error":"#ffb4ab","secondary-fixed-dim":"#b4c5ff","surface-container-low":"#0d1c2d","status-warning":"#F59E0B","secondary-fixed":"#dbe1ff","primary-container":"#0b1730","status-success":"#10B981","surface-dim":"#051424","tertiary-fixed-dim":"#3fdae2","tertiary-fixed":"#65f7ff","secondary":"#b4c5ff","border-interactive":"#334155","on-primary-fixed":"#0f1b34","outline":"#8f9098","on-secondary":"#002a78","on-background":"#d4e4fa","surface-depth":"#0B1730","primary-fixed":"#d9e2ff","status-danger":"#EF4444","inverse-on-surface":"#233143","on-tertiary":"#003739","outline-variant":"#45464d","surface-space":"#0B1224","background":"#051424","tertiary-container":"#001c1e","primary-fixed-dim":"#bbc6e7","inverse-surface":"#d4e4fa","surface-container-highest":"#273647","border-subtle":"#1E293B","on-secondary-fixed-variant":"#003ea8","text-muted":"#64748B"},borderRadius:{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},spacing:{"space-lg":"1.5rem","space-xs":"0.25rem","margin":"1rem","gutter-desktop":"1.5rem","gutter":"1rem","space-md":"1rem","space-sm":"0.5rem","space-2xl":"3rem","margin-desktop":"2rem","space-xl":"2rem"},fontFamily:{"body-sm":["Inter"],"body-lg":["Inter"],"data-mono":["Inter"],"headline-lg":["Manrope"],"label-xs":["Inter"],"label-md":["Inter"],"body-md":["Inter"],"display-lg":["Manrope"],"headline-sm":["Manrope"],"display-lg-mobile":["Manrope"],"kpi-value":["Manrope"],"headline-xl":["Manrope"]},fontSize:{"body-sm":["13px",{lineHeight:"18px",fontWeight:"400"}],"body-lg":["16px",{lineHeight:"24px",fontWeight:"400"}],"data-mono":["13px",{lineHeight:"18px",letterSpacing:"0.01em",fontWeight:"500"}],"headline-lg":["20px",{lineHeight:"28px",letterSpacing:"-0.01em",fontWeight:"600"}],"label-xs":["11px",{lineHeight:"14px",letterSpacing:"0.04em",fontWeight:"600"}],"label-md":["12px",{lineHeight:"16px",letterSpacing:"0.02em",fontWeight:"600"}],"body-md":["14px",{lineHeight:"20px",fontWeight:"400"}],"display-lg":["32px",{lineHeight:"40px",letterSpacing:"-0.02em",fontWeight:"700"}],"headline-sm":["16px",{lineHeight:"24px",letterSpacing:"-0.005em",fontWeight:"600"}],"display-lg-mobile":["26px",{lineHeight:"32px",letterSpacing:"-0.015em",fontWeight:"700"}],"kpi-value":["28px",{lineHeight:"34px",letterSpacing:"-0.02em",fontWeight:"700"}],"headline-xl":["24px",{lineHeight:"32px",letterSpacing:"-0.015em",fontWeight:"600"}]}}}}</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-72 bg-surface-depth z-50 flex flex-col justify-between py-space-md"><div class="flex flex-col gap-space-md"><div class="px-space-md flex items-center justify-between"><div class="flex items-center gap-space-sm"><div class="w-8 h-8 rounded-lg bg-surface-panel flex items-center justify-center"><span class="material-symbols-outlined text-signal-cyan text-[20px]">hub</span></div><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-text-primary tracking-tight">StockMind<span class="text-signal-cyan">.AI</span></span><span class="font-label-xs text-label-xs uppercase tracking-wider text-text-muted">SCM Command Center</span></div></div><div class="flex items-center gap-1.5 px-2 py-0.5 rounded bg-surface-space"><span class="w-1.5 h-1.5 rounded-full bg-status-success"></span><span class="font-label-xs text-label-xs text-on-surface-variant font-mono">v4.2</span></div></div><nav class="flex-1 px-space-sm space-y-space-md overflow-y-auto" data-active-classes="bg-surface-panel text-signal-cyan font-bold"><div class="space-y-1"><div class="px-space-sm py-1 font-label-xs text-label-xs uppercase tracking-wider text-text-muted">Supervision Globale</div><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-all" data-path="tableau-de-bord" href="#"><span class="material-symbols-outlined text-[18px]">dashboard</span><span class="font-body-sm text-body-sm">Tableau de bord</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-all" data-path="stocks-et-inventaires" href="#"><span class="material-symbols-outlined text-[18px]">inventory_2</span><span class="font-body-sm text-body-sm">Stocks &amp; Inventaires</span></a></div><div class="space-y-1"><div class="px-space-sm py-1 font-label-xs text-label-xs uppercase tracking-wider text-text-muted">Event Streaming &amp; Temps Réel</div><a class="flex items-center justify-between px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-all" data-path="flux-devenements-live" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px]">stream</span><span class="font-body-sm text-body-sm">Flux d'Événements Live</span></div><span class="w-2 h-2 rounded-full bg-status-success"></span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-all" data-path="pipeline-telemetrique-e2e" href="#"><span class="material-symbols-outlined text-[18px]">conversion_path</span><span class="font-body-sm text-body-sm">Pipeline Télémétrique E2E</span></a></div><div class="space-y-1"><div class="px-space-sm py-1 font-label-xs text-label-xs uppercase tracking-wider text-text-muted">IA Prédictive &amp; Télémétrie SCM</div><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-all" data-path="ia-predictive-et-telemetrie-scm" href="#"><span class="material-symbols-outlined text-[18px] text-signal-cyan">psychology</span><span class="font-body-sm text-body-sm">Moteurs Prédictifs &amp; IA</span></a></div><div class="space-y-1"><div class="px-space-sm py-1 font-label-xs text-label-xs uppercase tracking-wider text-text-muted">Analytics &amp; Stratégie</div><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-all" data-path="analytics-et-strategie" href="#"><span class="material-symbols-outlined text-[18px]">analytics</span><span class="font-body-sm text-body-sm">Analytics &amp; Stratégie</span></a></div><div class="space-y-1"><div class="px-space-sm py-1 font-label-xs text-label-xs uppercase tracking-wider text-text-muted">Exécution Supply Chain</div><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-all" data-path="execution-supply-chain" href="#"><span class="material-symbols-outlined text-[18px]">local_shipping</span><span class="font-body-sm text-body-sm">Exécution Supply Chain</span></a></div><div class="space-y-1"><div class="px-space-sm py-1 font-label-xs text-label-xs uppercase tracking-wider text-text-muted">Gouvernance &amp; Audit</div><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-all" data-path="gouvernance-et-audit" href="#"><span class="material-symbols-outlined text-[18px]">verified_user</span><span class="font-body-sm text-body-sm">Gouvernance &amp; Audit</span></a></div></nav></div><div class="px-space-sm pt-space-sm"><div class="p-space-sm rounded-lg bg-surface-space flex flex-col gap-2"><div class="flex items-center justify-between"><span class="font-label-xs text-label-xs text-text-muted uppercase">SCM Engine Core</span><span class="font-label-xs text-label-xs text-status-success">99.98% UP</span></div><div class="w-full h-1 bg-surface-container rounded-full overflow-hidden"><div class="w-4/5 h-full bg-signal-cyan rounded-full"></div></div></div></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-16 bg-surface-depth/90 backdrop-blur-xl z-40 flex items-center justify-between px-space-lg shadow-[0_1px_8px_rgba(0,0,0,0.25)]"><div class="flex items-center gap-space-md"><div class="relative w-80"><span class="material-symbols-outlined absolute left-3 top-2.5 text-text-muted text-[18px]">search</span><input class="w-full h-10 pl-9 pr-4 rounded-lg bg-surface-space text-text-primary placeholder:text-text-muted font-body-sm text-body-sm focus:outline-none focus:ring-1 focus:ring-accent-electric transition-all" placeholder="Rechercher SKU, nœud, lot, télémétrie..." type="text"/></div><div class="hidden xl:flex items-center gap-space-sm"><div class="flex items-center gap-2 px-space-sm py-1 rounded bg-surface-space"><span class="w-2 h-2 rounded-full bg-signal-cyan animate-pulse"></span><span class="font-label-xs text-label-xs text-on-surface uppercase">Kafka: Active</span></div><div class="flex items-center gap-2 px-space-sm py-1 rounded bg-surface-space"><span class="w-2 h-2 rounded-full bg-status-success"></span><span class="font-label-xs text-label-xs text-on-surface uppercase">SSE/WS: Sync</span></div><div class="flex items-center gap-2 px-space-sm py-1 rounded bg-surface-space"><span class="font-data-mono text-data-mono text-signal-cyan">12ms</span><span class="font-label-xs text-label-xs text-text-muted">RTT</span></div><div class="flex items-center gap-1.5 px-space-sm py-1 rounded bg-surface-panel"><span class="font-label-xs text-label-xs text-accent-electric uppercase font-bold">PROD-EU-CENTRAL</span></div></div></div><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-sm"><button class="w-9 h-9 rounded-lg bg-surface-panel hover:bg-surface-container-high flex items-center justify-center transition-colors relative"><span class="material-symbols-outlined text-on-surface-variant text-[20px]">notifications</span><span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-alert-coral"></span></button><button class="w-9 h-9 rounded-lg bg-surface-panel hover:bg-surface-container-high flex items-center justify-center transition-colors"><span class="material-symbols-outlined text-on-surface-variant text-[20px]">tune</span></button></div><div class="flex items-center gap-space-sm pl-space-sm"><div class="flex flex-col items-end"><span class="font-body-sm text-body-sm text-text-primary font-medium">Cmd. R. Vance</span><span class="font-label-xs text-label-xs text-signal-cyan uppercase">Logistics Director</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="relative pt-16 bg-surface min-h-screen"><div class="flex flex-col w-full">
+<div class="p-margin-desktop space-y-space-xl">
+<!-- Hero / Operational Search Banner -->
+<div class="relative overflow-hidden rounded-xl bg-surface-depth p-space-xl shadow-xl">
+<div class="absolute -right-24 -top-24 w-96 h-96 rounded-full bg-signal-cyan/5 blur-3xl pointer-events-none"></div>
+<div class="absolute right-1/4 -bottom-20 w-80 h-80 rounded-full bg-accent-electric/5 blur-2xl pointer-events-none"></div>
+<div class="relative z-10 flex flex-col gap-space-lg max-w-4xl">
+<div class="flex items-center gap-space-xs">
+<div class="flex items-center justify-center w-7 h-7 rounded-lg bg-surface-panel text-signal-cyan">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+</div>
+<span class="font-label-xs text-label-xs uppercase tracking-wider text-signal-cyan">Knowledge Base &amp; Incident Protocols v4.2</span>
+<span class="text-text-muted text-[11px]">•</span>
+<span class="font-label-xs text-label-xs text-text-muted">Mise à jour télémétrique il y a 4 min</span>
+</div>
+<div class="space-y-space-xs">
+<h1 class="font-headline-xl text-headline-xl text-text-primary tracking-tight">Centre d'Aide Opérationnel &amp; Base de Résolution</h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl">
+            Procédures d'intervention quai, protocoles de contournement d'anomalies WMS et assistance assistée par le copilote IA pour la supply chain active.
+          </p>
+</div>
+<!-- Semantic Search Box with AI Anchor -->
+<div class="flex flex-col gap-space-sm pt-space-xs">
+<div class="relative flex items-center bg-surface-space rounded-xl shadow-inner focus-within:ring-1 focus-within:ring-signal-cyan transition-all">
+<div class="flex items-center justify-center pl-space-md text-signal-cyan">
+<span class="material-symbols-outlined text-[24px]">psychology</span>
+</div>
+<input class="w-full bg-transparent px-space-md py-3.5 text-text-primary placeholder:text-text-muted font-body-md text-body-md focus:outline-none" id="global-faq-search" placeholder="Poser une question ou rechercher une solution (ex: forcer réconciliation bin, débloquer quarantaine, ROP...)" type="text"/>
+<div class="flex items-center gap-space-xs pr-space-sm">
+<kbd class="hidden md:inline-flex items-center gap-0.5 px-2 py-1 rounded bg-surface-panel text-on-surface-variant font-data-mono text-label-xs">Ctrl + K</kbd>
+<button class="flex items-center gap-1.5 px-space-md py-2 rounded-lg bg-accent-electric text-text-primary font-label-md text-label-md hover:bg-opacity-90 active:scale-[0.98] transition-all">
+<span>Analyser</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Hot Query Chips -->
+<div class="flex flex-wrap items-center gap-space-xs pt-1">
+<span class="font-label-xs text-label-xs text-text-muted uppercase tracking-wider">Recherches critiques :</span>
+<button class="px-2.5 py-1 rounded-md bg-surface-panel hover:bg-surface-variant text-signal-cyan font-label-xs text-label-xs transition-colors flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">bug_report</span>
+              Codes Erreurs WMS
+            </button>
+<button class="px-2.5 py-1 rounded-md bg-surface-panel hover:bg-surface-variant text-on-surface-variant hover:text-text-primary font-label-xs text-label-xs transition-colors">
+              Réconciliation Kafka
+            </button>
+<button class="px-2.5 py-1 rounded-md bg-surface-panel hover:bg-surface-variant text-on-surface-variant hover:text-text-primary font-label-xs text-label-xs transition-colors">
+              Calibrage Scanner Zebra
+            </button>
+<button class="px-2.5 py-1 rounded-md bg-surface-panel hover:bg-surface-variant text-on-surface-variant hover:text-text-primary font-label-xs text-label-xs transition-colors">
+              Droits RBAC &amp; Clés API
+            </button>
+<button class="px-2.5 py-1 rounded-md bg-surface-panel hover:bg-surface-variant text-alert-coral font-label-xs text-label-xs transition-colors flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-alert-coral"></span>
+              Tare Quai Incohérente
+            </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Direct Assistance & Telemetric Escalation Band -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-desktop">
+<!-- Card 1: 24/7 SCM Expert Live Hotline -->
+<div class="flex flex-col justify-between rounded-xl bg-surface-depth p-space-lg shadow-md hover:shadow-xl transition-shadow relative overflow-hidden">
+<div class="space-y-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-surface-panel flex items-center justify-center text-status-success">
+<span class="material-symbols-outlined text-[22px]">support_agent</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-text-primary">Support Expert SCM 24/7</h3>
+<span class="font-label-xs text-label-xs text-status-success flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-status-success animate-ping"></span>
+                  Disponibilité Quai Immédiate
+                </span>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded bg-surface-space text-signal-cyan font-data-mono text-label-xs">L1-OPS</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Assistance directe pour blocages physiques en entrepôt, camions immobilisés et divergence de scanning immédiat.
+          </p>
+<div class="space-y-space-xs pt-space-xs">
+<a class="flex items-center justify-between p-2.5 rounded-lg bg-surface-space hover:bg-surface-panel transition-colors text-text-primary" href="tel:+3318940024">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-signal-cyan text-[18px]">phone_in_talk</span>
+<span class="font-body-sm text-body-sm">Hotline Quai d'Urgence</span>
+</div>
+<span class="font-data-mono text-data-mono text-signal-cyan">+33 1 89 40 02 44</span>
+</a>
+<div class="flex items-center justify-between p-2.5 rounded-lg bg-surface-space text-text-primary">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-accent-electric text-[18px]">chat</span>
+<span class="font-body-sm text-body-sm">Slack Opérationnel</span>
+</div>
+<span class="font-data-mono text-label-xs text-text-muted">#scm-ops-urgent</span>
+</div>
+</div>
+</div>
+<button class="mt-space-md w-full flex items-center justify-center gap-2 py-2.5 rounded-lg bg-surface-panel hover:bg-surface-variant text-text-primary font-label-md text-label-md transition-colors">
+<span class="material-symbols-outlined text-[16px] text-signal-cyan">forum</span>
+          Démarrer Chat Opérationnel
+        </button>
+</div>
+<!-- Card 2: Core Telemetry Health Status -->
+<div class="flex flex-col justify-between rounded-xl bg-surface-depth p-space-lg shadow-md hover:shadow-xl transition-shadow relative overflow-hidden">
+<div class="space-y-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-surface-panel flex items-center justify-center text-signal-cyan">
+<span class="material-symbols-outlined text-[22px]">health_and_safety</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-text-primary">Diagnostic Système E2E</h3>
+<span class="font-label-xs text-label-xs text-text-muted">Télémétrie en temps réel</span>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded bg-surface-space text-status-success font-data-mono text-label-xs">TOUS LES SYSTÈMES OPÉRATIONNELS</span>
+</div>
+<!-- Micro-Telemetry Grid -->
+<div class="grid grid-cols-2 gap-2 pt-1">
+<div class="p-2.5 rounded-lg bg-surface-space flex flex-col gap-1">
+<div class="flex items-center justify-between">
+<span class="font-label-xs text-label-xs text-text-muted">SAP S/4 Connector</span>
+<span class="w-2 h-2 rounded-full bg-status-success"></span>
+</div>
+<span class="font-data-mono text-data-mono text-text-primary">SYNC OK</span>
+</div>
+<div class="p-2.5 rounded-lg bg-surface-space flex flex-col gap-1">
+<div class="flex items-center justify-between">
+<span class="font-label-xs text-label-xs text-text-muted">IoT Ingestion Hub</span>
+<span class="w-2 h-2 rounded-full bg-status-success"></span>
+</div>
+<span class="font-data-mono text-data-mono text-text-primary">4 820 ev/s</span>
+</div>
+<div class="p-2.5 rounded-lg bg-surface-space flex flex-col gap-1">
+<div class="flex items-center justify-between">
+<span class="font-label-xs text-label-xs text-text-muted">Moteur IA Prédictif</span>
+<span class="w-2 h-2 rounded-full bg-status-success"></span>
+</div>
+<span class="font-data-mono text-data-mono text-signal-cyan">99.82% ACC</span>
+</div>
+<div class="p-2.5 rounded-lg bg-surface-space flex flex-col gap-1">
+<div class="flex items-center justify-between">
+<span class="font-label-xs text-label-xs text-text-muted">Latence Quai / PDA</span>
+<span class="w-2 h-2 rounded-full bg-status-success"></span>
+</div>
+<span class="font-data-mono text-data-mono text-status-success">12 ms</span>
+</div>
+</div>
+<div class="flex items-center justify-between px-space-xs text-text-muted">
+<span class="font-label-xs text-label-xs">Nœud : edge-quai-hub-04</span>
+<span class="font-label-xs text-label-xs font-data-mono">Uptime : 99.992%</span>
+</div>
+</div>
+<button class="mt-space-md w-full flex items-center justify-center gap-2 py-2.5 rounded-lg bg-surface-panel hover:bg-surface-variant text-signal-cyan font-label-md text-label-md transition-colors">
+<span class="material-symbols-outlined text-[16px]">query_stats</span>
+          Voir la Matrice Télémétrique Complète
+        </button>
+</div>
+<!-- Card 3: L2/L3 Incident Escalation & SLAs -->
+<div class="flex flex-col justify-between rounded-xl bg-surface-depth p-space-lg shadow-md hover:shadow-xl transition-shadow relative overflow-hidden">
+<div class="space-y-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-surface-panel flex items-center justify-center text-alert-coral">
+<span class="material-symbols-outlined text-[22px]">confirmation_number</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-text-primary">Incident L2 / L3</h3>
+<span class="font-label-xs text-label-xs text-on-surface-variant">Escalade d'ingénierie WMS</span>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded bg-surface-space text-alert-coral font-data-mono text-label-xs">SLA GARANTI</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Divergence transactionnelle critique, blocage de synchronisation de base de données ou dérive de prévision d'allocation.
+          </p>
+<div class="p-3 rounded-lg bg-surface-space space-y-2">
+<div class="flex items-center justify-between">
+<span class="font-label-xs text-label-xs text-text-muted">Critique (P1) - Ligne arrêtée</span>
+<span class="font-data-mono text-label-xs text-status-danger font-bold">&lt; 15 min</span>
+</div>
+<div class="w-full h-1 bg-surface-container rounded-full overflow-hidden">
+<div class="w-full h-full bg-status-danger"></div>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="font-label-xs text-label-xs text-text-muted">Majeur (P2) - Dégradation quai</span>
+<span class="font-data-mono text-label-xs text-status-warning">&lt; 1 heure</span>
+</div>
+</div>
+</div>
+<button class="mt-space-md w-full flex items-center justify-center gap-2 py-2.5 rounded-lg bg-accent-electric text-text-primary font-label-md text-label-md hover:bg-opacity-90 active:scale-[0.98] transition-all">
+<span class="material-symbols-outlined text-[16px]">add_alert</span>
+          Ouvrir un Ticket d'Incident Prioritaire
+        </button>
+</div>
+</div>
+<!-- Bento Grid: Operational Knowledge Modules -->
+<div class="space-y-space-md">
+<div class="flex items-center justify-between">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-text-primary">Dossiers Techniques &amp; Procédures Métier</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Guides opérationnels certifiés par les ingénieurs Supply Chain StockMind.</p>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-label-xs text-label-xs text-text-muted">6 modules certifiés</span>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-desktop">
+<!-- Module 1: Onboarding & Devices -->
+<div class="group flex flex-col justify-between p-space-lg rounded-xl bg-surface-depth hover:bg-surface-panel transition-all shadow-md cursor-pointer">
+<div class="space-y-space-md">
+<div class="flex items-center justify-between">
+<div class="w-10 h-10 rounded-lg bg-surface-space group-hover:bg-surface-depth flex items-center justify-center text-signal-cyan transition-colors">
+<span class="material-symbols-outlined text-[22px]">badge</span>
+</div>
+<span class="px-2 py-0.5 rounded bg-surface-space text-text-muted font-label-xs text-label-xs">14 Guides</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-text-primary group-hover:text-signal-cyan transition-colors">Prise en Main &amp; Onboarding Opérateurs</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+                Guides rapides 2 minutes pour terminaux Zebra TC57 / Honeywell CK65, configuration du profil cariste et navigation vocale.
+              </p>
+</div>
+<div class="flex flex-col gap-1.5 pt-2">
+<div class="flex items-center gap-2 text-text-muted hover:text-text-primary text-body-sm">
+<span class="material-symbols-outlined text-signal-cyan text-[14px]">play_circle</span>
+<span>Vidéo : Prise de poste et appairage scanner</span>
+</div>
+<div class="flex items-center gap-2 text-text-muted hover:text-text-primary text-body-sm">
+<span class="material-symbols-outlined text-signal-cyan text-[14px]">description</span>
+<span>Protocole de calibrage d'écran tactile froid</span>
+</div>
+</div>
+</div>
+<div class="pt-space-md flex items-center text-signal-cyan font-label-xs text-label-xs uppercase tracking-wider group-hover:translate-x-1 transition-transform">
+<span>Explorer le parcours de formation</span>
+<span class="material-symbols-outlined text-[16px] ml-1">chevron_right</span>
+</div>
+</div>
+<!-- Module 2: Stocks & Physical Movements -->
+<div class="group flex flex-col justify-between p-space-lg rounded-xl bg-surface-depth hover:bg-surface-panel transition-all shadow-md cursor-pointer">
+<div class="space-y-space-md">
+<div class="flex items-center justify-between">
+<div class="w-10 h-10 rounded-lg bg-surface-space group-hover:bg-surface-depth flex items-center justify-center text-accent-electric transition-colors">
+<span class="material-symbols-outlined text-[22px]">inventory</span>
+</div>
+<span class="px-2 py-0.5 rounded bg-surface-space text-text-muted font-label-xs text-label-xs">28 Procédures</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-text-primary group-hover:text-accent-electric transition-colors">Gestion des Stocks &amp; Flux Physiques</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+                Exécution des rotations FIFO/FEFO sous contraintes DLUO, inventaires tournants dynamiques et ordres de transfert inter-sites.
+              </p>
+</div>
+<div class="flex flex-col gap-1.5 pt-2">
+<div class="flex items-center gap-2 text-text-muted hover:text-text-primary text-body-sm">
+<span class="material-symbols-outlined text-accent-electric text-[14px]">tune</span>
+<span>Tolérances de démarque inconnue par catégorie</span>
+</div>
+<div class="flex items-center gap-2 text-text-muted hover:text-text-primary text-body-sm">
+<span class="material-symbols-outlined text-accent-electric text-[14px]">swap_horiz</span>
+<span>Transfert de palettes bloquées en zone tampon</span>
+</div>
+</div>
+</div>
+<div class="pt-space-md flex items-center text-accent-electric font-label-xs text-label-xs uppercase tracking-wider group-hover:translate-x-1 transition-transform">
+<span>Consulter les standards d'entreposage</span>
+<span class="material-symbols-outlined text-[16px] ml-1">chevron_right</span>
+</div>
+</div>
+<!-- Module 3: AI Anomalies & Model Decisioning -->
+<div class="group flex flex-col justify-between p-space-lg rounded-xl bg-surface-depth hover:bg-surface-panel transition-all shadow-md cursor-pointer">
+<div class="space-y-space-md">
+<div class="flex items-center justify-between">
+<div class="w-10 h-10 rounded-lg bg-surface-space group-hover:bg-surface-depth flex items-center justify-center text-signal-cyan transition-colors">
+<span class="material-symbols-outlined text-[22px]">psychology_alt</span>
+</div>
+<span class="px-2 py-0.5 rounded bg-surface-space text-signal-cyan font-label-xs text-label-xs">Algorithmes</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-text-primary group-hover:text-signal-cyan transition-colors">Anomalies &amp; Détections Prédictives IA</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+                Interprétation des alertes de rupture précoce, décodage des indices de confiance stochastiques et validation humaine (HITL).
+              </p>
+</div>
+<div class="flex flex-col gap-1.5 pt-2">
+<div class="flex items-center gap-2 text-text-muted hover:text-text-primary text-body-sm">
+<span class="material-symbols-outlined text-signal-cyan text-[14px]">analytics</span>
+<span>Comprendre la déviation de Z-Score &gt; 2.5</span>
+</div>
+<div class="flex items-center gap-2 text-text-muted hover:text-text-primary text-body-sm">
+<span class="material-symbols-outlined text-signal-cyan text-[14px]">verified</span>
+<span>Seuils d'approbation automatique des commandes</span>
+</div>
+</div>
+</div>
+<div class="pt-space-md flex items-center text-signal-cyan font-label-xs text-label-xs uppercase tracking-wider group-hover:translate-x-1 transition-transform">
+<span>Guide d'interprétation prédictive</span>
+<span class="material-symbols-outlined text-[16px] ml-1">chevron_right</span>
+</div>
+</div>
+<!-- Module 4: Hardware & Dock Telemetry -->
+<div class="group flex flex-col justify-between p-space-lg rounded-xl bg-surface-depth hover:bg-surface-panel transition-all shadow-md cursor-pointer">
+<div class="space-y-space-md">
+<div class="flex items-center justify-between">
+<div class="w-10 h-10 rounded-lg bg-surface-space group-hover:bg-surface-depth flex items-center justify-center text-status-warning transition-colors">
+<span class="material-symbols-outlined text-[22px]">sensors</span>
+</div>
+<span class="px-2 py-0.5 rounded bg-surface-space text-text-muted font-label-xs text-label-xs">19 Fiches</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-text-primary group-hover:text-status-warning transition-colors">Matériel &amp; Télémétrie Quai</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+                Portiques RFID UHF, balance dynamique d'entrée quai, antennes Bluetooth BLE de géolocalisation d'engins et caméras dimensionnelles.
+              </p>
+</div>
+<div class="flex flex-col gap-1.5 pt-2">
+<div class="flex items-center gap-2 text-text-muted hover:text-text-primary text-body-sm">
+<span class="material-symbols-outlined text-status-warning text-[14px]">scale</span>
+<span>Recalibrage du pont-bascule Mettler Toledo</span>
+</div>
+<div class="flex items-center gap-2 text-text-muted hover:text-text-primary text-body-sm">
+<span class="material-symbols-outlined text-status-warning text-[14px]">contactless</span>
+<span>Résolution des échos RFID sur palettes métalliques</span>
+</div>
+</div>
+</div>
+<div class="pt-space-md flex items-center text-status-warning font-label-xs text-label-xs uppercase tracking-wider group-hover:translate-x-1 transition-transform">
+<span>Dépannage matériel quai</span>
+<span class="material-symbols-outlined text-[16px] ml-1">chevron_right</span>
+</div>
+</div>
+<!-- Module 5: Admin, RBAC & Security -->
+<div class="group flex flex-col justify-between p-space-lg rounded-xl bg-surface-depth hover:bg-surface-panel transition-all shadow-md cursor-pointer">
+<div class="space-y-space-md">
+<div class="flex items-center justify-between">
+<div class="w-10 h-10 rounded-lg bg-surface-space group-hover:bg-surface-depth flex items-center justify-center text-primary transition-colors">
+<span class="material-symbols-outlined text-[22px]">admin_panel_settings</span>
+</div>
+<span class="px-2 py-0.5 rounded bg-surface-space text-text-muted font-label-xs text-label-xs">Sécurité</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-text-primary group-hover:text-primary transition-colors">Administration, Profils &amp; Sécurité</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+                Délégation des permissions d'approbation, attribution des zones de stockage restreintes, intégration SSO Okta et traçabilité d'audit.
+              </p>
+</div>
+<div class="flex flex-col gap-1.5 pt-2">
+<div class="flex items-center gap-2 text-text-muted hover:text-text-primary text-body-sm">
+<span class="material-symbols-outlined text-primary text-[14px]">key</span>
+<span>Génération des tokens pour passerelles tierces</span>
+</div>
+<div class="flex items-center gap-2 text-text-muted hover:text-text-primary text-body-sm">
+<span class="material-symbols-outlined text-primary text-[14px]">shield</span>
+<span>Audit trail SOC2 &amp; journalisation immuable</span>
+</div>
+</div>
+</div>
+<div class="pt-space-md flex items-center text-primary font-label-xs text-label-xs uppercase tracking-wider group-hover:translate-x-1 transition-transform">
+<span>Gouvernance &amp; Sécurité</span>
+<span class="material-symbols-outlined text-[16px] ml-1">chevron_right</span>
+</div>
+</div>
+<!-- Module 6: Integrations, ERP & EDI -->
+<div class="group flex flex-col justify-between p-space-lg rounded-xl bg-surface-depth hover:bg-surface-panel transition-all shadow-md cursor-pointer">
+<div class="space-y-space-md">
+<div class="flex items-center justify-between">
+<div class="w-10 h-10 rounded-lg bg-surface-space group-hover:bg-surface-depth flex items-center justify-center text-signal-cyan transition-colors">
+<span class="material-symbols-outlined text-[22px]">hub</span>
+</div>
+<span class="px-2 py-0.5 rounded bg-surface-space text-text-muted font-label-xs text-label-xs">Flux EDI</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-text-primary group-hover:text-signal-cyan transition-colors">Intégrations ERP, Kafka &amp; EDI</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+                Schémas d'événements Kafka, connecteurs IDoc SAP S/4, synchronisation de bases Snowflake et passerelles EDI transporteurs (DESADV).
+              </p>
+</div>
+<div class="flex flex-col gap-1.5 pt-2">
+<div class="flex items-center gap-2 text-text-muted hover:text-text-primary text-body-sm">
+<span class="material-symbols-outlined text-signal-cyan text-[14px]">sync_problem</span>
+<span>Réémission manuelle d'un message DLQ Kafka</span>
+</div>
+<div class="flex items-center gap-2 text-text-muted hover:text-text-primary text-body-sm">
+<span class="material-symbols-outlined text-signal-cyan text-[14px]">data_object</span>
+<span>Spécification JSON Schema pour événements IoT</span>
+</div>
+</div>
+</div>
+<div class="pt-space-md flex items-center text-signal-cyan font-label-xs text-label-xs uppercase tracking-wider group-hover:translate-x-1 transition-transform">
+<span>Documentation développeur API</span>
+<span class="material-symbols-outlined text-[16px] ml-1">chevron_right</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Interactive Tactical Operational FAQ Accordion Section -->
+<div class="space-y-space-md">
+<div class="flex items-center justify-between">
+<div class="space-y-0.5">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-signal-cyan"></span>
+<h2 class="font-headline-lg text-headline-lg text-text-primary">Résolutions Fréquentes du Terrain</h2>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Cas opérationnels réels rencontrés lors des opérations de déchargement, d'arbitrage et de picking.</p>
+</div>
+<div class="flex items-center gap-2">
+<button class="px-space-sm py-1.5 rounded-lg bg-surface-depth hover:bg-surface-panel text-on-surface-variant hover:text-text-primary font-label-xs text-label-xs transition-colors" id="faq-expand-all">
+            Tout Déplier
+          </button>
+<button class="px-space-sm py-1.5 rounded-lg bg-surface-depth hover:bg-surface-panel text-on-surface-variant hover:text-text-primary font-label-xs text-label-xs transition-colors" id="faq-collapse-all">
+            Tout Replier
+          </button>
+</div>
+</div>
+<div class="space-y-space-sm" id="accordion-group">
+<!-- FAQ Item 1 -->
+<div class="faq-item rounded-xl bg-surface-depth overflow-hidden transition-all duration-200">
+<button class="faq-toggle w-full flex items-center justify-between p-space-lg text-left hover:bg-surface-panel/40 transition-colors">
+<div class="flex items-center gap-space-md">
+<div class="w-8 h-8 rounded-lg bg-surface-space flex items-center justify-center text-alert-coral shrink-0">
+<span class="material-symbols-outlined text-[18px]">scale</span>
+</div>
+<div class="space-y-0.5">
+<span class="font-headline-sm text-headline-sm text-text-primary">Que faire si un conteneur présente un écart de tare négatif lors de la pesée quai ?</span>
+<div class="flex items-center gap-2">
+<span class="font-label-xs text-label-xs text-alert-coral uppercase tracking-wider font-semibold">Incident Physique Quai</span>
+<span class="text-text-muted text-[10px]">•</span>
+<span class="font-label-xs text-label-xs text-text-muted">Procédure standard QC-04</span>
+</div>
+</div>
+</div>
+<span class="material-symbols-outlined faq-icon text-text-muted transition-transform duration-300">expand_more</span>
+</button>
+<div class="faq-content max-h-0 overflow-hidden transition-all duration-300 ease-in-out bg-surface-space/50">
+<div class="p-space-lg pt-0 space-y-space-md">
+<div class="p-space-md rounded-lg bg-surface-depth space-y-space-sm">
+<p class="font-body-md text-body-md text-on-surface">
+                  Un écart de tare négatif supérieur à <span class="text-alert-coral font-bold font-data-mono">-1.5%</span> par rapport au bon de livraison (BL) transporteur indique soit une spoliation de marchandise pendant le transit, soit un défaut d'étalonnage du pont-bascule quai.
+                </p>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-sm pt-space-xs">
+<div class="p-3 rounded bg-surface-space flex flex-col gap-1">
+<span class="font-label-xs text-label-xs text-signal-cyan font-bold">1. VERROUILLAGE PHYSIQUE</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Ne validez pas la réception sur le PDA. Apposez la balise rouge de scellé provisoire sur le portillon.</span>
+</div>
+<div class="p-3 rounded bg-surface-space flex flex-col gap-1">
+<span class="font-label-xs text-label-xs text-signal-cyan font-bold">2. CONTRÔLE ZERO DE TARE</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Effectuez une réinitialisation du zéro sur la console dynamique quai pour exclure l'encrassement du tablier.</span>
+</div>
+<div class="p-3 rounded bg-surface-space flex flex-col gap-1">
+<span class="font-label-xs text-label-xs text-signal-cyan font-bold">3. ROUTAGE QUARANTAINE</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Transférez le lot virtuel dans le bin <code class="font-data-mono text-signal-cyan">QA-LOCK-01</code> sous StockMind.</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-2">
+<span class="font-label-xs text-label-xs text-text-muted">Responsable quai signataire requis</span>
+<button class="flex items-center gap-1.5 px-space-md py-2 rounded-lg bg-surface-panel hover:bg-surface-variant text-alert-coral font-label-md text-label-md transition-colors">
+<span class="material-symbols-outlined text-[16px]">lock_reset</span>
+                  Déclencher Workflow Quarantaine Lot
+                </button>
+</div>
+</div>
+</div>
+</div>
+<!-- FAQ Item 2 -->
+<div class="faq-item rounded-xl bg-surface-depth overflow-hidden transition-all duration-200">
+<button class="faq-toggle w-full flex items-center justify-between p-space-lg text-left hover:bg-surface-panel/40 transition-colors">
+<div class="flex items-center gap-space-md">
+<div class="w-8 h-8 rounded-lg bg-surface-space flex items-center justify-center text-signal-cyan shrink-0">
+<span class="material-symbols-outlined text-[18px]">timeline</span>
+</div>
+<div class="space-y-0.5">
+<span class="font-headline-sm text-headline-sm text-text-primary">Comment l'IA calcule-t-elle la date de rupture prédictive (Run-out Date) ?</span>
+<div class="flex items-center gap-2">
+<span class="font-label-xs text-label-xs text-signal-cyan uppercase tracking-wider font-semibold">Moteur Prédictif SCM</span>
+<span class="text-text-muted text-[10px]">•</span>
+<span class="font-label-xs text-label-xs text-text-muted">Modèle hybride Prophet + XGBoost</span>
+</div>
+</div>
+</div>
+<span class="material-symbols-outlined faq-icon text-text-muted transition-transform duration-300">expand_more</span>
+</button>
+<div class="faq-content max-h-0 overflow-hidden transition-all duration-300 ease-in-out bg-surface-space/50">
+<div class="p-space-lg pt-0 space-y-space-md">
+<div class="p-space-md rounded-lg bg-surface-depth space-y-space-sm">
+<p class="font-body-md text-body-md text-on-surface">
+                  La Run-out Date ne repose pas sur une simple moyenne arithmétique de consommation. StockMind utilise une régression d'ensemble combinant la vélocité historique saisonnière et 17 prédicteurs contextuels :
+                </p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md pt-2">
+<div class="space-y-2">
+<div class="flex items-center gap-2 text-text-primary font-headline-sm text-[14px]">
+<span class="material-symbols-outlined text-signal-cyan text-[16px]">calculate</span>
+                      Formule Stochastique E2E
+                    </div>
+<div class="p-3 rounded bg-surface-space font-data-mono text-label-xs text-signal-cyan leading-relaxed">
+                      Date_Rupture = t_actuel + ArgMin_t { Stock_Disponible(t) + Commandes_En_Cours(t) - ∫ Demande_Prévisionnelle(τ) dτ ≤ Stock_Sécurité }
+                    </div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                      Le modèle ajuste le coefficient de sécurité en calculant la variance dynamique du délai fournisseur (Lead Time Drift) sur les 90 derniers jours.
+                    </p>
+</div>
+<div class="space-y-2">
+<div class="flex items-center gap-2 text-text-primary font-headline-sm text-[14px]">
+<span class="material-symbols-outlined text-accent-electric text-[16px]">insights</span>
+                      Facteurs d'Amortissement Actifs
+                    </div>
+<ul class="space-y-1 font-body-sm text-body-sm text-on-surface-variant">
+<li class="flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-signal-cyan"></span>
+                        Dérive météo sur transport maritime (+1.8 j)
+                      </li>
+<li class="flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-signal-cyan"></span>
+                        Index de saisonnalité promotionnelle régionale
+                      </li>
+<li class="flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-signal-cyan"></span>
+                        Capacité résiduelle de réception sur le hub de destination
+                      </li>
+</ul>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="font-label-xs text-label-xs text-text-muted">Intervalle de confiance standard : 95% (p &lt; 0.05)</span>
+<button class="flex items-center gap-1.5 px-space-md py-2 rounded-lg bg-surface-panel hover:bg-surface-variant text-signal-cyan font-label-md text-label-md transition-colors">
+<span class="material-symbols-outlined text-[16px]">model_training</span>
+                  Auditer les Poids du Modèle Actuel
+                </button>
+</div>
+</div>
+</div>
+</div>
+<!-- FAQ Item 3 -->
+<div class="faq-item rounded-xl bg-surface-depth overflow-hidden transition-all duration-200">
+<button class="faq-toggle w-full flex items-center justify-between p-space-lg text-left hover:bg-surface-panel/40 transition-colors">
+<div class="flex items-center gap-space-md">
+<div class="w-8 h-8 rounded-lg bg-surface-space flex items-center justify-center text-status-warning shrink-0">
+<span class="material-symbols-outlined text-[18px]">verified_user</span>
+</div>
+<div class="space-y-0.5">
+<span class="font-headline-sm text-headline-sm text-text-primary">Pourquoi une commande fournisseur générée par l'IA nécessite-t-elle un arbitrage manuel ?</span>
+<div class="flex items-center gap-2">
+<span class="font-label-xs text-label-xs text-status-warning uppercase tracking-wider font-semibold">Gouvernance HITL</span>
+<span class="text-text-muted text-[10px]">•</span>
+<span class="font-label-xs text-label-xs text-text-muted">Règle financière &gt; 15 000 €</span>
+</div>
+</div>
+</div>
+<span class="material-symbols-outlined faq-icon text-text-muted transition-transform duration-300">expand_more</span>
+</button>
+<div class="faq-content max-h-0 overflow-hidden transition-all duration-300 ease-in-out bg-surface-space/50">
+<div class="p-space-lg pt-0 space-y-space-md">
+<div class="p-space-md rounded-lg bg-surface-depth space-y-space-sm">
+<p class="font-body-md text-body-md text-on-surface">
+                  StockMind applique une politique stricte de <span class="text-text-primary font-semibold">Human-in-the-Loop (HITL)</span> pour protéger la trésorerie et respecter les contrats cadres. Même si la prédiction d'épuisement est à 99% certaine, une validation humaine est déclenchée dans les situations suivantes :
+                </p>
+<div class="space-y-2 pt-1 font-body-sm text-body-sm text-on-surface-variant">
+<div class="flex items-start gap-2.5 p-2 rounded bg-surface-space">
+<span class="material-symbols-outlined text-status-warning text-[18px] shrink-0">euro</span>
+<div>
+<strong class="text-text-primary">Dépassement du seuil unitaire d'achat :</strong> Toute émission automatique de Purchase Order (PO) dépassant 15 000 € HT requiert l'approbation du Directeur Approvisionnement ou Responsable de Catégorie.
+                    </div>
+</div>
+<div class="flex items-start gap-2.5 p-2 rounded bg-surface-space">
+<span class="material-symbols-outlined text-status-warning text-[18px] shrink-0">inventory_2</span>
+<div>
+<strong class="text-text-primary">Indice de saturation du dépôt &gt; 88% :</strong> Si l'entrée massive de palettes risque de saturer les allées sans confirmation d'un créneau de déstockage amont.
+                    </div>
+</div>
+<div class="flex items-start gap-2.5 p-2 rounded bg-surface-space">
+<span class="material-symbols-outlined text-status-warning text-[18px] shrink-0">price_change</span>
+<div>
+<strong class="text-text-primary">Variation de tarif fournisseur &gt; 3% :</strong> Incohérence détectée entre la grille tarifaire contractuelle dans SAP et la cotation dynamique transmise par EDI.
+                    </div>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="font-label-xs text-label-xs text-text-muted">Contournement temporaire interdit sans code superviseur</span>
+<button class="flex items-center gap-1.5 px-space-md py-2 rounded-lg bg-surface-panel hover:bg-surface-variant text-text-primary font-label-md text-label-md transition-colors">
+<span class="material-symbols-outlined text-[16px] text-accent-electric">checklist</span>
+                  Voir File d'Arbitrage en Attente (4)
+                </button>
+</div>
+</div>
+</div>
+</div>
+<!-- FAQ Item 4 -->
+<div class="faq-item rounded-xl bg-surface-depth overflow-hidden transition-all duration-200">
+<button class="faq-toggle w-full flex items-center justify-between p-space-lg text-left hover:bg-surface-panel/40 transition-colors">
+<div class="flex items-center gap-space-md">
+<div class="w-8 h-8 rounded-lg bg-surface-space flex items-center justify-center text-secondary shrink-0">
+<span class="material-symbols-outlined text-[18px]">wifi_off</span>
+</div>
+<div class="space-y-0.5">
+<span class="font-headline-sm text-headline-sm text-text-primary">Comment synchroniser un terminal portable hors-ligne lors d'un picking en zone aveugle ?</span>
+<div class="flex items-center gap-2">
+<span class="font-label-xs text-label-xs text-secondary uppercase tracking-wider font-semibold">Connectivité &amp; Réseau</span>
+<span class="text-text-muted text-[10px]">•</span>
+<span class="font-label-xs text-label-xs text-text-muted">Allées blindées &amp; Chambres froides (-25°C)</span>
+</div>
+</div>
+</div>
+<span class="material-symbols-outlined faq-icon text-text-muted transition-transform duration-300">expand_more</span>
+</button>
+<div class="faq-content max-h-0 overflow-hidden transition-all duration-300 ease-in-out bg-surface-space/50">
+<div class="p-space-lg pt-0 space-y-space-md">
+<div class="p-space-md rounded-lg bg-surface-depth space-y-space-sm">
+<p class="font-body-md text-body-md text-on-surface">
+                  L'application PDA StockMind intègre un moteur de persistance locale basé sur SQLite chiffré. En zone blanche (chambres négatives ou sous-sols), vous pouvez continuer vos prélèvements sans rupture de cadence :
+                </p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md pt-2">
+<div class="p-3 rounded bg-surface-space space-y-1">
+<span class="font-label-xs text-label-xs text-signal-cyan font-bold">MODE OFF-LINE AUTOMATIQUE</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                      Dès coupure du signal Wi-Fi 6E / LTE, le voyant passe au <span class="text-status-warning font-semibold">Jaune Fixe</span>. Les scans de codes-barres 2D sont stockés localement avec timestamp UTC milliseconde.
+                    </p>
+</div>
+<div class="p-3 rounded bg-surface-space space-y-1">
+<span class="font-label-xs text-label-xs text-status-success font-bold">RE-CONNEXION ET DÉCONFLITAGE</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                      Dès retour en portée radio, le PDA envoie la pile via protocole MQTT compressé. En cas de double prélèvement concurrent, la règle du premier scan prévaut.
+                    </p>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="font-label-xs text-label-xs text-text-muted">Capacité locale max : 2 500 scans en mémoire cache</span>
+<button class="flex items-center gap-1.5 px-space-md py-2 rounded-lg bg-surface-panel hover:bg-surface-variant text-on-surface font-label-md text-label-md transition-colors">
+<span class="material-symbols-outlined text-[16px]">sync</span>
+                  Forcer la Purge du Journal Local PDA
+                </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Personalized Operational Assistance & AI Copilot Callout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-desktop">
+<!-- Left: Dedicated On-Site SCM Referent Profile -->
+<div class="lg:col-span-5 rounded-xl bg-surface-depth p-space-lg flex flex-col justify-between shadow-md">
+<div class="space-y-space-md">
+<div class="flex items-center justify-between">
+<span class="font-label-xs text-label-xs uppercase tracking-wider text-text-muted">Référent SCM de Site Dédié</span>
+<span class="px-2 py-0.5 rounded bg-surface-space text-status-success font-data-mono text-label-xs">En Poste Quai B</span>
+</div>
+<div class="flex items-center gap-space-md">
+<div class="relative w-14 h-14 rounded-xl overflow-hidden bg-surface-panel shrink-0">
+<img class="w-full h-full object-cover" data-alt="Close up portrait photograph of a focused French logistics site director wearing high visibility industrial vest with telemetry badge and radio headset, modern clean dark distribution warehouse background, cinematic cool lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDp4oQ-IVNwqSHnuKIwiuRoeWIfcmSgnCQ-3whaE5uh1IaQ8-H7mDYLrnO0NqLQHOo6p7UxZOF5Nz99frbTrvt0W60lUo0By-VQZuVYB5YNlPK3txJf11tUy8CgvP5WJCACRKAoZS86yUKgbFzTEiVpSbWE0Qim4_QNJYcKtXcCyA_xFwYNUKWNq11AIuZ2guctQZA85P0BpX5KuYEJKUBVqieZfu9YpHvMqUrx8Rg8sel0cneC16vJ"/>
+<span class="absolute bottom-1 right-1 w-3 h-3 rounded-full bg-status-success ring-2 ring-surface-depth"></span>
+</div>
+<div class="space-y-0.5">
+<h4 class="font-headline-sm text-headline-sm text-text-primary">Capitaine Marc Lebrun</h4>
+<p class="font-body-sm text-body-sm text-signal-cyan">Superviseur Principal Hub EU-Central</p>
+<span class="font-label-xs text-label-xs text-text-muted">Astreinte opérationnelle : 06h00 - 18h00 CET</span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Marc arbitre les litiges de non-conformité de livraison, les demandes de déstockage prioritaire pour chaîne d'assemblage et les accès quai dérogatoires.
+          </p>
+<div class="p-3 rounded-lg bg-surface-space flex flex-col gap-2">
+<div class="flex items-center justify-between text-body-sm">
+<span class="text-text-muted flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-signal-cyan">radio</span>
+                Canal Talkie VHF
+              </span>
+<span class="font-data-mono text-signal-cyan font-bold">CANAL-07 (Quai Nord)</span>
+</div>
+<div class="flex items-center justify-between text-body-sm">
+<span class="text-text-muted flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-signal-cyan">mail</span>
+                Email Interne
+              </span>
+<span class="font-data-mono text-text-primary text-label-xs">m.lebrun@ops.stockmind.internal</span>
+</div>
+</div>
+</div>
+<button class="mt-space-md w-full flex items-center justify-center gap-2 py-2.5 rounded-lg bg-surface-panel hover:bg-surface-variant text-text-primary font-label-md text-label-md transition-colors">
+<span class="material-symbols-outlined text-[16px]">notifications_active</span>
+          Alerter le Superviseur sur Talkie
+        </button>
+</div>
+<!-- Right: Autonomous AI Copilot Interaction Banner -->
+<div class="lg:col-span-7 rounded-xl bg-surface-panel p-space-lg flex flex-col justify-between shadow-xl relative overflow-hidden">
+<div class="absolute -right-16 -top-16 w-64 h-64 rounded-full bg-signal-cyan/10 blur-2xl pointer-events-none"></div>
+<div class="space-y-space-md relative z-10">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-9 h-9 rounded-lg bg-surface-space flex items-center justify-center text-signal-cyan">
+<span class="material-symbols-outlined text-[20px] animate-spin" style="animation-duration: 9s;">autorenew</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-text-primary">Copilote IA StockMind Instantané</h3>
+<span class="font-label-xs text-label-xs text-signal-cyan">Modèle SCM-Instruct-v4 actif</span>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded bg-surface-space text-status-success font-data-mono text-label-xs">EN LIGNE</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface">
+            Besoin d'une réponse sur un SKU spécifique, d'une règle d'incompatibilité de matières dangereuses (ADR) ou du statut d'un transpalette autonome ? Interrogez directement l'agent.
+          </p>
+<!-- Interactive Micro-Prompt Examples -->
+<div class="space-y-1.5">
+<span class="font-label-xs text-label-xs text-text-muted uppercase tracking-wider">Suggestions de requêtes au Copilote :</span>
+<div class="flex flex-col gap-1.5">
+<button class="copilot-suggest text-left px-3 py-2 rounded-lg bg-surface-space hover:bg-surface-depth text-on-surface-variant hover:text-signal-cyan font-body-sm text-body-sm transition-colors flex items-center justify-between">
+<span>« Quel est le protocole de stockage pour les batteries lithium-ion dans la cellule 04 ? »</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+<button class="copilot-suggest text-left px-3 py-2 rounded-lg bg-surface-space hover:bg-surface-depth text-on-surface-variant hover:text-signal-cyan font-body-sm text-body-sm transition-colors flex items-center justify-between">
+<span>« Pourquoi le convoyeur 3 a-t-il basculé en cadence réduite à 14h22 ? »</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<div class="mt-space-md pt-space-xs flex items-center gap-space-sm relative z-10">
+<input class="flex-1 bg-surface-space px-space-md py-2.5 rounded-lg text-text-primary placeholder:text-text-muted font-body-sm text-body-sm focus:outline-none focus:ring-1 focus:ring-signal-cyan transition-all" placeholder="Posez votre question opérationnelle à l'IA..." type="text"/>
+<button class="flex items-center gap-1.5 px-space-md py-2.5 rounded-lg bg-signal-cyan text-on-tertiary font-label-md text-label-md font-bold hover:bg-opacity-90 active:scale-[0.98] transition-all">
+<span class="material-symbols-outlined text-[18px]">send</span>
+<span>Consulter</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Operational Ledger Footer Info -->
+<div class="pt-space-md pb-space-lg flex flex-col md:flex-row items-center justify-between gap-space-sm text-text-muted font-label-xs text-label-xs">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[16px] text-status-success">lock</span>
+<span>Documentation ISO 9001 / EN 9120 révisée le 15 Mars 2025</span>
+<span>•</span>
+<span>Session d'exploitation : CMD-VANCE-882</span>
+</div>
+<div class="flex items-center gap-space-md">
+<a class="hover:text-text-primary transition-colors" href="#">Exporter Base PDF Quai</a>
+<a class="hover:text-text-primary transition-colors" href="#">Journal des Mises à Jour (Changelog v4.2.1)</a>
+<a class="text-signal-cyan hover:underline" href="#">Signaler une divergence de procédure</a>
+</div>
+</div>
+</div>
+</div>
+<script>
+  // High density accordion interaction logic
+  document.addEventListener('DOMContentLoaded', () => {
+    const faqItems = document.querySelectorAll('.faq-item');
+    const expandAllBtn = document.getElementById('faq-expand-all');
+    const collapseAllBtn = document.getElementById('faq-collapse-all');
+    const searchInput = document.getElementById('global-faq-search');
+    const copilotSuggestions = document.querySelectorAll('.copilot-suggest');
+
+    // Toggle single item
+    faqItems.forEach(item => {
+      const toggle = item.querySelector('.faq-toggle');
+      const content = item.querySelector('.faq-content');
+      const icon = item.querySelector('.faq-icon');
+
+      toggle.addEventListener('click', () => {
+        const isOpen = content.style.maxHeight && content.style.maxHeight !== '0px';
+
+        if (isOpen) {
+          content.style.maxHeight = '0px';
+          icon.style.transform = 'rotate(0deg)';
+        } else {
+          content.style.maxHeight = content.scrollHeight + 'px';
+          icon.style.transform = 'rotate(180deg)';
+        }
+      });
+    });
+
+    // Expand All
+    if (expandAllBtn) {
+      expandAllBtn.addEventListener('click', () => {
+        faqItems.forEach(item => {
+          const content = item.querySelector('.faq-content');
+          const icon = item.querySelector('.faq-icon');
+          content.style.maxHeight = content.scrollHeight + 'px';
+          icon.style.transform = 'rotate(180deg)';
+        });
+      });
+    }
+
+    // Collapse All
+    if (collapseAllBtn) {
+      collapseAllBtn.addEventListener('click', () => {
+        faqItems.forEach(item => {
+          const content = item.querySelector('.faq-content');
+          const icon = item.querySelector('.faq-icon');
+          content.style.maxHeight = '0px';
+          icon.style.transform = 'rotate(0deg)';
+        });
+      });
+    }
+
+    // Search filter micro-interaction
+    if (searchInput) {
+      searchInput.addEventListener('input', (e) => {
+        const query = e.target.value.toLowerCase().trim();
+        faqItems.forEach(item => {
+          const text = item.textContent.toLowerCase();
+          if (query === '' || text.includes(query)) {
+            item.style.display = 'block';
+            if (query.length > 2) {
+              const content = item.querySelector('.faq-content');
+              const icon = item.querySelector('.faq-icon');
+              content.style.maxHeight = content.scrollHeight + 'px';
+              icon.style.transform = 'rotate(180deg)';
+            }
+          } else {
+            item.style.display = 'none';
+          }
+        });
+      });
+    }
+
+    // Copilot suggestion clicks
+    copilotSuggestions.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const text = btn.querySelector('span')?.textContent.replace(/[\u00AB\u00BB]/g, '').trim();
+        if (text && searchInput) {
+          searchInput.value = text;
+          searchInput.focus();
+        }
+      });
+    });
+  });
+</script></main></div></body></html>

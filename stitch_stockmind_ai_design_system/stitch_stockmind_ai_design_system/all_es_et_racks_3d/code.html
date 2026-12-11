@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="fr"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={"darkMode":"class","theme":{"extend":{"colors":{"on-secondary-fixed":"#00174b","surface-space":"#0B1224","accent-electric":"#3678FF","surface-tint":"#bbc6e7","on-secondary-container":"#cdd7ff","outline":"#8f9098","on-tertiary-fixed":"#002021","on-surface":"#d4e4fa","on-error-container":"#ffdad6","inverse-on-surface":"#233143","on-error":"#690005","inverse-primary":"#535e7b","inverse-surface":"#d4e4fa","surface-container-highest":"#273647","surface-container-lowest":"#010f1f","border-subtle":"#1E293B","tertiary-fixed":"#65f7ff","text-primary":"#F8FAFC","on-primary-fixed-variant":"#3b4662","surface":"#051424","primary-container":"#0b1730","border-interactive":"#334155","background":"#051424","tertiary-container":"#001c1e","primary":"#bbc6e7","surface-panel":"#14233F","on-primary-fixed":"#0f1b34","surface-bright":"#2c3a4c","error":"#ffb4ab","on-secondary":"#002a78","on-primary-container":"#76819f","secondary-fixed-dim":"#b4c5ff","secondary-fixed":"#dbe1ff","on-tertiary":"#003739","surface-container":"#122131","primary-fixed":"#d9e2ff","surface-depth":"#0B1730","status-success":"#10B981","on-surface-variant":"#c6c6ce","signal-cyan":"#48E0E8","surface-container-low":"#0d1c2d","on-tertiary-fixed-variant":"#004f53","on-background":"#d4e4fa","text-muted":"#64748B","tertiary-fixed-dim":"#3fdae2","secondary-container":"#0053db","secondary":"#b4c5ff","primary-fixed-dim":"#bbc6e7","on-primary":"#25304a","on-secondary-fixed-variant":"#003ea8","surface-variant":"#273647","surface-dim":"#051424","error-container":"#93000a","on-tertiary-container":"#009096","outline-variant":"#45464d","status-warning":"#F59E0B","surface-container-high":"#1c2b3c","alert-coral":"#FF855E","tertiary":"#3fdae2","status-danger":"#EF4444"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"space-md":"1rem","space-lg":"1.5rem","space-2xl":"3rem","margin":"1rem","gutter-desktop":"1.5rem","gutter":"1rem","space-sm":"0.5rem","space-xl":"2rem","space-xs":"0.25rem","margin-desktop":"2rem"},"fontFamily":{"headline-lg":["Manrope"],"label-md":["Inter"],"body-sm":["Inter"],"display-lg-mobile":["Manrope"],"headline-xl":["Manrope"],"label-xs":["Inter"],"data-mono":["Inter"],"headline-sm":["Manrope"],"display-lg":["Manrope"],"body-lg":["Inter"],"body-md":["Inter"],"kpi-value":["Manrope"]},"fontSize":{"headline-lg":["20px",{"lineHeight":"28px","letterSpacing":"-0.01em","fontWeight":"600"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"600"}],"body-sm":["13px",{"lineHeight":"18px","fontWeight":"400"}],"display-lg-mobile":["26px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"700"}],"headline-xl":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"600"}],"label-xs":["11px",{"lineHeight":"14px","letterSpacing":"0.04em","fontWeight":"600"}],"data-mono":["13px",{"lineHeight":"18px","letterSpacing":"0.01em","fontWeight":"500"}],"headline-sm":["16px",{"lineHeight":"24px","letterSpacing":"-0.005em","fontWeight":"600"}],"display-lg":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"700"}],"body-lg":["16px",{"lineHeight":"24px","fontWeight":"400"}],"body-md":["14px",{"lineHeight":"20px","fontWeight":"400"}],"kpi-value":["28px",{"lineHeight":"34px","letterSpacing":"-0.02em","fontWeight":"700"}]}}}};</script></head><body class="bg-background font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-72 bg-surface-depth z-50 flex flex-col"><div class="h-14 px-space-md flex items-center gap-space-sm bg-surface-space/60"><div class="w-2.5 h-2.5 rounded-full bg-signal-cyan animate-pulse"></div><span class="font-headline-sm text-headline-sm text-text-primary tracking-tight">StockMind<span class="text-signal-cyan">.AI</span></span><span class="px-1.5 py-0.5 rounded bg-surface-panel text-signal-cyan font-label-xs text-label-xs">SCM</span></div><div class="flex-1 overflow-y-auto px-space-sm py-space-sm space-y-space-md"><nav class="space-y-space-xs" data-active-classes="bg-surface-panel text-signal-cyan font-semibold"><div class="px-space-sm py-space-xs font-label-xs text-label-xs text-text-muted uppercase tracking-wider">Catalogue Produits</div><a class="group flex items-center gap-space-sm px-space-sm py-2 rounded text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="catalogue-et-fiches-articles" href="#"><span class="material-symbols-outlined text-[18px] text-text-muted group-hover:text-signal-cyan transition-colors">inventory_2</span><span>Catalogue &amp; Fiches Articles</span></a><a class="group flex items-center gap-space-sm px-space-sm py-2 rounded text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="categories-et-taxonomie" href="#"><span class="material-symbols-outlined text-[18px] text-text-muted group-hover:text-signal-cyan transition-colors">account_tree</span><span>Catégories &amp; Taxonomie</span></a><a class="group flex items-center gap-space-sm px-space-sm py-2 rounded text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="marques-et-fabricants" href="#"><span class="material-symbols-outlined text-[18px] text-text-muted group-hover:text-signal-cyan transition-colors">verified</span><span>Marques &amp; Fabricants</span></a><a class="group flex items-center gap-space-sm px-space-sm py-2 rounded text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="variantes-et-matrice-attributs" href="#"><span class="material-symbols-outlined text-[18px] text-text-muted group-hover:text-signal-cyan transition-colors">tune</span><span>Variantes &amp; Matrice Attributs</span></a><a class="group flex items-center gap-space-sm px-space-sm py-2 rounded text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="unites-et-regles-de-conversion" href="#"><span class="material-symbols-outlined text-[18px] text-text-muted group-hover:text-signal-cyan transition-colors">swap_horiz</span><span>Unités &amp; Règles de Conversion</span></a></nav><nav class="space-y-space-xs" data-active-classes="bg-surface-panel text-signal-cyan font-semibold"><div class="px-space-sm py-space-xs font-label-xs text-label-xs text-text-muted uppercase tracking-wider">Traçabilité &amp; Sérialisation</div><a class="group flex items-center gap-space-sm px-space-sm py-2 rounded text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="lots-et-peremptions" href="#"><span class="material-symbols-outlined text-[18px] text-text-muted group-hover:text-signal-cyan transition-colors">timelapse</span><span>Lots &amp; Péremptions</span></a><a class="group flex items-center gap-space-sm px-space-sm py-2 rounded text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="numeros-de-serie" href="#"><span class="material-symbols-outlined text-[18px] text-text-muted group-hover:text-signal-cyan transition-colors">qr_code_2</span><span>Numéros de Série (S/N)</span></a></nav><nav class="space-y-space-xs" data-active-classes="bg-surface-panel text-signal-cyan font-semibold"><div class="px-space-sm py-space-xs font-label-xs text-label-xs text-text-muted uppercase tracking-wider">Tiers &amp; Partenaires</div><a class="group flex items-center gap-space-sm px-space-sm py-2 rounded text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="fournisseurs-master-data" href="#"><span class="material-symbols-outlined text-[18px] text-text-muted group-hover:text-signal-cyan transition-colors">factory</span><span>Fournisseurs (Master Data)</span></a><a class="group flex items-center gap-space-sm px-space-sm py-2 rounded text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="comptes-clients-et-adresses" href="#"><span class="material-symbols-outlined text-[18px] text-text-muted group-hover:text-signal-cyan transition-colors">storefront</span><span>Comptes Clients &amp; Adresses</span></a></nav><nav class="space-y-space-xs" data-active-classes="bg-surface-panel text-signal-cyan font-semibold"><div class="px-space-sm py-space-xs font-label-xs text-label-xs text-text-muted uppercase tracking-wider">Topologie &amp; Infrastructure</div><a class="group flex items-center gap-space-sm px-space-sm py-2 rounded text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="entrepots-et-sites" href="#"><span class="material-symbols-outlined text-[18px] text-text-muted group-hover:text-signal-cyan transition-colors">warehouse</span><span>Entrepôts &amp; Sites</span></a><a class="group flex items-center gap-space-sm px-space-sm py-2 rounded text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="zones-logistiques" href="#"><span class="material-symbols-outlined text-[18px] text-text-muted group-hover:text-signal-cyan transition-colors">grid_view</span><span>Zones Logistiques</span></a><a class="group flex items-center gap-space-sm px-space-sm py-2 rounded text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="allees-et-racks-3d" href="#"><span class="material-symbols-outlined text-[18px] text-text-muted group-hover:text-signal-cyan transition-colors">view_in_ar</span><span>Allées &amp; Racks 3D</span></a><a class="group flex items-center gap-space-sm px-space-sm py-2 rounded text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="emplacements-et-bins" href="#"><span class="material-symbols-outlined text-[18px] text-text-muted group-hover:text-signal-cyan transition-colors">dataset</span><span>Emplacements &amp; Bins</span></a></nav><nav class="space-y-space-xs" data-active-classes="bg-surface-panel text-signal-cyan font-semibold"><div class="px-space-sm py-space-xs font-label-xs text-label-xs text-text-muted uppercase tracking-wider">Gouvernance &amp; Data Quality</div><a class="group flex items-center gap-space-sm px-space-sm py-2 rounded text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="detection-doublons-et-incoherences" href="#"><span class="material-symbols-outlined text-[18px] text-status-warning group-hover:text-signal-cyan transition-colors">auto_fix_high</span><span>Détection Doublons &amp; Incohérences</span><span class="ml-auto px-1.5 py-0.5 rounded-full bg-status-warning/10 text-status-warning font-label-xs text-label-xs font-semibold">14</span></a></nav></div><div class="p-space-sm bg-surface-space/80 flex items-center justify-between text-text-muted font-label-xs text-label-xs"><span>Sync Node EMEA-01</span><span class="flex items-center gap-1 text-status-success font-semibold"><span class="w-1.5 h-1.5 rounded-full bg-status-success"></span>OK (4ms)</span></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-14 bg-surface-space/95 backdrop-blur-xl z-40 px-space-md flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-md flex-1 min-w-0"><img alt="Logo futuriste StockMind-AI lumineux.png" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1WqqYSpOXuq114xsTzTt-J-dfNsthQDOJLAWALZ-PNTyGEcR23GE3Z4r7S7KAwF0elgfDyx_JHFg-zyPj6zRa85hCe5eyld1Ag-R7eJ44_w-_dELoXxrruzr2ebHX82OqUmMYMnewMoY1pkEawYbXZp8gWkekUYr4fuQpfeXGtkVnfhYP3IP4AMisVw3NFWi46OidSSg1MNrfDheefi5vPA5TCZ30ImHIeEdf16LhauIOGG0HTdEQMhF0o8jBV2EyLhhkbAEKTmtQ"/><span class="hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-surface-panel text-signal-cyan font-label-xs text-label-xs uppercase tracking-wider whitespace-nowrap"><span class="material-symbols-outlined text-[14px]">database</span>MASTER DATA REPOSITORY v4.9</span><div class="hidden lg:flex items-center gap-1.5 px-2 py-1.5 rounded bg-surface-depth text-on-surface font-body-sm text-body-sm"><span class="material-symbols-outlined text-[16px] text-signal-cyan">apartment</span><span class="font-medium">Global Logistics Corp</span><span class="material-symbols-outlined text-[16px] text-text-muted">expand_more</span></div><div class="relative flex-1 max-w-md hidden md:block"><span class="material-symbols-outlined absolute left-2.5 top-1/2 -translate-y-1/2 text-[18px] text-text-muted">search</span><input class="w-full h-8 pl-8 pr-3 rounded bg-surface-depth text-text-primary placeholder:text-text-muted font-body-sm text-body-sm focus:outline-none focus:ring-1 focus:ring-accent-electric" placeholder="Recherche universelle (SKU, Lot, N° Série, Emplacement)..." type="text"/></div></div><div class="flex items-center gap-space-md"><div class="hidden 2xl:flex items-center gap-2 px-2.5 py-1 rounded bg-surface-depth font-label-xs text-label-xs"><span class="relative flex h-2 w-2"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-status-success opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-status-success"></span></span><span class="text-on-surface-variant">Multi-Hubs :</span><span class="text-status-success font-semibold">12/12 Synchronisés</span></div><div class="hidden xl:flex items-center gap-1.5 px-2.5 py-1 rounded bg-tertiary-container text-tertiary font-label-xs text-label-xs"><span class="material-symbols-outlined text-[14px] text-tertiary animate-spin">sync</span><span class="font-medium">IA Rapprochement Actif</span></div><button aria-label="Notifications" class="relative p-1.5 text-on-surface-variant hover:text-on-surface hover:bg-surface-panel rounded transition-colors"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-1 right-1 w-2 h-2 rounded-full bg-alert-coral"></span></button><div class="flex items-center gap-2 pl-space-xs"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><div class="hidden sm:flex flex-col text-left"><span class="font-label-md text-label-md text-text-primary leading-none">Alexandre V.</span><span class="font-label-xs text-label-xs text-text-muted leading-none mt-1">Lead Data Steward</span></div></div></div></header><main class="w-full pt-14 bg-background min-h-screen px-margin-desktop py-space-lg"><div class="flex flex-col w-full gap-space-lg text-on-surface">
+<!-- Entête de Commande Opérationnelle -->
+<section class="flex flex-col xl:flex-row items-start xl:items-center justify-between gap-space-md bg-surface-depth p-space-lg rounded-xl shadow-xl relative overflow-hidden">
+<div class="absolute -right-20 -top-24 w-80 h-80 rounded-full bg-accent-electric/10 blur-3xl pointer-events-none"></div>
+<div class="absolute -left-12 -bottom-16 w-60 h-60 rounded-full bg-signal-cyan/10 blur-3xl pointer-events-none"></div>
+<div class="relative z-10 space-y-1">
+<div class="flex items-center gap-2">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-surface-panel text-signal-cyan font-label-xs text-label-xs uppercase tracking-wider">
+<span class="material-symbols-outlined text-[14px]">view_in_ar</span> Structure Topologique 3D
+        </span>
+<span class="text-text-muted font-label-xs text-label-xs">• Hub EMEA Central / Hall A</span>
+</div>
+<h1 class="font-headline-xl text-headline-xl text-text-primary tracking-tight">
+        Modélisation des Allées &amp; Structure des Racks <span class="text-signal-cyan font-normal text-headline-sm">(Visualisation 3D/Isométrique)</span>
+</h1>
+<p class="font-body-sm text-body-sm text-text-muted max-w-2xl">
+        Cartographie volumétrique haute précision, contrôle des charges statiques normées EN 15635 et surveillance dynamique de l'intégrité des traverses.
+      </p>
+</div>
+<!-- Actions CTA -->
+<div class="relative z-10 flex flex-wrap items-center gap-space-sm w-full xl:w-auto">
+<button class="flex items-center gap-1.5 px-3.5 py-2 rounded bg-surface-panel text-text-primary hover:bg-surface-bright transition-colors font-label-md text-label-md shadow-sm">
+<span class="material-symbols-outlined text-[18px] text-signal-cyan">post_add</span>
+<span>Générer Racks en Série</span>
+</button>
+<button class="flex items-center gap-1.5 px-3.5 py-2 rounded bg-surface-panel text-text-primary hover:bg-surface-bright transition-colors font-label-md text-label-md shadow-sm">
+<span class="material-symbols-outlined text-[18px] text-status-warning">balance</span>
+<span>Calcul de Charge Maximale Sol</span>
+</button>
+<button class="flex items-center gap-1.5 px-4 py-2 rounded bg-accent-electric text-text-primary hover:opacity-95 active:scale-95 transition-all font-label-md text-label-md shadow-md" id="btn-fullscreen-toggle">
+<span class="material-symbols-outlined text-[18px]">fullscreen</span>
+<span>Vue Isométrique Plein Écran</span>
+</button>
+</div>
+</section>
+<!-- Bloc KPIs Télémétriques -->
+<section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-space-md">
+<!-- KPI 1 -->
+<div class="p-space-md rounded-xl bg-surface-depth shadow-md relative overflow-hidden flex flex-col justify-between">
+<div class="flex items-center justify-between text-text-muted">
+<span class="font-label-xs text-label-xs uppercase tracking-wider">Allées Opérationnelles</span>
+<span class="material-symbols-outlined text-signal-cyan text-[20px]">alt_route</span>
+</div>
+<div class="mt-space-sm flex items-baseline gap-2">
+<span class="font-kpi-value text-kpi-value text-text-primary font-bold">124</span>
+<span class="font-label-xs text-label-xs text-status-success font-semibold flex items-center">
+<span class="material-symbols-outlined text-[14px]">check_circle</span> 100% calibrées
+        </span>
+</div>
+<div class="mt-2 w-full bg-surface-container rounded-full h-1.5 overflow-hidden">
+<div class="bg-signal-cyan h-full rounded-full" style="width: 92%;"></div>
+</div>
+</div>
+<!-- KPI 2 -->
+<div class="p-space-md rounded-xl bg-surface-depth shadow-md relative overflow-hidden flex flex-col justify-between">
+<div class="flex items-center justify-between text-text-muted">
+<span class="font-label-xs text-label-xs uppercase tracking-wider">Racks Métalliques Certifiés</span>
+<span class="material-symbols-outlined text-accent-electric text-[20px]">shelves</span>
+</div>
+<div class="mt-space-sm flex items-baseline gap-2">
+<span class="font-kpi-value text-kpi-value text-text-primary font-bold">860</span>
+<span class="font-label-xs text-label-xs text-on-surface-variant">Conformes EN 15635</span>
+</div>
+<div class="mt-2 w-full bg-surface-container rounded-full h-1.5 overflow-hidden">
+<div class="bg-accent-electric h-full rounded-full" style="width: 98%;"></div>
+</div>
+</div>
+<!-- KPI 3 -->
+<div class="p-space-md rounded-xl bg-surface-depth shadow-md relative overflow-hidden flex flex-col justify-between">
+<div class="flex items-center justify-between text-text-muted">
+<span class="font-label-xs text-label-xs uppercase tracking-wider">Hauteur Sous Plafond Max</span>
+<span class="material-symbols-outlined text-tertiary text-[20px]">height</span>
+</div>
+<div class="mt-space-sm flex items-baseline gap-2">
+<span class="font-kpi-value text-kpi-value text-text-primary font-bold">14.5 <span class="font-headline-sm text-headline-sm font-normal text-text-muted">m</span></span>
+<span class="font-label-xs text-label-xs text-signal-cyan font-semibold">Tirant d'air 1.8m OK</span>
+</div>
+<div class="mt-2 w-full bg-surface-container rounded-full h-1.5 overflow-hidden">
+<div class="bg-tertiary h-full rounded-full" style="width: 82%;"></div>
+</div>
+</div>
+<!-- KPI 4 -->
+<div class="p-space-md rounded-xl bg-surface-depth shadow-md relative overflow-hidden flex flex-col justify-between">
+<div class="flex items-center justify-between text-text-muted">
+<span class="font-label-xs text-label-xs uppercase tracking-wider">Charge Moyenne Travée</span>
+<span class="material-symbols-outlined text-alert-coral text-[20px]">speed</span>
+</div>
+<div class="mt-space-sm flex items-baseline gap-2">
+<span class="font-kpi-value text-kpi-value text-text-primary font-bold">4 200 <span class="font-headline-sm text-headline-sm font-normal text-text-muted">kg</span></span>
+<span class="font-label-xs text-label-xs text-status-warning font-semibold bg-status-warning/10 px-1.5 py-0.5 rounded">88% limite</span>
+</div>
+<div class="mt-2 w-full bg-surface-container rounded-full h-1.5 overflow-hidden">
+<div class="bg-status-warning h-full rounded-full" style="width: 88%;"></div>
+</div>
+</div>
+</section>
+<!-- Barre de Sélection & Contrôle de Vue -->
+<section class="bg-surface-depth p-space-md rounded-xl shadow-md flex flex-wrap items-center justify-between gap-space-md">
+<div class="flex flex-wrap items-center gap-space-md">
+<!-- Choix Allée -->
+<div class="flex items-center gap-2">
+<span class="font-label-xs text-label-xs text-text-muted uppercase tracking-wider">Allée :</span>
+<div class="flex bg-surface-panel p-1 rounded-lg gap-1">
+<button class="px-2.5 py-1 rounded text-text-muted hover:text-text-primary font-label-md text-label-md transition-colors">Allée A</button>
+<button class="px-2.5 py-1 rounded bg-accent-electric text-text-primary font-label-md text-label-md shadow-sm">Allée B</button>
+<button class="px-2.5 py-1 rounded text-text-muted hover:text-text-primary font-label-md text-label-md transition-colors">Allée C</button>
+<button class="px-2.5 py-1 rounded text-text-muted hover:text-text-primary font-label-md text-label-md transition-colors">Allée D</button>
+<button class="px-2.5 py-1 rounded text-text-muted hover:text-text-primary font-label-md text-label-md transition-colors">Allée E</button>
+</div>
+</div>
+<div class="h-6 w-px bg-surface-container-highest hidden md:block"></div>
+<!-- Plage de Racks -->
+<div class="flex items-center gap-2">
+<span class="font-label-xs text-label-xs text-text-muted uppercase tracking-wider">Travée :</span>
+<select class="bg-surface-space text-text-primary font-body-sm text-body-sm px-3 py-1.5 rounded-lg focus:outline-none focus:ring-1 focus:ring-signal-cyan" id="rack-selector">
+<option value="B-04">Rack B-04 (Sélectionné)</option>
+<option value="B-01">Rack B-01 - Standard Pallet</option>
+<option value="B-02">Rack B-02 - Heavy Load</option>
+<option value="B-03">Rack B-03 - Dynamique Gravitaire</option>
+<option value="B-05">Rack B-05 - Cantilever Spécifique</option>
+<option value="B-06">Rack B-06 - Standard Pallet</option>
+</select>
+<span class="font-label-xs text-label-xs text-text-muted">Plage globale : B-01 à B-24</span>
+</div>
+</div>
+<!-- Légende interactive -->
+<div class="flex items-center flex-wrap gap-3 font-label-xs text-label-xs">
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-sm bg-status-success/30"></span>
+<span class="text-text-muted">Libre</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-sm bg-accent-electric"></span>
+<span class="text-text-muted">Occupée</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-sm bg-signal-cyan shadow-sm"></span>
+<span class="text-text-muted">Réservée</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-sm bg-status-warning"></span>
+<span class="text-text-muted">Pré-alerte charge</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-sm bg-alert-coral animate-pulse"></span>
+<span class="text-text-muted">Surcharge / Inspection</span>
+</div>
+</div>
+</section>
+<!-- Zone Principale : Modélisation Spatiale & Détails Techniques -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
+<!-- Visualisation 3D / Isométrique Schématique (8 Colonnes) -->
+<section class="lg:col-span-8 bg-surface-depth rounded-xl shadow-xl p-space-md flex flex-col gap-space-md">
+<!-- Toolbar de la Scène 3D -->
+<div class="flex items-center justify-between bg-surface-space px-space-md py-2 rounded-lg">
+<div class="flex items-center gap-3">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-status-success animate-ping"></span>
+<span class="font-data-mono text-data-mono text-signal-cyan">AXIS_X: 42.18m | AXIS_Y: 14.50m | ROT: 35° ISO</span>
+</div>
+</div>
+<div class="flex items-center gap-1 bg-surface-panel p-1 rounded">
+<button class="px-2 py-0.5 rounded bg-accent-electric text-text-primary font-label-xs text-label-xs" id="view-iso-btn">Isométrique 3D</button>
+<button class="px-2 py-0.5 rounded text-text-muted hover:text-text-primary font-label-xs text-label-xs transition-colors" id="view-front-btn">Élévation Face</button>
+<button class="px-2 py-0.5 rounded text-text-muted hover:text-text-primary font-label-xs text-label-xs transition-colors" id="view-top-btn">Vue Zénithale</button>
+</div>
+</div>
+<!-- Canvas SVG Isométrique et Élévation -->
+<div class="relative w-full h-[520px] bg-surface-space rounded-xl overflow-hidden flex items-center justify-center p-4">
+<!-- Repères de grille spatiale de sol -->
+<svg class="absolute inset-0 w-full h-full opacity-20 pointer-events-none" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<pattern height="24" id="iso-grid" patterntransform="rotate(25)" patternunits="userSpaceOnUse" width="40">
+<line stroke="#3678FF" stroke-width="0.7" x1="0" x2="40" y1="0" y2="0"></line>
+<line stroke="#3678FF" stroke-width="0.7" x1="0" x2="0" y1="0" y2="24"></line>
+</pattern>
+</defs>
+<rect fill="url(#iso-grid)" height="100%" width="100%"></rect>
+</svg>
+<!-- Vue Structure Rack Interactive Isométrique -->
+<div class="relative z-10 w-full max-w-2xl transition-all duration-500 transform scale-100 flex flex-col items-center" id="isometric-rack-stage">
+<!-- En-tête statut du rack sélectionné -->
+<div class="flex items-center justify-between w-full mb-3 px-2">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-headline-sm text-text-primary">Rack Travée B-04</span>
+<span class="px-2 py-0.5 rounded bg-surface-panel text-signal-cyan font-label-xs text-label-xs">Alvéoles: 15 / 20 Occupées</span>
+</div>
+<span class="font-data-mono text-data-mono text-text-muted">Charge globale: 12 400 kg / 15 000 kg</span>
+</div>
+<!-- Matrice Structurale Élevée (5 Niveaux : N4 à N0 Sol) -->
+<div class="w-full space-y-2 p-3 bg-surface-depth/80 rounded-lg shadow-inner">
+<!-- NIVEAU 4 (N4: H 11.6m - 14.5m) -->
+<div class="flex items-center gap-2">
+<span class="w-8 text-right font-data-mono text-label-xs text-text-muted">N4</span>
+<div class="grid grid-cols-4 gap-2 flex-1">
+<!-- Alvéole B-04-4A -->
+<div class="cell-node cursor-pointer group p-2.5 rounded bg-status-success/15 hover:bg-status-success/30 transition-all flex flex-col justify-between h-18" onclick="selectCell('B-04-4A', 'Vide', '0 kg', 'Libre pour affectation palette EURO')">
+<div class="flex justify-between items-center text-status-success font-label-xs text-label-xs">
+<span>4A</span>
+<span class="material-symbols-outlined text-[14px]">check_box_outline_blank</span>
+</div>
+<span class="font-data-mono text-[10px] text-on-surface-variant group-hover:text-text-primary">0 kg (Libre)</span>
+</div>
+<!-- Alvéole B-04-4B -->
+<div class="cell-node cursor-pointer group p-2.5 rounded bg-accent-electric text-text-primary hover:opacity-90 transition-all flex flex-col justify-between h-18 shadow-sm" onclick="selectCell('B-04-4B', 'SKU-88219 (Composants)', '720 kg', 'Charge légère sécurisée')">
+<div class="flex justify-between items-center font-label-xs text-label-xs">
+<span>4B</span>
+<span class="material-symbols-outlined text-[14px]">inventory_2</span>
+</div>
+<span class="font-data-mono text-[10px] text-text-primary/80">720 kg</span>
+</div>
+<!-- Alvéole B-04-4C -->
+<div class="cell-node cursor-pointer group p-2.5 rounded bg-accent-electric text-text-primary hover:opacity-90 transition-all flex flex-col justify-between h-18 shadow-sm" onclick="selectCell('B-04-4C', 'SKU-10928 (Cartons)', '650 kg', 'Contrôle volumétrique optimal')">
+<div class="flex justify-between items-center font-label-xs text-label-xs">
+<span>4C</span>
+<span class="material-symbols-outlined text-[14px]">inventory_2</span>
+</div>
+<span class="font-data-mono text-[10px] text-text-primary/80">650 kg</span>
+</div>
+<!-- Alvéole B-04-4D -->
+<div class="cell-node cursor-pointer group p-2.5 rounded bg-signal-cyan/25 hover:bg-signal-cyan/40 transition-all flex flex-col justify-between h-18" onclick="selectCell('B-04-4D', 'Réservation Transfert AGV #12', '900 kg attendus', 'Arrivée estimée dans 14 min')">
+<div class="flex justify-between items-center text-signal-cyan font-label-xs text-label-xs">
+<span>4D</span>
+<span class="material-symbols-outlined text-[14px]">lock_clock</span>
+</div>
+<span class="font-data-mono text-[10px] text-signal-cyan font-semibold">Réservé AGV</span>
+</div>
+</div>
+</div>
+<!-- Traverses métalliques (Lisse jaune industrielle stylisée) -->
+<div class="h-1 bg-surface-container-highest mx-10 rounded-full flex justify-between items-center px-4">
+<span class="w-1.5 h-1.5 rounded-full bg-status-warning"></span>
+<span class="w-1.5 h-1.5 rounded-full bg-status-warning"></span>
+</div>
+<!-- NIVEAU 3 (N3: H 8.7m - 11.6m) -->
+<div class="flex items-center gap-2">
+<span class="w-8 text-right font-data-mono text-label-xs text-text-muted">N3</span>
+<div class="grid grid-cols-4 gap-2 flex-1">
+<!-- Alvéole B-04-3A -->
+<div class="cell-node cursor-pointer group p-2.5 rounded bg-accent-electric text-text-primary hover:opacity-90 transition-all flex flex-col justify-between h-18 shadow-sm" onclick="selectCell('B-04-3A', 'SKU-33012 (Moteurs pas-à-pas)', '1 250 kg', 'Palette standard CP1')">
+<div class="flex justify-between items-center font-label-xs text-label-xs">
+<span>3A</span>
+<span class="material-symbols-outlined text-[14px]">inventory_2</span>
+</div>
+<span class="font-data-mono text-[10px] text-text-primary/80">1 250 kg</span>
+</div>
+<!-- Alvéole B-04-3B -->
+<div class="cell-node cursor-pointer group p-2.5 rounded bg-accent-electric text-text-primary hover:opacity-90 transition-all flex flex-col justify-between h-18 shadow-sm" onclick="selectCell('B-04-3B', 'SKU-33013 (Moteurs pas-à-pas)', '1 250 kg', 'Palette standard CP1')">
+<div class="flex justify-between items-center font-label-xs text-label-xs">
+<span>3B</span>
+<span class="material-symbols-outlined text-[14px]">inventory_2</span>
+</div>
+<span class="font-data-mono text-[10px] text-text-primary/80">1 250 kg</span>
+</div>
+<!-- Alvéole B-04-3C (ALERTE INSPECTION - LISSE PLIÉE) -->
+<div class="cell-node cursor-pointer group p-2.5 rounded bg-alert-coral/20 text-alert-coral hover:bg-alert-coral/30 transition-all flex flex-col justify-between h-18 shadow-sm animate-pulse" onclick="selectCell('B-04-3C', 'ALERTE : Déformation traverse observée', '1 980 kg (MAX CRITIQUE)', 'Défaut géométrique lisse rapporté par LiDAR Chariot #04')">
+<div class="flex justify-between items-center font-label-xs text-label-xs font-bold">
+<span>3C</span>
+<span class="material-symbols-outlined text-[16px]">warning</span>
+</div>
+<span class="font-data-mono text-[10px] font-bold">Alerte Inspection</span>
+</div>
+<!-- Alvéole B-04-3D -->
+<div class="cell-node cursor-pointer group p-2.5 rounded bg-accent-electric text-text-primary hover:opacity-90 transition-all flex flex-col justify-between h-18 shadow-sm" onclick="selectCell('B-04-3D', 'SKU-54109 (Visserie)', '1 100 kg', 'Stock tampon atelier')">
+<div class="flex justify-between items-center font-label-xs text-label-xs">
+<span>3D</span>
+<span class="material-symbols-outlined text-[14px]">inventory_2</span>
+</div>
+<span class="font-data-mono text-[10px] text-text-primary/80">1 100 kg</span>
+</div>
+</div>
+</div>
+<!-- Traverse -->
+<div class="h-1 bg-surface-container-highest mx-10 rounded-full flex justify-between items-center px-4">
+<span class="w-1.5 h-1.5 rounded-full bg-status-warning"></span>
+<span class="w-1.5 h-1.5 rounded-full bg-status-warning"></span>
+</div>
+<!-- NIVEAU 2 (N2: H 5.8m - 8.7m) -->
+<div class="flex items-center gap-2">
+<span class="w-8 text-right font-data-mono text-label-xs text-text-muted">N2</span>
+<div class="grid grid-cols-4 gap-2 flex-1">
+<div class="cell-node cursor-pointer group p-2.5 rounded bg-accent-electric text-text-primary hover:opacity-90 transition-all flex flex-col justify-between h-18 shadow-sm" onclick="selectCell('B-04-2A', 'SKU-77180 (Batteries Li-ion)', '1 400 kg', 'Zone tempérée sous sprinklers')">
+<div class="flex justify-between items-center font-label-xs text-label-xs">
+<span>2A</span>
+<span class="material-symbols-outlined text-[14px]">inventory_2</span>
+</div>
+<span class="font-data-mono text-[10px] text-text-primary/80">1 400 kg</span>
+</div>
+<div class="cell-node cursor-pointer group p-2.5 rounded bg-accent-electric text-text-primary hover:opacity-90 transition-all flex flex-col justify-between h-18 shadow-sm" onclick="selectCell('B-04-2B', 'SKU-77181 (Batteries Li-ion)', '1 420 kg', 'Zone tempérée sous sprinklers')">
+<div class="flex justify-between items-center font-label-xs text-label-xs">
+<span>2B</span>
+<span class="material-symbols-outlined text-[14px]">inventory_2</span>
+</div>
+<span class="font-data-mono text-[10px] text-text-primary/80">1 420 kg</span>
+</div>
+<div class="cell-node cursor-pointer group p-2.5 rounded bg-status-success/15 hover:bg-status-success/30 transition-all flex flex-col justify-between h-18" onclick="selectCell('B-04-2C', 'Vide', '0 kg', 'Libre pour affectation palette EURO')">
+<div class="flex justify-between items-center text-status-success font-label-xs text-label-xs">
+<span>2C</span>
+<span class="material-symbols-outlined text-[14px]">check_box_outline_blank</span>
+</div>
+<span class="font-data-mono text-[10px] text-on-surface-variant group-hover:text-text-primary">0 kg (Libre)</span>
+</div>
+<div class="cell-node cursor-pointer group p-2.5 rounded bg-signal-cyan/25 hover:bg-signal-cyan/40 transition-all flex flex-col justify-between h-18" onclick="selectCell('B-04-2D', 'Réservation Préparation Sortie', '1 100 kg', 'Expédition prévue 16:30')">
+<div class="flex justify-between items-center text-signal-cyan font-label-xs text-label-xs">
+<span>2D</span>
+<span class="material-symbols-outlined text-[14px]">lock_clock</span>
+</div>
+<span class="font-data-mono text-[10px] text-signal-cyan font-semibold">Réservé Sortie</span>
+</div>
+</div>
+</div>
+<!-- Traverse -->
+<div class="h-1 bg-surface-container-highest mx-10 rounded-full flex justify-between items-center px-4">
+<span class="w-1.5 h-1.5 rounded-full bg-status-warning"></span>
+<span class="w-1.5 h-1.5 rounded-full bg-status-warning"></span>
+</div>
+<!-- NIVEAU 1 (N1: H 2.9m - 5.8m) -->
+<div class="flex items-center gap-2">
+<span class="w-8 text-right font-data-mono text-label-xs text-text-muted">N1</span>
+<div class="grid grid-cols-4 gap-2 flex-1">
+<div class="cell-node cursor-pointer group p-2.5 rounded bg-accent-electric text-text-primary hover:opacity-90 transition-all flex flex-col justify-between h-18 shadow-sm" onclick="selectCell('B-04-1A', 'SKU-00912 (Armoires Électriques)', '1 600 kg', 'Charge lourde certifiée')">
+<div class="flex justify-between items-center font-label-xs text-label-xs">
+<span>1A</span>
+<span class="material-symbols-outlined text-[14px]">inventory_2</span>
+</div>
+<span class="font-data-mono text-[10px] text-text-primary/80">1 600 kg</span>
+</div>
+<div class="cell-node cursor-pointer group p-2.5 rounded bg-accent-electric text-text-primary hover:opacity-90 transition-all flex flex-col justify-between h-18 shadow-sm" onclick="selectCell('B-04-1B', 'SKU-00913 (Armoires Électriques)', '1 620 kg', 'Charge lourde certifiée')">
+<div class="flex justify-between items-center font-label-xs text-label-xs">
+<span>1B</span>
+<span class="material-symbols-outlined text-[14px]">inventory_2</span>
+</div>
+<span class="font-data-mono text-[10px] text-text-primary/80">1 620 kg</span>
+</div>
+<div class="cell-node cursor-pointer group p-2.5 rounded bg-status-warning/20 text-status-warning hover:bg-status-warning/30 transition-all flex flex-col justify-between h-18 shadow-sm" onclick="selectCell('B-04-1C', 'Pré-alerte: Charge Asymétrique', '1 850 kg', 'Limite par lisse approchée (88%)')">
+<div class="flex justify-between items-center font-label-xs text-label-xs">
+<span>1C</span>
+<span class="material-symbols-outlined text-[14px]">warning_amber</span>
+</div>
+<span class="font-data-mono text-[10px] font-semibold">1 850 kg (88%)</span>
+</div>
+<div class="cell-node cursor-pointer group p-2.5 rounded bg-accent-electric text-text-primary hover:opacity-90 transition-all flex flex-col justify-between h-18 shadow-sm" onclick="selectCell('B-04-1D', 'SKU-99014 (Transformateurs)', '1 500 kg', 'Validation pont roulant')">
+<div class="flex justify-between items-center font-label-xs text-label-xs">
+<span>1D</span>
+<span class="material-symbols-outlined text-[14px]">inventory_2</span>
+</div>
+<span class="font-data-mono text-[10px] text-text-primary/80">1 500 kg</span>
+</div>
+</div>
+</div>
+<!-- Traverse -->
+<div class="h-1 bg-surface-container-highest mx-10 rounded-full flex justify-between items-center px-4">
+<span class="w-1.5 h-1.5 rounded-full bg-status-warning"></span>
+<span class="w-1.5 h-1.5 rounded-full bg-status-warning"></span>
+</div>
+<!-- NIVEAU 0 (N0: Sol 0.0m - 2.9m) -->
+<div class="flex items-center gap-2">
+<span class="w-8 text-right font-data-mono text-label-xs text-text-muted">N0</span>
+<div class="grid grid-cols-4 gap-2 flex-1">
+<div class="cell-node cursor-pointer group p-2.5 rounded bg-accent-electric text-text-primary hover:opacity-90 transition-all flex flex-col justify-between h-18 shadow-sm" onclick="selectCell('B-04-0A', 'SKU-00101 (Bobines Cuivre)', '2 100 kg', 'Pose directe semelle renforcée')">
+<div class="flex justify-between items-center font-label-xs text-label-xs">
+<span>0A</span>
+<span class="material-symbols-outlined text-[14px]">inventory_2</span>
+</div>
+<span class="font-data-mono text-[10px] text-text-primary/80">2 100 kg (Sol)</span>
+</div>
+<div class="cell-node cursor-pointer group p-2.5 rounded bg-accent-electric text-text-primary hover:opacity-90 transition-all flex flex-col justify-between h-18 shadow-sm" onclick="selectCell('B-04-0B', 'SKU-00102 (Bobines Cuivre)', '2 150 kg', 'Pose directe semelle renforcée')">
+<div class="flex justify-between items-center font-label-xs text-label-xs">
+<span>0B</span>
+<span class="material-symbols-outlined text-[14px]">inventory_2</span>
+</div>
+<span class="font-data-mono text-[10px] text-text-primary/80">2 150 kg (Sol)</span>
+</div>
+<div class="cell-node cursor-pointer group p-2.5 rounded bg-accent-electric text-text-primary hover:opacity-90 transition-all flex flex-col justify-between h-18 shadow-sm" onclick="selectCell('B-04-0C', 'SKU-00103 (Bobines Cuivre)', '2 050 kg', 'Pose directe semelle renforcée')">
+<div class="flex justify-between items-center font-label-xs text-label-xs">
+<span>0C</span>
+<span class="material-symbols-outlined text-[14px]">inventory_2</span>
+</div>
+<span class="font-data-mono text-[10px] text-text-primary/80">2 050 kg (Sol)</span>
+</div>
+<div class="cell-node cursor-pointer group p-2.5 rounded bg-status-success/15 hover:bg-status-success/30 transition-all flex flex-col justify-between h-18" onclick="selectCell('B-04-0D', 'Vide Sol', '0 kg', 'Accessible transpalette manuel')">
+<div class="flex justify-between items-center text-status-success font-label-xs text-label-xs">
+<span>0D</span>
+<span class="material-symbols-outlined text-[14px]">check_box_outline_blank</span>
+</div>
+<span class="font-data-mono text-[10px] text-on-surface-variant group-hover:text-text-primary">0 kg (Libre)</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Sabots de protection et ancrage dalle -->
+<div class="w-full flex justify-between px-10 mt-1">
+<span class="font-data-mono text-[9px] text-text-muted flex items-center gap-1">
+<span class="w-2 h-2 bg-status-warning rounded-sm inline-block"></span> Sabot d'ancrage M16 OK
+            </span>
+<span class="font-data-mono text-[9px] text-text-muted flex items-center gap-1">
+<span class="w-2 h-2 bg-status-warning rounded-sm inline-block"></span> Sabot d'ancrage M16 OK
+            </span>
+</div>
+</div>
+<!-- Télémétrie d'infrastructure physique en overlay -->
+<div class="absolute bottom-3 left-3 bg-surface-panel/90 backdrop-blur-md p-2 rounded-lg flex items-center gap-3">
+<div class="w-10 h-10 rounded bg-accent-electric/20 flex items-center justify-center text-signal-cyan">
+<span class="material-symbols-outlined">sensors</span>
+</div>
+<div>
+<div class="font-label-xs text-label-xs text-text-muted">Capteurs de flèche laser</div>
+<div class="font-data-mono text-data-mono text-text-primary">Déviation max: 1.8mm (Tolérance 5.0mm)</div>
+</div>
+</div>
+</div>
+<!-- Galerie Visuelle du Site & Vérification Terrain -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-space-md pt-2">
+<div class="relative rounded-lg overflow-hidden h-28 group bg-surface-space">
+<img class="w-full h-full object-cover opacity-75 group-hover:opacity-100 transition-opacity" data-alt="High-density industrial automated warehouse aisle showing tall metal racking system with robotic pallet cranes, luminous blue telemetry lines on polished concrete floor, volumetric perspective, dark ambient lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXGplfJBvPf0xaJByQ-0ucvOGJKH-pyUDZdHEEbmn6CpnpBAqosBE3_-pm8SszPhHcTmcnFwmjcTJsmAU62tnQXuKQcfxUSnxL3C9_49NaZACcKOTMkWbjPOzKZ5C24pBVAH9eRSyIut8SUEb9x1BvjdhVDCLolsvrZh5ZXPcayhXpBq63bNR7ij3WFZWmDE5CYFZ8JMo-81qw6HKUWP1qJJt3HTUF01lJTHaRiw8tqvDMdlVnNJdx"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-space via-transparent to-transparent"></div>
+<span class="absolute bottom-2 left-2 font-label-xs text-label-xs text-text-primary font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-signal-cyan">photo_camera</span> Scan LiDAR Allée B
+          </span>
+</div>
+<div class="relative rounded-lg overflow-hidden h-28 group bg-surface-space">
+<img class="w-full h-full object-cover opacity-75 group-hover:opacity-100 transition-opacity" data-alt="Close up of structural industrial pallet rack crossbeams with safety pins, yellow steel load labels, heavy duty steel uprights in clean dark warehouse setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0Rai1ziBRQc2TqM4WxAMpvHspwV6Fw5Wjo1vA4sN1UMJKO-t5b6sJwqSFUXnaujSK3tjTP_U0VA5I8R_CWp3EXq85ROCyK4jAU86oDyW_5NK_fhjl93WY97cSgvUXn9m_NK1jgz-C6Uv6aJK7OvvsjSMcePnZyV87v6WQzOPeytoi_QZYrHODuLMy6Hu36b3A2B8Wa7WsEmUYUP-JjHgoYmtj7KyjlNJM1BMxJWndEnC3HqJ6whZQ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-space via-transparent to-transparent"></div>
+<span class="absolute bottom-2 left-2 font-label-xs text-label-xs text-text-primary font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-status-warning">verified</span> Lisse &amp; Goupilles EN 15635
+          </span>
+</div>
+<div class="relative rounded-lg overflow-hidden h-28 group bg-surface-space">
+<img class="w-full h-full object-cover opacity-75 group-hover:opacity-100 transition-opacity" data-alt="Autonomous AGV forklift navigating high-bay warehouse corridor with blue laser navigation field and pallets stacked on heavy structural racking" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBNNZ_75_zsbFDI8TMJcAD_1jMH1sG7y88R84U-v7xQkJr1dUoElTWyAkvFIYjzqotK_Vxz_WEfikQfRd7rYLsKS62jiMf8GpjHqO1enrkOYVaqGnGmYyNjflXMVLviqHZ-6mKWRhKncATw5MCSvLS4VPXvbQ05-icWGt--QoO_uGSFOegZ0L-uJ7qIpdsM-p-53K5XYC-hpE_EPfW85tKVcQU5GqTKmOeT_V15utlxm7HTdsZ5PHt6"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-space via-transparent to-transparent"></div>
+<span class="absolute bottom-2 left-2 font-label-xs text-label-xs text-text-primary font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-tertiary">precision_manufacturing</span> AGV Fleet Nav Node #09
+          </span>
+</div>
+</div>
+</section>
+<!-- Panneau Latéral : Fiche Technique & Actions d'Intervention (4 Colonnes) -->
+<aside class="lg:col-span-4 flex flex-col gap-space-md">
+<!-- Fiche Spécifications Techniques -->
+<div class="bg-surface-depth rounded-xl shadow-xl p-space-md space-y-space-md">
+<div class="flex items-center justify-between pb-space-sm border-b border-surface-panel">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-signal-cyan text-[20px]">engineering</span>
+<h2 class="font-headline-sm text-headline-sm text-text-primary">Fiche Technique Rack</h2>
+</div>
+<span class="px-2 py-0.5 rounded font-label-xs text-label-xs bg-status-success/20 text-status-success font-semibold">
+            Opérationnel
+          </span>
+</div>
+<!-- Métriques Rack Clés -->
+<div class="space-y-3 font-body-sm text-body-sm">
+<div class="flex justify-between items-center py-1">
+<span class="text-text-muted">Type de Rack :</span>
+<span class="font-medium text-text-primary text-right">Rack à Palettes à Accumulation</span>
+</div>
+<div class="flex justify-between items-center py-1">
+<span class="text-text-muted">Configuration :</span>
+<span class="font-data-mono text-text-primary">5 Niveaux (N0 Sol + N1 à N4)</span>
+</div>
+<div class="flex justify-between items-center py-1">
+<span class="text-text-muted">Hauteur utile / niveau :</span>
+<span class="font-data-mono text-text-primary">2 400 mm</span>
+</div>
+<div class="flex justify-between items-center py-1">
+<span class="text-text-muted">Charge max / paire lisses :</span>
+<span class="font-data-mono text-signal-cyan font-bold">3 000 kg (EN 15635)</span>
+</div>
+<div class="flex justify-between items-center py-1">
+<span class="text-text-muted">Capacité totale travée :</span>
+<span class="font-data-mono text-text-primary">15 000 kg max</span>
+</div>
+<div class="flex justify-between items-center py-1">
+<span class="text-text-muted">Dernière inspection périodique :</span>
+<span class="font-data-mono text-status-success font-medium">14 Janvier 2025</span>
+</div>
+<div class="flex justify-between items-center py-1">
+<span class="text-text-muted">Prochain audit obligatoire :</span>
+<span class="font-data-mono text-status-warning font-medium">14 Juillet 2025 (J-158)</span>
+</div>
+<div class="flex justify-between items-center py-1">
+<span class="text-text-muted">Certificat Conformité :</span>
+<span class="font-data-mono text-text-primary text-xs underline cursor-pointer hover:text-signal-cyan">APAVE-SCM-2024-991A</span>
+</div>
+</div>
+<!-- Jauge d'utilisation actuelle -->
+<div class="p-space-sm bg-surface-space rounded-lg space-y-2">
+<div class="flex justify-between text-label-xs font-label-xs">
+<span class="text-text-muted">Taux de Charge Statique Travée B-04</span>
+<span class="text-text-primary font-bold">82.6%</span>
+</div>
+<div class="w-full bg-surface-panel rounded-full h-2 overflow-hidden">
+<div class="bg-gradient-to-r from-accent-electric to-status-warning h-full rounded-full" style="width: 82.6%;"></div>
+</div>
+<div class="flex justify-between text-[11px] text-text-muted font-data-mono">
+<span>Actuel : 12 400 kg</span>
+<span>Rupture : 15 000 kg</span>
+</div>
+</div>
+</div>
+<!-- Focus Alvéole Sélectionnée -->
+<div class="bg-surface-depth rounded-xl shadow-xl p-space-md space-y-3" id="cell-detail-card">
+<div class="flex items-center justify-between">
+<span class="font-label-xs text-label-xs text-signal-cyan uppercase tracking-wider font-semibold">Alvéole Sélectionnée</span>
+<span class="px-2 py-0.5 rounded bg-surface-panel font-data-mono text-text-primary font-bold" id="selected-cell-id">B-04-3C</span>
+</div>
+<div class="space-y-1">
+<div class="font-headline-sm text-headline-sm text-alert-coral font-bold" id="selected-cell-sku">
+            ALERTE : Déformation traverse observée
+          </div>
+<div class="font-body-sm text-body-sm text-text-muted" id="selected-cell-desc">
+            Défaut géométrique lisse rapporté par LiDAR Chariot #04.
+          </div>
+</div>
+<div class="p-2.5 bg-surface-space rounded flex justify-between items-center">
+<span class="font-label-xs text-label-xs text-text-muted">Masse pesée :</span>
+<span class="font-data-mono text-data-mono text-text-primary font-bold" id="selected-cell-weight">1 980 kg (MAX CRITIQUE)</span>
+</div>
+</div>
+<!-- Panneau d'Actions Rapides -->
+<div class="bg-surface-depth rounded-xl shadow-xl p-space-md space-y-space-md">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-accent-electric text-[20px]">bolt</span>
+<h2 class="font-headline-sm text-headline-sm text-text-primary">Panneau d'Action Rapide</h2>
+</div>
+<div class="flex flex-col gap-2">
+<!-- Action 1 : Réaffectation -->
+<button class="w-full flex items-center justify-between px-3.5 py-2.5 rounded bg-surface-panel hover:bg-surface-bright text-text-primary transition-colors text-left font-label-md text-label-md shadow-sm" onclick="triggerAction('Réaffectation d alvéole')">
+<span class="flex items-center gap-2">
+<span class="material-symbols-outlined text-signal-cyan text-[18px]">drive_file_move</span>
+<span>Réaffecter l'alvéole vers travée voisine</span>
+</span>
+<span class="material-symbols-outlined text-text-muted text-[16px]">chevron_right</span>
+</button>
+<!-- Action 2 : Maintenance Lisse Pliée -->
+<button class="w-full flex items-center justify-between px-3.5 py-2.5 rounded bg-surface-panel hover:bg-surface-bright text-text-primary transition-colors text-left font-label-md text-label-md shadow-sm" onclick="triggerAction('Maintenance Lisse')">
+<span class="flex items-center gap-2">
+<span class="material-symbols-outlined text-status-warning text-[18px]">build</span>
+<span>Marquage maintenance lisse pliée</span>
+</span>
+<span class="material-symbols-outlined text-text-muted text-[16px]">chevron_right</span>
+</button>
+<!-- Action 3 : Verrouillage Sécurité -->
+<button class="w-full flex items-center justify-between px-3.5 py-2.5 rounded bg-alert-coral/15 hover:bg-alert-coral/25 text-alert-coral transition-colors text-left font-label-md text-label-md shadow-sm" onclick="triggerAction('Verrouillage Sécurité')">
+<span class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">lock</span>
+<span>Verrouillage d'urgence alvéole</span>
+</span>
+<span class="material-symbols-outlined text-[16px]">lock_open</span>
+</button>
+</div>
+<!-- Assistant Copilot IA -->
+<div class="p-3 bg-tertiary-container/60 rounded-lg flex items-start gap-2.5">
+<div class="w-2 h-2 rounded-full bg-signal-cyan animate-pulse mt-1.5 shrink-0"></div>
+<div class="space-y-1">
+<span class="font-label-xs text-label-xs text-signal-cyan font-bold uppercase tracking-wider">Recommandation StockMind.AI</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              Délester immédiatement l'alvéole B-04-3C vers B-02-1A (charge résiduelle disponible: +2 100 kg) pour éviter tout risque de flambement selon DIN 18800.
+            </p>
+</div>
+</div>
+</div>
+</aside>
+</div>
+</div>
+<script>
+  // Interaction de sélection dynamique des alvéoles
+  function selectCell(id, sku, weight, desc) {
+    document.getElementById('selected-cell-id').innerText = id;
+    const skuElem = document.getElementById('selected-cell-sku');
+    skuElem.innerText = sku;
+    
+    // Ajustement dynamique de la couleur de statut
+    if (sku.includes('ALERTE')) {
+      skuElem.className = 'font-headline-sm text-headline-sm text-alert-coral font-bold';
+    } else if (sku.includes('Vide')) {
+      skuElem.className = 'font-headline-sm text-headline-sm text-status-success font-bold';
+    } else if (sku.includes('Réservation')) {
+      skuElem.className = 'font-headline-sm text-headline-sm text-signal-cyan font-bold';
+    } else {
+      skuElem.className = 'font-headline-sm text-headline-sm text-text-primary font-bold';
+    }
+
+    document.getElementById('selected-cell-desc').innerText = desc;
+    document.getElementById('selected-cell-weight').innerText = weight;
+  }
+
+  // Déclencheur d'actions rapides
+  function triggerAction(actionName) {
+    const currentId = document.getElementById('selected-cell-id').innerText;
+    alert(actionName + ' initiée pour l\'emplacement ' + currentId + '. Ordre de mission transmis au système WMS.');
+  }
+
+  // Bascule vue Isométrique / Plein écran / Angles
+  const stage = document.getElementById('isometric-rack-stage');
+  const btnIso = document.getElementById('view-iso-btn');
+  const btnFront = document.getElementById('view-front-btn');
+  const btnTop = document.getElementById('view-top-btn');
+
+  btnIso.addEventListener('click', () => {
+    stage.style.transform = 'perspective(900px) rotateX(15deg) rotateY(-12deg) scale(0.95)';
+    btnIso.className = 'px-2 py-0.5 rounded bg-accent-electric text-text-primary font-label-xs text-label-xs';
+    btnFront.className = 'px-2 py-0.5 rounded text-text-muted hover:text-text-primary font-label-xs text-label-xs transition-colors';
+    btnTop.className = 'px-2 py-0.5 rounded text-text-muted hover:text-text-primary font-label-xs text-label-xs transition-colors';
+  });
+
+  btnFront.addEventListener('click', () => {
+    stage.style.transform = 'perspective(0) rotateX(0deg) rotateY(0deg) scale(1)';
+    btnFront.className = 'px-2 py-0.5 rounded bg-accent-electric text-text-primary font-label-xs text-label-xs';
+    btnIso.className = 'px-2 py-0.5 rounded text-text-muted hover:text-text-primary font-label-xs text-label-xs transition-colors';
+    btnTop.className = 'px-2 py-0.5 rounded text-text-muted hover:text-text-primary font-label-xs text-label-xs transition-colors';
+  });
+
+  btnTop.addEventListener('click', () => {
+    stage.style.transform = 'perspective(900px) rotateX(45deg) scale(0.9)';
+    btnTop.className = 'px-2 py-0.5 rounded bg-accent-electric text-text-primary font-label-xs text-label-xs';
+    btnIso.className = 'px-2 py-0.5 rounded text-text-muted hover:text-text-primary font-label-xs text-label-xs transition-colors';
+    btnFront.className = 'px-2 py-0.5 rounded text-text-muted hover:text-text-primary font-label-xs text-label-xs transition-colors';
+  });
+
+  // Bascule Plein écran
+  document.getElementById('btn-fullscreen-toggle').addEventListener('click', () => {
+    const visualSection = document.getElementById('isometric-rack-stage').closest('section');
+    if (!document.fullscreenElement) {
+      visualSection.requestFullscreen().catch(err => {
+        alert('Mode plein écran simulé : affichage maximisé.');
+      });
+    } else {
+      document.exitFullscreen();
+    }
+  });
+
+  // Changement de rack sélecteur
+  document.getElementById('rack-selector').addEventListener('change', (e) => {
+    const val = e.target.value;
+    document.querySelector('#isometric-rack-stage .font-headline-sm').innerText = 'Rack Travée ' + val;
+  });
+</script></main></div></body></html>

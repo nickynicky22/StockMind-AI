@@ -1,0 +1,44 @@
+{
+    "name": "stockmind/stockmind-ai",
+    "description": "Plateforme intelligente de gestion des stocks et de la Supply Chain (ERP/WMS) : référentiels, entrepôts, mouvements, achats, ventes, analytique et intelligence artificielle.",
+    "type": "project",
+    "license": "proprietary",
+    "require": {
+        "php": ">=8.1",
+        "ext-pdo": "*",
+        "ext-json": "*",
+        "ext-mbstring": "*",
+        "ext-curl": "*",
+        "ext-openssl": "*"
+    },
+    "require-dev": {
+        "phpstan/phpstan": "1.10",
+        "phpunit/phpunit": "^10.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/"
+        },
+        "files": [
+            "app/Core/helpers.php"
+        ]
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "App\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "test:unit": "phpunit --testsuite Unitaire",
+        "test:integration": "phpunit --testsuite Integration",
+        "lint": "php -l app/Core/Application.php && php -l app/Core/Router.php && php -l app/Core/Validator.php",
+        "openapi": "php cli/openapi.php --out=public/openapi.json --check"
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {}
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}

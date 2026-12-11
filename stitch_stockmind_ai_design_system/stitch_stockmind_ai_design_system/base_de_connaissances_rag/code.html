@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="fr"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-primary":"#25304a","on-tertiary-fixed-variant":"#004f53","surface-variant":"#273647","on-surface":"#d4e4fa","surface-panel":"#14233F","surface-container-high":"#1c2b3c","surface-container-lowest":"#010f1f","on-surface-variant":"#c6c6ce","on-error-container":"#ffdad6","on-tertiary-fixed":"#002021","on-primary-container":"#76819f","accent-electric":"#3678FF","on-error":"#690005","surface-container":"#122131","on-secondary-container":"#cdd7ff","alert-coral":"#FF855E","surface":"#051424","on-secondary-fixed":"#00174b","signal-cyan":"#48E0E8","on-tertiary-container":"#009096","inverse-primary":"#535e7b","surface-tint":"#bbc6e7","surface-bright":"#2c3a4c","error-container":"#93000a","tertiary":"#3fdae2","text-primary":"#F8FAFC","on-primary-fixed-variant":"#3b4662","primary":"#bbc6e7","secondary-container":"#0053db","error":"#ffb4ab","secondary-fixed-dim":"#b4c5ff","surface-container-low":"#0d1c2d","status-warning":"#F59E0B","secondary-fixed":"#dbe1ff","primary-container":"#0b1730","status-success":"#10B981","surface-dim":"#051424","tertiary-fixed-dim":"#3fdae2","tertiary-fixed":"#65f7ff","secondary":"#b4c5ff","border-interactive":"#334155","on-primary-fixed":"#0f1b34","outline":"#8f9098","on-secondary":"#002a78","on-background":"#d4e4fa","surface-depth":"#0B1730","primary-fixed":"#d9e2ff","status-danger":"#EF4444","inverse-on-surface":"#233143","on-tertiary":"#003739","outline-variant":"#45464d","surface-space":"#0B1224","background":"#051424","tertiary-container":"#001c1e","primary-fixed-dim":"#bbc6e7","inverse-surface":"#d4e4fa","surface-container-highest":"#273647","border-subtle":"#1E293B","on-secondary-fixed-variant":"#003ea8","text-muted":"#64748B"},borderRadius:{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},spacing:{"space-lg":"1.5rem","space-xs":"0.25rem","margin":"1rem","gutter-desktop":"1.5rem","gutter":"1rem","space-md":"1rem","space-sm":"0.5rem","space-2xl":"3rem","margin-desktop":"2rem","space-xl":"2rem"},fontFamily:{"body-sm":["Inter"],"body-lg":["Inter"],"data-mono":["Inter"],"headline-lg":["Manrope"],"label-xs":["Inter"],"label-md":["Inter"],"body-md":["Inter"],"display-lg":["Manrope"],"headline-sm":["Manrope"],"display-lg-mobile":["Manrope"],"kpi-value":["Manrope"],"headline-xl":["Manrope"]},fontSize:{"body-sm":["13px",{lineHeight:"18px",fontWeight:"400"}],"body-lg":["16px",{lineHeight:"24px",fontWeight:"400"}],"data-mono":["13px",{lineHeight:"18px",letterSpacing:"0.01em",fontWeight:"500"}],"headline-lg":["20px",{lineHeight:"28px",letterSpacing:"-0.01em",fontWeight:"600"}],"label-xs":["11px",{lineHeight:"14px",letterSpacing:"0.04em",fontWeight:"600"}],"label-md":["12px",{lineHeight:"16px",letterSpacing:"0.02em",fontWeight:"600"}],"body-md":["14px",{lineHeight:"20px",fontWeight:"400"}],"display-lg":["32px",{lineHeight:"40px",letterSpacing:"-0.02em",fontWeight:"700"}],"headline-sm":["16px",{lineHeight:"24px",letterSpacing:"-0.005em",fontWeight:"600"}],"display-lg-mobile":["26px",{lineHeight:"32px",letterSpacing:"-0.015em",fontWeight:"700"}],"kpi-value":["28px",{lineHeight:"34px",letterSpacing:"-0.02em",fontWeight:"700"}],"headline-xl":["24px",{lineHeight:"32px",letterSpacing:"-0.015em",fontWeight:"600"}]}}}}</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-72 bg-surface-depth z-50 flex flex-col justify-between py-space-md"><div class="flex flex-col gap-space-md"><div class="px-space-md flex items-center justify-between"><div class="flex items-center gap-space-sm"><div class="w-8 h-8 rounded-lg bg-surface-panel flex items-center justify-center"><span class="material-symbols-outlined text-signal-cyan text-[20px]">hub</span></div><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-text-primary tracking-tight">StockMind<span class="text-signal-cyan">.AI</span></span><span class="font-label-xs text-label-xs uppercase tracking-wider text-text-muted">SCM Command Center</span></div></div><div class="flex items-center gap-1.5 px-2 py-0.5 rounded bg-surface-space"><span class="w-1.5 h-1.5 rounded-full bg-status-success"></span><span class="font-label-xs text-label-xs text-on-surface-variant font-mono">v4.2</span></div></div><nav class="flex-1 px-space-sm space-y-space-md overflow-y-auto" data-active-classes="bg-surface-panel text-signal-cyan font-bold"><div class="space-y-1"><div class="px-space-sm py-1 font-label-xs text-label-xs uppercase tracking-wider text-text-muted">Supervision Globale</div><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-all" data-path="tableau-de-bord" href="#"><span class="material-symbols-outlined text-[18px]">dashboard</span><span class="font-body-sm text-body-sm">Tableau de bord</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-all" data-path="stocks-et-inventaires" href="#"><span class="material-symbols-outlined text-[18px]">inventory_2</span><span class="font-body-sm text-body-sm">Stocks &amp; Inventaires</span></a></div><div class="space-y-1"><div class="px-space-sm py-1 font-label-xs text-label-xs uppercase tracking-wider text-text-muted">Event Streaming &amp; Temps Réel</div><a class="flex items-center justify-between px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-all" data-path="flux-devenements-live" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px]">stream</span><span class="font-body-sm text-body-sm">Flux d'Événements Live</span></div><span class="w-2 h-2 rounded-full bg-status-success"></span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-all" data-path="pipeline-telemetrique-e2e" href="#"><span class="material-symbols-outlined text-[18px]">conversion_path</span><span class="font-body-sm text-body-sm">Pipeline Télémétrique E2E</span></a></div><div class="space-y-1"><div class="px-space-sm py-1 font-label-xs text-label-xs uppercase tracking-wider text-text-muted">IA Prédictive &amp; Télémétrie SCM</div><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-all" data-path="ia-predictive-et-telemetrie-scm" href="#"><span class="material-symbols-outlined text-[18px] text-signal-cyan">psychology</span><span class="font-body-sm text-body-sm">Moteurs Prédictifs &amp; IA</span></a></div><div class="space-y-1"><div class="px-space-sm py-1 font-label-xs text-label-xs uppercase tracking-wider text-text-muted">Analytics &amp; Stratégie</div><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-all" data-path="analytics-et-strategie" href="#"><span class="material-symbols-outlined text-[18px]">analytics</span><span class="font-body-sm text-body-sm">Analytics &amp; Stratégie</span></a></div><div class="space-y-1"><div class="px-space-sm py-1 font-label-xs text-label-xs uppercase tracking-wider text-text-muted">Exécution Supply Chain</div><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-all" data-path="execution-supply-chain" href="#"><span class="material-symbols-outlined text-[18px]">local_shipping</span><span class="font-body-sm text-body-sm">Exécution Supply Chain</span></a></div><div class="space-y-1"><div class="px-space-sm py-1 font-label-xs text-label-xs uppercase tracking-wider text-text-muted">Gouvernance &amp; Audit</div><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-all" data-path="gouvernance-et-audit" href="#"><span class="material-symbols-outlined text-[18px]">verified_user</span><span class="font-body-sm text-body-sm">Gouvernance &amp; Audit</span></a></div></nav></div><div class="px-space-sm pt-space-sm"><div class="p-space-sm rounded-lg bg-surface-space flex flex-col gap-2"><div class="flex items-center justify-between"><span class="font-label-xs text-label-xs text-text-muted uppercase">SCM Engine Core</span><span class="font-label-xs text-label-xs text-status-success">99.98% UP</span></div><div class="w-full h-1 bg-surface-container rounded-full overflow-hidden"><div class="w-4/5 h-full bg-signal-cyan rounded-full"></div></div></div></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-16 bg-surface-depth/90 backdrop-blur-xl z-40 flex items-center justify-between px-space-lg shadow-[0_1px_8px_rgba(0,0,0,0.25)]"><div class="flex items-center gap-space-md"><div class="relative w-80"><span class="material-symbols-outlined absolute left-3 top-2.5 text-text-muted text-[18px]">search</span><input class="w-full h-10 pl-9 pr-4 rounded-lg bg-surface-space text-text-primary placeholder:text-text-muted font-body-sm text-body-sm focus:outline-none focus:ring-1 focus:ring-accent-electric transition-all" placeholder="Rechercher SKU, nœud, lot, télémétrie..." type="text"/></div><div class="hidden xl:flex items-center gap-space-sm"><div class="flex items-center gap-2 px-space-sm py-1 rounded bg-surface-space"><span class="w-2 h-2 rounded-full bg-signal-cyan animate-pulse"></span><span class="font-label-xs text-label-xs text-on-surface uppercase">Kafka: Active</span></div><div class="flex items-center gap-2 px-space-sm py-1 rounded bg-surface-space"><span class="w-2 h-2 rounded-full bg-status-success"></span><span class="font-label-xs text-label-xs text-on-surface uppercase">SSE/WS: Sync</span></div><div class="flex items-center gap-2 px-space-sm py-1 rounded bg-surface-space"><span class="font-data-mono text-data-mono text-signal-cyan">12ms</span><span class="font-label-xs text-label-xs text-text-muted">RTT</span></div><div class="flex items-center gap-1.5 px-space-sm py-1 rounded bg-surface-panel"><span class="font-label-xs text-label-xs text-accent-electric uppercase font-bold">PROD-EU-CENTRAL</span></div></div></div><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-sm"><button class="w-9 h-9 rounded-lg bg-surface-panel hover:bg-surface-container-high flex items-center justify-center transition-colors relative"><span class="material-symbols-outlined text-on-surface-variant text-[20px]">notifications</span><span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-alert-coral"></span></button><button class="w-9 h-9 rounded-lg bg-surface-panel hover:bg-surface-container-high flex items-center justify-center transition-colors"><span class="material-symbols-outlined text-on-surface-variant text-[20px]">tune</span></button></div><div class="flex items-center gap-space-sm pl-space-sm"><div class="flex flex-col items-end"><span class="font-body-sm text-body-sm text-text-primary font-medium">Cmd. R. Vance</span><span class="font-label-xs text-label-xs text-signal-cyan uppercase">Logistics Director</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="relative pt-16 bg-surface min-h-screen"><div class="flex flex-col w-full p-space-md lg:p-space-lg space-y-space-md text-on-surface">
+<!-- Entête Opérationnelle de Command Center -->
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md bg-surface-container-low p-space-md rounded-xl shadow-md">
+<div class="flex flex-col space-y-1">
+<div class="flex items-center gap-space-xs">
+<span class="px-2 py-0.5 rounded bg-surface-panel font-label-xs text-label-xs text-signal-cyan uppercase tracking-wider">Moteur RAG Core</span>
+<span class="text-text-muted text-body-sm font-mono">/</span>
+<span class="font-label-xs text-label-xs text-on-surface-variant uppercase tracking-wider font-mono">NODE-VECTOR-01</span>
+</div>
+<h1 class="font-headline-xl text-headline-xl text-text-primary tracking-tight">Base de Connaissances RAG &amp; Indexation Vectorielle</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Corpus documentaire structuré, chunking sémantique et embeddings pour l'inférence du Copilote IA StockMind</p>
+<!-- Badges de métadonnées de la Vector DB -->
+<div class="flex flex-wrap items-center gap-space-xs pt-1">
+<div class="flex items-center gap-1.5 px-2.5 py-1 rounded bg-surface-panel">
+<span class="w-1.5 h-1.5 rounded-full bg-signal-cyan animate-pulse"></span>
+<span class="font-label-xs text-label-xs text-on-surface uppercase font-mono">Vector DB: pgvector / Qdrant v1.9</span>
+</div>
+<div class="flex items-center gap-1.5 px-2.5 py-1 rounded bg-surface-panel">
+<span class="material-symbols-outlined text-[14px] text-accent-electric">hub</span>
+<span class="font-label-xs text-label-xs text-on-surface uppercase font-mono">text-embedding-3-large (3072 dims)</span>
+</div>
+<div class="flex items-center gap-1.5 px-2.5 py-1 rounded bg-surface-panel">
+<span class="material-symbols-outlined text-[14px] text-status-success">layers</span>
+<span class="font-label-xs text-label-xs text-status-success uppercase font-mono">14 820 Chunks Actifs</span>
+</div>
+</div>
+</div>
+<!-- Actions Rapides -->
+<div class="flex flex-wrap items-center gap-space-xs">
+<button class="h-10 px-3.5 rounded-lg bg-surface-panel hover:bg-surface-container-high transition-all flex items-center gap-2 text-text-primary text-body-sm font-body-sm shadow-sm active:scale-95">
+<span class="material-symbols-outlined text-[18px] text-signal-cyan">sync</span>
+<span>Re-calculer Embeddings</span>
+</button>
+<button class="h-10 px-3.5 rounded-lg bg-surface-panel hover:bg-surface-container-high transition-all flex items-center gap-2 text-text-primary text-body-sm font-body-sm shadow-sm active:scale-95" onclick="document.getElementById('rag-sandbox-section').scrollIntoView({behavior: 'smooth'})">
+<span class="material-symbols-outlined text-[18px] text-accent-electric">query_stats</span>
+<span>Tester Requête &amp; Similarité</span>
+</button>
+<button class="h-10 px-4 rounded-lg bg-accent-electric hover:bg-secondary-container transition-all flex items-center gap-2 text-white font-body-sm text-body-sm shadow-md active:scale-95">
+<span class="material-symbols-outlined text-[18px]">add_circle</span>
+<span>Indexer un Nouveau Corpus</span>
+</button>
+</div>
+</div>
+<!-- Section KPIs Haute Densité -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md">
+<!-- KPI 1 -->
+<div class="bg-surface-depth p-space-md rounded-xl shadow-md flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-xs text-label-xs text-text-muted uppercase">Couverture Connaissance</span>
+<span class="material-symbols-outlined text-[20px] text-status-success">verified</span>
+</div>
+<div class="flex items-baseline gap-2 mt-2">
+<span class="font-kpi-value text-kpi-value text-text-primary">98.4%</span>
+<span class="font-label-xs text-label-xs text-status-success">+1.2% ce mois</span>
+</div>
+<div class="mt-3 flex flex-col gap-1.5">
+<div class="flex justify-between font-label-xs text-label-xs text-on-surface-variant">
+<span>Règles Opérationnelles Actives</span>
+<span class="font-mono">1 420 / 1 443</span>
+</div>
+<div class="w-full h-1 bg-surface-space rounded-full overflow-hidden">
+<div class="h-full bg-status-success rounded-full" style="width: 98.4%"></div>
+</div>
+</div>
+</div>
+<!-- KPI 2 -->
+<div class="bg-surface-depth p-space-md rounded-xl shadow-md flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-xs text-label-xs text-text-muted uppercase">Latence Sémantique</span>
+<span class="material-symbols-outlined text-[20px] text-signal-cyan">speed</span>
+</div>
+<div class="flex items-baseline gap-2 mt-2">
+<span class="font-kpi-value text-kpi-value text-signal-cyan">18ms</span>
+<span class="font-label-xs text-label-xs text-text-muted font-mono">P95 quantile</span>
+</div>
+<div class="mt-3 flex items-center justify-between font-label-xs text-label-xs text-on-surface-variant">
+<span>Qdrant HNSW ANN Graph</span>
+<span class="text-status-success font-mono font-medium">Optimal (M=16, ef=64)</span>
+</div>
+</div>
+<!-- KPI 3 -->
+<div class="bg-surface-depth p-space-md rounded-xl shadow-md flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-xs text-label-xs text-text-muted uppercase">Similarité Cosine Moyenne</span>
+<span class="material-symbols-outlined text-[20px] text-accent-electric">track_changes</span>
+</div>
+<div class="flex items-baseline gap-2 mt-2">
+<span class="font-kpi-value text-kpi-value text-text-primary">0.892</span>
+<span class="font-label-xs text-label-xs text-accent-electric">Haute fidélité</span>
+</div>
+<div class="mt-3 flex items-center justify-between font-label-xs text-label-xs text-on-surface-variant">
+<span>Divergence sémantique</span>
+<span class="font-mono text-status-success">&lt; 0.04 σ</span>
+</div>
+</div>
+<!-- KPI 4 -->
+<div class="bg-surface-depth p-space-md rounded-xl shadow-md flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-xs text-label-xs text-text-muted uppercase">En Attente de Synchro</span>
+<span class="material-symbols-outlined text-[20px] text-status-warning">pending_actions</span>
+</div>
+<div class="flex items-baseline gap-2 mt-2">
+<span class="font-kpi-value text-kpi-value text-status-warning">3 Docs</span>
+<span class="font-label-xs text-label-xs text-status-warning">Modifiés ce matin</span>
+</div>
+<div class="mt-3 flex items-center justify-between font-label-xs text-label-xs text-on-surface-variant">
+<span>File d'attente Celery/Kafka</span>
+<span class="font-mono text-status-warning">Worker idle</span>
+</div>
+</div>
+</div>
+<!-- Collections Documentaires & Paramètres d'indexation (Bento Grid) -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-space-md">
+<!-- Liste des Collections Documentaires (8 cols) -->
+<div class="xl:col-span-8 bg-surface-depth p-space-md rounded-xl shadow-md flex flex-col justify-between">
+<div class="flex items-center justify-between mb-space-sm">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[20px] text-signal-cyan">folder_data</span>
+<h2 class="font-headline-sm text-headline-sm text-text-primary">Collections &amp; Espaces Vectoriels Actifs</h2>
+</div>
+<span class="font-label-xs text-label-xs text-text-muted font-mono uppercase">4 Collections En Ligne</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-sm">
+<!-- Collection 1 -->
+<div class="p-space-sm bg-surface-panel rounded-lg shadow-sm flex flex-col justify-between space-y-space-xs hover:bg-surface-container-high transition-colors">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-signal-cyan">description</span>
+<span class="font-headline-sm text-body-md font-semibold text-text-primary">SOP &amp; Procédures Quai</span>
+</div>
+<span class="px-2 py-0.5 rounded font-label-xs text-label-xs uppercase bg-signal-cyan/10 text-signal-cyan font-mono">Synchro Live</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Protocoles de déchargement, vérification cross-dock et sécurité caristes.</p>
+<div class="pt-2 flex items-center justify-between font-label-xs text-label-xs text-text-muted">
+<span class="font-mono">342 documents</span>
+<span class="font-mono text-signal-cyan">4 820 chunks</span>
+<span class="text-status-success font-medium">99.1% embed</span>
+</div>
+</div>
+<!-- Collection 2 -->
+<div class="p-space-sm bg-surface-panel rounded-lg shadow-sm flex flex-col justify-between space-y-space-xs hover:bg-surface-container-high transition-colors">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-accent-electric">handshake</span>
+<span class="font-headline-sm text-body-md font-semibold text-text-primary">Contrats &amp; SLAs Fournisseurs</span>
+</div>
+<span class="px-2 py-0.5 rounded font-label-xs text-label-xs uppercase bg-accent-electric/10 text-accent-electric font-mono">AES-256</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Engagements de livraison, pénalités de retard, conditions incoterms 2024.</p>
+<div class="pt-2 flex items-center justify-between font-label-xs text-label-xs text-text-muted">
+<span class="font-mono">118 documents</span>
+<span class="font-mono text-accent-electric">2 950 chunks</span>
+<span class="text-status-success font-medium">100% embed</span>
+</div>
+</div>
+<!-- Collection 3 -->
+<div class="p-space-sm bg-surface-panel rounded-lg shadow-sm flex flex-col justify-between space-y-space-xs hover:bg-surface-container-high transition-colors">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-tertiary">inventory_2</span>
+<span class="font-headline-sm text-body-md font-semibold text-text-primary">Nomenclature &amp; Règles ERP</span>
+</div>
+<span class="px-2 py-0.5 rounded font-label-xs text-label-xs uppercase bg-status-success/10 text-status-success font-mono">SAP S/4HANA</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Taxonomie SKUs, familles de rotation ABC, contraintes hygrométriques.</p>
+<div class="pt-2 flex items-center justify-between font-label-xs text-label-xs text-text-muted">
+<span class="font-mono">1 840 documents</span>
+<span class="font-mono text-tertiary">5 210 chunks</span>
+<span class="text-status-warning font-medium">97.8% embed</span>
+</div>
+</div>
+<!-- Collection 4 -->
+<div class="p-space-sm bg-surface-panel rounded-lg shadow-sm flex flex-col justify-between space-y-space-xs hover:bg-surface-container-high transition-colors">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-alert-coral">history_edu</span>
+<span class="font-headline-sm text-body-md font-semibold text-text-primary">Incidents &amp; Post-Mortems</span>
+</div>
+<span class="px-2 py-0.5 rounded font-label-xs text-label-xs uppercase bg-alert-coral/10 text-alert-coral font-mono">Auto-Enrichi</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Analyse RCA de ruptures, avaries de transport, dysfonctionnements AGV.</p>
+<div class="pt-2 flex items-center justify-between font-label-xs text-label-xs text-text-muted">
+<span class="font-mono">890 documents</span>
+<span class="font-mono text-alert-coral">1 840 chunks</span>
+<span class="text-status-success font-medium">99.5% embed</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Paramètres d'Indexation & Chunking (4 cols) -->
+<div class="xl:col-span-4 bg-surface-depth p-space-md rounded-xl shadow-md flex flex-col justify-between">
+<div class="flex items-center justify-between mb-space-sm">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[20px] text-tertiary">tune</span>
+<h2 class="font-headline-sm text-headline-sm text-text-primary">Paramètres Pipeline Chunking</h2>
+</div>
+<span class="material-symbols-outlined text-[16px] text-text-muted" title="Paramètres d'encodage">info</span>
+</div>
+<div class="space-y-space-sm">
+<!-- Taille de chunk -->
+<div class="bg-surface-space p-space-sm rounded-lg">
+<div class="flex justify-between items-center mb-1">
+<span class="font-label-xs text-label-xs text-on-surface uppercase">Taille Chunk (Window)</span>
+<span class="font-data-mono text-data-mono text-signal-cyan font-bold">512 tokens</span>
+</div>
+<div class="w-full bg-surface-container h-1.5 rounded-full overflow-hidden">
+<div class="bg-signal-cyan h-full rounded-full" style="width: 50%"></div>
+</div>
+<div class="flex justify-between font-label-xs text-label-xs text-text-muted mt-1 font-mono">
+<span>128</span>
+<span>1024</span>
+</div>
+</div>
+<!-- Overlap -->
+<div class="bg-surface-space p-space-sm rounded-lg">
+<div class="flex justify-between items-center mb-1">
+<span class="font-label-xs text-label-xs text-on-surface uppercase">Recouvrement (Overlap)</span>
+<span class="font-data-mono text-data-mono text-accent-electric font-bold">64 tokens</span>
+</div>
+<div class="w-full bg-surface-container h-1.5 rounded-full overflow-hidden">
+<div class="bg-accent-electric h-full rounded-full" style="width: 25%"></div>
+</div>
+<div class="flex justify-between font-label-xs text-label-xs text-text-muted mt-1 font-mono">
+<span>0</span>
+<span>256</span>
+</div>
+</div>
+<!-- Stratégie de Découpage -->
+<div class="bg-surface-space p-space-sm rounded-lg space-y-1">
+<span class="font-label-xs text-label-xs text-on-surface uppercase">Stratégie de Segmentation</span>
+<div class="grid grid-cols-3 gap-1 pt-1">
+<button class="py-1.5 px-2 rounded font-label-xs text-label-xs text-center bg-surface-panel text-on-surface-variant hover:text-text-primary transition-all">Hiérarchique</button>
+<button class="py-1.5 px-2 rounded font-label-xs text-label-xs text-center bg-surface-panel text-on-surface-variant hover:text-text-primary transition-all">Markdown</button>
+<button class="py-1.5 px-2 rounded font-label-xs text-label-xs text-center bg-signal-cyan/20 text-signal-cyan font-semibold">Sémantique</button>
+</div>
+</div>
+<!-- Embedding Model Metas -->
+<div class="flex items-center justify-between p-2 bg-surface-panel rounded font-label-xs text-label-xs text-on-surface-variant">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-status-success"></span>
+<span>Distance Metric: Cosine (1 - cos θ)</span>
+</div>
+<span class="font-mono text-signal-cyan">Normalized</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Volet Central : Explorateur de Chunks & Inspection Vectorielle -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-md">
+<!-- Table des Chunks RAG (8 cols) -->
+<div class="lg:col-span-8 bg-surface-depth p-space-md rounded-xl shadow-md flex flex-col">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-space-sm">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[20px] text-signal-cyan">dataset</span>
+<h2 class="font-headline-sm text-headline-sm text-text-primary">Fragments Vectoriels (Chunks Ledger)</h2>
+</div>
+<div class="flex items-center gap-2">
+<input class="bg-surface-space text-text-primary placeholder:text-text-muted font-body-sm text-body-sm px-3 py-1.5 rounded-lg focus:outline-none w-48 shadow-inner" placeholder="Filtrer par Chunk ID, tag..." type="text"/>
+<button class="p-1.5 bg-surface-panel rounded-lg hover:bg-surface-container-high text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">filter_list</span>
+</button>
+</div>
+</div>
+<!-- Table Scrollable -->
+<div class="overflow-x-auto">
+<table class="w-full text-left font-body-sm text-body-sm">
+<thead>
+<tr class="bg-surface-space text-text-muted font-label-xs text-label-xs uppercase tracking-wider">
+<th class="py-2.5 px-3">Chunk ID</th>
+<th class="py-2.5 px-3">Document Source</th>
+<th class="py-2.5 px-3">Extrait Textuel</th>
+<th class="py-2.5 px-3 text-right">Tokens</th>
+<th class="py-2.5 px-3">Tags Sémantiques</th>
+<th class="py-2.5 px-3 text-right">Qualité</th>
+</tr>
+</thead>
+<tbody class="divide-y-0 space-y-1">
+<!-- Row 1 Selected -->
+<tr class="bg-surface-panel text-on-surface hover:bg-surface-container-high transition-colors cursor-pointer" onclick="selectChunk('CHK-9942', 'SOP_Quai_Avaries_2024.pdf', 'En cas d\'avarie constatée lors du déchargement en allée 14, couper immédiatement l\'alimentation du convoyeur AGV-04 et isoler le lot par tagging RFID rouge...', '488', ['#AGV', '#Securite', '#Quai14'], '0.985')">
+<td class="py-2.5 px-3 font-mono text-signal-cyan font-medium">CHK-9942</td>
+<td class="py-2.5 px-3 font-mono text-text-primary truncate max-w-[140px]" title="SOP_Quai_Avaries_2024.pdf">SOP_Quai_Avaries_2024.pdf</td>
+<td class="py-2.5 px-3 text-on-surface-variant truncate max-w-[220px]">En cas d'avarie constatée lors du déchargement en allée 14, couper immédiatement l'alimentation...</td>
+<td class="py-2.5 px-3 text-right font-mono">488</td>
+<td class="py-2.5 px-3">
+<span class="px-1.5 py-0.5 rounded text-label-xs font-label-xs bg-surface-space text-signal-cyan font-mono">#AGV</span>
+<span class="px-1.5 py-0.5 rounded text-label-xs font-label-xs bg-surface-space text-on-surface-variant font-mono">#Securite</span>
+</td>
+<td class="py-2.5 px-3 text-right font-mono text-status-success font-semibold">0.985</td>
+</tr>
+<!-- Row 2 -->
+<tr class="bg-surface-depth hover:bg-surface-panel transition-colors cursor-pointer" onclick="selectChunk('CHK-8714', 'SLA_Fournisseurs_TransLog.docx', 'Pénalité forfaitaire de 1200€ par tranche de 2h de retard non notifiée 6h avant l\'arrivée estimée au hub Paris-Nord...', '312', ['#Contrat', '#Penalite'], '0.940')">
+<td class="py-2.5 px-3 font-mono text-on-surface-variant">CHK-8714</td>
+<td class="py-2.5 px-3 font-mono text-text-primary truncate max-w-[140px]" title="SLA_Fournisseurs_TransLog.docx">SLA_Fournisseurs_TransLog...</td>
+<td class="py-2.5 px-3 text-on-surface-variant truncate max-w-[220px]">Pénalité forfaitaire de 1200€ par tranche de 2h de retard non notifiée 6h avant l'arrivée...</td>
+<td class="py-2.5 px-3 text-right font-mono">312</td>
+<td class="py-2.5 px-3">
+<span class="px-1.5 py-0.5 rounded text-label-xs font-label-xs bg-surface-space text-accent-electric font-mono">#Contrat</span>
+</td>
+<td class="py-2.5 px-3 text-right font-mono text-status-success">0.940</td>
+</tr>
+<!-- Row 3 -->
+<tr class="bg-surface-depth hover:bg-surface-panel transition-colors cursor-pointer" onclick="selectChunk('CHK-7603', 'SAP_Nomenclature_ChaineFroid.xml', 'Famille REF-FROID-88: conservation stricte entre 2°C et 6°C. Déclenchement automatique de ticket de non-conformité si déviation &gt; 15min...', '420', ['#Hygro', '#SAP', '#Froid'], '0.962')">
+<td class="py-2.5 px-3 font-mono text-on-surface-variant">CHK-7603</td>
+<td class="py-2.5 px-3 font-mono text-text-primary truncate max-w-[140px]" title="SAP_Nomenclature_ChaineFroid.xml">SAP_Nomenclature_Chaine...</td>
+<td class="py-2.5 px-3 text-on-surface-variant truncate max-w-[220px]">Famille REF-FROID-88: conservation stricte entre 2°C et 6°C. Déclenchement automatique...</td>
+<td class="py-2.5 px-3 text-right font-mono">420</td>
+<td class="py-2.5 px-3">
+<span class="px-1.5 py-0.5 rounded text-label-xs font-label-xs bg-surface-space text-tertiary font-mono">#Froid</span>
+<span class="px-1.5 py-0.5 rounded text-label-xs font-label-xs bg-surface-space text-on-surface-variant font-mono">#SAP</span>
+</td>
+<td class="py-2.5 px-3 text-right font-mono text-status-success">0.962</td>
+</tr>
+<!-- Row 4 -->
+<tr class="bg-surface-depth hover:bg-surface-panel transition-colors cursor-pointer" onclick="selectChunk('CHK-6519', 'RCA_Incident_Batterie_Chariot_14.md', 'Rupture de faisceau optique sur chariot élévateur allée 14 ayant provoqué l\'arrêt d\'urgence automatique. Remplacement du capteur LiDAR requis...', '294', ['#Maintenance', '#AGV'], '0.910')">
+<td class="py-2.5 px-3 font-mono text-on-surface-variant">CHK-6519</td>
+<td class="py-2.5 px-3 font-mono text-text-primary truncate max-w-[140px]" title="RCA_Incident_Batterie_Chariot_14.md">RCA_Incident_Batterie_14.md</td>
+<td class="py-2.5 px-3 text-on-surface-variant truncate max-w-[220px]">Rupture de faisceau optique sur chariot élévateur allée 14 ayant provoqué l'arrêt d'urgence...</td>
+<td class="py-2.5 px-3 text-right font-mono">294</td>
+<td class="py-2.5 px-3">
+<span class="px-1.5 py-0.5 rounded text-label-xs font-label-xs bg-surface-space text-alert-coral font-mono">#Maintenance</span>
+</td>
+<td class="py-2.5 px-3 text-right font-mono text-status-success">0.910</td>
+</tr>
+<!-- Row 5 -->
+<tr class="bg-surface-depth hover:bg-surface-panel transition-colors cursor-pointer" onclick="selectChunk('CHK-5201', 'Reglement_Interieur_Hub_Sud.pdf', 'Interdiction stricte de circulation des piétons dans les zones d\'évolution des navettes autonomes sauf consignation confirmée par badge NFC...', '380', ['#Securite', '#Hub'], '0.890')">
+<td class="py-2.5 px-3 font-mono text-on-surface-variant">CHK-5201</td>
+<td class="py-2.5 px-3 font-mono text-text-primary truncate max-w-[140px]" title="Reglement_Interieur_Hub_Sud.pdf">Reglement_Interieur_Hub...</td>
+<td class="py-2.5 px-3 text-on-surface-variant truncate max-w-[220px]">Interdiction stricte de circulation des piétons dans les zones d'évolution des navettes...</td>
+<td class="py-2.5 px-3 text-right font-mono">380</td>
+<td class="py-2.5 px-3">
+<span class="px-1.5 py-0.5 rounded text-label-xs font-label-xs bg-surface-space text-on-surface-variant font-mono">#Securite</span>
+</td>
+<td class="py-2.5 px-3 text-right font-mono text-status-warning">0.890</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="flex items-center justify-between pt-3 mt-auto font-label-xs text-label-xs text-text-muted">
+<span>Affichage 1-5 sur 14 820 chunks</span>
+<div class="flex items-center gap-1">
+<button class="px-2 py-1 rounded bg-surface-panel hover:bg-surface-container text-on-surface">Précédent</button>
+<span class="px-2 py-1 font-mono text-signal-cyan">Page 1 / 2964</span>
+<button class="px-2 py-1 rounded bg-surface-panel hover:bg-surface-container text-on-surface">Suivant</button>
+</div>
+</div>
+</div>
+<!-- Panneau d'Inspection Vectorielle du Chunk Sélectionné (4 cols) -->
+<div class="lg:col-span-4 bg-surface-depth p-space-md rounded-xl shadow-md flex flex-col justify-between">
+<div class="space-y-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[20px] text-signal-cyan">biotech</span>
+<h3 class="font-headline-sm text-headline-sm text-text-primary">Inspecteur de Vecteur</h3>
+</div>
+<span class="px-2 py-0.5 rounded bg-surface-panel font-mono text-label-xs text-signal-cyan font-bold" id="inspect-chunk-id">CHK-9942</span>
+</div>
+<!-- Document Parent & Metadonnées -->
+<div class="bg-surface-space p-space-sm rounded-lg space-y-1.5">
+<div class="flex justify-between text-label-xs font-label-xs">
+<span class="text-text-muted uppercase">Doc Parent</span>
+<span class="text-text-primary font-mono truncate max-w-[160px]" id="inspect-doc-name">SOP_Quai_Avaries_2024.pdf</span>
+</div>
+<div class="flex justify-between text-label-xs font-label-xs">
+<span class="text-text-muted uppercase">Chunk Tokens</span>
+<span class="text-on-surface font-mono" id="inspect-tokens">488 tokens</span>
+</div>
+<div class="flex justify-between text-label-xs font-label-xs">
+<span class="text-text-muted uppercase">Qualité Encodage</span>
+<span class="text-status-success font-mono" id="inspect-score">0.985 (Excellente)</span>
+</div>
+</div>
+<!-- Extrait Intégral -->
+<div class="space-y-1">
+<span class="font-label-xs text-label-xs text-text-muted uppercase">Fragment Brut Découpé</span>
+<div class="p-2.5 bg-surface-space rounded-lg font-mono text-body-sm text-on-surface h-28 overflow-y-auto leading-relaxed border-0 text-[12px]" id="inspect-raw-text">
+            "En cas d'avarie constatée lors du déchargement en allée 14, couper immédiatement l'alimentation du convoyeur AGV-04 et isoler le lot par tagging RFID rouge. Déclencher le signal d'urgence sur le terminal cariste Zebra et avertir le chef de quai sous 180 secondes."
+          </div>
+</div>
+<!-- Visualisation Simplifiée du Vecteur d'Embedding -->
+<div class="space-y-1">
+<div class="flex justify-between items-center">
+<span class="font-label-xs text-label-xs text-text-muted uppercase">Aperçu Tensoriel (3072 dims)</span>
+<span class="font-label-xs text-label-xs font-mono text-signal-cyan">L2 Norm: 1.000</span>
+</div>
+<div class="bg-surface-space p-2 rounded-lg font-mono text-[11px] text-text-muted space-y-1">
+<div class="text-on-surface-variant font-mono">[0.0241, -0.0512, 0.1189, 0.0094, -0.0872, 0.0431, 0.2015, -0.0118, ...]</div>
+<!-- Sparkline vectorielle abstraite SVG -->
+<div class="w-full h-8 pt-1">
+<svg class="w-full h-full text-signal-cyan" preserveaspectratio="none" viewbox="0 0 200 30">
+<path d="M0,15 Q20,2 40,18 T80,10 T120,25 T160,5 T200,15" fill="none" stroke="currentColor" stroke-width="1.5"></path>
+<path d="M0,15 Q20,2 40,18 T80,10 T120,25 T160,5 T200,15 L200,30 L0,30 Z" fill="currentColor" fill-opacity="0.1"></path>
+</svg>
+</div>
+</div>
+</div>
+</div>
+<!-- Actions de gestion chunk -->
+<div class="flex items-center gap-2 pt-space-sm mt-2">
+<button class="flex-1 h-9 rounded-lg bg-surface-panel hover:bg-surface-container text-text-primary text-body-sm font-body-sm transition-all flex items-center justify-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-signal-cyan">edit_note</span>
+<span>Éditer Metas</span>
+</button>
+<button class="h-9 px-3 rounded-lg bg-error-container hover:bg-surface-container-high text-error text-body-sm font-body-sm transition-all flex items-center justify-center gap-1" title="Désindexer ce fragment">
+<span class="material-symbols-outlined text-[16px]">delete</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Simulateur & Bac à Sable de Recherche RAG (Test Similarity Sandbox) -->
+<div class="bg-surface-depth p-space-md lg:p-space-lg rounded-xl shadow-md space-y-space-md" id="rag-sandbox-section">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+<div class="flex items-center gap-space-xs">
+<div class="w-7 h-7 rounded bg-signal-cyan/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-signal-cyan text-[18px]">psychology</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-text-primary">Bac à Sable Sémantique (RAG Testing Sandbox)</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Testez en temps réel l'inférence vectorielle, le calcul cosine et l'injection de contexte Copilote</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-label-xs text-label-xs text-text-muted uppercase">Top-K Passages:</span>
+<span class="px-2 py-0.5 rounded bg-surface-panel font-mono text-label-xs text-signal-cyan font-bold">K = 3</span>
+</div>
+</div>
+<!-- Champ de Requête Naturelle -->
+<div class="flex flex-col sm:flex-row items-stretch gap-space-xs">
+<div class="relative flex-1">
+<span class="material-symbols-outlined absolute left-3.5 top-3 text-signal-cyan text-[20px]">search_insights</span>
+<input class="w-full h-11 pl-11 pr-4 bg-surface-space text-text-primary placeholder:text-text-muted font-body-sm text-body-sm rounded-lg focus:outline-none focus:ring-1 focus:ring-signal-cyan transition-all" id="rag-query-input" type="text" value="Quelle est la procédure exacte en cas de panne de chariot élévateur automatisé en allée 14 ?"/>
+</div>
+<button class="h-11 px-5 rounded-lg bg-accent-electric hover:bg-secondary-container transition-all flex items-center justify-center gap-2 text-white font-body-sm text-body-sm shadow-md active:scale-95 shrink-0" onclick="triggerSimulation()">
+<span class="material-symbols-outlined text-[18px]">play_arrow</span>
+<span>Exécuter Vector Search</span>
+</button>
+</div>
+<!-- Résultats de la Recherche Sémantique & Inférence -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-md pt-space-xs">
+<!-- Top-K Passages Extraits (7 cols) -->
+<div class="lg:col-span-7 space-y-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-xs text-label-xs uppercase tracking-wider text-text-muted">Passages Extraits par Similarité Cosine</span>
+<span class="font-label-xs text-label-xs text-status-success font-mono">14.2ms d'inférence vectorielle</span>
+</div>
+<!-- Passage 1 (Top Match) -->
+<div class="p-space-sm bg-surface-panel rounded-lg space-y-2">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded bg-status-success/20 text-status-success font-mono font-bold text-label-xs">Rank #1</span>
+<span class="font-body-sm text-body-sm font-semibold text-text-primary">SOP_Quai_Avaries_2024.pdf (CHK-9942)</span>
+</div>
+<div class="flex items-center gap-1 font-mono text-label-xs font-bold text-status-success">
+<span>Cosine: 0.941</span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface leading-relaxed">
+            "En cas d'avarie constatée lors du déchargement en <mark class="bg-signal-cyan/20 text-signal-cyan px-1 rounded">allée 14</mark>, couper immédiatement l'alimentation du convoyeur <mark class="bg-signal-cyan/20 text-signal-cyan px-1 rounded">AGV-04 / chariot élévateur</mark> et isoler le lot par tagging RFID rouge. Déclencher le signal d'urgence sur le terminal cariste."
+          </p>
+<div class="flex items-center justify-between text-label-xs font-label-xs text-text-muted pt-1">
+<span>Alignement sémantique: 94.1%</span>
+<span class="font-mono text-signal-cyan">Inclus dans le Prompt LLM</span>
+</div>
+</div>
+<!-- Passage 2 -->
+<div class="p-space-sm bg-surface-panel rounded-lg space-y-2">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded bg-accent-electric/20 text-accent-electric font-mono font-bold text-label-xs">Rank #2</span>
+<span class="font-body-sm text-body-sm font-semibold text-text-primary">RCA_Incident_Batterie_14.md (CHK-6519)</span>
+</div>
+<div class="flex items-center gap-1 font-mono text-label-xs font-bold text-accent-electric">
+<span>Cosine: 0.887</span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface leading-relaxed">
+            "Rupture de faisceau optique sur <mark class="bg-accent-electric/20 text-accent-electric px-1 rounded">chariot élévateur allée 14</mark> ayant provoqué l'arrêt d'urgence automatique. Protocole de relance manuel après diagnostic optique."
+          </p>
+<div class="flex items-center justify-between text-label-xs font-label-xs text-text-muted pt-1">
+<span>Alignement sémantique: 88.7%</span>
+<span class="font-mono text-accent-electric">Inclus dans le Prompt LLM</span>
+</div>
+</div>
+<!-- Passage 3 -->
+<div class="p-space-sm bg-surface-panel rounded-lg space-y-2">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded bg-surface-space text-text-muted font-mono font-bold text-label-xs">Rank #3</span>
+<span class="font-body-sm text-body-sm font-semibold text-text-primary">Reglement_Interieur_Hub_Sud.pdf (CHK-5201)</span>
+</div>
+<div class="flex items-center gap-1 font-mono text-label-xs font-bold text-on-surface-variant">
+<span>Cosine: 0.824</span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+            "Interdiction stricte de circulation des piétons dans les zones d'évolution des navettes autonomes sauf consignation confirmée par badge NFC."
+          </p>
+<div class="flex items-center justify-between text-label-xs font-label-xs text-text-muted pt-1">
+<span>Alignement sémantique: 82.4%</span>
+<span class="font-mono text-text-muted">Inclus dans le Prompt LLM</span>
+</div>
+</div>
+</div>
+<!-- Prévisualisation du Prompt Structuré RAG (5 cols) -->
+<div class="lg:col-span-5 bg-surface-space p-space-sm rounded-lg flex flex-col justify-between">
+<div class="space-y-space-xs">
+<div class="flex items-center justify-between pb-1">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-signal-cyan text-[16px]">terminal</span>
+<span class="font-label-xs text-label-xs uppercase text-text-primary font-semibold">Prompt Augmenté Copilote</span>
+</div>
+<span class="font-label-xs text-label-xs font-mono text-status-success">Tokens estim.: 1 124</span>
+</div>
+<div class="p-3 bg-surface-depth rounded font-mono text-[11px] text-on-surface-variant leading-normal h-72 overflow-y-auto space-y-2">
+<div class="text-signal-cyan font-bold">### SYSTEM DIRECTIVE:</div>
+<div>Tu es le Copilote IA de StockMind. Réponds avec précision en t'appuyant strictement sur les passages documentaires fournis ci-dessous. Ne fabrique aucune information.</div>
+<div class="text-accent-electric font-bold pt-2">### RETRIEVED CONTEXT [K=3]:</div>
+<div class="text-text-primary bg-surface-panel p-2 rounded">
+              [DOC: SOP_Quai_Avaries_2024 (ID: CHK-9942)]<br/>
+              "En cas d'avarie constatée lors du déchargement en allée 14, couper immédiatement l'alimentation du convoyeur AGV-04 et isoler le lot par tagging RFID rouge. Déclencher le signal d'urgence sur le terminal cariste Zebra..."
+            </div>
+<div class="text-text-primary bg-surface-panel p-2 rounded">
+              [DOC: RCA_Incident_Batterie_14 (ID: CHK-6519)]<br/>
+              "Rupture de faisceau optique sur chariot élévateur allée 14 ayant provoqué l'arrêt d'urgence..."
+            </div>
+<div class="text-status-warning font-bold pt-2">### USER QUERY:</div>
+<div class="text-white">"Quelle est la procédure exacte en cas de panne de chariot élévateur automatisé en allée 14 ?"</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-2">
+<span class="font-label-xs text-label-xs text-text-muted">Modèle: Claude-3.5-Sonnet / GPT-4o</span>
+<button class="px-3 py-1.5 rounded bg-surface-panel hover:bg-surface-container text-signal-cyan text-label-xs font-label-xs uppercase font-mono flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">content_copy</span>
+<span>Copier Prompt</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Vanilla JS Micro-interactions sans balises d'enveloppe inutiles -->
+<script>
+  function selectChunk(id, doc, text, tokens, tags, score) {
+    document.getElementById('inspect-chunk-id').innerText = id;
+    document.getElementById('inspect-doc-name').innerText = doc;
+    document.getElementById('inspect-tokens').innerText = tokens + ' tokens';
+    document.getElementById('inspect-score').innerText = score + ' (Normalisé)';
+    document.getElementById('inspect-raw-text').innerText = '"' + text + '"';
+  }
+
+  function triggerSimulation() {
+    const query = document.getElementById('rag-query-input').value;
+    if (!query) return;
+    const btn = event.currentTarget;
+    const originalText = btn.innerHTML;
+    btn.innerHTML = '<span class="material-symbols-outlined text-[18px] animate-spin">refresh</span><span>Recherche sémantique...</span>';
+    setTimeout(() => {
+      btn.innerHTML = originalText;
+    }, 600);
+  }
+</script></main></div></body></html>

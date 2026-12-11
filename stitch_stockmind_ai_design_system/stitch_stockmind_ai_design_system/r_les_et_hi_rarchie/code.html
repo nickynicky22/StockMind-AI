@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="fr"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: 'class', theme: { extend: { colors: { 'on-primary': '#25304a', 'secondary-fixed': '#dbe1ff', 'on-surface': '#d4e4fa', 'inverse-on-surface': '#233143', 'on-background': '#d4e4fa', 'surface-depth': '#0B1730', 'signal-cyan': '#48E0E8', 'surface-container-low': '#0d1c2d', 'tertiary-container': '#001c1e', 'text-primary': '#F8FAFC', 'on-primary-fixed-variant': '#3b4662', 'surface-tint': '#bbc6e7', 'on-error': '#690005', 'border-subtle': '#1E293B', 'surface-container-high': '#1c2b3c', 'surface-container-highest': '#273647', 'status-warning': '#F59E0B', 'primary': '#bbc6e7', 'on-tertiary-fixed': '#002021', 'surface-container-lowest': '#010f1f', 'surface-container': '#122131', 'outline-variant': '#45464d', 'surface': '#051424', 'on-primary-fixed': '#0f1b34', 'tertiary-fixed-dim': '#3fdae2', 'on-secondary-container': '#cdd7ff', 'secondary-fixed-dim': '#b4c5ff', 'surface-space': '#0B1224', 'alert-coral': '#FF855E', 'inverse-surface': '#d4e4fa', 'tertiary-fixed': '#65f7ff', 'status-danger': '#EF4444', 'primary-fixed': '#d9e2ff', 'border-interactive': '#334155', 'tertiary': '#3fdae2', 'status-success': '#10B981', 'on-secondary-fixed': '#00174b', 'surface-variant': '#273647', 'outline': '#8f9098', 'primary-fixed-dim': '#bbc6e7', 'on-tertiary': '#003739', 'secondary-container': '#0053db', 'on-tertiary-fixed-variant': '#004f53', 'surface-panel': '#14233F', 'accent-electric': '#3678FF', 'surface-bright': '#2c3a4c', 'secondary': '#b4c5ff', 'on-tertiary-container': '#009096', 'on-primary-container': '#76819f', 'error': '#ffb4ab', 'on-secondary-fixed-variant': '#003ea8', 'on-surface-variant': '#c6c6ce', 'background': '#051424', 'primary-container': '#0b1730', 'on-secondary': '#002a78', 'on-error-container': '#ffdad6', 'text-muted': '#64748B', 'surface-dim': '#051424', 'error-container': '#93000a', 'inverse-primary': '#535e7b' }, borderRadius: { 'DEFAULT': '0.25rem', 'lg': '0.5rem', 'xl': '0.75rem', 'full': '9999px' }, spacing: { 'space-xl': '2rem', 'space-2xl': '3rem', 'space-md': '1rem', 'gutter-desktop': '1.5rem', 'space-sm': '0.5rem', 'gutter': '1rem', 'space-xs': '0.25rem', 'margin-desktop': '2rem', 'margin': '1rem', 'space-lg': '1.5rem' }, fontFamily: { 'body-sm': ['Inter'], 'label-md': ['Inter'], 'headline-sm': ['Manrope'], 'display-lg': ['Manrope'], 'data-mono': ['Inter'], 'body-lg': ['Inter'], 'headline-xl': ['Manrope'], 'display-lg-mobile': ['Manrope'], 'body-md': ['Inter'], 'kpi-value': ['Manrope'], 'headline-lg': ['Manrope'], 'label-xs': ['Inter'] }, fontSize: { 'body-sm': ['13px', { lineHeight: '18px', fontWeight: '400' }], 'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '600' }], 'headline-sm': ['16px', { lineHeight: '24px', letterSpacing: '-0.005em', fontWeight: '600' }], 'display-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.02em', fontWeight: '700' }], 'data-mono': ['13px', { lineHeight: '18px', letterSpacing: '0.01em', fontWeight: '500' }], 'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }], 'headline-xl': ['24px', { lineHeight: '32px', letterSpacing: '-0.015em', fontWeight: '600' }], 'display-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.015em', fontWeight: '700' }], 'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }], 'kpi-value': ['28px', { lineHeight: '34px', letterSpacing: '-0.02em', fontWeight: '700' }], 'headline-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.01em', fontWeight: '600' }], 'label-xs': ['11px', { lineHeight: '14px', letterSpacing: '0.04em', fontWeight: '600' }] } } } };</script></head><body class="bg-background font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-72 bg-surface-container-lowest z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.4)]"><div class="flex flex-col"><div class="h-14 px-space-md flex items-center justify-between bg-surface-container-low"><div class="flex items-center gap-space-xs"><span class="w-2 h-2 rounded-full bg-status-success animate-pulse"></span><span class="font-label-xs text-label-xs uppercase text-text-primary tracking-wider">RÉSEAU GLOBAL • PROD-PARIS-01</span></div><span class="px-2 py-0.5 rounded font-label-xs text-label-xs uppercase bg-surface-container text-signal-cyan font-bold tracking-widest">SYNC</span></div><div class="px-space-md pt-space-md pb-space-sm"><div class="flex items-center justify-between px-space-sm py-space-xs rounded bg-surface-depth"><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-signal-cyan text-[16px]">memory</span><span class="font-label-xs text-label-xs text-on-surface-variant font-medium">CLUSTER STATUS</span></div><span class="font-data-mono text-data-mono text-status-success">STABLE</span></div></div><nav class="px-space-md py-space-xs space-y-space-md overflow-y-auto" data-active-classes="bg-primary-container text-signal-cyan font-bold rounded-lg shadow-[0_0_8px_rgba(72,224,232,0.25)]"><div class="space-y-1"><div class="px-space-sm py-1 font-label-xs text-label-xs uppercase tracking-wider text-text-muted font-bold">ACCÈS &amp; SÉCURITÉ</div><a class="flex items-center gap-3 px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="gestion-des-utilisateurs" href="#"><span class="material-symbols-outlined text-[18px]">group</span><span>Gestion des Utilisateurs</span></a><a class="flex items-center gap-3 px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="roles-et-hierarchie" href="#"><span class="material-symbols-outlined text-[18px]">verified_user</span><span>Rôles &amp; Hiérarchie</span></a><a class="flex items-center gap-3 px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="permissions-et-rbac" href="#"><span class="material-symbols-outlined text-[18px]">lock</span><span>Permissions &amp; RBAC</span></a><a class="flex items-center gap-3 px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="cles-api-et-variables-denv" href="#"><span class="material-symbols-outlined text-[18px]">vpn_key</span><span>Clés API &amp; Variables d'Env</span></a></div><div class="space-y-1"><div class="px-space-sm py-1 font-label-xs text-label-xs uppercase tracking-wider text-text-muted font-bold">AUDIT &amp; GOUVERNANCE</div><a class="flex items-center gap-3 px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="journal-daudit-et-conformite" href="#"><span class="material-symbols-outlined text-[18px]">fact_check</span><span>Journal d'Audit &amp; Conformité</span></a><a class="flex items-center gap-3 px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="sauvegardes-et-reprise-pra" href="#"><span class="material-symbols-outlined text-[18px]">database</span><span>Sauvegardes &amp; Reprise PRA</span></a></div><div class="space-y-1"><div class="px-space-sm py-1 font-label-xs text-label-xs uppercase tracking-wider text-text-muted font-bold">SYSTÈME &amp; PARAMÈTRES</div><a class="flex items-center gap-3 px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="configuration-systeme" href="#"><span class="material-symbols-outlined text-[18px]">developer_board</span><span>Configuration Système</span></a><a class="flex items-center gap-3 px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="parametres-generaux" href="#"><span class="material-symbols-outlined text-[18px]">settings</span><span>Paramètres Généraux</span></a></div></nav></div><div class="p-space-md m-space-md rounded-xl bg-surface-depth shadow-[0_0_12px_rgba(72,224,232,0.08)] space-y-space-xs"><div class="flex items-center justify-between"><div class="flex items-center gap-space-xs"><span class="w-2 h-2 rounded-full bg-signal-cyan animate-ping"></span><span class="font-label-xs text-label-xs uppercase font-bold text-signal-cyan tracking-wider">AI SENTINEL</span></div><span class="font-label-xs text-label-xs text-status-success font-medium">24/7 ACTIVE</span></div><p class="font-body-sm text-body-sm text-text-primary font-medium leading-snug">Zéro faille détectée</p><div class="pt-1 space-y-1"><div class="flex items-center justify-between font-label-xs text-label-xs text-text-muted"><span>SAP S/4HANA</span><span class="text-status-success">SYNCHRONISÉ</span></div><div class="flex items-center justify-between font-label-xs text-label-xs text-text-muted"><span>SSO SAML 2.0</span><span class="text-status-success">VALIDE</span></div></div></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-14 bg-surface-container-lowest/90 backdrop-blur-xl z-40 px-space-lg flex items-center justify-between shadow-[0_1px_8px_rgba(0,0,0,0.3)]"><div class="flex items-center gap-space-md"><div class="flex items-center gap-3"><img alt="Logo futuriste StockMind-AI lumineux.png" class="h-8 w-auto object-contain filter drop-shadow-[0_0_8px_rgba(72,224,232,0.4)]" src="https://lh3.googleusercontent.com/aida/AEtjO1WqqYSpOXuq114xsTzTt-J-dfNsthQDOJLAWALZ-PNTyGEcR23GE3Z4r7S7KAwF0elgfDyx_JHFg-zyPj6zRa85hCe5eyld1Ag-R7eJ44_w-_dELoXxrruzr2ebHX82OqUmMYMnewMoY1pkEawYbXZp8gWkekUYr4fuQpfeXGtkVnfhYP3IP4AMisVw3NFWi46OidSSg1MNrfDheefi5vPA5TCZ30ImHIeEdf16LhauIOGG0HTdEQMhF0o8jBV2EyLhhkbAEKTmtQ"/><div class="flex flex-col"><div class="flex items-center gap-2"><span class="font-headline-sm text-headline-sm font-bold tracking-tight text-text-primary">StockMind-AI</span><span class="px-1.5 py-0.5 rounded bg-secondary-container text-on-secondary-container font-label-xs text-label-xs font-bold">v4.8 PROD</span></div><span class="font-label-xs text-label-xs text-text-muted uppercase tracking-wider">SYSTEM GOVERNANCE &amp; SEC-OPS</span></div></div><div class="h-6 w-[1px] bg-surface-container-high hidden xl:block"></div><div class="hidden xl:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container"><span class="material-symbols-outlined text-signal-cyan text-[14px]">cloud_done</span><span class="font-label-xs text-label-xs font-medium text-on-surface">CLUSTER EU-WEST (PARIS)</span></div></div><div class="flex-1 max-w-xl mx-space-lg hidden lg:block"><div class="relative flex items-center"><span class="material-symbols-outlined absolute left-3 text-text-muted text-[18px]">search</span><input class="w-full h-9 pl-9 pr-12 rounded-lg bg-surface-space text-text-primary placeholder-text-muted font-body-sm text-body-sm focus:outline-none focus:ring-1 focus:ring-accent-electric transition-all shadow-inner" placeholder="Rechercher utilisateur, rôle, clé API, log d'audit (Ctrl+K)" type="text"/><kbd class="absolute right-2.5 px-1.5 py-0.5 rounded bg-surface-container font-data-mono text-label-xs text-text-muted">⌘K</kbd></div></div><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-sm"><div class="hidden md:flex items-center gap-2 px-2.5 py-1 rounded bg-surface-container"><span class="w-2 h-2 rounded-full bg-status-success"></span><span class="font-label-xs text-label-xs text-text-primary font-medium">Cluster OK • 99.99%</span></div><div class="hidden md:flex items-center gap-1.5 px-2.5 py-1 rounded bg-surface-container text-signal-cyan"><span class="material-symbols-outlined text-[16px]">shield</span><span class="font-label-xs text-label-xs font-medium">SIEM Sync Actif</span></div></div><div class="flex items-center gap-space-xs"><button class="relative p-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-1.5 right-1.5 w-4 h-4 rounded-full bg-alert-coral text-white font-label-xs text-[10px] flex items-center justify-center font-bold">2</span></button><button class="p-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[20px]">settings</span></button></div><div class="flex items-center gap-3 pl-2 border-l border-surface-container-high"><div class="flex flex-col text-right hidden sm:block"><span class="font-headline-sm text-[13px] font-bold text-text-primary leading-tight">Alexandre Meyer</span><span class="font-label-xs text-label-xs text-signal-cyan font-medium leading-tight">SecOps Lead &amp; Admin Global</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="relative pt-14 w-full bg-background min-h-screen px-gutter-desktop py-space-lg"><div class="flex flex-col w-full">
+<!-- Sub-Header Command Banner -->
+<div class="flex flex-col xl:flex-row xl:items-center justify-between gap-space-md mb-space-xl">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-space-xs text-signal-cyan font-label-xs text-label-xs uppercase tracking-widest font-semibold">
+<span class="w-2 h-2 rounded-full bg-signal-cyan animate-pulse"></span>
+<span>GOUVERNANCE DES ACCÈS • MODÈLE DE SÉCURITÉ MATRICIEL</span>
+<span class="text-text-muted">•</span>
+<span class="text-text-muted">NORME ISO/IEC 27001 &amp; SOC 2 COMPLIANT</span>
+</div>
+<h1 class="font-display-lg text-display-lg font-bold text-text-primary tracking-tight">
+        Gestion des Rôles &amp; Hiérarchie des Profils
+      </h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-4xl">
+        Définition des profils métiers, héritage hiérarchique des privilèges et surveillance automatisée de la séparation stricte des tâches (SOD - Segregation of Duties) avec analyse de conflits temps réel.
+      </p>
+</div>
+<!-- Global Actions -->
+<div class="flex flex-wrap items-center gap-space-sm shrink-0">
+<button class="px-space-md h-10 rounded-lg bg-surface-panel hover:bg-surface-bright text-text-primary font-body-sm text-body-sm font-semibold transition-all shadow-sm flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-signal-cyan">verified</span>
+<span>Rapport de Conformité Rôles</span>
+</button>
+<button class="px-space-md h-10 rounded-lg bg-surface-depth hover:bg-surface-panel text-signal-cyan font-body-sm text-body-sm font-semibold transition-all shadow-sm flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">account_tree</span>
+<span>Matrice d'Héritage Graphique</span>
+</button>
+<button class="px-space-md h-10 rounded-lg bg-accent-electric hover:bg-secondary-container text-white font-body-sm text-body-sm font-bold transition-all shadow-[0_0_14px_rgba(54,120,255,0.4)] flex items-center gap-2 active:scale-95">
+<span class="material-symbols-outlined text-[20px]">add_circle</span>
+<span>Créer un Nouveau Rôle</span>
+</button>
+</div>
+</div>
+<!-- Telemetry KPI Strip -->
+<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-space-md mb-space-xl">
+<!-- KPI 1 -->
+<div class="relative overflow-hidden rounded-xl bg-surface-depth p-space-md shadow-md flex flex-col justify-between">
+<div class="absolute -right-4 -bottom-4 w-24 h-24 bg-accent-electric/5 rounded-full blur-xl pointer-events-none"></div>
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-xs text-label-xs uppercase tracking-wider text-text-muted font-bold">RÔLES DÉFINIS</span>
+<span class="p-1.5 rounded-lg bg-surface-container text-accent-electric">
+<span class="material-symbols-outlined text-[18px]">badge</span>
+</span>
+</div>
+<div class="flex items-baseline gap-2 mb-1">
+<span class="font-kpi-value text-kpi-value text-text-primary">18</span>
+<span class="font-body-sm text-body-sm text-text-muted">profils actifs</span>
+</div>
+<div class="flex items-center gap-2 pt-2 bg-surface-space/40 px-2 py-1 rounded">
+<span class="w-1.5 h-1.5 rounded-full bg-signal-cyan"></span>
+<span class="font-label-xs text-label-xs text-on-surface-variant font-medium">6 natifs système • 12 personnalisés</span>
+</div>
+</div>
+<!-- KPI 2 -->
+<div class="relative overflow-hidden rounded-xl bg-surface-depth p-space-md shadow-md flex flex-col justify-between">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-xs text-label-xs uppercase tracking-wider text-text-muted font-bold">UTILISATEURS ATTRIBUÉS</span>
+<span class="p-1.5 rounded-lg bg-surface-container text-status-success">
+<span class="material-symbols-outlined text-[18px]">group_add</span>
+</span>
+</div>
+<div class="flex items-baseline gap-2 mb-1">
+<span class="font-kpi-value text-kpi-value text-text-primary">428</span>
+<span class="font-body-sm text-body-sm text-status-success font-semibold flex items-center">
+<span class="material-symbols-outlined text-[16px]">trending_up</span> 100%
+        </span>
+</div>
+<div class="flex items-center gap-2 pt-2 bg-surface-space/40 px-2 py-1 rounded">
+<span class="w-1.5 h-1.5 rounded-full bg-status-success"></span>
+<span class="font-label-xs text-label-xs text-on-surface-variant font-medium">Couverture intégrale sans compte orphelin</span>
+</div>
+</div>
+<!-- KPI 3 -->
+<div class="relative overflow-hidden rounded-xl bg-surface-depth p-space-md shadow-md flex flex-col justify-between">
+<div class="absolute -right-4 -bottom-4 w-24 h-24 bg-status-success/5 rounded-full blur-xl pointer-events-none"></div>
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-xs text-label-xs uppercase tracking-wider text-text-muted font-bold">CONFLITS SOD DÉTECTÉS</span>
+<span class="p-1.5 rounded-lg bg-surface-container text-status-success">
+<span class="material-symbols-outlined text-[18px]">policy</span>
+</span>
+</div>
+<div class="flex items-baseline gap-2 mb-1">
+<span class="font-kpi-value text-kpi-value text-status-success">0</span>
+<span class="font-body-sm text-body-sm text-text-muted">conflit actif</span>
+</div>
+<div class="flex items-center gap-2 pt-2 bg-surface-space/40 px-2 py-1 rounded text-status-success">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+<span class="font-label-xs text-label-xs font-semibold">Règle Incompatibilité Achat / Validation OK</span>
+</div>
+</div>
+<!-- KPI 4 -->
+<div class="relative overflow-hidden rounded-xl bg-surface-depth p-space-md shadow-md flex flex-col justify-between">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-xs text-label-xs uppercase tracking-wider text-text-muted font-bold">RÔLES PRIVILÉGIÉS (TIER 0/1)</span>
+<span class="p-1.5 rounded-lg bg-surface-container text-alert-coral">
+<span class="material-symbols-outlined text-[18px]">admin_panel_settings</span>
+</span>
+</div>
+<div class="flex items-baseline gap-2 mb-1">
+<span class="font-kpi-value text-kpi-value text-alert-coral">3</span>
+<span class="font-body-sm text-body-sm text-text-muted">rôles ultra-critiques</span>
+</div>
+<div class="flex items-center justify-between pt-2 bg-surface-space/40 px-2 py-1 rounded">
+<span class="font-label-xs text-label-xs text-on-surface-variant font-medium">SecOps, Admin Plateforme, DSI</span>
+<span class="font-label-xs text-label-xs text-alert-coral font-bold uppercase">MFA REQUIS</span>
+</div>
+</div>
+</div>
+<!-- Operational Grid (Split View 60% / 40%) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
+<!-- LEFT PANEL: Hierarchy Matrix & Role Cards (7 cols / ~60%) -->
+<div class="lg:col-span-7 flex flex-col gap-space-md">
+<!-- Filter & Search Controls bar -->
+<div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-space-sm p-space-sm rounded-xl bg-surface-depth shadow-sm">
+<div class="relative flex-1">
+<span class="material-symbols-outlined absolute left-3 top-2.5 text-text-muted text-[18px]">filter_list</span>
+<input class="w-full h-9 pl-9 pr-4 rounded-lg bg-surface-space text-text-primary placeholder-text-muted font-body-sm text-body-sm focus:outline-none focus:ring-1 focus:ring-signal-cyan shadow-inner" placeholder="Filtrer les rôles par mot-clé, privilège ou tag..." type="text"/>
+</div>
+<div class="flex items-center gap-2">
+<button class="px-3 h-9 rounded-lg bg-surface-panel hover:bg-surface-bright text-text-primary font-body-sm text-body-sm font-medium flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-signal-cyan">layers</span>
+<span>Tous les Niveaux</span>
+</button>
+<button class="px-3 h-9 rounded-lg bg-surface-panel hover:bg-surface-bright text-text-primary font-body-sm text-body-sm font-medium flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">swap_vert</span>
+<span>Hiérarchie (N5 -&gt; N1)</span>
+</button>
+</div>
+</div>
+<!-- Hierarchy Visual Roadmap Info -->
+<div class="flex items-center justify-between px-space-md py-2.5 rounded-lg bg-surface-container-low text-on-surface-variant font-label-xs text-label-xs">
+<div class="flex items-center gap-3">
+<span class="font-bold text-signal-cyan uppercase tracking-wider">STRUCTURE ARBORESCENTE :</span>
+<span class="flex items-center gap-1"><span class="w-2 h-2 rounded bg-alert-coral"></span> Tiers Élevés (N5-N4)</span>
+<span class="flex items-center gap-1"><span class="w-2 h-2 rounded bg-accent-electric"></span> Opérationnels Métier (N3)</span>
+<span class="flex items-center gap-1"><span class="w-2 h-2 rounded bg-status-success"></span> Terrain &amp; Audits (N2-N1)</span>
+</div>
+<span class="font-data-mono text-signal-cyan">7 PROFILS AFFICHÉS</span>
+</div>
+<!-- ROLE CARD 1: Niveau 5 -->
+<div class="p-space-md rounded-xl bg-surface-depth hover:bg-surface-panel transition-all shadow-md relative overflow-hidden group cursor-pointer">
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-alert-coral"></div>
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+<div class="flex items-center gap-space-sm">
+<span class="px-2 py-0.5 rounded font-label-xs text-label-xs uppercase tracking-wider bg-alert-coral/20 text-alert-coral font-bold">NIVEAU 5 • CRITIQUE</span>
+<h3 class="font-headline-sm text-headline-sm font-bold text-text-primary group-hover:text-signal-cyan transition-colors">SUPER ADMIN SECOPS</h3>
+<span class="px-2 py-0.5 rounded font-label-xs text-label-xs bg-surface-container-high text-on-surface-variant font-data-mono">ROOT-TIER0</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="font-body-sm text-body-sm text-text-muted flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-text-primary">shield_person</span>
+<strong class="text-text-primary font-data-mono">3</strong> utilisateurs
+            </span>
+<button class="p-1 rounded text-text-muted hover:text-text-primary">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-sm">
+          Pouvoir total d'administration globale, audit cryptographique scellé, gestion des certificats SIEM, rotation des clés d'environnement et PRA.
+        </p>
+<div class="flex flex-wrap items-center justify-between gap-2 pt-space-xs text-label-xs font-label-xs">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded bg-surface-space text-text-muted">Hérite de : <span class="text-text-primary font-semibold">Aucun (Racine)</span></span>
+<span class="px-2 py-0.5 rounded bg-surface-space text-text-muted">Portée : <span class="text-signal-cyan font-semibold">Multi-Entités Global</span></span>
+</div>
+<div class="flex items-center gap-1 text-alert-coral font-medium">
+<span class="material-symbols-outlined text-[14px]">lock_reset</span>
+<span>MFA FIDO2 Strict</span>
+</div>
+</div>
+</div>
+<!-- ROLE CARD 2: Niveau 4 -->
+<div class="p-space-md rounded-xl bg-surface-depth hover:bg-surface-panel transition-all shadow-md relative overflow-hidden group cursor-pointer">
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-accent-electric"></div>
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+<div class="flex items-center gap-space-sm">
+<span class="px-2 py-0.5 rounded font-label-xs text-label-xs uppercase tracking-wider bg-accent-electric/20 text-accent-electric font-bold">NIVEAU 4 • DIRECTION</span>
+<h3 class="font-headline-sm text-headline-sm font-bold text-text-primary group-hover:text-signal-cyan transition-colors">RESPONSABLE SUPPLY CHAIN &amp; STOCKS</h3>
+<span class="px-2 py-0.5 rounded font-label-xs text-label-xs bg-surface-container-high text-on-surface-variant font-data-mono">SCM-EXEC</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="font-body-sm text-body-sm text-text-muted flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-text-primary">person</span>
+<strong class="text-text-primary font-data-mono">14</strong> utilisateurs
+            </span>
+<button class="p-1 rounded text-text-muted hover:text-text-primary">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-sm">
+          Lecture/Écriture complète WMS, validation financière des inventaires tournants, arbitrage prédictif IA, régularisation des écarts supérieurs à 50 000 €.
+        </p>
+<div class="flex flex-wrap items-center justify-between gap-2 pt-space-xs text-label-xs font-label-xs">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded bg-surface-space text-text-muted">Hérite de : <span class="text-text-primary font-semibold">Chef d'Équipe Entrepôt</span></span>
+<span class="px-2 py-0.5 rounded bg-surface-space text-text-muted">Privilèges : <span class="text-signal-cyan font-semibold">94 autorisations</span></span>
+</div>
+<span class="px-2 py-0.5 rounded bg-status-success/15 text-status-success font-semibold">Conforme SoD Audit</span>
+</div>
+</div>
+<!-- ROLE CARD 3: Niveau 3 (ACTIVE / SELECTED INSPECTOR CARD) -->
+<div class="p-space-md rounded-xl bg-surface-depth shadow-[0_0_16px_rgba(72,224,232,0.18)] relative overflow-hidden group cursor-pointer bg-gradient-to-r from-surface-depth via-surface-panel to-surface-depth">
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-signal-cyan"></div>
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+<div class="flex items-center gap-space-sm">
+<span class="px-2 py-0.5 rounded font-label-xs text-label-xs uppercase tracking-wider bg-signal-cyan/20 text-signal-cyan font-bold">NIVEAU 3 • ACHATS</span>
+<h3 class="font-headline-sm text-headline-sm font-bold text-signal-cyan">ACHETEUR / APPROVISIONNEUR SENIOR</h3>
+<span class="px-2 py-0.5 rounded font-label-xs text-label-xs bg-signal-cyan/20 text-signal-cyan font-data-mono font-bold">ACTIF DANS L'INSPECTEUR</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="font-body-sm text-body-sm text-text-muted flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-text-primary">person</span>
+<strong class="text-text-primary font-data-mono">28</strong> utilisateurs
+            </span>
+<button class="p-1 rounded text-signal-cyan">
+<span class="material-symbols-outlined text-[18px]">radio_button_checked</span>
+</button>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-text-primary mb-space-sm">
+          Création de Purchase Orders (PO), Demandes d'Achat (DA), négociation des tarifs fournisseurs et validation logistique de réapprovisionnement sous seuil de 5 000 €.
+        </p>
+<div class="flex flex-wrap items-center justify-between gap-2 pt-space-xs text-label-xs font-label-xs">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded bg-surface-space text-text-muted">Hérite de : <span class="text-text-primary font-semibold">Collaborateur Opérationnel</span></span>
+<span class="px-2 py-0.5 rounded bg-surface-space text-text-muted">Explicites : <span class="text-signal-cyan font-semibold">8 règles</span></span>
+</div>
+<span class="px-2 py-0.5 rounded bg-alert-coral/15 text-alert-coral font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">verified_user</span> 1 Règle SoD Imposée
+          </span>
+</div>
+</div>
+<!-- ROLE CARD 4: Niveau 3 ADV -->
+<div class="p-space-md rounded-xl bg-surface-depth hover:bg-surface-panel transition-all shadow-md relative overflow-hidden group cursor-pointer">
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-accent-electric"></div>
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+<div class="flex items-center gap-space-sm">
+<span class="px-2 py-0.5 rounded font-label-xs text-label-xs uppercase tracking-wider bg-accent-electric/20 text-accent-electric font-bold">NIVEAU 3 • COMMERCIAL</span>
+<h3 class="font-headline-sm text-headline-sm font-bold text-text-primary group-hover:text-signal-cyan transition-colors">RESPONSABLE ADV &amp; COMMERCIAL</h3>
+<span class="px-2 py-0.5 rounded font-label-xs text-label-xs bg-surface-container-high text-on-surface-variant font-data-mono">SALES-EXEC</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="font-body-sm text-body-sm text-text-muted flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-text-primary">person</span>
+<strong class="text-text-primary font-data-mono">35</strong> utilisateurs
+            </span>
+<button class="p-1 rounded text-text-muted hover:text-text-primary">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-sm">
+          Consultation ATP (Available-to-Promise) en direct, saisie Sales Orders, réservations de lots prioritaires, gestion proactive des backorders et expéditions express.
+        </p>
+<div class="flex flex-wrap items-center justify-between gap-2 pt-space-xs text-label-xs font-label-xs">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded bg-surface-space text-text-muted">Hérite de : <span class="text-text-primary font-semibold">Collaborateur Opérationnel</span></span>
+<span class="px-2 py-0.5 rounded bg-surface-space text-text-muted">Privilèges : <span class="text-signal-cyan font-semibold">38 autorisations</span></span>
+</div>
+<span class="px-2 py-0.5 rounded bg-status-success/15 text-status-success font-semibold">Partitionnement CRM OK</span>
+</div>
+</div>
+<!-- ROLE CARD 5: Niveau 2 Entrepôt -->
+<div class="p-space-md rounded-xl bg-surface-depth hover:bg-surface-panel transition-all shadow-md relative overflow-hidden group cursor-pointer">
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-status-warning"></div>
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+<div class="flex items-center gap-space-sm">
+<span class="px-2 py-0.5 rounded font-label-xs text-label-xs uppercase tracking-wider bg-status-warning/20 text-status-warning font-bold">NIVEAU 2 • SUPERVISION SITE</span>
+<h3 class="font-headline-sm text-headline-sm font-bold text-text-primary group-hover:text-signal-cyan transition-colors">CHEF D'ÉQUIPE ENTREPÔT</h3>
+<span class="px-2 py-0.5 rounded font-label-xs text-label-xs bg-surface-container-high text-on-surface-variant font-data-mono">WH-SUPERVISOR</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="font-body-sm text-body-sm text-text-muted flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-text-primary">person</span>
+<strong class="text-text-primary font-data-mono">48</strong> utilisateurs
+            </span>
+<button class="p-1 rounded text-text-muted hover:text-text-primary">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-sm">
+          Ordonnancement des vagues de préparation, optimisation du slotting dynamique, arbitrage des blocages quais et réaffectation des flottes de préparateurs.
+        </p>
+<div class="flex flex-wrap items-center justify-between gap-2 pt-space-xs text-label-xs font-label-xs">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded bg-surface-space text-text-muted">Hérite de : <span class="text-text-primary font-semibold">Opérateur Terrain</span></span>
+<span class="px-2 py-0.5 rounded bg-surface-space text-text-muted">Sites : <span class="text-signal-cyan font-semibold">Multi-Hubs (Paris, Lille, Lyon)</span></span>
+</div>
+<span class="text-text-muted">Portée limitée aux zones de stockage</span>
+</div>
+</div>
+<!-- ROLE CARD 6: Niveau 1 Cariste -->
+<div class="p-space-md rounded-xl bg-surface-depth hover:bg-surface-panel transition-all shadow-md relative overflow-hidden group cursor-pointer">
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-status-success"></div>
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+<div class="flex items-center gap-space-sm">
+<span class="px-2 py-0.5 rounded font-label-xs text-label-xs uppercase tracking-wider bg-status-success/20 text-status-success font-bold">NIVEAU 1 • EXÉCUTION TERRAIN</span>
+<h3 class="font-headline-sm text-headline-sm font-bold text-text-primary group-hover:text-signal-cyan transition-colors">OPÉRATEUR PRÉPARATEUR / CARISTE</h3>
+<span class="px-2 py-0.5 rounded font-label-xs text-label-xs bg-surface-container-high text-on-surface-variant font-data-mono">WH-OPERATOR</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="font-body-sm text-body-sm text-text-muted flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-text-primary">badge</span>
+<strong class="text-text-primary font-data-mono">210</strong> utilisateurs
+            </span>
+<button class="p-1 rounded text-text-muted hover:text-text-primary">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-sm">
+          Scans code-barres terminaux mobiles/douchettes, picking assisté par IA, put-away, validation packing et signalement de dégradations matérielles.
+        </p>
+<div class="flex flex-wrap items-center justify-between gap-2 pt-space-xs text-label-xs font-label-xs">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded bg-surface-space text-text-muted">Hérite de : <span class="text-text-primary font-semibold">Base Profil Terminal</span></span>
+<span class="px-2 py-0.5 rounded bg-surface-space text-text-muted">Accès : <span class="text-status-success font-semibold">Strictement Mobile / Scanner</span></span>
+</div>
+<span class="px-2 py-0.5 rounded bg-surface-space text-text-muted">Pas d'accès console web</span>
+</div>
+</div>
+<!-- ROLE CARD 7: Niveau 1 Auditeur -->
+<div class="p-space-md rounded-xl bg-surface-depth hover:bg-surface-panel transition-all shadow-md relative overflow-hidden group cursor-pointer">
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-primary"></div>
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+<div class="flex items-center gap-space-sm">
+<span class="px-2 py-0.5 rounded font-label-xs text-label-xs uppercase tracking-wider bg-primary/20 text-primary font-bold">NIVEAU 1 • CONFORMITÉ</span>
+<h3 class="font-headline-sm text-headline-sm font-bold text-text-primary group-hover:text-signal-cyan transition-colors">AUDITEUR EXTERNE / LÉGAL</h3>
+<span class="px-2 py-0.5 rounded font-label-xs text-label-xs bg-surface-container-high text-on-surface-variant font-data-mono">EXT-AUDIT</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="font-body-sm text-body-sm text-text-muted flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-text-primary">shield</span>
+<strong class="text-text-primary font-data-mono">5</strong> utilisateurs
+            </span>
+<button class="p-1 rounded text-text-muted hover:text-text-primary">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-sm">
+          Lecture seule intégrale non altérable, export de journaux d'audit scellés par signature SHA-256, consultation des flux financiers sans droit d'écriture.
+        </p>
+<div class="flex flex-wrap items-center justify-between gap-2 pt-space-xs text-label-xs font-label-xs">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded bg-surface-space text-text-muted">Hérite de : <span class="text-text-primary font-semibold">Aucun</span></span>
+<span class="px-2 py-0.5 rounded bg-surface-space text-text-muted">Validité : <span class="text-status-warning font-semibold">Bail temporaire 90 jours</span></span>
+</div>
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant">Lecture Seule Stricte</span>
+</div>
+</div>
+</div>
+<!-- RIGHT PANEL: Role Inspector & Segregation of Duties (SOD) Checker (5 cols / ~40%) -->
+<div class="lg:col-span-5 flex flex-col gap-space-md sticky top-16">
+<!-- Main Inspector Container -->
+<div class="rounded-xl bg-surface-depth p-space-lg shadow-xl relative overflow-hidden">
+<!-- Top Status Indicator -->
+<div class="flex items-center justify-between pb-space-md mb-space-md bg-surface-space/50 -mx-space-lg -mt-space-lg px-space-lg pt-space-lg">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-signal-cyan text-[20px]">manage_accounts</span>
+<span class="font-headline-sm text-headline-sm font-bold text-text-primary">Inspecteur de Profil &amp; SOD</span>
+</div>
+<span class="px-2.5 py-1 rounded-full font-label-xs text-label-xs font-bold uppercase bg-signal-cyan/15 text-signal-cyan">
+            V4.8 SYNCHRONISÉ
+          </span>
+</div>
+<!-- Role Overview Card -->
+<div class="p-space-md rounded-xl bg-surface-space mb-space-md flex flex-col gap-3">
+<div class="flex items-start justify-between">
+<div>
+<span class="font-label-xs text-label-xs uppercase tracking-wider text-text-muted font-bold">RÔLE SÉLECTIONNÉ</span>
+<h2 class="font-headline-lg text-headline-lg font-bold text-text-primary">Acheteur / Approvisionneur Senior</h2>
+<span class="font-data-mono text-label-xs text-signal-cyan">ROLE_SCM_PURCHASE_SENIOR</span>
+</div>
+<div class="w-10 h-10 rounded-lg bg-surface-panel flex items-center justify-center text-signal-cyan">
+<span class="material-symbols-outlined text-[24px]">shopping_cart_checkout</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-space-sm pt-2 bg-surface-depth/60 p-space-sm rounded-lg">
+<div>
+<span class="font-label-xs text-label-xs text-text-muted block">Rôle Parent (Héritage)</span>
+<span class="font-body-sm text-body-sm text-text-primary font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-signal-cyan text-[14px]">subdirectory_arrow_right</span>
+                Collaborateur Opérationnel
+              </span>
+</div>
+<div>
+<span class="font-label-xs text-label-xs text-text-muted block">Utilisateurs Liés</span>
+<span class="font-data-mono text-body-sm text-text-primary font-bold">28 comptes actifs</span>
+</div>
+</div>
+</div>
+<!-- Metric breakdown: Inherited vs Explicit Permissions -->
+<div class="grid grid-cols-2 gap-space-sm mb-space-md">
+<div class="p-3 rounded-lg bg-surface-space flex flex-col justify-between">
+<span class="font-label-xs text-label-xs text-text-muted uppercase tracking-wider font-semibold">HÉRITÉES (DU PARENT)</span>
+<div class="flex items-baseline gap-2 mt-1">
+<span class="font-headline-xl text-headline-xl font-bold text-text-primary">42</span>
+<span class="font-label-xs text-label-xs text-status-success font-medium">privilèges globaux</span>
+</div>
+<div class="w-full bg-surface-container h-1 rounded mt-2 overflow-hidden">
+<div class="bg-primary h-full w-[84%]"></div>
+</div>
+</div>
+<div class="p-3 rounded-lg bg-surface-space flex flex-col justify-between">
+<span class="font-label-xs text-label-xs text-text-muted uppercase tracking-wider font-semibold">EXPLICITES (PROPRES)</span>
+<div class="flex items-baseline gap-2 mt-1">
+<span class="font-headline-xl text-headline-xl font-bold text-signal-cyan">8</span>
+<span class="font-label-xs text-label-xs text-signal-cyan font-medium">règles d'achats</span>
+</div>
+<div class="w-full bg-surface-container h-1 rounded mt-2 overflow-hidden">
+<div class="bg-signal-cyan h-full w-[16%]"></div>
+</div>
+</div>
+</div>
+<!-- SOD Security Enforcement Box (Segregation of Duties) -->
+<div class="p-space-md rounded-xl bg-alert-coral/10 mb-space-md space-y-space-xs">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-alert-coral text-[20px]">gavel</span>
+<span class="font-headline-sm text-[14px] font-bold text-alert-coral uppercase tracking-wide">
+                Règle SoD-ACHAT-04 : Contrainte Critique
+              </span>
+</div>
+<span class="px-2 py-0.5 rounded font-label-xs text-label-xs bg-status-success/20 text-status-success font-bold uppercase">
+              ACTIF &amp; PROTÉGÉ
+            </span>
+</div>
+<p class="font-body-sm text-body-sm text-text-primary leading-relaxed">
+            Un acheteur <strong>ne peut pas approuver ses propres commandes fournisseurs</strong> au-delà de 5 000 €. Toute validation supérieure bascule automatiquement vers le Directeur Supply Chain ou DAF.
+          </p>
+<div class="p-2.5 rounded bg-surface-depth/90 flex items-center justify-between font-label-xs text-label-xs">
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-status-success text-[16px]">verified</span>
+<span>Workflow d'Approbation à 4 Yeux (Four-Eyes Principle)</span>
+</div>
+<span class="text-status-success font-bold font-data-mono">FORCÉ PAR L'IA</span>
+</div>
+</div>
+<!-- Permissions Breakdown Tree List -->
+<div class="mb-space-lg space-y-2">
+<div class="flex items-center justify-between mb-1">
+<span class="font-label-xs text-label-xs uppercase tracking-wider text-text-muted font-bold">RÈGLES D'AUTORISATIONS CLÉS</span>
+<span class="font-label-xs text-label-xs text-signal-cyan font-medium cursor-pointer hover:underline">Déplier tout</span>
+</div>
+<div class="space-y-1.5 font-body-sm text-body-sm">
+<div class="flex items-center justify-between p-2 rounded bg-surface-space hover:bg-surface-panel transition-colors">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-status-success text-[18px]">check_box</span>
+<span class="text-text-primary font-medium">Création de Bons de Commande (PO)</span>
+</div>
+<span class="px-1.5 py-0.5 rounded bg-surface-container font-data-mono text-label-xs text-on-surface-variant">SCM_PO_CREATE</span>
+</div>
+<div class="flex items-center justify-between p-2 rounded bg-surface-space hover:bg-surface-panel transition-colors">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-status-success text-[18px]">check_box</span>
+<span class="text-text-primary font-medium">Consultation Contrats Fournisseurs</span>
+</div>
+<span class="px-1.5 py-0.5 rounded bg-surface-container font-data-mono text-label-xs text-on-surface-variant">SUPPLIER_CONTRACT_READ</span>
+</div>
+<div class="flex items-center justify-between p-2 rounded bg-surface-space hover:bg-surface-panel transition-colors">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-status-success text-[18px]">check_box</span>
+<span class="text-text-primary font-medium">Validation Achat direct (&lt; 5 000 €)</span>
+</div>
+<span class="px-1.5 py-0.5 rounded bg-surface-container font-data-mono text-label-xs text-on-surface-variant">PO_AUTO_APPROVE_LOW</span>
+</div>
+<div class="flex items-center justify-between p-2 rounded bg-surface-space/50 text-text-muted">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-alert-coral text-[18px]">block</span>
+<span class="line-through">Validation Financière Globale (&gt; 50k €)</span>
+</div>
+<span class="px-1.5 py-0.5 rounded bg-error-container/20 font-data-mono text-label-xs text-error">INTERDIT (SoD)</span>
+</div>
+<div class="flex items-center justify-between p-2 rounded bg-surface-space/50 text-text-muted">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-alert-coral text-[18px]">block</span>
+<span class="line-through">Suppression des Logs d'Audit PO</span>
+</div>
+<span class="px-1.5 py-0.5 rounded bg-error-container/20 font-data-mono text-label-xs text-error">RÉSERVÉ SECOPS</span>
+</div>
+</div>
+</div>
+<!-- Inspector Action Buttons -->
+<div class="flex flex-col sm:flex-row items-center gap-space-sm pt-space-xs">
+<button class="w-full sm:flex-1 h-10 rounded-lg bg-surface-panel hover:bg-surface-bright text-text-primary font-body-sm text-body-sm font-semibold transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">content_copy</span>
+<span>Dupliquer le rôle</span>
+</button>
+<button class="w-full sm:flex-1 h-10 rounded-lg bg-signal-cyan text-on-tertiary-fixed font-body-sm text-body-sm font-bold hover:bg-signal-cyan/90 transition-all flex items-center justify-center gap-2 shadow-[0_0_12px_rgba(72,224,232,0.3)]">
+<span class="material-symbols-outlined text-[18px]">edit_square</span>
+<span>Modifier autorisations</span>
+</button>
+</div>
+<!-- Audit Attribution Quick Link -->
+<div class="pt-space-md text-center">
+<a class="font-label-xs text-label-xs text-signal-cyan hover:underline inline-flex items-center gap-1 font-semibold uppercase tracking-wider" href="#">
+<span class="material-symbols-outlined text-[14px]">image_search</span>
+<span>Auditer les 28 attributions actives pour ce rôle →</span>
+</a>
+</div>
+</div>
+<!-- Live SOD Matrix Verification Sentinel -->
+<div class="p-space-md rounded-xl bg-surface-depth shadow-md space-y-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-status-success animate-ping"></span>
+<span class="font-headline-sm text-[13px] font-bold text-text-primary uppercase tracking-wide">
+              Matrice SoD Dynamique (IA Sentinel)
+            </span>
+</div>
+<span class="font-data-mono text-label-xs text-status-success">CONFORME 100%</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+          Contrôle permanent des privilèges combinés pour interdire les doubles casquettes toxiques (Acheteur + Réceptionnaire Quai, Approbateur + Trésorerie).
+        </p>
+<div class="space-y-1 pt-1 font-label-xs text-label-xs">
+<div class="flex items-center justify-between text-on-surface-variant">
+<span>Règle SoD-01 (Achat / Comptabilité)</span>
+<span class="text-status-success font-semibold">0 Violation</span>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant">
+<span>Règle SoD-02 (Inventaire / Ajustement Stock)</span>
+<span class="text-status-success font-semibold">0 Violation</span>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant">
+<span>Règle SoD-03 (Création tiers / Déblocage paiement)</span>
+<span class="text-status-success font-semibold">0 Violation</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div></main></div></body></html>

@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="fr"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={"darkMode":"class","theme":{"extend":{"colors":{"inverse-on-surface":"#233143","on-error-container":"#ffdad6","on-secondary-fixed":"#00174b","on-tertiary-fixed":"#002021","on-error":"#690005","on-primary-container":"#76819f","alert-coral":"#FF855E","on-surface-variant":"#c6c6ce","text-muted":"#64748B","surface-container":"#122131","secondary-fixed-dim":"#b4c5ff","surface-container-high":"#1c2b3c","inverse-surface":"#d4e4fa","status-success":"#10B981","background":"#051424","secondary-container":"#0053db","primary":"#bbc6e7","accent-electric":"#3678FF","outline":"#8f9098","tertiary":"#3fdae2","surface-tint":"#bbc6e7","surface":"#051424","error":"#ffb4ab","on-secondary":"#002a78","on-tertiary":"#003739","secondary-fixed":"#dbe1ff","outline-variant":"#45464d","inverse-primary":"#535e7b","tertiary-fixed":"#65f7ff","on-surface":"#d4e4fa","on-secondary-fixed-variant":"#003ea8","status-warning":"#F59E0B","primary-fixed":"#d9e2ff","surface-bright":"#2c3a4c","error-container":"#93000a","on-tertiary-fixed-variant":"#004f53","on-secondary-container":"#cdd7ff","text-primary":"#F8FAFC","signal-cyan":"#48E0E8","surface-dim":"#051424","on-primary":"#25304a","surface-variant":"#273647","tertiary-fixed-dim":"#3fdae2","on-primary-fixed":"#0f1b34","on-primary-fixed-variant":"#3b4662","primary-container":"#0b1730","surface-container-low":"#0d1c2d","on-tertiary-container":"#009096","surface-panel":"#14233F","surface-depth":"#0B1730","primary-fixed-dim":"#bbc6e7","surface-space":"#0B1224","tertiary-container":"#001c1e","border-subtle":"#1E293B","status-danger":"#EF4444","surface-container-lowest":"#010f1f","on-background":"#d4e4fa","surface-container-highest":"#273647","secondary":"#b4c5ff","border-interactive":"#334155"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"gutter":"1rem","space-2xl":"3rem","space-md":"1rem","margin-desktop":"2rem","margin":"1rem","space-xs":"0.25rem","gutter-desktop":"1.5rem","space-xl":"2rem","space-lg":"1.5rem","space-sm":"0.5rem"},"fontFamily":{"body-sm":["Inter"],"label-xs":["Inter"],"kpi-value":["Manrope"],"headline-sm":["Manrope"],"headline-xl":["Manrope"],"display-lg":["Manrope"],"body-lg":["Inter"],"label-md":["Inter"],"data-mono":["Inter"],"headline-lg":["Manrope"],"display-lg-mobile":["Manrope"],"body-md":["Inter"]},"fontSize":{"body-sm":["13px",{"lineHeight":"18px","fontWeight":"400"}],"label-xs":["11px",{"lineHeight":"14px","letterSpacing":"0.04em","fontWeight":"600"}],"kpi-value":["28px",{"lineHeight":"34px","letterSpacing":"-0.02em","fontWeight":"700"}],"headline-sm":["16px",{"lineHeight":"24px","letterSpacing":"-0.005em","fontWeight":"600"}],"headline-xl":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"600"}],"display-lg":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"700"}],"body-lg":["16px",{"lineHeight":"24px","fontWeight":"400"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"600"}],"data-mono":["13px",{"lineHeight":"18px","letterSpacing":"0.01em","fontWeight":"500"}],"headline-lg":["20px",{"lineHeight":"28px","letterSpacing":"-0.01em","fontWeight":"600"}],"display-lg-mobile":["26px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"700"}],"body-md":["14px",{"lineHeight":"20px","fontWeight":"400"}]}}}}</script></head><body class="bg-background font-body-md text-on-surface antialiased selection:bg-accent-electric selection:text-text-primary"><aside class="fixed left-0 top-0 h-full w-72 bg-surface-depth z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.35)]"><div class="flex flex-col h-full"><div class="h-14 px-gutter flex items-center gap-space-sm bg-surface-container-lowest"><img alt="Logo futuriste StockMind-AI lumineux.png" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1WqqYSpOXuq114xsTzTt-J-dfNsthQDOJLAWALZ-PNTyGEcR23GE3Z4r7S7KAwF0elgfDyx_JHFg-zyPj6zRa85hCe5eyld1Ag-R7eJ44_w-_dELoXxrruzr2ebHX82OqUmMYMnewMoY1pkEawYbXZp8gWkekUYr4fuQpfeXGtkVnfhYP3IP4AMisVw3NFWi46OidSSg1MNrfDheefi5vPA5TCZ30ImHIeEdf16LhauIOGG0HTdEQMhF0o8jBV2EyLhhkbAEKTmtQ"/><div class="flex flex-col leading-none"><span class="font-headline-sm text-headline-sm font-bold tracking-tight text-text-primary">StockMind<span class="text-signal-cyan">.AI</span></span><span class="font-label-xs text-label-xs text-text-muted tracking-widest uppercase">SCM Control Tower</span></div></div><div class="overflow-y-auto flex-1 py-space-sm px-space-xs space-y-space-md"><div class="space-y-space-xs"><div class="px-space-md py-space-xs font-label-xs text-label-xs uppercase text-text-muted font-bold tracking-wider">Supervision Globale</div><nav class="space-y-space-xs" data-active-classes="bg-surface-panel text-signal-cyan font-bold"><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-all font-body-md text-body-md" data-path="tableau-de-bord" href="#"><span class="material-symbols-outlined text-[18px]">grid_view</span>Tableau de bord</a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-all font-body-md text-body-md" data-path="stocks-et-inventaires" href="#"><span class="material-symbols-outlined text-[18px]">inventory_2</span>Stocks &amp; Inventaires</a></nav></div><div class="space-y-space-xs"><div class="px-space-md py-space-xs font-label-xs text-label-xs uppercase text-text-muted font-bold tracking-wider">IoT, Edge &amp; Vision</div><nav class="space-y-space-xs" data-active-classes="bg-surface-panel text-signal-cyan font-bold"><a aria-current="page" class="flex items-center gap-space-sm px-space-md py-space-sm rounded transition-all bg-surface-panel text-signal-cyan font-bold" data-path="capteurs-iot-et-scanners-rfid" href="#"><span class="material-symbols-outlined text-[18px]">sensors</span>Capteurs IoT &amp; Scanners</a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-all font-body-md text-body-md" data-path="computer-vision-et-flux-cameras" href="#"><span class="material-symbols-outlined text-[18px]">videocam</span>Computer Vision &amp; Flux</a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-all font-body-md text-body-md" data-path="tracabilite-flotte-et-gps" href="#"><span class="material-symbols-outlined text-[18px]">local_shipping</span>Traçabilité Flotte &amp; GPS</a></nav></div><div class="space-y-space-xs"><div class="px-space-md py-space-xs font-label-xs text-label-xs uppercase text-text-muted font-bold tracking-wider">Digital Twin &amp; AGV</div><nav class="space-y-space-xs" data-active-classes="bg-surface-panel text-signal-cyan font-bold"><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-all font-body-md text-body-md" data-path="jumeau-numerique-entrepot-3d" href="#"><span class="material-symbols-outlined text-[18px]">view_in_ar</span>Jumeau Numérique 3D</a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-all font-body-md text-body-md" data-path="moteur-d-automatisation-et-agv" href="#"><span class="material-symbols-outlined text-[18px]">smart_toy</span>Automatisation &amp; AGV</a></nav></div><div class="space-y-space-xs"><div class="px-space-md py-space-xs font-label-xs text-label-xs uppercase text-text-muted font-bold tracking-wider">Infrastructure &amp; Telemetrie</div><nav class="space-y-space-xs" data-active-classes="bg-surface-panel text-signal-cyan font-bold"><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-all font-body-md text-body-md" data-path="suivi-des-jobs-et-files-mqtt-kafka" href="#"><span class="material-symbols-outlined text-[18px]">alt_route</span>Files MQTT / Kafka</a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-all font-body-md text-body-md" data-path="ia-predictive-et-telemetrie-scm" href="#"><span class="material-symbols-outlined text-[18px]">batch_prediction</span>IA Prédictive SCM</a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-all font-body-md text-body-md" data-path="gouvernance-et-systeme" href="#"><span class="material-symbols-outlined text-[18px]">shield</span>Gouvernance &amp; Système</a></nav></div></div><div class="p-space-sm bg-surface-container-lowest m-space-xs rounded flex items-center justify-between"><div class="flex items-center gap-space-sm"><div class="w-2 h-2 rounded-full bg-status-success animate-pulse"></div><div class="flex flex-col"><span class="font-label-xs text-label-xs text-text-primary uppercase">Telemetry Engine</span><span class="font-data-mono text-data-mono text-[10px] text-text-muted">4ms latency</span></div></div><span class="material-symbols-outlined text-signal-cyan text-[18px]">hub</span></div></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-14 bg-surface-depth/95 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.35)] z-40 flex items-center justify-between px-gutter-desktop"><div class="flex items-center gap-space-md flex-1 max-w-xl"><div class="relative w-full"><span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-text-muted text-[18px]">search</span><input class="w-full h-9 pl-9 pr-space-md bg-surface-space text-text-primary placeholder:text-text-muted font-body-sm text-body-sm rounded focus:outline-none focus:ring-1 focus:ring-accent-electric" placeholder="Recherche globale balises IoT, capteurs, caméras, flux..." type="text"/></div></div><div class="flex items-center gap-space-md"><div class="hidden xl:flex items-center gap-space-sm"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-surface-panel text-signal-cyan font-label-xs text-label-xs tracking-wider uppercase"><span class="w-1.5 h-1.5 rounded-full bg-signal-cyan animate-ping"></span>Edge Telemetry Active • MQTT Online</span><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-surface-panel text-status-success font-label-xs text-label-xs tracking-wider uppercase"><span class="w-1.5 h-1.5 rounded-full bg-status-success"></span>Cluster K8s Live</span></div><div class="flex items-center gap-space-xs"><button class="w-9 h-9 flex items-center justify-center rounded hover:bg-surface-panel text-on-surface-variant hover:text-signal-cyan transition-colors" title="Console Terminal" type="button"><span class="material-symbols-outlined text-[19px]">terminal</span></button><button class="relative w-9 h-9 flex items-center justify-center rounded hover:bg-surface-panel text-on-surface-variant hover:text-alert-coral transition-colors" title="Alertes Système" type="button"><span class="material-symbols-outlined text-[19px]">notifications</span><span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-alert-coral"></span></button><button class="w-9 h-9 flex items-center justify-center rounded hover:bg-surface-panel text-on-surface-variant hover:text-on-surface transition-colors" title="Configuration" type="button"><span class="material-symbols-outlined text-[19px]">settings</span></button></div><div class="flex items-center gap-space-sm pl-space-xs"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="relative pt-14 bg-background min-h-screen"><div class="flex flex-col w-full">
+<div class="px-gutter-desktop py-space-lg flex flex-col gap-space-lg">
+<!-- Top Meta Context Bar & Breadcrumb -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center gap-2 font-label-xs text-label-xs uppercase text-text-muted tracking-widest">
+<span>IoT, EDGE &amp; COMPUTER VISION</span>
+<span class="text-secondary-container">/</span>
+<span class="text-signal-cyan font-bold">SUPERVISION HARDWARE</span>
+</div>
+<div class="flex items-baseline gap-space-sm">
+<h1 class="font-headline-xl text-headline-xl text-text-primary tracking-tight">Supervision des Capteurs IoT &amp; Portiques Scanners RFID</h1>
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-surface-panel text-signal-cyan font-label-xs text-label-xs font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-signal-cyan animate-pulse"></span>
+            RF ENGINE RUNNING
+          </span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-3xl">
+          Monitoring télémétrique en temps réel, santé des balises actives/passives, antennes portiques de quai et sondes environnementales.
+        </p>
+</div>
+<div class="flex items-center gap-space-sm self-start md:self-auto">
+<div class="flex items-center gap-2 bg-surface-container px-3 py-1.5 rounded text-on-surface font-data-mono text-data-mono text-xs">
+<span class="material-symbols-outlined text-signal-cyan text-[16px]">podcasts</span>
+<span>GATEWAY EDGE #09</span>
+<span class="w-1.5 h-1.5 rounded-full bg-status-success"></span>
+</div>
+<span class="font-data-mono text-data-mono text-text-muted text-xs">UTC 10:42:19.488</span>
+</div>
+</div>
+<!-- Top Metrics Bar (4 KPI cards) -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md">
+<!-- KPI 1 -->
+<div class="bg-surface-depth p-space-md rounded-lg shadow-md flex flex-col justify-between relative overflow-hidden group">
+<div class="absolute -right-4 -bottom-4 w-24 h-24 bg-accent-electric/5 rounded-full blur-xl pointer-events-none"></div>
+<div class="flex items-center justify-between text-text-muted">
+<span class="font-label-xs text-label-xs uppercase tracking-wider">Balises IoT &amp; Puces Actives</span>
+<span class="material-symbols-outlined text-signal-cyan text-[20px]">sensors</span>
+</div>
+<div class="mt-space-md flex flex-col">
+<div class="flex items-baseline gap-2">
+<span class="font-kpi-value text-kpi-value text-text-primary tabular-nums">18 420</span>
+<span class="font-label-xs text-label-xs text-status-success flex items-center">
+<span class="material-symbols-outlined text-[14px]">arrow_upward</span> 99.6%
+            </span>
+</div>
+<span class="font-body-sm text-body-sm text-text-muted mt-1">+342 balises synchronisées H-1</span>
+</div>
+<div class="mt-space-sm w-full bg-surface-space h-1 rounded-full overflow-hidden">
+<div class="bg-signal-cyan h-full rounded-full" style="width: 99.6%"></div>
+</div>
+</div>
+<!-- KPI 2 -->
+<div class="bg-surface-depth p-space-md rounded-lg shadow-md flex flex-col justify-between relative overflow-hidden group">
+<div class="absolute -right-4 -bottom-4 w-24 h-24 bg-signal-cyan/5 rounded-full blur-xl pointer-events-none"></div>
+<div class="flex items-center justify-between text-text-muted">
+<span class="font-label-xs text-label-xs uppercase tracking-wider">Portiques RFID &amp; Scanners Quai</span>
+<span class="material-symbols-outlined text-secondary text-[20px]">door_sliding</span>
+</div>
+<div class="mt-space-md flex flex-col">
+<div class="flex items-baseline gap-2">
+<span class="font-kpi-value text-kpi-value text-text-primary tabular-nums">32<span class="text-on-surface-variant font-headline-sm">/34</span></span>
+<span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] bg-status-success/10 text-status-success font-semibold tracking-wide uppercase">Opérationnels</span>
+</div>
+<span class="font-body-sm text-body-sm text-status-warning mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">build_circle</span>
+            2 en maintenance (Sas Sud)
+          </span>
+</div>
+<div class="mt-space-sm w-full bg-surface-space h-1 rounded-full overflow-hidden">
+<div class="bg-status-success h-full rounded-full" style="width: 94%"></div>
+</div>
+</div>
+<!-- KPI 3 -->
+<div class="bg-surface-depth p-space-md rounded-lg shadow-md flex flex-col justify-between relative overflow-hidden group">
+<div class="absolute -right-4 -bottom-4 w-24 h-24 bg-accent-electric/5 rounded-full blur-xl pointer-events-none"></div>
+<div class="flex items-center justify-between text-text-muted">
+<span class="font-label-xs text-label-xs uppercase tracking-wider">Débit de Scans Télémétriques</span>
+<span class="material-symbols-outlined text-accent-electric text-[20px]">speed</span>
+</div>
+<div class="mt-space-md flex flex-col">
+<div class="flex items-baseline gap-2">
+<span class="font-kpi-value text-kpi-value text-text-primary tabular-nums">4 850</span>
+<span class="font-label-xs text-label-xs text-text-muted font-mono uppercase">scans/min</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-1">Pic à 6 200 scans/min (10:00 UTC)</span>
+</div>
+<div class="mt-space-sm flex items-center gap-1">
+<div class="h-1 flex-1 bg-accent-electric rounded-full"></div>
+<div class="h-1 flex-1 bg-accent-electric rounded-full"></div>
+<div class="h-1 flex-1 bg-accent-electric rounded-full"></div>
+<div class="h-1 flex-1 bg-surface-space rounded-full"></div>
+</div>
+</div>
+<!-- KPI 4 -->
+<div class="bg-surface-depth p-space-md rounded-lg shadow-md flex flex-col justify-between relative overflow-hidden group">
+<div class="absolute -right-4 -bottom-4 w-24 h-24 bg-alert-coral/10 rounded-full blur-xl pointer-events-none"></div>
+<div class="flex items-center justify-between text-text-muted">
+<span class="font-label-xs text-label-xs uppercase tracking-wider">Alertes Anomalies (24h)</span>
+<span class="material-symbols-outlined text-alert-coral text-[20px]">warning</span>
+</div>
+<div class="mt-space-md flex flex-col">
+<div class="flex items-baseline gap-2">
+<span class="font-kpi-value text-kpi-value text-alert-coral tabular-nums">03</span>
+<span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] bg-alert-coral/15 text-alert-coral font-semibold uppercase">Action requise</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-1">2 bat. &lt;15% • 1 interférence RF #06</span>
+</div>
+<div class="mt-space-sm w-full bg-surface-space h-1 rounded-full overflow-hidden">
+<div class="bg-alert-coral h-full rounded-full" style="width: 25%"></div>
+</div>
+</div>
+</div>
+<!-- Filter & Controls Bar -->
+<div class="bg-surface-depth p-space-sm rounded-lg flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-space-sm shadow-sm">
+<div class="flex flex-wrap items-center gap-space-sm">
+<!-- Hub Selector -->
+<div class="flex items-center bg-surface-space rounded px-3 py-1.5 gap-2">
+<span class="material-symbols-outlined text-text-muted text-[18px]">location_on</span>
+<span class="font-label-xs text-label-xs text-text-muted uppercase">Hub:</span>
+<select class="bg-transparent text-text-primary font-body-sm text-body-sm focus:outline-none cursor-pointer pr-2">
+<option class="bg-surface-space text-text-primary" selected="" value="cdg">Hub CDG-Nord (Actif)</option>
+<option class="bg-surface-space text-text-primary" value="duisburg">Duisbourg (Hub Inland)</option>
+<option class="bg-surface-space text-text-primary" value="lyon">Lyon Satolas (Plateforme Sud)</option>
+</select>
+</div>
+<!-- Equipment Type -->
+<div class="flex items-center bg-surface-space rounded px-3 py-1.5 gap-2">
+<span class="material-symbols-outlined text-text-muted text-[18px]">tune</span>
+<span class="font-label-xs text-label-xs text-text-muted uppercase">Matériel:</span>
+<select class="bg-transparent text-text-primary font-body-sm text-body-sm focus:outline-none cursor-pointer pr-2">
+<option class="bg-surface-space text-text-primary" selected="" value="all">Tous équipements (4 Types)</option>
+<option class="bg-surface-space text-text-primary" value="ble">Balises BLE Actives</option>
+<option class="bg-surface-space text-text-primary" value="rfid">Scanners RFID UHF Gen2</option>
+<option class="bg-surface-space text-text-primary" value="env">Sondes Temp/Hygro</option>
+<option class="bg-surface-space text-text-primary" value="weigh">Pesée Dynamique Quai</option>
+</select>
+</div>
+<!-- State Selector -->
+<div class="flex items-center bg-surface-space rounded px-2 py-1 gap-1">
+<button class="px-2.5 py-1 rounded font-label-xs text-label-xs uppercase bg-accent-electric text-text-primary font-semibold">Tous</button>
+<button class="px-2.5 py-1 rounded font-label-xs text-label-xs uppercase text-on-surface-variant hover:text-text-primary transition-colors">Actifs (32)</button>
+<button class="px-2.5 py-1 rounded font-label-xs text-label-xs uppercase text-on-surface-variant hover:text-text-primary transition-colors">Alertes (3)</button>
+</div>
+</div>
+<div class="flex flex-wrap items-center gap-space-sm">
+<!-- Search Input -->
+<div class="relative flex-1 sm:w-72">
+<span class="material-symbols-outlined absolute left-2.5 top-1/2 -translate-y-1/2 text-text-muted text-[16px]">fingerprint</span>
+<input class="w-full bg-surface-space text-text-primary text-body-sm font-body-sm pl-8 pr-3 py-1.5 rounded focus:outline-none focus:ring-1 focus:ring-accent-electric placeholder:text-text-muted" placeholder="EUI-64, MAC, Tag ID, Portique..." type="text"/>
+</div>
+<!-- Action CTAs -->
+<button class="flex items-center gap-1.5 px-3 py-1.5 rounded bg-surface-panel hover:bg-surface-bright text-text-primary font-label-xs text-label-xs uppercase font-semibold transition-all" type="button">
+<span class="material-symbols-outlined text-signal-cyan text-[16px]">tune</span>
+          Calibrer Portique
+        </button>
+<button class="flex items-center gap-1.5 px-3 py-1.5 rounded bg-accent-electric hover:bg-secondary-container text-text-primary font-label-xs text-label-xs uppercase font-semibold transition-all shadow-[0_0_12px_rgba(54,120,255,0.35)]" type="button">
+<span class="material-symbols-outlined text-[16px]">radar</span>
+          Scan RF Spectrum
+        </button>
+</div>
+</div>
+<!-- Main Operational Grid (60% / 40%) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
+<!-- LEFT COLUMN (60% -> 7 cols on lg) -->
+<div class="lg:col-span-7 flex flex-col gap-space-lg">
+<!-- Interactive Topology Matrix of Dock Gate RFID Scanners -->
+<div class="bg-surface-depth rounded-lg p-space-md shadow-md flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-signal-cyan text-[20px]">grid_4x4</span>
+<div class="flex flex-col">
+<h2 class="font-headline-sm text-headline-sm text-text-primary">Topologie des Portiques de Quai RFID (Quais #01 à #12)</h2>
+<span class="font-body-sm text-body-sm text-text-muted">Matrice d'état direct &amp; puissance de rayonnement émise</span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs font-data-mono text-[11px] text-text-muted">
+<span class="inline-block w-2 h-2 rounded-full bg-status-success"></span> Pass-through OK
+              <span class="inline-block w-2 h-2 rounded-full bg-alert-coral ml-2"></span> Interférence
+            </div>
+</div>
+<!-- Gates Matrix (12 Dock Gates) -->
+<div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-space-sm">
+<!-- Gate 1 -->
+<div class="bg-surface-space p- space-sm p-3 rounded flex flex-col justify-between hover:bg-surface-panel transition-all cursor-pointer group">
+<div class="flex items-center justify-between">
+<span class="font-label-xs text-label-xs text-text-primary font-bold">QUAI #01</span>
+<span class="w-2 h-2 rounded-full bg-status-success shadow-[0_0_6px_#10B981]"></span>
+</div>
+<div class="mt-2 flex flex-col">
+<span class="font-data-mono text-data-mono text-xs text-signal-cyan font-bold tabular-nums">99.8% Read</span>
+<span class="font-data-mono text-[11px] text-text-muted">-62 dBm • 1.4 m/s</span>
+</div>
+</div>
+<!-- Gate 2 -->
+<div class="bg-surface-space p-3 rounded flex flex-col justify-between hover:bg-surface-panel transition-all cursor-pointer group">
+<div class="flex items-center justify-between">
+<span class="font-label-xs text-label-xs text-text-primary font-bold">QUAI #02</span>
+<span class="w-2 h-2 rounded-full bg-status-success shadow-[0_0_6px_#10B981]"></span>
+</div>
+<div class="mt-2 flex flex-col">
+<span class="font-data-mono text-data-mono text-xs text-signal-cyan font-bold tabular-nums">99.9% Read</span>
+<span class="font-data-mono text-[11px] text-text-muted">-59 dBm • 1.8 m/s</span>
+</div>
+</div>
+<!-- Gate 3 -->
+<div class="bg-surface-space p-3 rounded flex flex-col justify-between hover:bg-surface-panel transition-all cursor-pointer group">
+<div class="flex items-center justify-between">
+<span class="font-label-xs text-label-xs text-text-primary font-bold">QUAI #03</span>
+<span class="w-2 h-2 rounded-full bg-status-success shadow-[0_0_6px_#10B981]"></span>
+</div>
+<div class="mt-2 flex flex-col">
+<span class="font-data-mono text-data-mono text-xs text-signal-cyan font-bold tabular-nums">99.4% Read</span>
+<span class="font-data-mono text-[11px] text-text-muted">-66 dBm • 1.2 m/s</span>
+</div>
+</div>
+<!-- Gate 4 (Active Selected Focus) -->
+<div class="bg-surface-panel p-3 rounded flex flex-col justify-between relative shadow-[0_0_12px_rgba(72,224,232,0.25)] ring-1 ring-signal-cyan cursor-pointer">
+<div class="flex items-center justify-between">
+<span class="font-label-xs text-label-xs text-signal-cyan font-bold flex items-center gap-1">
+                  QUAI #04
+                  <span class="material-symbols-outlined text-[13px]">visibility</span>
+</span>
+<span class="w-2 h-2 rounded-full bg-signal-cyan animate-pulse"></span>
+</div>
+<div class="mt-2 flex flex-col">
+<span class="font-data-mono text-data-mono text-xs text-text-primary font-bold tabular-nums">99.9% Read</span>
+<span class="font-data-mono text-[11px] text-signal-cyan">-54 dBm • 2.1 m/s</span>
+</div>
+</div>
+<!-- Gate 5 -->
+<div class="bg-surface-space p-3 rounded flex flex-col justify-between hover:bg-surface-panel transition-all cursor-pointer group">
+<div class="flex items-center justify-between">
+<span class="font-label-xs text-label-xs text-text-primary font-bold">QUAI #05</span>
+<span class="w-2 h-2 rounded-full bg-status-success shadow-[0_0_6px_#10B981]"></span>
+</div>
+<div class="mt-2 flex flex-col">
+<span class="font-data-mono text-data-mono text-xs text-signal-cyan font-bold tabular-nums">99.7% Read</span>
+<span class="font-data-mono text-[11px] text-text-muted">-61 dBm • 1.5 m/s</span>
+</div>
+</div>
+<!-- Gate 6 (Interférence Alert) -->
+<div class="bg-surface-space p-3 rounded flex flex-col justify-between hover:bg-surface-panel transition-all cursor-pointer group bg-alert-coral/10">
+<div class="flex items-center justify-between">
+<span class="font-label-xs text-label-xs text-alert-coral font-bold">QUAI #06</span>
+<span class="w-2 h-2 rounded-full bg-alert-coral shadow-[0_0_6px_#FF855E] animate-ping"></span>
+</div>
+<div class="mt-2 flex flex-col">
+<span class="font-data-mono text-data-mono text-xs text-alert-coral font-bold tabular-nums">91.2% Read</span>
+<span class="font-data-mono text-[11px] text-alert-coral">-84 dBm • Atténuation</span>
+</div>
+</div>
+<!-- Gate 7 -->
+<div class="bg-surface-space p-3 rounded flex flex-col justify-between hover:bg-surface-panel transition-all cursor-pointer group">
+<div class="flex items-center justify-between">
+<span class="font-label-xs text-label-xs text-text-primary font-bold">QUAI #07</span>
+<span class="w-2 h-2 rounded-full bg-status-success shadow-[0_0_6px_#10B981]"></span>
+</div>
+<div class="mt-2 flex flex-col">
+<span class="font-data-mono text-data-mono text-xs text-signal-cyan font-bold tabular-nums">99.5% Read</span>
+<span class="font-data-mono text-[11px] text-text-muted">-63 dBm • 1.6 m/s</span>
+</div>
+</div>
+<!-- Gate 8 -->
+<div class="bg-surface-space p-3 rounded flex flex-col justify-between hover:bg-surface-panel transition-all cursor-pointer group">
+<div class="flex items-center justify-between">
+<span class="font-label-xs text-label-xs text-text-primary font-bold">QUAI #08</span>
+<span class="w-2 h-2 rounded-full bg-status-success shadow-[0_0_6px_#10B981]"></span>
+</div>
+<div class="mt-2 flex flex-col">
+<span class="font-data-mono text-data-mono text-xs text-signal-cyan font-bold tabular-nums">99.6% Read</span>
+<span class="font-data-mono text-[11px] text-text-muted">-58 dBm • 1.9 m/s</span>
+</div>
+</div>
+<!-- Gate 9 -->
+<div class="bg-surface-space p-3 rounded flex flex-col justify-between hover:bg-surface-panel transition-all cursor-pointer group">
+<div class="flex items-center justify-between">
+<span class="font-label-xs text-label-xs text-text-primary font-bold">QUAI #09</span>
+<span class="w-2 h-2 rounded-full bg-status-success shadow-[0_0_6px_#10B981]"></span>
+</div>
+<div class="mt-2 flex flex-col">
+<span class="font-data-mono text-data-mono text-xs text-signal-cyan font-bold tabular-nums">99.8% Read</span>
+<span class="font-data-mono text-[11px] text-text-muted">-60 dBm • 1.3 m/s</span>
+</div>
+</div>
+<!-- Gate 10 -->
+<div class="bg-surface-space p-3 rounded flex flex-col justify-between hover:bg-surface-panel transition-all cursor-pointer group">
+<div class="flex items-center justify-between">
+<span class="font-label-xs text-label-xs text-text-primary font-bold">QUAI #10</span>
+<span class="w-2 h-2 rounded-full bg-status-success shadow-[0_0_6px_#10B981]"></span>
+</div>
+<div class="mt-2 flex flex-col">
+<span class="font-data-mono text-data-mono text-xs text-signal-cyan font-bold tabular-nums">100.0% Read</span>
+<span class="font-data-mono text-[11px] text-text-muted">-52 dBm • 2.0 m/s</span>
+</div>
+</div>
+<!-- Gate 11 (Sas Sud Maint.) -->
+<div class="bg-surface-space p-3 rounded flex flex-col justify-between opacity-60">
+<div class="flex items-center justify-between">
+<span class="font-label-xs text-label-xs text-text-muted font-bold">QUAI #11</span>
+<span class="w-2 h-2 rounded-full bg-status-warning"></span>
+</div>
+<div class="mt-2 flex flex-col">
+<span class="font-data-mono text-data-mono text-xs text-status-warning font-bold">CALIBRATION</span>
+<span class="font-data-mono text-[11px] text-text-muted">Sas Sud Offline</span>
+</div>
+</div>
+<!-- Gate 12 (Sas Sud Maint.) -->
+<div class="bg-surface-space p-3 rounded flex flex-col justify-between opacity-60">
+<div class="flex items-center justify-between">
+<span class="font-label-xs text-label-xs text-text-muted font-bold">QUAI #12</span>
+<span class="w-2 h-2 rounded-full bg-status-warning"></span>
+</div>
+<div class="mt-2 flex flex-col">
+<span class="font-data-mono text-data-mono text-xs text-status-warning font-bold">PREVENTIVE</span>
+<span class="font-data-mono text-[11px] text-text-muted">Sas Sud Offline</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Live Stream of RFID Passages Table -->
+<div class="bg-surface-depth rounded-lg p-space-md shadow-md flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-signal-cyan text-[20px]">stream</span>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-text-primary">Flux Télémétrique Live des Passages RFID</h3>
+<span class="font-body-sm text-body-sm text-text-muted">Acquisition continue aux portiques de transit palettes et roll-containers</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-data-mono text-[11px] text-signal-cyan bg-surface-space px-2 py-0.5 rounded">BUFFER: 1 024 msg/s</span>
+</div>
+</div>
+<!-- Table Container -->
+<div class="overflow-x-auto w-full mt-2">
+<table class="w-full text-left font-body-sm text-body-sm">
+<thead>
+<tr class="bg-surface-space text-text-muted font-label-xs text-label-xs uppercase tracking-wider">
+<th class="py-2.5 px-3">Timestamp</th>
+<th class="py-2.5 px-3">Tag EPC / RFID</th>
+<th class="py-2.5 px-3">Article Associé</th>
+<th class="py-2.5 px-3">Portique</th>
+<th class="py-2.5 px-3">Sens</th>
+<th class="py-2.5 px-3 text-right">Vitesse</th>
+<th class="py-2.5 px-3 text-center">Validation</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border-subtle/50 font-data-mono text-xs">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-panel transition-colors">
+<td class="py-2.5 px-3 text-text-muted">10:42:18.912</td>
+<td class="py-2.5 px-3 text-signal-cyan font-bold">3034.02C8.892A.01</td>
+<td class="py-2.5 px-3 text-text-primary font-body-sm">Vaccins Thermo-sensibles BioX</td>
+<td class="py-2.5 px-3 text-on-surface">Quai #04 (Nord)</td>
+<td class="py-2.5 px-3">
+<span class="inline-flex items-center gap-1 text-signal-cyan font-semibold">
+<span class="material-symbols-outlined text-[14px]">login</span> Entrée
+                    </span>
+</td>
+<td class="py-2.5 px-3 text-right tabular-nums text-text-primary">1.82 m/s</td>
+<td class="py-2.5 px-3 text-center">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] bg-status-success/15 text-status-success font-semibold tracking-wider uppercase">Valide</span>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-panel transition-colors">
+<td class="py-2.5 px-3 text-text-muted">10:42:17.304</td>
+<td class="py-2.5 px-3 text-signal-cyan font-bold">3034.02C8.892A.02</td>
+<td class="py-2.5 px-3 text-text-primary font-body-sm">Batteries Li-ion SmartPack 48V</td>
+<td class="py-2.5 px-3 text-on-surface">Quai #02 (Est)</td>
+<td class="py-2.5 px-3">
+<span class="inline-flex items-center gap-1 text-on-surface-variant font-semibold">
+<span class="material-symbols-outlined text-[14px]">logout</span> Sortie
+                    </span>
+</td>
+<td class="py-2.5 px-3 text-right tabular-nums text-text-primary">2.04 m/s</td>
+<td class="py-2.5 px-3 text-center">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] bg-status-success/15 text-status-success font-semibold tracking-wider uppercase">Valide</span>
+</td>
+</tr>
+<!-- Row 3 (Alert: Scan Partiel) -->
+<tr class="hover:bg-surface-panel transition-colors bg-status-warning/5">
+<td class="py-2.5 px-3 text-status-warning">10:42:15.110</td>
+<td class="py-2.5 px-3 text-status-warning font-bold">3034.02C8.FF41.98</td>
+<td class="py-2.5 px-3 text-text-primary font-body-sm">Palette Composants CMS R-7</td>
+<td class="py-2.5 px-3 text-on-surface">Quai #06 (Ouest)</td>
+<td class="py-2.5 px-3">
+<span class="inline-flex items-center gap-1 text-signal-cyan font-semibold">
+<span class="material-symbols-outlined text-[14px]">login</span> Entrée
+                    </span>
+</td>
+<td class="py-2.5 px-3 text-right tabular-nums text-status-warning">2.88 m/s</td>
+<td class="py-2.5 px-3 text-center">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] bg-status-warning/15 text-status-warning font-semibold tracking-wider uppercase">Scan Partiel</span>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-panel transition-colors">
+<td class="py-2.5 px-3 text-text-muted">10:42:12.781</td>
+<td class="py-2.5 px-3 text-signal-cyan font-bold">3034.02C8.892A.08</td>
+<td class="py-2.5 px-3 text-text-primary font-body-sm">Dispositifs Médicaux Stériles</td>
+<td class="py-2.5 px-3 text-on-surface">Quai #04 (Nord)</td>
+<td class="py-2.5 px-3">
+<span class="inline-flex items-center gap-1 text-signal-cyan font-semibold">
+<span class="material-symbols-outlined text-[14px]">login</span> Entrée
+                    </span>
+</td>
+<td class="py-2.5 px-3 text-right tabular-nums text-text-primary">1.45 m/s</td>
+<td class="py-2.5 px-3 text-center">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] bg-status-success/15 text-status-success font-semibold tracking-wider uppercase">Valide</span>
+</td>
+</tr>
+<!-- Row 5 (Critical: Non Autorisé) -->
+<tr class="hover:bg-surface-panel transition-colors bg-status-danger/5">
+<td class="py-2.5 px-3 text-alert-coral">10:42:08.002</td>
+<td class="py-2.5 px-3 text-alert-coral font-bold">3034.99EE.0012.AA</td>
+<td class="py-2.5 px-3 text-text-primary font-body-sm">Bac Plastique Transit Non-Appairé</td>
+<td class="py-2.5 px-3 text-on-surface">Quai #08 (Sas Fret)</td>
+<td class="py-2.5 px-3">
+<span class="inline-flex items-center gap-1 text-on-surface-variant font-semibold">
+<span class="material-symbols-outlined text-[14px]">logout</span> Sortie
+                    </span>
+</td>
+<td class="py-2.5 px-3 text-right tabular-nums text-alert-coral">0.90 m/s</td>
+<td class="py-2.5 px-3 text-center">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] bg-status-danger/15 text-status-danger font-semibold tracking-wider uppercase">Non Autorisé</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Interactive Battery & Health Degradation Curve for BLE Beacons -->
+<div class="bg-surface-depth rounded-lg p-space-md shadow-md flex flex-col gap-space-md">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-text-primary">Dégradation Batterie &amp; Santé Prédictive des Balises BLE</h3>
+<span class="font-body-sm text-body-sm text-text-muted">Modélisation de fin de cycle des cellules Lithium-SOCl2 (18 420 balises)</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="inline-flex items-center gap-1 font-label-xs text-label-xs text-text-muted">
+<span class="w-2.5 h-0.5 bg-signal-cyan"></span> Nominal
+              </span>
+<span class="inline-flex items-center gap-1 font-label-xs text-label-xs text-text-muted">
+<span class="w-2.5 h-0.5 bg-alert-coral"></span> Seuil Critique (15%)
+              </span>
+</div>
+</div>
+<!-- SVG Chart Curve -->
+<div class="w-full h-44 bg-surface-space rounded-lg p-space-sm relative flex flex-col justify-between">
+<svg class="w-full h-full overflow-visible" preserveaspectratio="none" viewbox="0 0 600 120">
+<!-- Grid lines -->
+<line stroke="#1E293B" stroke-dasharray="4" stroke-width="1" x1="0" x2="600" y1="20" y2="20"></line>
+<line stroke="#1E293B" stroke-dasharray="4" stroke-width="1" x1="0" x2="600" y1="60" y2="60"></line>
+<line opacity="0.6" stroke="#FF855E" stroke-dasharray="3" stroke-width="1" x1="0" x2="600" y1="95" y2="95"></line>
+<!-- Gradient under curve -->
+<defs>
+<lineargradient id="cyanGrad" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#48E0E8" stop-opacity="0.25"></stop>
+<stop offset="100%" stop-color="#48E0E8" stop-opacity="0"></stop>
+</lineargradient>
+</defs>
+<polygon fill="url(#cyanGrad)" points="0,30 80,32 160,38 240,42 320,50 400,64 480,78 540,88 600,102 600,120 0,120"></polygon>
+<!-- Battery curve line -->
+<polyline fill="none" points="0,30 80,32 160,38 240,42 320,50 400,64 480,78 540,88 600,102" stroke="#48E0E8" stroke-width="2.5"></polyline>
+<!-- Points -->
+<circle cx="80" cy="32" fill="#48E0E8" r="3"></circle>
+<circle cx="240" cy="42" fill="#48E0E8" r="3"></circle>
+<circle cx="400" cy="64" fill="#48E0E8" r="3"></circle>
+<circle cx="540" cy="88" fill="#48E0E8" r="3"></circle>
+<circle cx="600" cy="102" fill="#FF855E" r="4"></circle>
+</svg>
+<div class="flex justify-between items-center text-text-muted font-data-mono text-[11px] pt-1">
+<span>Mois 0 (100%)</span>
+<span>Mois 6 (88%)</span>
+<span>Mois 12 (79%)</span>
+<span>Mois 18 (65%)</span>
+<span>Mois 24 (42%)</span>
+<span class="text-alert-coral font-bold">Mois 36 (&lt;15% Remplacement)</span>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-space-sm">
+<div class="bg-surface-space p-2.5 rounded flex flex-col">
+<span class="font-label-xs text-label-xs text-text-muted uppercase">Tension Moyenne Cellules</span>
+<span class="font-data-mono text-data-mono text-signal-cyan font-bold text-sm">3.42 V DC</span>
+</div>
+<div class="bg-surface-space p-2.5 rounded flex flex-col">
+<span class="font-label-xs text-label-xs text-text-muted uppercase">Balises en Seuil d'Alerte</span>
+<span class="font-data-mono text-data-mono text-status-warning font-bold text-sm">2 unités (&lt;15%)</span>
+</div>
+<div class="bg-surface-space p-2.5 rounded flex flex-col">
+<span class="font-label-xs text-label-xs text-text-muted uppercase">Période Remplacement Masque</span>
+<span class="font-data-mono text-data-mono text-text-primary font-bold text-sm">J+45 (Campagne Q3)</span>
+</div>
+</div>
+</div>
+</div>
+<!-- RIGHT COLUMN (40% -> 5 cols on lg) -->
+<div class="lg:col-span-5 flex flex-col gap-space-lg">
+<!-- Focus Device Inspector: Detailed Card for Selected Portique -->
+<div class="bg-surface-depth rounded-lg p-space-md shadow-md flex flex-col gap-space-md relative overflow-hidden">
+<!-- Top Badge & Header -->
+<div class="flex items-start justify-between">
+<div class="flex flex-col">
+<span class="inline-flex items-center gap-1.5 font-label-xs text-label-xs text-signal-cyan uppercase tracking-widest font-bold">
+<span class="w-2 h-2 rounded-full bg-signal-cyan animate-ping"></span>
+                Inspection Ciblée Portique
+              </span>
+<h2 class="font-headline-lg text-headline-lg text-text-primary mt-1">Portique Quai #04</h2>
+<span class="font-body-sm text-body-sm text-text-muted">Zebra FX9600 8-Port Heavy Industrial RFID</span>
+</div>
+<span class="px-2.5 py-1 rounded bg-status-success/15 text-status-success font-label-xs text-label-xs uppercase font-bold tracking-wide">
+              ONLINE • ACTIVE
+            </span>
+</div>
+<!-- Hardware Telemetry Specs -->
+<div class="grid grid-cols-2 gap-space-sm bg-surface-space p-space-sm rounded">
+<div class="flex flex-col">
+<span class="font-label-xs text-label-xs text-text-muted uppercase">CPU Température</span>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="material-symbols-outlined text-signal-cyan text-[16px]">thermostat</span>
+<span class="font-data-mono text-data-mono text-sm font-bold text-text-primary">42°C</span>
+<span class="text-[10px] text-status-success font-mono">(Normal)</span>
+</div>
+</div>
+<div class="flex flex-col">
+<span class="font-label-xs text-label-xs text-text-muted uppercase">Firmware Edge</span>
+<span class="font-data-mono text-data-mono text-sm font-bold text-text-primary mt-0.5">v3.12.8-prod</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-xs text-label-xs text-text-muted uppercase">MQTT Telemetry Topic</span>
+<span class="font-data-mono text-[11px] text-signal-cyan truncate mt-0.5">iot/dock/q4/rfid/events</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-xs text-label-xs text-text-muted uppercase">IP Statique &amp; MAC</span>
+<span class="font-data-mono text-[11px] text-text-primary truncate mt-0.5">10.24.8.44 [b8:27:eb]</span>
+</div>
+</div>
+<!-- Antennas Array Status -->
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-label-xs text-label-xs text-text-muted uppercase tracking-wider">Réseau d'Antennes Patch Quai (Array 1-4)</span>
+<span class="font-data-mono text-signal-cyan text-[11px]">31.5 dBm EIRP</span>
+</div>
+<div class="grid grid-cols-2 gap-space-sm">
+<!-- Antenna 1 -->
+<div class="bg-surface-space p-2.5 rounded flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-xs text-label-xs text-text-primary font-bold">ANTENNE 1 (Haut G.)</span>
+<span class="w-1.5 h-1.5 rounded-full bg-status-success"></span>
+</div>
+<div class="mt-1 flex items-baseline justify-between font-data-mono text-[11px]">
+<span class="text-text-muted">Azimut: 45°</span>
+<span class="text-signal-cyan font-semibold">VSWR 1.15</span>
+</div>
+</div>
+<!-- Antenna 2 -->
+<div class="bg-surface-space p-2.5 rounded flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-xs text-label-xs text-text-primary font-bold">ANTENNE 2 (Haut D.)</span>
+<span class="w-1.5 h-1.5 rounded-full bg-status-success"></span>
+</div>
+<div class="mt-1 flex items-baseline justify-between font-data-mono text-[11px]">
+<span class="text-text-muted">Azimut: -45°</span>
+<span class="text-signal-cyan font-semibold">VSWR 1.12</span>
+</div>
+</div>
+<!-- Antenna 3 -->
+<div class="bg-surface-space p-2.5 rounded flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-xs text-label-xs text-text-primary font-bold">ANTENNE 3 (Bas G.)</span>
+<span class="w-1.5 h-1.5 rounded-full bg-status-success"></span>
+</div>
+<div class="mt-1 flex items-baseline justify-between font-data-mono text-[11px]">
+<span class="text-text-muted">Azimut: 30°</span>
+<span class="text-signal-cyan font-semibold">VSWR 1.18</span>
+</div>
+</div>
+<!-- Antenna 4 -->
+<div class="bg-surface-space p-2.5 rounded flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-xs text-label-xs text-text-primary font-bold">ANTENNE 4 (Bas D.)</span>
+<span class="w-1.5 h-1.5 rounded-full bg-status-success"></span>
+</div>
+<div class="mt-1 flex items-baseline justify-between font-data-mono text-[11px]">
+<span class="text-text-muted">Azimut: -30°</span>
+<span class="text-signal-cyan font-semibold">VSWR 1.14</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Ambient Environmental Sensors -->
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-xs text-label-xs text-text-muted uppercase tracking-wider">Sondes Environnementales Intégrées</span>
+<div class="grid grid-cols-3 gap-space-sm">
+<!-- Temp Cold vs Dock -->
+<div class="bg-surface-space p-2.5 rounded flex flex-col">
+<div class="flex items-center justify-between text-text-muted">
+<span class="font-label-xs text-label-xs">Temp Quai</span>
+<span class="material-symbols-outlined text-[15px] text-signal-cyan">ac_unit</span>
+</div>
+<span class="font-data-mono text-data-mono text-base font-bold text-text-primary mt-1">18.4°C</span>
+<span class="font-body-sm text-[10px] text-text-muted mt-0.5">Sas Froid: -20.1°C</span>
+</div>
+<!-- Humidity -->
+<div class="bg-surface-space p-2.5 rounded flex flex-col">
+<div class="flex items-center justify-between text-text-muted">
+<span class="font-label-xs text-label-xs">Hygrométrie</span>
+<span class="material-symbols-outlined text-[15px] text-secondary">water_drop</span>
+</div>
+<span class="font-data-mono text-data-mono text-base font-bold text-text-primary mt-1">45.2%</span>
+<span class="font-body-sm text-[10px] text-status-success mt-0.5">Optimal sec</span>
+</div>
+<!-- Vibration (g) -->
+<div class="bg-surface-space p-2.5 rounded flex flex-col">
+<div class="flex items-center justify-between text-text-muted">
+<span class="font-label-xs text-label-xs">Vibrations</span>
+<span class="material-symbols-outlined text-[15px] text-accent-electric">vibration</span>
+</div>
+<span class="font-data-mono text-data-mono text-base font-bold text-text-primary mt-1">0.02 g</span>
+<span class="font-body-sm text-[10px] text-status-success mt-0.5">Pas de choc quai</span>
+</div>
+</div>
+</div>
+<!-- Visual Telemetry Beam Graphic Placeholder -->
+<div class="bg-surface-space rounded p-space-sm flex flex-col gap-space-xs relative overflow-hidden">
+<div class="flex items-center justify-between text-text-muted">
+<span class="font-label-xs text-label-xs uppercase">Schéma d'Onde &amp; Réflectométrie RFID</span>
+<span class="font-data-mono text-xs text-signal-cyan">Gain: +8.5 dBi</span>
+</div>
+<div class="w-full h-24 bg-surface-depth/60 rounded flex items-center justify-center relative overflow-hidden">
+<!-- Geometric circular beams -->
+<div class="absolute w-36 h-36 rounded-full border border-signal-cyan/20 animate-ping"></div>
+<div class="absolute w-24 h-24 rounded-full border border-signal-cyan/40"></div>
+<div class="absolute w-12 h-12 rounded-full border border-accent-electric/50"></div>
+<span class="material-symbols-outlined text-signal-cyan text-[28px] z-10">radar</span>
+<div class="absolute bottom-1 right-2 font-data-mono text-[10px] text-text-muted">865.7 - 867.5 MHz (ETSI EN 302 208)</div>
+</div>
+</div>
+<!-- Quick Diagnostics Actions -->
+<div class="flex flex-col gap-2 pt-space-xs">
+<span class="font-label-xs text-label-xs text-text-muted uppercase tracking-wider">Commandes d'Intervention Rapide</span>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+<button class="flex items-center justify-center gap-1.5 py-2 px-3 rounded bg-surface-space hover:bg-surface-panel text-text-primary font-label-xs text-label-xs uppercase font-semibold transition-colors" type="button">
+<span class="material-symbols-outlined text-signal-cyan text-[15px]">network_ping</span>
+                Ping Reader
+              </button>
+<button class="flex items-center justify-center gap-1.5 py-2 px-3 rounded bg-surface-space hover:bg-surface-panel text-text-primary font-label-xs text-label-xs uppercase font-semibold transition-colors" type="button">
+<span class="material-symbols-outlined text-accent-electric text-[15px]">autorenew</span>
+                Forcer Inv. RF
+              </button>
+<button class="flex items-center justify-center gap-1.5 py-2 px-3 rounded bg-surface-space hover:bg-surface-panel text-alert-coral font-label-xs text-label-xs uppercase font-semibold transition-colors" type="button">
+<span class="material-symbols-outlined text-alert-coral text-[15px]">restart_alt</span>
+                Reboot Edge
+              </button>
+</div>
+</div>
+</div>
+<!-- Sensor Fleet Status Mini-Breakdown -->
+<div class="bg-surface-depth rounded-lg p-space-md shadow-md flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-headline-sm text-headline-sm text-text-primary">Répartition de la Flotte Active</span>
+<span class="font-label-xs text-label-xs text-text-muted uppercase">18 454 Assets</span>
+</div>
+<div class="space-y-space-sm pt-1">
+<!-- Item 1 -->
+<div class="flex flex-col gap-1">
+<div class="flex items-center justify-between font-body-sm text-body-sm">
+<span class="text-text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-signal-cyan text-[16px]">label</span>
+                  Tags Passifs UHF Gen2 (Palettes)
+                </span>
+<span class="font-data-mono text-signal-cyan font-bold tabular-nums">14 210</span>
+</div>
+<div class="w-full bg-surface-space h-1.5 rounded-full overflow-hidden">
+<div class="bg-signal-cyan h-full rounded-full" style="width: 77%"></div>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="flex flex-col gap-1">
+<div class="flex items-center justify-between font-body-sm text-body-sm">
+<span class="text-text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[16px]">bluetooth</span>
+                  Beacons Actifs BLE 5.2 (Engins &amp; AGV)
+                </span>
+<span class="font-data-mono text-secondary font-bold tabular-nums">3 890</span>
+</div>
+<div class="w-full bg-surface-space h-1.5 rounded-full overflow-hidden">
+<div class="bg-secondary h-full rounded-full" style="width: 21%"></div>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="flex flex-col gap-1">
+<div class="flex items-center justify-between font-body-sm text-body-sm">
+<span class="text-text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-accent-electric text-[16px]">scale</span>
+                  Sondes Télémétriques &amp; Pesée Quai
+                </span>
+<span class="font-data-mono text-accent-electric font-bold tabular-nums">354</span>
+</div>
+<div class="w-full bg-surface-space h-1.5 rounded-full overflow-hidden">
+<div class="bg-accent-electric h-full rounded-full" style="width: 2%"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div></main></div></body></html>

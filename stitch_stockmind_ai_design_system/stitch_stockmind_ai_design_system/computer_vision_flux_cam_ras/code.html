@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="fr"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={"darkMode":"class","theme":{"extend":{"colors":{"inverse-on-surface":"#233143","on-error-container":"#ffdad6","on-secondary-fixed":"#00174b","on-tertiary-fixed":"#002021","on-error":"#690005","on-primary-container":"#76819f","alert-coral":"#FF855E","on-surface-variant":"#c6c6ce","text-muted":"#64748B","surface-container":"#122131","secondary-fixed-dim":"#b4c5ff","surface-container-high":"#1c2b3c","inverse-surface":"#d4e4fa","status-success":"#10B981","background":"#051424","secondary-container":"#0053db","primary":"#bbc6e7","accent-electric":"#3678FF","outline":"#8f9098","tertiary":"#3fdae2","surface-tint":"#bbc6e7","surface":"#051424","error":"#ffb4ab","on-secondary":"#002a78","on-tertiary":"#003739","secondary-fixed":"#dbe1ff","outline-variant":"#45464d","inverse-primary":"#535e7b","tertiary-fixed":"#65f7ff","on-surface":"#d4e4fa","on-secondary-fixed-variant":"#003ea8","status-warning":"#F59E0B","primary-fixed":"#d9e2ff","surface-bright":"#2c3a4c","error-container":"#93000a","on-tertiary-fixed-variant":"#004f53","on-secondary-container":"#cdd7ff","text-primary":"#F8FAFC","signal-cyan":"#48E0E8","surface-dim":"#051424","on-primary":"#25304a","surface-variant":"#273647","tertiary-fixed-dim":"#3fdae2","on-primary-fixed":"#0f1b34","on-primary-fixed-variant":"#3b4662","primary-container":"#0b1730","surface-container-low":"#0d1c2d","on-tertiary-container":"#009096","surface-panel":"#14233F","surface-depth":"#0B1730","primary-fixed-dim":"#bbc6e7","surface-space":"#0B1224","tertiary-container":"#001c1e","border-subtle":"#1E293B","status-danger":"#EF4444","surface-container-lowest":"#010f1f","on-background":"#d4e4fa","surface-container-highest":"#273647","secondary":"#b4c5ff","border-interactive":"#334155"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"gutter":"1rem","space-2xl":"3rem","space-md":"1rem","margin-desktop":"2rem","margin":"1rem","space-xs":"0.25rem","gutter-desktop":"1.5rem","space-xl":"2rem","space-lg":"1.5rem","space-sm":"0.5rem"},"fontFamily":{"body-sm":["Inter"],"label-xs":["Inter"],"kpi-value":["Manrope"],"headline-sm":["Manrope"],"headline-xl":["Manrope"],"display-lg":["Manrope"],"body-lg":["Inter"],"label-md":["Inter"],"data-mono":["Inter"],"headline-lg":["Manrope"],"display-lg-mobile":["Manrope"],"body-md":["Inter"]},"fontSize":{"body-sm":["13px",{"lineHeight":"18px","fontWeight":"400"}],"label-xs":["11px",{"lineHeight":"14px","letterSpacing":"0.04em","fontWeight":"600"}],"kpi-value":["28px",{"lineHeight":"34px","letterSpacing":"-0.02em","fontWeight":"700"}],"headline-sm":["16px",{"lineHeight":"24px","letterSpacing":"-0.005em","fontWeight":"600"}],"headline-xl":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"600"}],"display-lg":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"700"}],"body-lg":["16px",{"lineHeight":"24px","fontWeight":"400"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"600"}],"data-mono":["13px",{"lineHeight":"18px","letterSpacing":"0.01em","fontWeight":"500"}],"headline-lg":["20px",{"lineHeight":"28px","letterSpacing":"-0.01em","fontWeight":"600"}],"display-lg-mobile":["26px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"700"}],"body-md":["14px",{"lineHeight":"20px","fontWeight":"400"}]}}}}</script></head><body class="bg-background font-body-md text-on-surface antialiased selection:bg-accent-electric selection:text-text-primary"><aside class="fixed left-0 top-0 h-full w-72 bg-surface-depth z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.35)]"><div class="flex flex-col h-full"><div class="h-14 px-gutter flex items-center gap-space-sm bg-surface-container-lowest"><img alt="Logo futuriste StockMind-AI lumineux.png" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1WqqYSpOXuq114xsTzTt-J-dfNsthQDOJLAWALZ-PNTyGEcR23GE3Z4r7S7KAwF0elgfDyx_JHFg-zyPj6zRa85hCe5eyld1Ag-R7eJ44_w-_dELoXxrruzr2ebHX82OqUmMYMnewMoY1pkEawYbXZp8gWkekUYr4fuQpfeXGtkVnfhYP3IP4AMisVw3NFWi46OidSSg1MNrfDheefi5vPA5TCZ30ImHIeEdf16LhauIOGG0HTdEQMhF0o8jBV2EyLhhkbAEKTmtQ"/><div class="flex flex-col leading-none"><span class="font-headline-sm text-headline-sm font-bold tracking-tight text-text-primary">StockMind<span class="text-signal-cyan">.AI</span></span><span class="font-label-xs text-label-xs text-text-muted tracking-widest uppercase">SCM Control Tower</span></div></div><div class="overflow-y-auto flex-1 py-space-sm px-space-xs space-y-space-md"><div class="space-y-space-xs"><div class="px-space-md py-space-xs font-label-xs text-label-xs uppercase text-text-muted font-bold tracking-wider">Supervision Globale</div><nav class="space-y-space-xs" data-active-classes="bg-surface-panel text-signal-cyan font-bold"><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-all font-body-md text-body-md" data-path="tableau-de-bord" href="#"><span class="material-symbols-outlined text-[18px]">grid_view</span>Tableau de bord</a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-all font-body-md text-body-md" data-path="stocks-et-inventaires" href="#"><span class="material-symbols-outlined text-[18px]">inventory_2</span>Stocks &amp; Inventaires</a></nav></div><div class="space-y-space-xs"><div class="px-space-md py-space-xs font-label-xs text-label-xs uppercase text-text-muted font-bold tracking-wider">IoT, Edge &amp; Vision</div><nav class="space-y-space-xs" data-active-classes="bg-surface-panel text-signal-cyan font-bold"><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-all font-body-md text-body-md" data-path="capteurs-iot-et-scanners-rfid" href="#"><span class="material-symbols-outlined text-[18px]">sensors</span>Capteurs IoT &amp; Scanners</a><a aria-current="page" class="flex items-center gap-space-sm px-space-md py-space-sm rounded transition-all bg-surface-panel text-signal-cyan font-bold" data-path="computer-vision-et-flux-cameras" href="#"><span class="material-symbols-outlined text-[18px]">videocam</span>Computer Vision &amp; Flux</a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-all font-body-md text-body-md" data-path="tracabilite-flotte-et-gps" href="#"><span class="material-symbols-outlined text-[18px]">local_shipping</span>Traçabilité Flotte &amp; GPS</a></nav></div><div class="space-y-space-xs"><div class="px-space-md py-space-xs font-label-xs text-label-xs uppercase text-text-muted font-bold tracking-wider">Digital Twin &amp; AGV</div><nav class="space-y-space-xs" data-active-classes="bg-surface-panel text-signal-cyan font-bold"><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-all font-body-md text-body-md" data-path="jumeau-numerique-entrepot-3d" href="#"><span class="material-symbols-outlined text-[18px]">view_in_ar</span>Jumeau Numérique 3D</a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-all font-body-md text-body-md" data-path="moteur-d-automatisation-et-agv" href="#"><span class="material-symbols-outlined text-[18px]">smart_toy</span>Automatisation &amp; AGV</a></nav></div><div class="space-y-space-xs"><div class="px-space-md py-space-xs font-label-xs text-label-xs uppercase text-text-muted font-bold tracking-wider">Infrastructure &amp; Telemetrie</div><nav class="space-y-space-xs" data-active-classes="bg-surface-panel text-signal-cyan font-bold"><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-all font-body-md text-body-md" data-path="suivi-des-jobs-et-files-mqtt-kafka" href="#"><span class="material-symbols-outlined text-[18px]">alt_route</span>Files MQTT / Kafka</a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-all font-body-md text-body-md" data-path="ia-predictive-et-telemetrie-scm" href="#"><span class="material-symbols-outlined text-[18px]">batch_prediction</span>IA Prédictive SCM</a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-all font-body-md text-body-md" data-path="gouvernance-et-systeme" href="#"><span class="material-symbols-outlined text-[18px]">shield</span>Gouvernance &amp; Système</a></nav></div></div><div class="p-space-sm bg-surface-container-lowest m-space-xs rounded flex items-center justify-between"><div class="flex items-center gap-space-sm"><div class="w-2 h-2 rounded-full bg-status-success animate-pulse"></div><div class="flex flex-col"><span class="font-label-xs text-label-xs text-text-primary uppercase">Telemetry Engine</span><span class="font-data-mono text-data-mono text-[10px] text-text-muted">4ms latency</span></div></div><span class="material-symbols-outlined text-signal-cyan text-[18px]">hub</span></div></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-14 bg-surface-depth/95 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.35)] z-40 flex items-center justify-between px-gutter-desktop"><div class="flex items-center gap-space-md flex-1 max-w-xl"><div class="relative w-full"><span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-text-muted text-[18px]">search</span><input class="w-full h-9 pl-9 pr-space-md bg-surface-space text-text-primary placeholder:text-text-muted font-body-sm text-body-sm rounded focus:outline-none focus:ring-1 focus:ring-accent-electric" placeholder="Recherche globale balises IoT, capteurs, caméras, flux..." type="text"/></div></div><div class="flex items-center gap-space-md"><div class="hidden xl:flex items-center gap-space-sm"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-surface-panel text-signal-cyan font-label-xs text-label-xs tracking-wider uppercase"><span class="w-1.5 h-1.5 rounded-full bg-signal-cyan animate-ping"></span>Edge Telemetry Active • MQTT Online</span><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-surface-panel text-status-success font-label-xs text-label-xs tracking-wider uppercase"><span class="w-1.5 h-1.5 rounded-full bg-status-success"></span>Cluster K8s Live</span></div><div class="flex items-center gap-space-xs"><button class="w-9 h-9 flex items-center justify-center rounded hover:bg-surface-panel text-on-surface-variant hover:text-signal-cyan transition-colors" title="Console Terminal" type="button"><span class="material-symbols-outlined text-[19px]">terminal</span></button><button class="relative w-9 h-9 flex items-center justify-center rounded hover:bg-surface-panel text-on-surface-variant hover:text-alert-coral transition-colors" title="Alertes Système" type="button"><span class="material-symbols-outlined text-[19px]">notifications</span><span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-alert-coral"></span></button><button class="w-9 h-9 flex items-center justify-center rounded hover:bg-surface-panel text-on-surface-variant hover:text-on-surface transition-colors" title="Configuration" type="button"><span class="material-symbols-outlined text-[19px]">settings</span></button></div><div class="flex items-center gap-space-sm pl-space-xs"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="relative pt-14 bg-background min-h-screen"><div class="flex flex-col w-full">
+<!-- Sub-Header / Telemetry Command Strip -->
+<div class="px-gutter-desktop py-space-md bg-surface-depth/70 backdrop-blur-md flex flex-col xl:flex-row xl:items-center justify-between gap-space-md">
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs text-text-muted font-label-xs text-label-xs uppercase tracking-wider">
+<span>IoT, EDGE &amp; COMPUTER VISION</span>
+<span class="material-symbols-outlined text-[12px]">chevron_right</span>
+<span class="text-signal-cyan">VISION INDUSTRIELLE</span>
+</div>
+<div class="flex items-center gap-space-sm mt-0.5">
+<h1 class="font-headline-xl text-headline-xl text-text-primary tracking-tight">Tour de Contrôle Computer Vision &amp; Flux Vidéo</h1>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-surface-container-high text-signal-cyan font-label-xs text-label-xs uppercase">
+<span class="w-1.5 h-1.5 rounded-full bg-signal-cyan animate-pulse"></span>
+          TensorRT Live
+        </span>
+</div>
+<p class="font-body-sm text-body-sm text-text-muted mt-0.5 max-w-3xl">
+        Détection automatique d'avaries colis, contrôle volumétrique 3D ToF, OCR sub-milliseconde et conformité EPI caristes.
+      </p>
+</div>
+<!-- Rapid Model Orchestration Quick-Controls -->
+<div class="flex flex-wrap items-center gap-space-xs">
+<div class="px-space-sm py-1 rounded bg-surface-container-low flex items-center gap-space-sm">
+<span class="font-label-xs text-label-xs text-text-muted uppercase">Pipeline:</span>
+<span class="font-data-mono text-data-mono text-text-primary font-bold">YOLOv9-Edge + DepthNet v3</span>
+</div>
+<button class="px-space-md py-1.5 rounded bg-surface-panel hover:bg-surface-variant text-signal-cyan font-label-xs text-label-xs uppercase tracking-wider transition-colors flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">tune</span>
+        Calibrer Caméras
+      </button>
+<button class="px-space-md py-1.5 rounded bg-accent-electric hover:bg-secondary-container text-text-primary font-label-xs text-label-xs uppercase tracking-wider transition-colors flex items-center gap-1.5 shadow-md">
+<span class="material-symbols-outlined text-[16px]">emergency_recording</span>
+        Recalcul Global 3D
+      </button>
+</div>
+</div>
+<!-- Telemetry Counters Ribbon -->
+<div class="px-gutter-desktop py-space-md grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md">
+<!-- Stat 1 -->
+<div class="p-space-md rounded bg-surface-depth relative overflow-hidden shadow-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-xs text-label-xs uppercase text-text-muted tracking-wider">Caméras Edge Actives</span>
+<span class="material-symbols-outlined text-signal-cyan text-[18px]">videocam</span>
+</div>
+<div class="mt-space-xs flex items-baseline gap-space-xs">
+<span class="font-kpi-value text-kpi-value text-text-primary">64</span>
+<span class="font-label-xs text-label-xs text-status-success font-semibold">/ 64 En ligne</span>
+</div>
+<div class="mt-space-xs flex items-center gap-space-xs font-body-sm text-body-sm text-text-muted">
+<span class="w-1.5 h-1.5 rounded-full bg-status-success"></span>
+        Flotte Sony IMX 4K &amp; Capteurs ToF
+      </div>
+<div class="absolute -right-6 -bottom-6 w-20 h-20 bg-signal-cyan/5 rounded-full blur-xl pointer-events-none"></div>
+</div>
+<!-- Stat 2 -->
+<div class="p-space-md rounded bg-surface-depth relative overflow-hidden shadow-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-xs text-label-xs uppercase text-text-muted tracking-wider">Inférence Vision IA</span>
+<span class="material-symbols-outlined text-accent-electric text-[18px]">bolt</span>
+</div>
+<div class="mt-space-xs flex items-baseline gap-space-xs">
+<span class="font-kpi-value text-kpi-value text-text-primary">120 <span class="font-headline-sm text-headline-sm text-text-muted">FPS</span></span>
+<span class="font-data-mono text-data-mono text-signal-cyan font-bold">18 ms</span>
+</div>
+<div class="mt-space-xs flex items-center justify-between font-body-sm text-body-sm text-text-muted">
+<span>YOLOv9 TensorRT-Edge</span>
+<span class="text-status-success font-label-xs text-label-xs">0 frame drops</span>
+</div>
+<div class="absolute -right-6 -bottom-6 w-20 h-20 bg-accent-electric/5 rounded-full blur-xl pointer-events-none"></div>
+</div>
+<!-- Stat 3 -->
+<div class="p-space-md rounded bg-surface-depth relative overflow-hidden shadow-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-xs text-label-xs uppercase text-text-muted tracking-wider">Anomalies Visuelles (24h)</span>
+<span class="material-symbols-outlined text-alert-coral text-[18px]">warning</span>
+</div>
+<div class="mt-space-xs flex items-baseline gap-space-xs">
+<span class="font-kpi-value text-kpi-value text-alert-coral">14</span>
+<span class="font-label-xs text-label-xs text-alert-coral font-semibold">Interceptions</span>
+</div>
+<div class="mt-space-xs flex items-center justify-between font-body-sm text-body-sm text-text-muted">
+<span>Pré-rackage bloqué</span>
+<span class="text-text-primary font-data-mono text-data-mono font-bold">100% isolés</span>
+</div>
+<div class="absolute -right-6 -bottom-6 w-20 h-20 bg-alert-coral/5 rounded-full blur-xl pointer-events-none"></div>
+</div>
+<!-- Stat 4 -->
+<div class="p-space-md rounded bg-surface-depth relative overflow-hidden shadow-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-xs text-label-xs uppercase text-text-muted tracking-wider">Exactitude OCR Multi-Angle</span>
+<span class="material-symbols-outlined text-status-success text-[18px]">qr_code_scanner</span>
+</div>
+<div class="mt-space-xs flex items-baseline gap-space-xs">
+<span class="font-kpi-value text-kpi-value text-text-primary">99.4%</span>
+<span class="font-label-xs text-label-xs text-status-success font-semibold">+0.2% w/w</span>
+</div>
+<div class="mt-space-xs flex items-center justify-between font-body-sm text-body-sm text-text-muted">
+<span>Datamatrix froissés &amp; 1D</span>
+<span class="text-signal-cyan font-data-mono text-data-mono">2,481 scans/h</span>
+</div>
+<div class="absolute -right-6 -bottom-6 w-20 h-20 bg-status-success/5 rounded-full blur-xl pointer-events-none"></div>
+</div>
+</div>
+<!-- Main Multi-Camera Mosaic Feed -->
+<div class="px-gutter-desktop py-space-xs">
+<div class="flex items-center justify-between mb-space-sm">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-signal-cyan text-[18px]">grid_4x4</span>
+<h2 class="font-headline-lg text-headline-lg text-text-primary tracking-tight">Mosaïque Haute Définition • Flux Inférence Temps Réel</h2>
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-text-muted font-data-mono text-data-mono text-[11px]">4 / 64 ACTIVE VIEWPORTS</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<button class="px-space-sm py-1 rounded bg-surface-depth text-text-muted hover:text-text-primary font-label-xs text-label-xs uppercase transition-colors">Toutes Caméras</button>
+<button class="px-space-sm py-1 rounded bg-surface-panel text-signal-cyan font-label-xs text-label-xs uppercase font-bold transition-colors">Vue Quadrant</button>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-space-md">
+<!-- Camera Feed 1: Quai Reception #04 -->
+<div class="rounded bg-surface-depth overflow-hidden relative shadow-lg group">
+<!-- Live Video Header Bar -->
+<div class="h-9 px-space-sm bg-surface-container-lowest flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="w-2 h-2 rounded-full bg-status-danger animate-ping"></span>
+<span class="font-data-mono text-data-mono text-text-primary font-bold">CAM_DOCK_04_4K</span>
+<span class="text-text-muted">|</span>
+<span class="font-body-sm text-body-sm text-text-muted">Quai Réception #04</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="font-label-xs text-label-xs text-alert-coral font-bold uppercase bg-alert-coral/10 px-1.5 py-0.5 rounded">Avarie Identifiée</span>
+<span class="font-data-mono text-data-mono text-text-muted text-[11px]">3840x2160 @ 30fps</span>
+</div>
+</div>
+<!-- Video Simulation Container -->
+<div class="relative h-72 w-full bg-surface-space overflow-hidden">
+<div class="w-full h-full bg-cover bg-center filter brightness-90 contrast-110" data-alt="A dimly lit, high-tech industrial warehouse loading dock viewed from an elevated 4K surveillance camera angle. A pallet loaded with cardboard cargo boxes is positioned under warehouse spot lighting with subtle blue cast and high dynamic range." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCT_-WLtpAJT_a-m_T7kXHw8z0EoKdkMY2-LrSsmYZem3-ElAp7vKkDoT9lPJTt2jcaXum6ExEjzp0I3ukRVBtlsnjgqAtALDDCwHOSERXxpBGWlZhlyuNkmnIyIsfCk4-OJM1xaVM3jxSN8GsonByCZEXwV2j5fpqTEHp-cMrLDd1d30S7u4EZ91wCQs20mzyoiolNBo8HK3zt5B244WvTx0_4BXx8N204VehQ4qorFgF17dC_C8MP')"></div>
+<!-- Tactical HUD Grid Overlay -->
+<div class="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_center,transparent_40%,rgba(5,20,36,0.75)_100%)]"></div>
+<div class="absolute inset-0 pointer-events-none opacity-20 bg-[linear-gradient(to_right,#3678FF_1px,transparent_1px),linear-gradient(to_bottom,#3678FF_1px,transparent_1px)] bg-[size:40px_40px]"></div>
+<!-- Bounding Box 1: Pallet General (Normal) -->
+<div class="absolute top-16 left-12 w-80 h-48 pointer-events-none">
+<div class="w-full h-full border-2 border-signal-cyan/60 rounded bg-signal-cyan/5 relative">
+<div class="absolute -top-5 left-0 bg-signal-cyan text-surface-space font-label-xs text-label-xs px-1.5 py-0.5 font-bold uppercase tracking-wider flex items-center gap-1">
+<span>PALLET_04_B</span>
+<span class="text-[9px] opacity-80">98.1%</span>
+</div>
+</div>
+</div>
+<!-- Bounding Box 2: Damaged Box (Alert) with Callout -->
+<div class="absolute top-28 left-40 w-44 h-32 pointer-events-none animate-pulse">
+<div class="w-full h-full border-2 border-alert-coral rounded bg-alert-coral/15 relative">
+<div class="absolute -top-6 left-0 bg-alert-coral text-surface-space font-label-xs text-label-xs px-2 py-0.5 font-bold uppercase tracking-wider flex items-center gap-1 shadow-md">
+<span class="material-symbols-outlined text-[12px]">broken_image</span>
+<span>Carton écrasé • 94.2%</span>
+</div>
+<!-- Telemetry Annotation Pin -->
+<div class="absolute bottom-1 right-1 bg-surface-space/90 text-alert-coral font-data-mono text-[10px] px-1 py-0.5 rounded">
+                ANO-9411
+              </div>
+</div>
+</div>
+<!-- Crosshairs & Timestamp -->
+<div class="absolute bottom-3 left-3 flex items-center gap-space-sm font-data-mono text-data-mono text-[11px] text-signal-cyan bg-surface-space/85 backdrop-blur-sm px-2 py-1 rounded">
+<span>ISO 800</span>
+<span>f/2.8</span>
+<span>EXP 1/250s</span>
+<span class="text-text-primary">LAT: 17.4ms</span>
+</div>
+<div class="absolute top-3 right-3 flex items-center gap-1 bg-alert-coral/20 text-alert-coral px-2 py-0.5 rounded text-[11px] font-data-mono font-bold">
+<span class="w-2 h-2 rounded-full bg-alert-coral"></span>
+            REC • CLOUD SYNC
+          </div>
+</div>
+<!-- Camera Status Footer -->
+<div class="p-space-sm bg-surface-depth flex items-center justify-between font-body-sm text-body-sm">
+<div class="flex items-center gap-space-sm">
+<span class="text-text-muted">Avarie colis détectée sur palette transporteur Schenker #FR-889.</span>
+</div>
+<button class="px-space-sm py-1 rounded bg-surface-panel hover:bg-surface-variant text-alert-coral font-label-xs text-label-xs uppercase font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">open_in_full</span>
+            Isoler en Quarantaine
+          </button>
+</div>
+</div>
+<!-- Camera Feed 2: Sas Déchargement Vrac (Cam_Sas_02_ToF) -->
+<div class="rounded bg-surface-depth overflow-hidden relative shadow-lg group">
+<div class="h-9 px-space-sm bg-surface-container-lowest flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="w-2 h-2 rounded-full bg-status-success"></span>
+<span class="font-data-mono text-data-mono text-text-primary font-bold">CAM_SAS_02_TOF</span>
+<span class="text-text-muted">|</span>
+<span class="font-body-sm text-body-sm text-text-muted">Sas Déchargement Vrac</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="font-label-xs text-label-xs text-signal-cyan font-bold uppercase bg-signal-cyan/10 px-1.5 py-0.5 rounded">Volumétrie 3D LiDAR</span>
+<span class="font-data-mono text-data-mono text-text-muted text-[11px]">DepthMap 1200x800</span>
+</div>
+</div>
+<div class="relative h-72 w-full bg-surface-space overflow-hidden">
+<div class="w-full h-full bg-cover bg-center filter brightness-95" data-alt="A volumetric 3D time-of-flight depth camera heatmap visualization of industrial cargo freight inside an automated warehouse airlock. The point cloud render uses cyan, deep blue, emerald green and violet false-colors highlighting topological contours and geometric elevation." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCvPb4DUMhNj29xcCSqb4_qMF5lGKPf1eNfH41mf7MdxFP0qYxLa0IM92VIzJ9ezwGLwDEZcdT65k6yT7ftyxLSt_BGnokT_35ERzrP0HsBEfq2LFiASjD-UR1ccsvwIU_8Isf3ce_jbsyl1k4JNS2jo0o9buXX7Y9tW6fIh75ZKaVE8mG2vwdNpB0hecVHZwriRnXenoCjahwjuqYQTB02RfW3fFRLgTD3E11-TvUJWjSpwhJYwvUC')"></div>
+<!-- Volumetric Grid / Mesh Wireframe simulation overlay -->
+<div class="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_center,transparent_30%,rgba(5,20,36,0.85)_100%)]"></div>
+<!-- Interactive 3D Bounding Wireframe Vector -->
+<div class="absolute inset-x-20 inset-y-12 pointer-events-none flex items-center justify-center">
+<svg class="w-72 h-44 text-signal-cyan opacity-80" fill="none" stroke="currentColor" stroke-width="1.2" viewbox="0 0 200 120">
+<!-- Isometric Box Wireframe -->
+<polygon class="text-secondary/40" points="50,40 150,20 180,60 80,80" stroke-dasharray="2 2"></polygon>
+<polygon points="50,90 150,70 180,110 80,130" stroke="currentColor"></polygon>
+<line stroke="currentColor" x1="50" x2="50" y1="40" y2="90"></line>
+<line stroke="currentColor" x1="150" x2="150" y1="20" y2="70"></line>
+<line stroke="currentColor" x1="180" x2="180" y1="60" y2="110"></line>
+<line stroke="currentColor" x1="80" x2="80" y1="80" y2="130"></line>
+<!-- Dimension markers -->
+<circle cx="150" cy="70" fill="#48E0E8" r="3"></circle>
+<circle cx="80" cy="130" fill="#48E0E8" r="3"></circle>
+<circle cx="50" cy="90" fill="#FF855E" r="3"></circle>
+</svg>
+</div>
+<!-- Calculated Telemetry Floating Tag -->
+<div class="absolute top-4 left-4 bg-surface-space/90 backdrop-blur-md p-space-sm rounded shadow-lg max-w-xs">
+<div class="font-label-xs text-label-xs text-text-muted uppercase">Calcul Volumétrique Instantané</div>
+<div class="flex items-baseline gap-space-xs mt-0.5">
+<span class="font-kpi-value text-[20px] text-text-primary">2.45 m³</span>
+<span class="font-data-mono text-data-mono text-alert-coral font-bold text-xs">-0.15 m³ vs Bordereau</span>
+</div>
+<div class="grid grid-cols-3 gap-1 mt-1 font-data-mono text-[10px] text-text-muted">
+<div>L: <span class="text-text-primary">1.20m</span></div>
+<div>l: <span class="text-text-primary">0.80m</span></div>
+<div>H: <span class="text-text-primary">1.62m</span></div>
+</div>
+</div>
+<!-- Heatmap Legend -->
+<div class="absolute bottom-3 right-3 bg-surface-space/90 backdrop-blur-sm px-space-sm py-1 rounded flex items-center gap-space-xs">
+<span class="font-label-xs text-label-xs text-text-muted">0.0m</span>
+<div class="w-20 h-2 rounded-full bg-gradient-to-r from-accent-electric via-signal-cyan to-alert-coral"></div>
+<span class="font-label-xs text-label-xs text-text-muted">2.8m</span>
+</div>
+</div>
+<div class="p-space-sm bg-surface-depth flex items-center justify-between font-body-sm text-body-sm">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-signal-cyan text-[16px]">check_circle</span>
+<span class="text-text-muted">Cubage validé pour transporteur DB-Schenker (Gabarit conforme).</span>
+</div>
+<span class="font-data-mono text-data-mono text-[11px] text-signal-cyan font-bold">Confiance 99.8%</span>
+</div>
+</div>
+<!-- Camera Feed 3: Allée Principale AGV (Cam_Aisle_08_Safety) -->
+<div class="rounded bg-surface-depth overflow-hidden relative shadow-lg group">
+<div class="h-9 px-space-sm bg-surface-container-lowest flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="w-2 h-2 rounded-full bg-alert-coral animate-ping"></span>
+<span class="font-data-mono text-data-mono text-text-primary font-bold">CAM_AISLE_08_SAFETY</span>
+<span class="text-text-muted">|</span>
+<span class="font-body-sm text-body-sm text-text-muted">Allée Centrale AGV #03</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="font-label-xs text-label-xs text-status-danger font-bold uppercase bg-status-danger/10 px-1.5 py-0.5 rounded">Alerte Sécurité Cariste</span>
+<span class="font-data-mono text-data-mono text-text-muted text-[11px]">1080p @ 60fps</span>
+</div>
+</div>
+<div class="relative h-72 w-full bg-surface-space overflow-hidden">
+<div class="w-full h-full bg-cover bg-center filter brightness-90" data-alt="Warehouse logistics corridor with autonomous AGV transport robots moving along painted yellow floor tracks. Perspective camera view from an overhead beam, cold atmospheric industrial lighting with deep navy shadows and orange high-visibility contrast." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAVx2j77GL7q6x-34bvGc_RvtFST6hG6ahOMckc9sW1Wgrk6k9Aa0mVt0rf7LcAltUap3h-Mhv9u9EV4Bf9AJl2EO0WzfuJ2z8iarnlVGOcLbNNbm63XYwTV3hQq0vGcKdNduDRW2FxTr_qABd_NNV6IXEPRCF1Ce-qbR8Roqan2hMWIBR-IK6UeZ6LxQd4f6yXo13MlZnES0uDCnlZ9GuHRsaRXSgDqd0O8c06xx9CMHd1ghWiVkWR')"></div>
+<!-- Ambient Darkness Scrim -->
+<div class="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_center,transparent_30%,rgba(5,20,36,0.85)_100%)]"></div>
+<!-- Bounding Box: AGV Robot #03 -->
+<div class="absolute bottom-10 left-16 w-36 h-36 pointer-events-none">
+<div class="w-full h-full border border-signal-cyan rounded bg-signal-cyan/5 relative">
+<div class="absolute -top-5 left-0 bg-surface-panel text-signal-cyan font-label-xs text-label-xs px-1.5 py-0.5 font-bold uppercase flex items-center gap-1">
+<span>AGV_UNIT_03</span>
+<span class="text-status-warning">V=1.4m/s</span>
+</div>
+</div>
+</div>
+<!-- Collision Trajectory Vector (SVG) -->
+<svg class="absolute inset-0 pointer-events-none w-full h-full" fill="none">
+<line class="animate-pulse" stroke="#FF855E" stroke-dasharray="4 4" stroke-width="2" x1="160" x2="310" y1="180" y2="120"></line>
+<circle cx="310" cy="120" fill="#FF855E" r="5"></circle>
+</svg>
+<!-- Bounding Box: Human detected WITHOUT EPI (Alert-Coral) -->
+<div class="absolute top-16 right-28 w-28 h-44 pointer-events-none">
+<div class="w-full h-full border-2 border-status-danger rounded bg-status-danger/15 relative">
+<div class="absolute -top-6 -left-8 bg-status-danger text-text-primary font-label-xs text-label-xs px-2 py-0.5 font-bold uppercase tracking-wider flex items-center gap-1 shadow-lg">
+<span class="material-symbols-outlined text-[12px]">person_alert</span>
+<span>PIÉTON: NON-PORT EPI</span>
+</div>
+<div class="absolute top-2 left-2 bg-surface-space/90 text-status-danger font-data-mono text-[9px] px-1 py-0.5 rounded">
+                Gilet Retro absent
+              </div>
+</div>
+</div>
+<!-- Emergency Intervention Flag -->
+<div class="absolute top-3 left-3 bg-status-danger/90 backdrop-blur-md px-space-sm py-1 rounded text-text-primary flex items-center gap-space-xs font-label-xs text-label-xs uppercase tracking-wider shadow-lg">
+<span class="material-symbols-outlined text-[16px] animate-bounce">warning</span>
+<span>Arrêt Préventif AGV #03 Enclenché</span>
+</div>
+</div>
+<div class="p-space-sm bg-surface-depth flex items-center justify-between font-body-sm text-body-sm">
+<div class="flex items-center gap-space-xs">
+<span class="text-text-muted">Interlock de sécurité activé via passerelle MQTT / ROS2.</span>
+</div>
+<button class="px-space-sm py-1 rounded bg-status-danger hover:bg-error-container text-text-primary font-label-xs text-label-xs uppercase font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">volume_up</span>
+            Klaxon d'avertissement
+          </button>
+</div>
+</div>
+<!-- Camera Feed 4: Poste de Tri & Triage Automatisé (Cam_Sort_01_OCR) -->
+<div class="rounded bg-surface-depth overflow-hidden relative shadow-lg group">
+<div class="h-9 px-space-sm bg-surface-container-lowest flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="w-2 h-2 rounded-full bg-signal-cyan animate-pulse"></span>
+<span class="font-data-mono text-data-mono text-text-primary font-bold">CAM_SORT_01_OCR</span>
+<span class="text-text-muted">|</span>
+<span class="font-body-sm text-body-sm text-text-muted">Convoyeur Triage Rapide</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="font-label-xs text-label-xs text-status-success font-bold uppercase bg-status-success/10 px-1.5 py-0.5 rounded">OCR 120 Scans/min</span>
+<span class="font-data-mono text-data-mono text-text-muted text-[11px]">Cognex 5MP Macro</span>
+</div>
+</div>
+<div class="relative h-72 w-full bg-surface-space overflow-hidden">
+<div class="w-full h-full bg-cover bg-center filter brightness-95" data-alt="High-speed industrial package sorting conveyor belt illuminated by focused ultra-bright white LED ring light. Multiple packages passing under the camera lens with shipping labels, barcodes, and QR matrix symbols sharply in focus against metallic dark roller background." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDEGSOiE12EzfqHSZuFxJLhykxd5YHryJdirYfNhyMVfpNYvrNQn8S4ZA8QyJQOUYvoi8CWXHxkakv1sQV9r-eTd4mP2eTj3ji_d_Bl9yu06Ka1ppgukyZkz26ppRVupZsIK9O5LqXn4OhIRQt9xuL5d_xb006HPHAO5rGe9UBr2ZIBiIZFSEf9nFx8rafmJjFYbXIV4PhxchqzHjhJPzPiKy95yaSrByWpxdq53KMFqkG2fqQ8Bc3K')"></div>
+<div class="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_center,transparent_30%,rgba(5,20,36,0.85)_100%)]"></div>
+<!-- Bounding Boxes on Multiple Codes -->
+<div class="absolute top-20 left-24 w-32 h-24 pointer-events-none">
+<div class="w-full h-full border border-signal-cyan rounded bg-signal-cyan/10 relative">
+<div class="absolute -top-5 left-0 bg-signal-cyan text-surface-space font-label-xs text-label-xs px-1.5 py-0.5 font-bold uppercase">
+                QR-DATAMATRIX
+              </div>
+<div class="absolute bottom-1 left-1 bg-surface-space/90 text-signal-cyan font-data-mono text-[9px] px-1 py-0.5 rounded truncate max-w-[110px]">
+                SKU-9921-FRX
+              </div>
+</div>
+</div>
+<div class="absolute top-36 right-24 w-40 h-20 pointer-events-none">
+<div class="w-full h-full border border-signal-cyan rounded bg-signal-cyan/10 relative">
+<div class="absolute -top-5 left-0 bg-signal-cyan text-surface-space font-label-xs text-label-xs px-1.5 py-0.5 font-bold uppercase">
+                CODE128: OK
+              </div>
+<div class="absolute bottom-1 left-1 bg-surface-space/90 text-signal-cyan font-data-mono text-[9px] px-1 py-0.5 rounded">
+                8712581694204
+              </div>
+</div>
+</div>
+<!-- Real-Time Decoded Stream Feed Overlay -->
+<div class="absolute bottom-3 left-3 bg-surface-space/90 backdrop-blur-md px-space-sm py-1.5 rounded flex flex-col gap-0.5 font-data-mono text-[10px]">
+<div class="text-text-muted">DERNIER DÉCODAGE RÉUSSI :</div>
+<div class="text-signal-cyan font-bold">PAL_FR_388192 &gt; ROUTAGE: ZONE_B_RACK_14</div>
+</div>
+<div class="absolute top-3 right-3 bg-surface-panel/90 text-status-success px-2 py-0.5 rounded text-[11px] font-data-mono flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">check</span>
+            100% LISIBILITÉ
+          </div>
+</div>
+<div class="p-space-sm bg-surface-depth flex items-center justify-between font-body-sm text-body-sm">
+<div class="flex items-center gap-space-xs">
+<span class="text-text-muted">Aiguillage automatique convoyeur vers Ligne d'emballage secondaire.</span>
+</div>
+<button class="px-space-sm py-1 rounded bg-surface-panel hover:bg-surface-variant text-signal-cyan font-label-xs text-label-xs uppercase font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">visibility</span>
+            Historique Codes
+          </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Workspace: Interactive Detection Log & HD Inspection Drawer -->
+<div class="px-gutter-desktop py-space-lg grid grid-cols-1 xl:grid-cols-12 gap-space-md">
+<!-- Left Col (8 cols): Real-Time Visual Incident & Anomaly Ledger -->
+<div class="xl:col-span-8 flex flex-col gap-space-sm">
+<div class="p-space-md rounded bg-surface-depth shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-space-sm">
+<div>
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-signal-cyan text-[18px]">receipt_long</span>
+<h3 class="font-headline-lg text-headline-lg text-text-primary tracking-tight">Journal d'Inférence &amp; Incidents Visuels</h3>
+</div>
+<p class="font-body-sm text-body-sm text-text-muted">Événements captés par les modèles YOLO / DepthNet sur les 64 flux edge.</p>
+</div>
+<!-- Filter Pills -->
+<div class="flex items-center gap-space-xs flex-wrap">
+<button class="px-space-sm py-1 rounded bg-surface-panel text-signal-cyan font-label-xs text-label-xs uppercase font-bold">Tous (14)</button>
+<button class="px-space-sm py-1 rounded bg-surface-container-low text-text-muted hover:text-text-primary font-label-xs text-label-xs uppercase">Avaries Colis</button>
+<button class="px-space-sm py-1 rounded bg-surface-container-low text-text-muted hover:text-text-primary font-label-xs text-label-xs uppercase">Non-port EPI</button>
+<button class="px-space-sm py-1 rounded bg-surface-container-low text-text-muted hover:text-text-primary font-label-xs text-label-xs uppercase">OCR Défaillant</button>
+</div>
+</div>
+<!-- High-Density Interactive Incident Table -->
+<div class="rounded bg-surface-depth shadow-sm overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="h-10 bg-surface-container-lowest text-text-muted font-label-xs text-label-xs uppercase tracking-wider">
+<th class="px-space-md">Snapshot</th>
+<th class="px-space-sm">Horodatage</th>
+<th class="px-space-sm">Source Caméra</th>
+<th class="px-space-sm">Type d'Anomalie</th>
+<th class="px-space-sm text-right">Confiance IA</th>
+<th class="px-space-sm">Statut &amp; Action</th>
+<th class="px-space-md text-right">Inspecter</th>
+</tr>
+</thead>
+<tbody class="divide-y-0 font-body-sm text-body-sm">
+<!-- Row 1 (Active Selected Row for Snapshot Viewer) -->
+<tr class="h-12 bg-surface-panel text-text-primary cursor-pointer hover:bg-surface-variant transition-colors border-l-2 border-signal-cyan">
+<td class="px-space-md py-1">
+<div class="w-10 h-8 rounded bg-surface-space overflow-hidden relative">
+<div class="w-full h-full bg-cover bg-center" data-alt="Macro close-up surveillance thumbnail of a damaged cardboard delivery package with torn corner and crushed structural edge." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBuTOyg9AuUxy8vtQbuvkxua3Z1JtA3Ufa8gG8uLbu_H8cIPyFQL4oKIWOH3wgZlZblIPRQsmhek9rNIb_5_pM3RsmU1WB9rCpvs6bCA6zwVGJi3chQ-dyXh0l7dFcybXr7JmFTnFINISlUgBD199MzTQbQCYgO-RxYZMCu5XEmWyofm_ipUVIvwAG_5PsHE5gyGHnPIYxS9ydf89KMyfMtMk3BOcA5lR3oC7FNJHhFP2smkWIb8xdv')"></div>
+<span class="absolute bottom-0 right-0 w-2 h-2 rounded-full bg-alert-coral"></span>
+</div>
+</td>
+<td class="px-space-sm font-data-mono text-data-mono text-text-muted">14:38:12</td>
+<td class="px-space-sm font-data-mono text-data-mono text-signal-cyan">CAM_DOCK_04_4K</td>
+<td class="px-space-sm">
+<span class="inline-flex items-center gap-1 text-alert-coral font-medium">
+<span class="material-symbols-outlined text-[15px]">broken_image</span>
+                  Carton Écrasé (ANO-9411)
+                </span>
+</td>
+<td class="px-space-sm text-right font-data-mono text-data-mono font-bold text-alert-coral">94.2%</td>
+<td class="px-space-sm">
+<span class="px-2 py-0.5 rounded bg-alert-coral/10 text-alert-coral font-label-xs text-label-xs uppercase font-bold">
+                  Quarantaine
+                </span>
+</td>
+<td class="px-space-md text-right">
+<button class="px-2 py-1 rounded bg-surface-space text-signal-cyan hover:bg-surface-depth text-xs font-label-xs uppercase">
+                  Ouvrir
+                </button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="h-12 bg-surface-depth text-on-surface hover:bg-surface-panel transition-colors cursor-pointer">
+<td class="px-space-md py-1">
+<div class="w-10 h-8 rounded bg-surface-space overflow-hidden relative">
+<div class="w-full h-full bg-cover bg-center" data-alt="Surveillance snapshot thumbnail showing a worker walking in a dark warehouse aisle wearing regular clothes without high-visibility safety vest near an AGV track." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDDGbdyWGNEi2DT6uYF1-pBXAyh95nMO0D2qy2J2FhDaF4C4Zut9Cr3DZ16lb9GzfpzNX7vFplALapjwlK4RGGnCfCWFai-h__Td0HA-SI_AJi0G98_BtOlUZZ6rsB9_7rA1aljGCNup-R77sr7wvTsJZk_5_Bjqk5aw-NlfCQupn77VN7U6MUUrWkhCgpJf1DKvtyAPIHDZUO0fJVo8n8HcuDh7DU2f8qvBvj_rPGy7khZKbAzLZLj')"></div>
+<span class="absolute bottom-0 right-0 w-2 h-2 rounded-full bg-status-danger"></span>
+</div>
+</td>
+<td class="px-space-sm font-data-mono text-data-mono text-text-muted">14:35:04</td>
+<td class="px-space-sm font-data-mono text-data-mono text-signal-cyan">CAM_AISLE_08_SAFETY</td>
+<td class="px-space-sm">
+<span class="inline-flex items-center gap-1 text-status-danger font-medium">
+<span class="material-symbols-outlined text-[15px]">person_alert</span>
+                  Non-port EPI (Gilet rétro)
+                </span>
+</td>
+<td class="px-space-sm text-right font-data-mono text-data-mono font-bold text-status-danger">97.8%</td>
+<td class="px-space-sm">
+<span class="px-2 py-0.5 rounded bg-status-danger/10 text-status-danger font-label-xs text-label-xs uppercase font-bold">
+                  Interlock AGV Actif
+                </span>
+</td>
+<td class="px-space-md text-right">
+<button class="px-2 py-1 rounded bg-surface-container-low text-text-muted hover:text-text-primary text-xs font-label-xs uppercase">
+                  Ouvrir
+                </button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="h-12 bg-surface-depth text-on-surface hover:bg-surface-panel transition-colors cursor-pointer">
+<td class="px-space-md py-1">
+<div class="w-10 h-8 rounded bg-surface-space overflow-hidden relative">
+<div class="w-full h-full bg-cover bg-center" data-alt="Surveillance snapshot thumbnail of a distorted 3D parcel on a volumetric conveyor showing irregular overflowing height dimensions." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD4-5cM44r507DeeuQuiddcnZfumgbl2M_uqVA6IjRLj7NEjoZESRj-YMVWU43nmSLaEJyfGrof1dHNOoqsneFO2NXv5hm1se4iXMYKwSAOvIyE0vOpn9drNsLdKR8K6dttiwLR-i1ToJmyqApyT50rY8rG07C9SNOugGZ9xn1nCdYXskJEAD_z11eRe0JGQEnSgd75XyKHdz_mUViorNH82rg38AnCkqCy1N8hpDKCzOLvnxqiuN29')"></div>
+<span class="absolute bottom-0 right-0 w-2 h-2 rounded-full bg-status-warning"></span>
+</div>
+</td>
+<td class="px-space-sm font-data-mono text-data-mono text-text-muted">14:21:49</td>
+<td class="px-space-sm font-data-mono text-data-mono text-signal-cyan">CAM_SAS_02_TOF</td>
+<td class="px-space-sm">
+<span class="inline-flex items-center gap-1 text-status-warning font-medium">
+<span class="material-symbols-outlined text-[15px]">aspect_ratio</span>
+                  Gabarit Dépassé (+14cm H)
+                </span>
+</td>
+<td class="px-space-sm text-right font-data-mono text-data-mono font-bold text-text-primary">92.0%</td>
+<td class="px-space-sm">
+<span class="px-2 py-0.5 rounded bg-status-warning/10 text-status-warning font-label-xs text-label-xs uppercase font-bold">
+                  Vérif Manuelle
+                </span>
+</td>
+<td class="px-space-md text-right">
+<button class="px-2 py-1 rounded bg-surface-container-low text-text-muted hover:text-text-primary text-xs font-label-xs uppercase">
+                  Ouvrir
+                </button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="h-12 bg-surface-depth text-on-surface hover:bg-surface-panel transition-colors cursor-pointer">
+<td class="px-space-md py-1">
+<div class="w-10 h-8 rounded bg-surface-space overflow-hidden relative">
+<div class="w-full h-full bg-cover bg-center" data-alt="Surveillance snapshot showing a torn and scuffed barcode label on corrugated paperboard with partial illegibility under industrial lighting." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBOftX7mLJdgoeqUF7GlAF_xrLinxCc1wu-1HweXd1SKfNWe1crHLr5iAxhHkSAnYMsGZObbSrCR-ptEtl376qmZX3qH7q3orA4iz3zr9imOavSM5cXXh0G9knVPdvIoHn4GaKftGFcr9liZeZgpZlFpOhpca_U9nLh1XPfYcLjx-uhPpO0h_aVrb13MyuxSPiwZ4xqE5baEDci-AEQ4xBncqWir4pZLbefwLTUoTVlX6QpXZKuvTyz')"></div>
+<span class="absolute bottom-0 right-0 w-2 h-2 rounded-full bg-status-warning"></span>
+</div>
+</td>
+<td class="px-space-sm font-data-mono text-data-mono text-text-muted">13:58:33</td>
+<td class="px-space-sm font-data-mono text-data-mono text-signal-cyan">CAM_SORT_01_OCR</td>
+<td class="px-space-sm">
+<span class="inline-flex items-center gap-1 text-status-warning font-medium">
+<span class="material-symbols-outlined text-[15px]">scan_delete</span>
+                  Étiquette Déchirée (OCR 65%)
+                </span>
+</td>
+<td class="px-space-sm text-right font-data-mono text-data-mono font-bold text-status-warning">65.4%</td>
+<td class="px-space-sm">
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-text-muted font-label-xs text-label-xs uppercase font-bold">
+                  Ré-étiquetage
+                </span>
+</td>
+<td class="px-space-md text-right">
+<button class="px-2 py-1 rounded bg-surface-container-low text-text-muted hover:text-text-primary text-xs font-label-xs uppercase">
+                  Ouvrir
+                </button>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="h-12 bg-surface-depth text-on-surface hover:bg-surface-panel transition-colors cursor-pointer">
+<td class="px-space-md py-1">
+<div class="w-10 h-8 rounded bg-surface-space overflow-hidden relative">
+<div class="w-full h-full bg-cover bg-center" data-alt="Surveillance snapshot showing a punctured heavy duty parcel with liquid seepage visible on the outer cardboard packaging." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBW-SyvtOXudedetZotvGO41o7VLI6IrR-UdduxHCablD6t6WW-OU4yEm4IsdWJkM8D621AMldD_JQqGmhm8ii3oACbp2-hcxV3SlvL_SV6lHx5DSHd5kuz4m-KXRLv98kvj2aeHMHl5wT1kps4oX_7x8T9YgRnQnCiKm8e4M1Bclep5ztwU8wVnkz1fVfUMt2P0ZK2jBt-GljbF1vQFX7g6YfeQeF6t1lfXcNT4N80ugZMfZB6C4Uq')"></div>
+<span class="absolute bottom-0 right-0 w-2 h-2 rounded-full bg-alert-coral"></span>
+</div>
+</td>
+<td class="px-space-sm font-data-mono text-data-mono text-text-muted">13:14:02</td>
+<td class="px-space-sm font-data-mono text-data-mono text-signal-cyan">CAM_DOCK_02_4K</td>
+<td class="px-space-sm">
+<span class="inline-flex items-center gap-1 text-alert-coral font-medium">
+<span class="material-symbols-outlined text-[15px]">water_damage</span>
+                  Perforation &amp; Humidité Colis
+                </span>
+</td>
+<td class="px-space-sm text-right font-data-mono text-data-mono font-bold text-alert-coral">98.6%</td>
+<td class="px-space-sm">
+<span class="px-2 py-0.5 rounded bg-alert-coral/10 text-alert-coral font-label-xs text-label-xs uppercase font-bold">
+                  Rejet Transporteur
+                </span>
+</td>
+<td class="px-space-md text-right">
+<button class="px-2 py-1 rounded bg-surface-container-low text-text-muted hover:text-text-primary text-xs font-label-xs uppercase">
+                  Ouvrir
+                </button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Quick Operational Metrics Card under Table -->
+<div class="p-space-md rounded bg-surface-depth flex flex-col md:flex-row items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-md">
+<div class="w-10 h-10 rounded-full bg-signal-cyan/10 flex items-center justify-center text-signal-cyan">
+<span class="material-symbols-outlined">auto_fix_high</span>
+</div>
+<div>
+<div class="font-headline-sm text-headline-sm text-text-primary">Auto-Classification Active</div>
+<div class="font-body-sm text-body-sm text-text-muted">89.4% des litiges transporteurs validés directement par l'IA d'inspection optique sans litige contesté.</div>
+</div>
+</div>
+<div class="flex items-center gap-space-sm shrink-0">
+<button class="px-space-md py-2 rounded bg-surface-panel hover:bg-surface-variant text-text-primary font-label-xs text-label-xs uppercase tracking-wider transition-colors">
+            Exporter Rapport PDF
+          </button>
+</div>
+</div>
+</div>
+<!-- Right Col (4 cols): Detailed Snapshot Inspection & Explainability Drawer -->
+<div class="xl:col-span-4 flex flex-col gap-space-sm">
+<div class="p-space-md rounded bg-surface-depth shadow-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-alert-coral text-[18px]">zoom_in</span>
+<h3 class="font-headline-lg text-headline-lg text-text-primary tracking-tight">Inspection Snapshot HD</h3>
+</div>
+<span class="font-data-mono text-data-mono text-signal-cyan text-xs">ID: ANO-9411</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-muted mt-0.5">Focus haute résolution et carte d'attention Grad-CAM.</p>
+<!-- High-Res Zoom Visual Frame with Heatmap Overlay -->
+<div class="mt-space-md relative h-56 rounded bg-surface-space overflow-hidden">
+<div class="w-full h-full bg-cover bg-center" data-alt="Extreme high-resolution macro photography of a severely crushed and punctured brown corrugated shipping box corner. Clear structural fracture along the edge of the package with cardboard fiber tears under industrial harsh LED spotlighting." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDxMp-KgVlFOD84CtCW4lYCQtD_QNBze4L3zdA3rLKksRdX87_UUktFqupmXmuYLufNSI9a1Yw5ChSkCXSdHiB7ceAn43mdFwrRE2r5BnkrniomSduKjrC4_ObXf4cfw53k3E8DakFfyl2aLvg9x3DLnUUpRfKaLUIkofTVpe_a2vObNMBlzX6oHuqO7HkDkI5zMJij7CpWZX2sw9SqbAmoZ7VQXBO1G1RSlciwsHQK1AGIvHpOjlpE')"></div>
+<!-- Grad-CAM Saliency Map Gradient simulation -->
+<div class="absolute inset-0 bg-gradient-to-tr from-alert-coral/40 via-status-warning/20 to-transparent mix-blend-color-dodge pointer-events-none"></div>
+<!-- Optical Target Marker on Defect -->
+<div class="absolute bottom-10 left-16 pointer-events-none flex items-center gap-2">
+<div class="w-12 h-12 rounded-full border-2 border-alert-coral flex items-center justify-center animate-ping">
+<span class="w-1.5 h-1.5 bg-alert-coral rounded-full"></span>
+</div>
+</div>
+<!-- Grad-CAM Floating Tooltip -->
+<div class="absolute top-3 left-3 bg-surface-space/90 backdrop-blur-md px-2 py-1 rounded text-text-primary font-data-mono text-[10px] flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-alert-coral"></span>
+            Grad-CAM Saliency: 0.942
+          </div>
+<div class="absolute bottom-3 right-3 bg-surface-space/90 backdrop-blur-md px-2 py-1 rounded text-text-muted font-data-mono text-[10px]">
+            Sony IMX485 • Raw Crop
+          </div>
+</div>
+<!-- Telemetry Breakdown of Detected Anomaly -->
+<div class="mt-space-md space-y-space-xs bg-surface-container-lowest p-space-sm rounded font-body-sm text-body-sm">
+<div class="flex justify-between items-center text-text-muted">
+<span>Défaut Primaire:</span>
+<span class="font-bold text-alert-coral uppercase font-label-xs text-label-xs">Écrasement Vertical Lourd</span>
+</div>
+<div class="flex justify-between items-center text-text-muted">
+<span>Perte Structurelle:</span>
+<span class="font-data-mono text-data-mono text-text-primary">38% Résistance Carton</span>
+</div>
+<div class="flex justify-between items-center text-text-muted">
+<span>Transporteur Associé:</span>
+<span class="font-data-mono text-data-mono text-text-primary">Schenker Express (#SK-901)</span>
+</div>
+<div class="flex justify-between items-center text-text-muted">
+<span>Conteneur Client:</span>
+<span class="font-data-mono text-data-mono text-signal-cyan">CTN-FR-77182</span>
+</div>
+</div>
+<!-- Decision CTAs -->
+<div class="mt-space-md flex flex-col gap-space-xs">
+<button class="w-full py-2.5 px-space-md rounded bg-alert-coral hover:bg-on-error text-surface-container-lowest font-headline-sm text-headline-sm font-bold flex items-center justify-center gap-space-xs shadow-md transition-all">
+<span class="material-symbols-outlined text-[18px]">gavel</span>
+            Confirmer Avarie &amp; Constat Huissier
+          </button>
+<div class="grid grid-cols-2 gap-space-xs">
+<button class="py-2 px-space-sm rounded bg-surface-panel hover:bg-surface-variant text-text-primary font-label-xs text-label-xs uppercase transition-colors flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-[14px]">forward_to_inbox</span>
+              Alerter Chauffeur
+            </button>
+<button class="py-2 px-space-sm rounded bg-surface-container-low hover:bg-surface-panel text-text-muted hover:text-text-primary font-label-xs text-label-xs uppercase transition-colors flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-[14px]">cancel</span>
+              Faux Positif
+            </button>
+</div>
+</div>
+<!-- Audit Trail Metadata -->
+<div class="mt-space-md pt-space-sm flex items-center justify-between text-text-muted font-data-mono text-[11px]">
+<span>Certificat Hash SHA-256</span>
+<span class="text-signal-cyan truncate max-w-[140px]">9f8a81bc20e3a47d...</span>
+</div>
+</div>
+<!-- Edge System Health Status Mini-Card -->
+<div class="p-space-md rounded bg-surface-depth flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-2.5 h-2.5 rounded-full bg-status-success animate-pulse"></div>
+<div class="flex flex-col">
+<span class="font-label-xs text-label-xs uppercase text-text-primary">Cluster NVIDIA Jetson AGX</span>
+<span class="font-body-sm text-body-sm text-text-muted">Charge GPU: 42% • Temp: 58°C</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-signal-cyan text-[18px]">memory</span>
+</div>
+</div>
+</div>
+</div></main></div></body></html>

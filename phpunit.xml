@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
+         bootstrap="tests/bootstrap.php"
+         colors="true"
+         cacheDirectory=".phpunit.cache"
+         executionOrder="depends,defects"
+         failOnWarning="true"
+         failOnNotice="true"
+         failOnRisky="true"
+         beStrictAboutOutputDuringTests="true"
+         beStrictAboutTestsThatDoNotTestAnything="true">
+
+    <testsuites>
+        <!-- Tests sans base de données : politique de sécurité, validation,
+             catalogue d'événements, en-têtes HTTP. -->
+        <testsuite name="Unitaire">
+            <directory>tests/Unit</directory>
+        </testsuite>
+
+        <!-- Tests qui interrogent la base réelle (schéma installé requis :
+             `php cli/install.php`). Les écritures sont annulées. -->
+        <testsuite name="Integration">
+            <directory>tests/Integration</directory>
+        </testsuite>
+    </testsuites>
+
+    <source>
+        <include>
+            <directory>app</directory>
+        </include>
+        <exclude>
+            <directory>app/views</directory>
+        </exclude>
+    </source>
+</phpunit>

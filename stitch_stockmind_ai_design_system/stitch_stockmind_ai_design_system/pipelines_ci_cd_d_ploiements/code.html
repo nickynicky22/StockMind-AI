@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="fr"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-primary":"#25304a","on-tertiary-fixed-variant":"#004f53","surface-variant":"#273647","on-surface":"#d4e4fa","surface-panel":"#14233F","surface-container-high":"#1c2b3c","surface-container-lowest":"#010f1f","on-surface-variant":"#c6c6ce","on-error-container":"#ffdad6","on-tertiary-fixed":"#002021","on-primary-container":"#76819f","accent-electric":"#3678FF","on-error":"#690005","surface-container":"#122131","on-secondary-container":"#cdd7ff","alert-coral":"#FF855E","surface":"#051424","on-secondary-fixed":"#00174b","signal-cyan":"#48E0E8","on-tertiary-container":"#009096","inverse-primary":"#535e7b","surface-tint":"#bbc6e7","surface-bright":"#2c3a4c","error-container":"#93000a","tertiary":"#3fdae2","text-primary":"#F8FAFC","on-primary-fixed-variant":"#3b4662","primary":"#bbc6e7","secondary-container":"#0053db","error":"#ffb4ab","secondary-fixed-dim":"#b4c5ff","surface-container-low":"#0d1c2d","status-warning":"#F59E0B","secondary-fixed":"#dbe1ff","primary-container":"#0b1730","status-success":"#10B981","surface-dim":"#051424","tertiary-fixed-dim":"#3fdae2","tertiary-fixed":"#65f7ff","secondary":"#b4c5ff","border-interactive":"#334155","on-primary-fixed":"#0f1b34","outline":"#8f9098","on-secondary":"#002a78","on-background":"#d4e4fa","surface-depth":"#0B1730","primary-fixed":"#d9e2ff","status-danger":"#EF4444","inverse-on-surface":"#233143","on-tertiary":"#003739","outline-variant":"#45464d","surface-space":"#0B1224","background":"#051424","tertiary-container":"#001c1e","primary-fixed-dim":"#bbc6e7","inverse-surface":"#d4e4fa","surface-container-highest":"#273647","border-subtle":"#1E293B","on-secondary-fixed-variant":"#003ea8","text-muted":"#64748B"},borderRadius:{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},spacing:{"space-lg":"1.5rem","space-xs":"0.25rem","margin":"1rem","gutter-desktop":"1.5rem","gutter":"1rem","space-md":"1rem","space-sm":"0.5rem","space-2xl":"3rem","margin-desktop":"2rem","space-xl":"2rem"},fontFamily:{"body-sm":["Inter"],"body-lg":["Inter"],"data-mono":["Inter"],"headline-lg":["Manrope"],"label-xs":["Inter"],"label-md":["Inter"],"body-md":["Inter"],"display-lg":["Manrope"],"headline-sm":["Manrope"],"display-lg-mobile":["Manrope"],"kpi-value":["Manrope"],"headline-xl":["Manrope"]},fontSize:{"body-sm":["13px",{lineHeight:"18px",fontWeight:"400"}],"body-lg":["16px",{lineHeight:"24px",fontWeight:"400"}],"data-mono":["13px",{lineHeight:"18px",letterSpacing:"0.01em",fontWeight:"500"}],"headline-lg":["20px",{lineHeight:"28px",letterSpacing:"-0.01em",fontWeight:"600"}],"label-xs":["11px",{lineHeight:"14px",letterSpacing:"0.04em",fontWeight:"600"}],"label-md":["12px",{lineHeight:"16px",letterSpacing:"0.02em",fontWeight:"600"}],"body-md":["14px",{lineHeight:"20px",fontWeight:"400"}],"display-lg":["32px",{lineHeight:"40px",letterSpacing:"-0.02em",fontWeight:"700"}],"headline-sm":["16px",{lineHeight:"24px",letterSpacing:"-0.005em",fontWeight:"600"}],"display-lg-mobile":["26px",{lineHeight:"32px",letterSpacing:"-0.015em",fontWeight:"700"}],"kpi-value":["28px",{lineHeight:"34px",letterSpacing:"-0.02em",fontWeight:"700"}],"headline-xl":["24px",{lineHeight:"32px",letterSpacing:"-0.015em",fontWeight:"600"}]}}}}</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-72 bg-surface-depth z-50 flex flex-col justify-between py-space-md"><div class="flex flex-col gap-space-md"><div class="px-space-md flex items-center justify-between"><div class="flex items-center gap-space-sm"><div class="w-8 h-8 rounded-lg bg-surface-panel flex items-center justify-center"><span class="material-symbols-outlined text-signal-cyan text-[20px]">hub</span></div><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-text-primary tracking-tight">StockMind<span class="text-signal-cyan">.AI</span></span><span class="font-label-xs text-label-xs uppercase tracking-wider text-text-muted">SCM Command Center</span></div></div><div class="flex items-center gap-1.5 px-2 py-0.5 rounded bg-surface-space"><span class="w-1.5 h-1.5 rounded-full bg-status-success"></span><span class="font-label-xs text-label-xs text-on-surface-variant font-mono">v4.2</span></div></div><nav class="flex-1 px-space-sm space-y-space-md overflow-y-auto" data-active-classes="bg-surface-panel text-signal-cyan font-bold"><div class="space-y-1"><div class="px-space-sm py-1 font-label-xs text-label-xs uppercase tracking-wider text-text-muted">Supervision Globale</div><a class="flex items-center px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-all font-body-sm text-body-sm" data-path="tableau-de-bord" href="#">Tableau de bord</a><a class="flex items-center px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-all font-body-sm text-body-sm" data-path="stocks-et-inventaires" href="#">Stocks &amp; Inventaires</a></div><div class="space-y-1"><div class="px-space-sm py-1 font-label-xs text-label-xs uppercase tracking-wider text-text-muted">Event Streaming &amp; Temps Réel</div><a class="flex items-center justify-between px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-all font-body-sm text-body-sm" data-path="flux-devenements-live" href="#">Flux d'Événements Live</a><a class="flex items-center px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-all font-body-sm text-body-sm" data-path="pipeline-telemetrique-e2e" href="#">Pipeline Télémétrique E2E</a></div><div class="space-y-1"><div class="px-space-sm py-1 font-label-xs text-label-xs uppercase tracking-wider text-text-muted">IA Prédictive &amp; Télémétrie SCM</div><a class="flex items-center px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-all font-body-sm text-body-sm" data-path="ia-predictive-et-telemetrie-scm" href="#">Moteurs Prédictifs &amp; IA</a><a class="flex items-center px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-all font-body-sm text-body-sm" data-path="base-de-connaissances-rag" href="#">Base de Connaissances RAG</a></div><div class="space-y-1"><div class="px-space-sm py-1 font-label-xs text-label-xs uppercase tracking-wider text-text-muted">DevOps &amp; Infrastructure</div><a class="flex items-center px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-all font-body-sm text-body-sm" data-path="supervision-et-observabilite" href="#">Supervision &amp; Observabilité</a><a class="flex items-center px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-all font-body-sm text-body-sm" data-path="gestion-des-logs-centralises" href="#">Gestion des Logs Centralisés</a><a class="flex items-center px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-all font-body-sm text-body-sm" data-path="pipelines-ci-cd-et-deploiements" href="#">Pipelines CI/CD &amp; Déploiements</a><a class="flex items-center px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-all font-body-sm text-body-sm" data-path="etat-des-services-et-sante" href="#">État des Services &amp; Santé</a></div><div class="space-y-1"><div class="px-space-sm py-1 font-label-xs text-label-xs uppercase tracking-wider text-text-muted">Analytics &amp; Stratégie</div><a class="flex items-center px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-all font-body-sm text-body-sm" data-path="analytics-et-strategie" href="#">Analytics &amp; Stratégie</a></div><div class="space-y-1"><div class="px-space-sm py-1 font-label-xs text-label-xs uppercase tracking-wider text-text-muted">Exécution Supply Chain</div><a class="flex items-center px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-all font-body-sm text-body-sm" data-path="execution-supply-chain" href="#">Exécution Supply Chain</a></div><div class="space-y-1"><div class="px-space-sm py-1 font-label-xs text-label-xs uppercase tracking-wider text-text-muted">Gouvernance &amp; Audit</div><a class="flex items-center px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-all font-body-sm text-body-sm" data-path="gouvernance-et-audit" href="#">Gouvernance &amp; Audit</a></div></nav></div><div class="px-space-sm pt-space-sm"><div class="p-space-sm rounded-lg bg-surface-space flex flex-col gap-2"><div class="flex items-center justify-between"><span class="font-label-xs text-label-xs text-text-muted uppercase">SCM Engine Core</span><span class="font-label-xs text-label-xs text-status-success">99.98% UP</span></div><div class="w-full h-1 bg-surface-container rounded-full overflow-hidden"><div class="w-4/5 h-full bg-signal-cyan rounded-full"></div></div></div></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-16 bg-surface-depth/90 backdrop-blur-xl z-40 flex items-center justify-between px-space-lg shadow-[0_1px_8px_rgba(0,0,0,0.25)]"><div class="flex items-center gap-space-md"><div class="relative w-80"><span class="material-symbols-outlined absolute left-3 top-2.5 text-text-muted text-[18px]">search</span><input class="w-full h-10 pl-9 pr-4 rounded-lg bg-surface-space text-text-primary placeholder:text-text-muted font-body-sm text-body-sm focus:outline-none focus:ring-1 focus:ring-accent-electric transition-all" placeholder="Rechercher SKU, nœud, lot, télémétrie..." type="text"/></div><div class="hidden xl:flex items-center gap-space-sm"><div class="flex items-center gap-2 px-space-sm py-1 rounded bg-surface-space"><span class="w-2 h-2 rounded-full bg-signal-cyan animate-pulse"></span><span class="font-label-xs text-label-xs text-on-surface uppercase">Kafka: Active</span></div><div class="flex items-center gap-2 px-space-sm py-1 rounded bg-surface-space"><span class="w-2 h-2 rounded-full bg-status-success"></span><span class="font-label-xs text-label-xs text-on-surface uppercase">SSE/WS: Sync</span></div><div class="flex items-center gap-2 px-space-sm py-1 rounded bg-surface-space"><span class="font-data-mono text-data-mono text-signal-cyan">12ms</span><span class="font-label-xs text-label-xs text-text-muted">RTT</span></div><div class="flex items-center gap-1.5 px-space-sm py-1 rounded bg-surface-panel"><span class="font-label-xs text-label-xs text-accent-electric uppercase font-bold">PROD-EU-CENTRAL</span></div></div></div><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-sm"><button class="w-9 h-9 rounded-lg bg-surface-panel hover:bg-surface-container-high flex items-center justify-center transition-colors relative"><span class="material-symbols-outlined text-on-surface-variant text-[20px]">notifications</span><span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-alert-coral"></span></button><button class="w-9 h-9 rounded-lg bg-surface-panel hover:bg-surface-container-high flex items-center justify-center transition-colors"><span class="material-symbols-outlined text-on-surface-variant text-[20px]">tune</span></button></div><div class="flex items-center gap-space-sm pl-space-sm"><div class="flex flex-col items-end"><span class="font-body-sm text-body-sm text-text-primary font-medium">Cmd. R. Vance</span><span class="font-label-xs text-label-xs text-signal-cyan uppercase">Logistics Director</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="relative pt-16 bg-surface min-h-screen"><div class="flex flex-col w-full px-space-lg py-space-md space-y-space-lg text-on-surface">
+<!-- Ambient background glow accents -->
+<div class="relative overflow-hidden w-full">
+<div class="absolute -top-24 -right-10 w-96 h-96 rounded-full bg-signal-cyan/5 blur-3xl pointer-events-none"></div>
+<div class="absolute top-1/2 left-1/3 w-80 h-80 rounded-full bg-accent-electric/5 blur-3xl pointer-events-none"></div>
+<!-- 1. Header & Vue d'ensemble -->
+<div class="relative flex flex-col xl:flex-row xl:items-center justify-between gap-space-md bg-surface-depth p-space-lg rounded-xl shadow-md">
+<div class="flex flex-col gap-1.5">
+<div class="flex flex-wrap items-center gap-space-sm">
+<span class="font-label-xs text-label-xs uppercase px-2 py-0.5 rounded bg-surface-panel text-signal-cyan">
+            GitOps Engine v4.2
+          </span>
+<span class="text-text-muted font-body-sm text-body-sm">•</span>
+<div class="flex items-center gap-1.5 px-2 py-0.5 rounded bg-surface-space text-on-surface-variant font-data-mono text-data-mono">
+<span class="material-symbols-outlined text-[15px] text-accent-electric">alt_route</span>
+<span>main</span>
+<span class="text-text-muted">@</span>
+<span class="text-signal-cyan">sha-9f88a2c</span>
+<span class="px-1.5 py-0.2 rounded bg-surface-panel text-label-xs font-label-xs text-text-primary">v4.2.0-stable</span>
+</div>
+<div class="flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-status-success/15 text-status-success font-label-xs text-label-xs uppercase tracking-wider">
+<span class="w-1.5 h-1.5 rounded-full bg-status-success animate-pulse"></span>
+<span>ArgoCD Synchronized - All Systems Synced (Healthy)</span>
+</div>
+</div>
+<h1 class="font-headline-xl text-headline-xl text-text-primary tracking-tight">
+          Pipelines CI/CD &amp; Déploiements GitOps
+        </h1>
+<p class="font-body-sm text-body-sm text-text-muted max-w-3xl">
+          Supervision continue des déploiements déclaratifs multi-clusters. Orchestration unifiée des services PHP SCM, modèles prédictifs ML Python, migrations MySQL Cluster et prompts Gemini.
+        </p>
+</div>
+<!-- Action CTAs -->
+<div class="flex flex-wrap items-center gap-space-sm pt-2 xl:pt-0">
+<button class="flex items-center gap-2 px-4 py-2 rounded-lg bg-accent-electric text-text-primary font-headline-sm text-headline-sm shadow-md hover:brightness-110 active:scale-95 transition-all" id="btn-trigger">
+<span class="material-symbols-outlined text-[18px]">play_circle</span>
+<span>Déclencher Pipeline Manuel</span>
+</button>
+<button class="flex items-center gap-2 px-3 py-2 rounded-lg bg-surface-panel hover:bg-surface-container-high text-on-surface font-body-sm text-body-sm transition-colors">
+<span class="material-symbols-outlined text-[18px]">history</span>
+<span>Historique des Releases</span>
+</button>
+<button class="flex items-center gap-2 px-3 py-2 rounded-lg bg-surface-space hover:bg-error-container/20 text-alert-coral font-body-sm text-body-sm transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[18px]">undo</span>
+<span>Rollback Immédiat (Canary)</span>
+</button>
+</div>
+</div>
+</div>
+<!-- 2. Métriques DORA & Télémétrie DevOps -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-space-md">
+<!-- DORA KPI 1 -->
+<div class="bg-surface-depth p-space-md rounded-xl shadow-md flex flex-col justify-between relative overflow-hidden group">
+<div class="flex items-center justify-between text-text-muted">
+<span class="font-label-xs text-label-xs uppercase tracking-wider">Fréquence de Déploiement</span>
+<span class="material-symbols-outlined text-signal-cyan text-[20px]">rocket_launch</span>
+</div>
+<div class="my-space-sm">
+<div class="flex items-baseline gap-2">
+<span class="font-kpi-value text-kpi-value text-text-primary">8.4</span>
+<span class="font-body-sm text-body-sm text-text-muted">/ jour</span>
+</div>
+<div class="flex items-center gap-1.5 mt-1">
+<span class="font-label-xs text-label-xs px-2 py-0.5 rounded bg-status-success/15 text-status-success uppercase font-semibold">Performance Élite</span>
+<span class="font-label-xs text-label-xs text-status-success flex items-center">
+<span class="material-symbols-outlined text-[14px]">trending_up</span> +14.2%
+          </span>
+</div>
+</div>
+<div class="w-full bg-surface-space h-1 rounded-full overflow-hidden">
+<div class="bg-signal-cyan h-full w-[88%] rounded-full"></div>
+</div>
+</div>
+<!-- DORA KPI 2 -->
+<div class="bg-surface-depth p-space-md rounded-xl shadow-md flex flex-col justify-between relative overflow-hidden">
+<div class="flex items-center justify-between text-text-muted">
+<span class="font-label-xs text-label-xs uppercase tracking-wider">Lead Time for Changes</span>
+<span class="material-symbols-outlined text-accent-electric text-[20px]">timer</span>
+</div>
+<div class="my-space-sm">
+<div class="flex items-baseline gap-2">
+<span class="font-kpi-value text-kpi-value text-text-primary">18m 24s</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+          Commit-to-Prod validé (moyenne 7j)
+        </p>
+</div>
+<div class="flex items-center justify-between text-label-xs font-label-xs text-text-muted">
+<span>Cycle critique SCM: 22m max</span>
+<span class="text-status-success font-medium">Optimal (-3m 10s)</span>
+</div>
+</div>
+<!-- DORA KPI 3 -->
+<div class="bg-surface-depth p-space-md rounded-xl shadow-md flex flex-col justify-between relative overflow-hidden">
+<div class="flex items-center justify-between text-text-muted">
+<span class="font-label-xs text-label-xs uppercase tracking-wider">Change Failure Rate</span>
+<span class="material-symbols-outlined text-status-success text-[20px]">verified</span>
+</div>
+<div class="my-space-sm">
+<div class="flex items-baseline gap-2">
+<span class="font-kpi-value text-kpi-value text-text-primary">0.8%</span>
+<span class="font-body-sm text-body-sm text-text-muted">vs 2.0% cible SLA</span>
+</div>
+<div class="flex items-center gap-1.5 mt-1">
+<span class="font-label-xs text-label-xs px-2 py-0.5 rounded bg-status-success/15 text-status-success uppercase font-semibold">Sous Seuil Critique</span>
+<span class="font-label-xs text-label-xs text-text-muted">1 incident / 125 deploys</span>
+</div>
+</div>
+<div class="w-full bg-surface-space h-1 rounded-full overflow-hidden">
+<div class="bg-status-success h-full w-[40%] rounded-full"></div>
+</div>
+</div>
+<!-- DORA KPI 4 -->
+<div class="bg-surface-depth p-space-md rounded-xl shadow-md flex flex-col justify-between relative overflow-hidden">
+<div class="flex items-center justify-between text-text-muted">
+<span class="font-label-xs text-label-xs uppercase tracking-wider">Mean Time to Recovery (MTTR)</span>
+<span class="material-symbols-outlined text-alert-coral text-[20px]">autorenew</span>
+</div>
+<div class="my-space-sm">
+<div class="flex items-baseline gap-2">
+<span class="font-kpi-value text-kpi-value text-text-primary">4m 12s</span>
+</div>
+<p class="font-body-sm text-body-sm text-signal-cyan mt-1 flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-signal-cyan"></span>
+          Rollback automatique actif &amp; validé
+        </p>
+</div>
+<div class="flex items-center justify-between text-label-xs font-label-xs text-text-muted">
+<span>ArgoCD Auto-Heal: Actif</span>
+<span class="text-text-primary font-data-mono">SLO: &lt; 15 min</span>
+</div>
+</div>
+</div>
+<!-- 3. Pipeline Actif en Cours de Déploiement -->
+<div class="bg-surface-depth p-space-lg rounded-xl shadow-md space-y-space-md">
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-surface-panel flex items-center justify-center text-signal-cyan shadow-inner">
+<span class="material-symbols-outlined animate-spin text-[22px]">sync</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-headline-sm text-text-primary">release-v4.2.1-ml-optimization</span>
+<span class="font-label-xs text-label-xs uppercase px-2 py-0.5 rounded bg-surface-panel text-accent-electric">En cours</span>
+<span class="font-label-xs text-label-xs text-text-muted font-data-mono">#PL-89241</span>
+</div>
+<div class="flex items-center gap-space-sm text-body-sm font-body-sm text-text-muted">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">touch_app</span> Trigger: Git Push
+            </span>
+<span>•</span>
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">person</span> Alexandre V. (Lead DevOps SCM)
+            </span>
+<span>•</span>
+<span class="flex items-center gap-1 text-signal-cyan font-data-mono">
+<span class="material-symbols-outlined text-[16px]">schedule</span> 10m 10s écoulées
+            </span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-space-sm">
+<button class="px-3 py-1.5 rounded-lg bg-surface-panel hover:bg-surface-container-high text-on-surface font-body-sm text-body-sm flex items-center gap-1.5 transition-colors">
+<span class="material-symbols-outlined text-[16px]">terminal</span>
+<span>Logs Télémétriques</span>
+</button>
+<button class="px-3 py-1.5 rounded-lg bg-surface-space hover:bg-error-container/20 text-error font-body-sm text-body-sm flex items-center gap-1.5 transition-colors">
+<span class="material-symbols-outlined text-[16px]">cancel</span>
+<span>Stopper Pipeline</span>
+</button>
+</div>
+</div>
+<!-- Pipeline Workflow Steps with Connecting Nodes -->
+<div class="w-full overflow-x-auto pb-space-sm">
+<div class="min-w-[980px] grid grid-cols-6 gap-2 relative">
+<!-- Stage 1 -->
+<div class="bg-surface-space p-space-sm rounded-lg flex flex-col justify-between shadow-sm relative group hover:bg-surface-panel transition-colors">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-xs text-label-xs uppercase text-text-muted">Étape 01</span>
+<span class="font-label-xs text-label-xs px-1.5 py-0.5 rounded bg-status-success/15 text-status-success font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">check_circle</span> SUCCÈS
+            </span>
+</div>
+<div class="space-y-1">
+<div class="font-headline-sm text-headline-sm text-text-primary text-[14px]">Lint &amp; SAST</div>
+<p class="font-body-sm text-body-sm text-text-muted text-[12px] line-clamp-2">
+              PHP CS-Fixer, SonarQube &amp; Trivy Scan container
+            </p>
+</div>
+<div class="mt-3 pt-2 bg-surface-depth/40 rounded px-2 py-1 flex items-center justify-between font-data-mono text-data-mono text-[11px] text-on-surface-variant">
+<span>Zéro vulnérabilité</span>
+<span class="text-signal-cyan">42s</span>
+</div>
+</div>
+<!-- Stage 2 -->
+<div class="bg-surface-space p-space-sm rounded-lg flex flex-col justify-between shadow-sm relative group hover:bg-surface-panel transition-colors">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-xs text-label-xs uppercase text-text-muted">Étape 02</span>
+<span class="font-label-xs text-label-xs px-1.5 py-0.5 rounded bg-status-success/15 text-status-success font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">check_circle</span> SUCCÈS
+            </span>
+</div>
+<div class="space-y-1">
+<div class="font-headline-sm text-headline-sm text-text-primary text-[14px]">Tests &amp; Intégration</div>
+<p class="font-body-sm text-body-sm text-text-muted text-[12px] line-clamp-2">
+              PHPUnit (450 tests), PyTest ML (128), Mock Kafka
+            </p>
+</div>
+<div class="mt-3 pt-2 bg-surface-depth/40 rounded px-2 py-1 flex items-center justify-between font-data-mono text-data-mono text-[11px] text-on-surface-variant">
+<span>Coverage 96.8%</span>
+<span class="text-signal-cyan">2m 15s</span>
+</div>
+</div>
+<!-- Stage 3 -->
+<div class="bg-surface-space p-space-sm rounded-lg flex flex-col justify-between shadow-sm relative group hover:bg-surface-panel transition-colors">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-xs text-label-xs uppercase text-text-muted">Étape 03</span>
+<span class="font-label-xs text-label-xs px-1.5 py-0.5 rounded bg-status-success/15 text-status-success font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">check_circle</span> SUCCÈS
+            </span>
+</div>
+<div class="space-y-1">
+<div class="font-headline-sm text-headline-sm text-text-primary text-[14px]">Build Docker Multi-arch</div>
+<p class="font-body-sm text-body-sm text-text-muted text-[12px] line-clamp-2">
+              Harbor eu-west-3, amd64/arm64 multi-stage cache
+            </p>
+</div>
+<div class="mt-3 pt-2 bg-surface-depth/40 rounded px-2 py-1 flex items-center justify-between font-data-mono text-data-mono text-[11px] text-on-surface-variant">
+<span>6 Images pushées</span>
+<span class="text-signal-cyan">3m 40s</span>
+</div>
+</div>
+<!-- Stage 4 -->
+<div class="bg-surface-space p-space-sm rounded-lg flex flex-col justify-between shadow-sm relative group hover:bg-surface-panel transition-colors">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-xs text-label-xs uppercase text-text-muted">Étape 04</span>
+<span class="font-label-xs text-label-xs px-1.5 py-0.5 rounded bg-status-success/15 text-status-success font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">check_circle</span> SUCCÈS
+            </span>
+</div>
+<div class="space-y-1">
+<div class="font-headline-sm text-headline-sm text-text-primary text-[14px]">Migration BDD MySQL</div>
+<p class="font-body-sm text-body-sm text-text-muted text-[12px] line-clamp-2">
+              Doctrine &amp; Liquibase zero-downtime cluster
+            </p>
+</div>
+<div class="mt-3 pt-2 bg-surface-depth/40 rounded px-2 py-1 flex items-center justify-between font-data-mono text-data-mono text-[11px] text-on-surface-variant">
+<span>3 DDL appliqués</span>
+<span class="text-signal-cyan">18s</span>
+</div>
+</div>
+<!-- Stage 5 -->
+<div class="bg-surface-space p-space-sm rounded-lg flex flex-col justify-between shadow-sm relative group hover:bg-surface-panel transition-colors">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-xs text-label-xs uppercase text-text-muted">Étape 05</span>
+<span class="font-label-xs text-label-xs px-1.5 py-0.5 rounded bg-status-success/15 text-status-success font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">check_circle</span> SUCCÈS
+            </span>
+</div>
+<div class="space-y-1">
+<div class="font-headline-sm text-headline-sm text-text-primary text-[14px]">Éval ML &amp; Gemini RAG</div>
+<p class="font-body-sm text-body-sm text-text-muted text-[12px] line-clamp-2">
+              F1-score 96.2% (&gt;94%) sur demande SCM &amp; Prompts
+            </p>
+</div>
+<div class="mt-3 pt-2 bg-surface-depth/40 rounded px-2 py-1 flex items-center justify-between font-data-mono text-data-mono text-[11px] text-on-surface-variant">
+<span>Drift &lt; 0.02</span>
+<span class="text-signal-cyan">1m 55s</span>
+</div>
+</div>
+<!-- Stage 6 (In Progress) -->
+<div class="bg-surface-panel p-space-sm rounded-lg flex flex-col justify-between shadow-lg relative ring-0">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-xs text-label-xs uppercase text-signal-cyan font-bold">Étape 06</span>
+<span class="font-label-xs text-label-xs px-1.5 py-0.5 rounded bg-accent-electric/20 text-accent-electric font-semibold flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-accent-electric animate-ping"></span> EN COURS
+            </span>
+</div>
+<div class="space-y-1">
+<div class="font-headline-sm text-headline-sm text-text-primary text-[14px]">Canary Rollout K8s</div>
+<p class="font-body-sm text-body-sm text-text-muted text-[12px] line-clamp-2">
+              ArgoCD Rollout: 50% du trafic. Analyse latence &amp; 5xx
+            </p>
+</div>
+<div class="mt-2 space-y-1.5">
+<div class="flex items-center justify-between font-data-mono text-data-mono text-[11px]">
+<span class="text-signal-cyan">Progression 65%</span>
+<span class="text-text-primary font-bold">P99: 14ms</span>
+</div>
+<div class="w-full bg-surface-space h-1.5 rounded-full overflow-hidden">
+<div class="bg-gradient-to-r from-accent-electric to-signal-cyan h-full w-[65%] rounded-full animate-pulse"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Dual Layout: 4. Matrice des Environnements + 6. Configuration GitOps -->
+<div class="grid grid-cols-1 xl:grid-cols-3 gap-space-lg">
+<!-- Left Column (2 cols): Matrice des Environnements Déployés -->
+<div class="xl:col-span-2 space-y-space-md bg-surface-depth p-space-lg rounded-xl shadow-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-signal-cyan text-[20px]">dns</span>
+<h2 class="font-headline-lg text-headline-lg text-text-primary">Matrice des Environnements Déployés</h2>
+</div>
+<span class="font-label-xs text-label-xs text-text-muted uppercase">Multi-Cluster Kubernetes Mesh</span>
+</div>
+<!-- Environment Table -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-space text-text-muted font-label-xs text-label-xs uppercase tracking-wider">
+<th class="py-2.5 px-3 rounded-l-lg">Environnement</th>
+<th class="py-2.5 px-3">Version &amp; Image</th>
+<th class="py-2.5 px-3">Uptime &amp; Santé</th>
+<th class="py-2.5 px-3">Cluster Cible</th>
+<th class="py-2.5 px-3">Dernier Déploiement</th>
+<th class="py-2.5 px-3 text-right rounded-r-lg">Actions</th>
+</tr>
+</thead>
+<tbody class="font-body-sm text-body-sm divide-y-0">
+<!-- Row 1: Production -->
+<tr class="hover:bg-surface-panel/70 transition-colors">
+<td class="py-3 px-3">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-status-success"></span>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-[14px] text-text-primary">Production (PRD)</span>
+<span class="font-label-xs text-label-xs text-text-muted">Traffic public &amp; WMS live</span>
+</div>
+</div>
+</td>
+<td class="py-3 px-3 font-data-mono text-data-mono">
+<div class="flex flex-col">
+<span class="text-signal-cyan">v4.2.0-stable</span>
+<span class="text-[11px] text-text-muted">sha-9f88a2c</span>
+</div>
+</td>
+<td class="py-3 px-3">
+<div class="flex flex-col">
+<span class="text-status-success font-medium">99.98% Uptime</span>
+<span class="text-[11px] text-text-muted">24/24 pods ready</span>
+</div>
+</td>
+<td class="py-3 px-3">
+<span class="px-2 py-0.5 rounded bg-surface-space text-on-surface-variant font-data-mono text-data-mono text-[11px]">
+                  k8s-eu-west3-prd
+                </span>
+</td>
+<td class="py-3 px-3 text-text-muted">
+                Il y a 3 heures
+              </td>
+<td class="py-3 px-3 text-right">
+<div class="inline-flex items-center gap-1">
+<button class="px-2.5 py-1 rounded bg-surface-panel hover:bg-surface-container-high text-signal-cyan font-label-xs text-label-xs uppercase transition-colors" title="Synchroniser l'état déclaratif">
+                    Sync
+                  </button>
+<button class="px-2.5 py-1 rounded bg-surface-panel hover:bg-surface-container-high text-text-muted hover:text-text-primary font-label-xs text-label-xs transition-colors" title="Verrouiller les déploiements">
+<span class="material-symbols-outlined text-[14px]">lock</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2: Staging -->
+<tr class="bg-surface-space/40 hover:bg-surface-panel/70 transition-colors">
+<td class="py-3 px-3">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-accent-electric animate-pulse"></span>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-[14px] text-text-primary">Staging (STG)</span>
+<span class="font-label-xs text-label-xs text-accent-electric font-semibold">Canary actif (65%)</span>
+</div>
+</div>
+</td>
+<td class="py-3 px-3 font-data-mono text-data-mono">
+<div class="flex flex-col">
+<span class="text-accent-electric">v4.2.1-rc3</span>
+<span class="text-[11px] text-text-muted">sha-b413c9e</span>
+</div>
+</td>
+<td class="py-3 px-3">
+<div class="flex flex-col">
+<span class="text-status-success font-medium">100% Uptime</span>
+<span class="text-[11px] text-text-muted">16/16 pods healthy</span>
+</div>
+</td>
+<td class="py-3 px-3">
+<span class="px-2 py-0.5 rounded bg-surface-space text-on-surface-variant font-data-mono text-data-mono text-[11px]">
+                  k8s-eu-west3-stg
+                </span>
+</td>
+<td class="py-3 px-3 text-text-muted">
+                Il y a 10 minutes
+              </td>
+<td class="py-3 px-3 text-right">
+<div class="inline-flex items-center gap-1">
+<button class="px-2.5 py-1 rounded bg-accent-electric text-text-primary font-label-xs text-label-xs uppercase shadow-sm hover:brightness-110 transition-all">
+                    Promouvoir
+                  </button>
+<button class="px-2.5 py-1 rounded bg-surface-panel hover:bg-surface-container-high text-signal-cyan font-label-xs text-label-xs uppercase transition-colors">
+                    Sync
+                  </button>
+</div>
+</td>
+</tr>
+<!-- Row 3: Pre-Prod -->
+<tr class="hover:bg-surface-panel/70 transition-colors">
+<td class="py-3 px-3">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-status-success"></span>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-[14px] text-text-primary">Pre-Production (PRE)</span>
+<span class="font-label-xs text-label-xs text-text-muted">Banc de test de charge SCM</span>
+</div>
+</div>
+</td>
+<td class="py-3 px-3 font-data-mono text-data-mono">
+<div class="flex flex-col">
+<span class="text-signal-cyan">v4.2.1-rc2</span>
+<span class="text-[11px] text-text-muted">sha-8fa199d</span>
+</div>
+</td>
+<td class="py-3 px-3">
+<div class="flex flex-col">
+<span class="text-status-success font-medium">99.95% Uptime</span>
+<span class="text-[11px] text-text-muted">12/12 pods sync</span>
+</div>
+</td>
+<td class="py-3 px-3">
+<span class="px-2 py-0.5 rounded bg-surface-space text-on-surface-variant font-data-mono text-data-mono text-[11px]">
+                  k8s-eu-central-pre
+                </span>
+</td>
+<td class="py-3 px-3 text-text-muted">
+                Hier 18:40
+              </td>
+<td class="py-3 px-3 text-right">
+<div class="inline-flex items-center gap-1">
+<button class="px-2.5 py-1 rounded bg-surface-panel hover:bg-surface-container-high text-signal-cyan font-label-xs text-label-xs uppercase transition-colors">
+                    Sync
+                  </button>
+<button class="px-2.5 py-1 rounded bg-surface-panel hover:bg-surface-container-high text-text-muted hover:text-text-primary font-label-xs text-label-xs transition-colors">
+<span class="material-symbols-outlined text-[14px]">lock_open</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4: QA Test -->
+<tr class="bg-surface-space/40 hover:bg-surface-panel/70 transition-colors">
+<td class="py-3 px-3">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-status-success"></span>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-[14px] text-text-primary">QA Automated (DEV-QA)</span>
+<span class="font-label-xs text-label-xs text-text-muted">E2E Playwright &amp; Ingestion</span>
+</div>
+</div>
+</td>
+<td class="py-3 px-3 font-data-mono text-data-mono">
+<div class="flex flex-col">
+<span class="text-signal-cyan">v4.3.0-alpha.4</span>
+<span class="text-[11px] text-text-muted">sha-07b1a2f</span>
+</div>
+</td>
+<td class="py-3 px-3">
+<div class="flex flex-col">
+<span class="text-status-success font-medium">99.80% Uptime</span>
+<span class="text-[11px] text-text-muted">8/8 pods running</span>
+</div>
+</td>
+<td class="py-3 px-3">
+<span class="px-2 py-0.5 rounded bg-surface-space text-on-surface-variant font-data-mono text-data-mono text-[11px]">
+                  k8s-eu-dev-cluster
+                </span>
+</td>
+<td class="py-3 px-3 text-text-muted">
+                Il y a 45 minutes
+              </td>
+<td class="py-3 px-3 text-right">
+<div class="inline-flex items-center gap-1">
+<button class="px-2.5 py-1 rounded bg-surface-panel hover:bg-surface-container-high text-signal-cyan font-label-xs text-label-xs uppercase transition-colors">
+                    Sync
+                  </button>
+<button class="px-2.5 py-1 rounded bg-surface-panel hover:bg-surface-container-high text-text-muted hover:text-text-primary font-label-xs text-label-xs transition-colors">
+<span class="material-symbols-outlined text-[14px]">tune</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Right Column (1 col): 6. Volet de configuration GitOps -->
+<div class="space-y-space-md bg-surface-depth p-space-lg rounded-xl shadow-md flex flex-col justify-between">
+<div class="space-y-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-signal-cyan text-[20px]">tune</span>
+<h2 class="font-headline-lg text-headline-lg text-text-primary">Stratégies GitOps</h2>
+</div>
+<span class="font-label-xs text-label-xs uppercase px-2 py-0.5 rounded bg-surface-panel text-signal-cyan font-bold">Argo Rollouts</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-muted">
+          Règles d'orchestration autonomes pour les services PHP critiques et réplicas ML.
+        </p>
+<!-- Config Element 1: Canary Step -->
+<div class="bg-surface-space p-space-sm rounded-lg space-y-2">
+<div class="flex items-center justify-between">
+<span class="font-headline-sm text-headline-sm text-[13px] text-text-primary">Canary Step Increment</span>
+<span class="font-data-mono text-data-mono text-signal-cyan font-bold">10% par palier</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-muted text-[12px]">
+            Durée d'évaluation télémétrique Prometheus par tranche : 5 minutes.
+          </p>
+<div class="flex gap-1.5 pt-1">
+<span class="px-2 py-0.5 rounded bg-surface-panel text-label-xs font-label-xs text-on-surface-variant font-mono">10%</span>
+<span class="material-symbols-outlined text-[14px] text-text-muted">arrow_forward</span>
+<span class="px-2 py-0.5 rounded bg-surface-panel text-label-xs font-label-xs text-on-surface-variant font-mono">20%</span>
+<span class="material-symbols-outlined text-[14px] text-text-muted">arrow_forward</span>
+<span class="px-2 py-0.5 rounded bg-surface-panel text-label-xs font-label-xs text-on-surface-variant font-mono">50%</span>
+<span class="material-symbols-outlined text-[14px] text-text-muted">arrow_forward</span>
+<span class="px-2 py-0.5 rounded bg-signal-cyan/20 text-label-xs font-label-xs text-signal-cyan font-mono font-bold">100%</span>
+</div>
+</div>
+<!-- Config Element 2: Blue/Green for ML -->
+<div class="bg-surface-space p-space-sm rounded-lg space-y-2">
+<div class="flex items-center justify-between">
+<span class="font-headline-sm text-headline-sm text-[13px] text-text-primary">Moteurs ML Python &amp; RAG</span>
+<span class="font-label-xs text-label-xs px-2 py-0.5 rounded bg-accent-electric/20 text-accent-electric uppercase font-bold">Blue / Green</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-muted text-[12px]">
+            Basculement instantané après pré-chargement en mémoire VRAM des tenseurs de prédiction.
+          </p>
+</div>
+<!-- Config Element 3: Auto-Rollback Threshold -->
+<div class="bg-surface-space p-space-sm rounded-lg space-y-2">
+<div class="flex items-center justify-between">
+<span class="font-headline-sm text-headline-sm text-[13px] text-text-primary">Bascule Auto Rollback</span>
+<span class="font-label-xs text-label-xs px-2 py-0.5 rounded bg-error/15 text-error font-bold font-mono">5xx &gt; 0.05%</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-muted text-[12px]">
+            Déclenchement immédiat de rollback si la latence P99 dépasse 180ms ou si le taux de 5xx dépasse 0.05% sur 60s.
+          </p>
+<div class="flex items-center justify-between text-[11px] font-data-mono text-data-mono text-text-muted pt-1">
+<span>Analyseur: Datadog APM + Prometheus</span>
+<span class="text-status-success font-semibold">Protégé</span>
+</div>
+</div>
+</div>
+<!-- Action: Save configuration -->
+<div class="pt-space-sm flex items-center justify-between border-t border-transparent">
+<span class="font-label-xs text-label-xs text-text-muted font-mono">git-ref: /argo/rollout.yaml</span>
+<button class="px-3 py-1.5 rounded-lg bg-surface-panel hover:bg-surface-container-high text-on-surface font-body-sm text-body-sm flex items-center gap-1.5 transition-colors">
+<span class="material-symbols-outlined text-[16px]">save</span>
+<span>Commit Config</span>
+</button>
+</div>
+</div>
+</div>
+<!-- 5. Historique Récent des 5 Derniers Déploiements -->
+<div class="bg-surface-depth p-space-lg rounded-xl shadow-md space-y-space-md">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-signal-cyan text-[20px]">receipt_long</span>
+<h2 class="font-headline-lg text-headline-lg text-text-primary">Historique Récent des Déploiements</h2>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="font-body-sm text-body-sm text-text-muted">Filtre: Tous les clusters</span>
+<button class="px-2 py-1 rounded bg-surface-space hover:bg-surface-panel text-on-surface-variant font-label-xs text-label-xs uppercase transition-colors">
+          Exporter Audit Log
+        </button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-space text-text-muted font-label-xs text-label-xs uppercase tracking-wider">
+<th class="py-2.5 px-3 rounded-l-lg">Statut</th>
+<th class="py-2.5 px-3">Release &amp; Branche</th>
+<th class="py-2.5 px-3">Auteur &amp; Déclencheur</th>
+<th class="py-2.5 px-3">Environnement</th>
+<th class="py-2.5 px-3">Durée Pipeline</th>
+<th class="py-2.5 px-3">Diff de Commits</th>
+<th class="py-2.5 px-3 text-right rounded-r-lg">Date &amp; Heure</th>
+</tr>
+</thead>
+<tbody class="font-body-sm text-body-sm">
+<!-- Deployment 1 -->
+<tr class="hover:bg-surface-panel/70 transition-colors">
+<td class="py-3 px-3">
+<span class="font-label-xs text-label-xs px-2 py-0.5 rounded bg-status-success/15 text-status-success font-semibold inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">check_circle</span> SUCCÈS
+              </span>
+</td>
+<td class="py-3 px-3">
+<div class="flex flex-col">
+<span class="text-text-primary font-headline-sm text-headline-sm text-[13px]">v4.2.0-stable (Hotfix SCM)</span>
+<span class="font-data-mono text-data-mono text-signal-cyan text-[11px]">sha-9f88a2c</span>
+</div>
+</td>
+<td class="py-3 px-3">
+<div class="flex items-center gap-2">
+<span class="w-6 h-6 rounded-full bg-surface-space flex items-center justify-center text-label-xs text-on-surface">AV</span>
+<span class="text-on-surface">Alexandre V.</span>
+</div>
+</td>
+<td class="py-3 px-3">
+<span class="px-2 py-0.5 rounded bg-surface-space font-data-mono text-data-mono text-[11px] text-text-primary">Production</span>
+</td>
+<td class="py-3 px-3 font-data-mono text-data-mono text-on-surface-variant">14m 20s</td>
+<td class="py-3 px-3 font-data-mono text-data-mono text-[11px] text-text-muted">
+<span class="text-status-success">+248</span> / <span class="text-alert-coral">-34</span> (4 files)
+            </td>
+<td class="py-3 px-3 text-right text-text-muted text-[12px]">Aujourd'hui, 08:30:12</td>
+</tr>
+<!-- Deployment 2 -->
+<tr class="bg-surface-space/40 hover:bg-surface-panel/70 transition-colors">
+<td class="py-3 px-3">
+<span class="font-label-xs text-label-xs px-2 py-0.5 rounded bg-status-success/15 text-status-success font-semibold inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">check_circle</span> SUCCÈS
+              </span>
+</td>
+<td class="py-3 px-3">
+<div class="flex flex-col">
+<span class="text-text-primary font-headline-sm text-headline-sm text-[13px]">feat-gemini-prompt-expansion</span>
+<span class="font-data-mono text-data-mono text-signal-cyan text-[11px]">sha-4d89fa1</span>
+</div>
+</td>
+<td class="py-3 px-3">
+<div class="flex items-center gap-2">
+<span class="w-6 h-6 rounded-full bg-surface-space flex items-center justify-center text-label-xs text-on-surface">SM</span>
+<span class="text-on-surface">Sophie M. (IA Eng.)</span>
+</div>
+</td>
+<td class="py-3 px-3">
+<span class="px-2 py-0.5 rounded bg-surface-space font-data-mono text-data-mono text-[11px] text-accent-electric">Staging</span>
+</td>
+<td class="py-3 px-3 font-data-mono text-data-mono text-on-surface-variant">19m 45s</td>
+<td class="py-3 px-3 font-data-mono text-data-mono text-[11px] text-text-muted">
+<span class="text-status-success">+890</span> / <span class="text-alert-coral">-112</span> (12 files)
+            </td>
+<td class="py-3 px-3 text-right text-text-muted text-[12px]">Hier, 22:15:40</td>
+</tr>
+<!-- Deployment 3: ROLLBACK -->
+<tr class="hover:bg-surface-panel/70 transition-colors">
+<td class="py-3 px-3">
+<span class="font-label-xs text-label-xs px-2 py-0.5 rounded bg-alert-coral/20 text-alert-coral font-bold inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">undo</span> ROLLBACK AUTO
+              </span>
+</td>
+<td class="py-3 px-3">
+<div class="flex flex-col">
+<span class="text-text-primary font-headline-sm text-headline-sm text-[13px]">fix-inventory-concurrency</span>
+<span class="font-data-mono text-data-mono text-alert-coral text-[11px]">sha-33c90e2 (annulé)</span>
+</div>
+</td>
+<td class="py-3 px-3">
+<div class="flex items-center gap-2">
+<span class="w-6 h-6 rounded-full bg-surface-space flex items-center justify-center text-label-xs text-on-surface">TL</span>
+<span class="text-on-surface">Thomas L.</span>
+</div>
+</td>
+<td class="py-3 px-3">
+<span class="px-2 py-0.5 rounded bg-surface-space font-data-mono text-data-mono text-[11px] text-text-primary">Production</span>
+</td>
+<td class="py-3 px-3 font-data-mono text-data-mono text-alert-coral">4m 12s (Reverted)</td>
+<td class="py-3 px-3 font-data-mono text-data-mono text-[11px] text-text-muted">
+<span class="text-alert-coral">5xx spike &gt; 0.08% détecté</span>
+</td>
+<td class="py-3 px-3 text-right text-text-muted text-[12px]">Hier, 16:02:18</td>
+</tr>
+<!-- Deployment 4 -->
+<tr class="bg-surface-space/40 hover:bg-surface-panel/70 transition-colors">
+<td class="py-3 px-3">
+<span class="font-label-xs text-label-xs px-2 py-0.5 rounded bg-status-success/15 text-status-success font-semibold inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">check_circle</span> SUCCÈS
+              </span>
+</td>
+<td class="py-3 px-3">
+<div class="flex flex-col">
+<span class="text-text-primary font-headline-sm text-headline-sm text-[13px]">v4.1.9-p2-mysql-indexes</span>
+<span class="font-data-mono text-data-mono text-signal-cyan text-[11px]">sha-781ab90</span>
+</div>
+</td>
+<td class="py-3 px-3">
+<div class="flex items-center gap-2">
+<span class="w-6 h-6 rounded-full bg-surface-space flex items-center justify-center text-label-xs text-on-surface">DB</span>
+<span class="text-on-surface">DBA Bot (Auto)</span>
+</div>
+</td>
+<td class="py-3 px-3">
+<span class="px-2 py-0.5 rounded bg-surface-space font-data-mono text-data-mono text-[11px] text-text-primary">Production</span>
+</td>
+<td class="py-3 px-3 font-data-mono text-data-mono text-on-surface-variant">11m 08s</td>
+<td class="py-3 px-3 font-data-mono text-data-mono text-[11px] text-text-muted">
+<span class="text-status-success">+15</span> / <span class="text-alert-coral">-0</span> (Index DDL)
+            </td>
+<td class="py-3 px-3 text-right text-text-muted text-[12px]">Hier, 11:20:00</td>
+</tr>
+<!-- Deployment 5 -->
+<tr class="hover:bg-surface-panel/70 transition-colors">
+<td class="py-3 px-3">
+<span class="font-label-xs text-label-xs px-2 py-0.5 rounded bg-status-success/15 text-status-success font-semibold inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">check_circle</span> SUCCÈS
+              </span>
+</td>
+<td class="py-3 px-3">
+<div class="flex flex-col">
+<span class="text-text-primary font-headline-sm text-headline-sm text-[13px]">ci-pipeline-cache-tuning</span>
+<span class="font-data-mono text-data-mono text-signal-cyan text-[11px]">sha-10ff28c</span>
+</div>
+</td>
+<td class="py-3 px-3">
+<div class="flex items-center gap-2">
+<span class="w-6 h-6 rounded-full bg-surface-space flex items-center justify-center text-label-xs text-on-surface">AV</span>
+<span class="text-on-surface">Alexandre V.</span>
+</div>
+</td>
+<td class="py-3 px-3">
+<span class="px-2 py-0.5 rounded bg-surface-space font-data-mono text-data-mono text-[11px] text-text-muted">QA &amp; PRE</span>
+</td>
+<td class="py-3 px-3 font-data-mono text-data-mono text-on-surface-variant">8m 50s</td>
+<td class="py-3 px-3 font-data-mono text-data-mono text-[11px] text-text-muted">
+<span class="text-status-success">+64</span> / <span class="text-alert-coral">-80</span> (.gitlab-ci)
+            </td>
+<td class="py-3 px-3 text-right text-text-muted text-[12px]">24 Mai, 14:10:05</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Interactive feedback modal placeholder / script -->
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const btnTrigger = document.getElementById('btn-trigger');
+      if (btnTrigger) {
+        btnTrigger.addEventListener('click', () => {
+          const originalText = btnTrigger.innerHTML;
+          btnTrigger.innerHTML = '<span class="material-symbols-outlined text-[18px] animate-spin">refresh</span><span>Initialisation...</span>';
+          btnTrigger.disabled = true;
+          setTimeout(() => {
+            btnTrigger.innerHTML = '<span class="material-symbols-outlined text-[18px] text-status-success">check</span><span>Pipeline Lancé!</span>';
+            setTimeout(() => {
+              btnTrigger.innerHTML = originalText;
+              btnTrigger.disabled = false;
+            }, 2000);
+          }, 1200);
+        });
+      }
+    });
+  </script>
+</div></main></div></body></html>

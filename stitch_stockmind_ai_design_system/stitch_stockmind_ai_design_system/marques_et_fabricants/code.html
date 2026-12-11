@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="fr"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={"darkMode":"class","theme":{"extend":{"colors":{"on-secondary-fixed":"#00174b","surface-space":"#0B1224","accent-electric":"#3678FF","surface-tint":"#bbc6e7","on-secondary-container":"#cdd7ff","outline":"#8f9098","on-tertiary-fixed":"#002021","on-surface":"#d4e4fa","on-error-container":"#ffdad6","inverse-on-surface":"#233143","on-error":"#690005","inverse-primary":"#535e7b","inverse-surface":"#d4e4fa","surface-container-highest":"#273647","surface-container-lowest":"#010f1f","border-subtle":"#1E293B","tertiary-fixed":"#65f7ff","text-primary":"#F8FAFC","on-primary-fixed-variant":"#3b4662","surface":"#051424","primary-container":"#0b1730","border-interactive":"#334155","background":"#051424","tertiary-container":"#001c1e","primary":"#bbc6e7","surface-panel":"#14233F","on-primary-fixed":"#0f1b34","surface-bright":"#2c3a4c","error":"#ffb4ab","on-secondary":"#002a78","on-primary-container":"#76819f","secondary-fixed-dim":"#b4c5ff","secondary-fixed":"#dbe1ff","on-tertiary":"#003739","surface-container":"#122131","primary-fixed":"#d9e2ff","surface-depth":"#0B1730","status-success":"#10B981","on-surface-variant":"#c6c6ce","signal-cyan":"#48E0E8","surface-container-low":"#0d1c2d","on-tertiary-fixed-variant":"#004f53","on-background":"#d4e4fa","text-muted":"#64748B","tertiary-fixed-dim":"#3fdae2","secondary-container":"#0053db","secondary":"#b4c5ff","primary-fixed-dim":"#bbc6e7","on-primary":"#25304a","on-secondary-fixed-variant":"#003ea8","surface-variant":"#273647","surface-dim":"#051424","error-container":"#93000a","on-tertiary-container":"#009096","outline-variant":"#45464d","status-warning":"#F59E0B","surface-container-high":"#1c2b3c","alert-coral":"#FF855E","tertiary":"#3fdae2","status-danger":"#EF4444"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"space-md":"1rem","space-lg":"1.5rem","space-2xl":"3rem","margin":"1rem","gutter-desktop":"1.5rem","gutter":"1rem","space-sm":"0.5rem","space-xl":"2rem","space-xs":"0.25rem","margin-desktop":"2rem"},"fontFamily":{"headline-lg":["Manrope"],"label-md":["Inter"],"body-sm":["Inter"],"display-lg-mobile":["Manrope"],"headline-xl":["Manrope"],"label-xs":["Inter"],"data-mono":["Inter"],"headline-sm":["Manrope"],"display-lg":["Manrope"],"body-lg":["Inter"],"body-md":["Inter"],"kpi-value":["Manrope"]},"fontSize":{"headline-lg":["20px",{"lineHeight":"28px","letterSpacing":"-0.01em","fontWeight":"600"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"600"}],"body-sm":["13px",{"lineHeight":"18px","fontWeight":"400"}],"display-lg-mobile":["26px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"700"}],"headline-xl":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"600"}],"label-xs":["11px",{"lineHeight":"14px","letterSpacing":"0.04em","fontWeight":"600"}],"data-mono":["13px",{"lineHeight":"18px","letterSpacing":"0.01em","fontWeight":"500"}],"headline-sm":["16px",{"lineHeight":"24px","letterSpacing":"-0.005em","fontWeight":"600"}],"display-lg":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"700"}],"body-lg":["16px",{"lineHeight":"24px","fontWeight":"400"}],"body-md":["14px",{"lineHeight":"20px","fontWeight":"400"}],"kpi-value":["28px",{"lineHeight":"34px","letterSpacing":"-0.02em","fontWeight":"700"}]}}}};</script></head><body class="bg-background font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-72 bg-surface-depth z-50 flex flex-col"><div class="h-14 px-space-md flex items-center gap-space-sm bg-surface-space/60"><div class="w-2.5 h-2.5 rounded-full bg-signal-cyan animate-pulse"></div><span class="font-headline-sm text-headline-sm text-text-primary tracking-tight">StockMind<span class="text-signal-cyan">.AI</span></span><span class="px-1.5 py-0.5 rounded bg-surface-panel text-signal-cyan font-label-xs text-label-xs">SCM</span></div><div class="flex-1 overflow-y-auto px-space-sm py-space-sm space-y-space-md"><nav class="space-y-space-xs" data-active-classes="bg-surface-panel text-signal-cyan font-semibold"><div class="px-space-sm py-space-xs font-label-xs text-label-xs text-text-muted uppercase tracking-wider">Catalogue Produits</div><a class="group flex items-center gap-space-sm px-space-sm py-2 rounded text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="catalogue-et-fiches-articles" href="#"><span class="material-symbols-outlined text-[18px] text-text-muted group-hover:text-signal-cyan transition-colors">inventory_2</span><span>Catalogue &amp; Fiches Articles</span></a><a class="group flex items-center gap-space-sm px-space-sm py-2 rounded text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="categories-et-taxonomie" href="#"><span class="material-symbols-outlined text-[18px] text-text-muted group-hover:text-signal-cyan transition-colors">account_tree</span><span>Catégories &amp; Taxonomie</span></a><a aria-current="page" class="group flex items-center gap-space-sm px-space-sm py-2 rounded transition-colors bg-surface-panel text-signal-cyan font-semibold" data-path="marques-et-fabricants" href="#"><span class="material-symbols-outlined text-[18px] text-text-muted group-hover:text-signal-cyan transition-colors">verified</span><span>Marques &amp; Fabricants</span></a><a class="group flex items-center gap-space-sm px-space-sm py-2 rounded text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="variantes-et-matrice-attributs" href="#"><span class="material-symbols-outlined text-[18px] text-text-muted group-hover:text-signal-cyan transition-colors">tune</span><span>Variantes &amp; Matrice Attributs</span></a><a class="group flex items-center gap-space-sm px-space-sm py-2 rounded text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="unites-et-regles-de-conversion" href="#"><span class="material-symbols-outlined text-[18px] text-text-muted group-hover:text-signal-cyan transition-colors">swap_horiz</span><span>Unités &amp; Règles de Conversion</span></a></nav><nav class="space-y-space-xs" data-active-classes="bg-surface-panel text-signal-cyan font-semibold"><div class="px-space-sm py-space-xs font-label-xs text-label-xs text-text-muted uppercase tracking-wider">Traçabilité &amp; Sérialisation</div><a class="group flex items-center gap-space-sm px-space-sm py-2 rounded text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="lots-et-peremptions" href="#"><span class="material-symbols-outlined text-[18px] text-text-muted group-hover:text-signal-cyan transition-colors">timelapse</span><span>Lots &amp; Péremptions</span></a><a class="group flex items-center gap-space-sm px-space-sm py-2 rounded text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="numeros-de-serie" href="#"><span class="material-symbols-outlined text-[18px] text-text-muted group-hover:text-signal-cyan transition-colors">qr_code_2</span><span>Numéros de Série (S/N)</span></a></nav><nav class="space-y-space-xs" data-active-classes="bg-surface-panel text-signal-cyan font-semibold"><div class="px-space-sm py-space-xs font-label-xs text-label-xs text-text-muted uppercase tracking-wider">Tiers &amp; Partenaires</div><a class="group flex items-center gap-space-sm px-space-sm py-2 rounded text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="fournisseurs-master-data" href="#"><span class="material-symbols-outlined text-[18px] text-text-muted group-hover:text-signal-cyan transition-colors">factory</span><span>Fournisseurs (Master Data)</span></a><a class="group flex items-center gap-space-sm px-space-sm py-2 rounded text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="comptes-clients-et-adresses" href="#"><span class="material-symbols-outlined text-[18px] text-text-muted group-hover:text-signal-cyan transition-colors">storefront</span><span>Comptes Clients &amp; Adresses</span></a></nav><nav class="space-y-space-xs" data-active-classes="bg-surface-panel text-signal-cyan font-semibold"><div class="px-space-sm py-space-xs font-label-xs text-label-xs text-text-muted uppercase tracking-wider">Topologie &amp; Infrastructure</div><a class="group flex items-center gap-space-sm px-space-sm py-2 rounded text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="entrepots-et-sites" href="#"><span class="material-symbols-outlined text-[18px] text-text-muted group-hover:text-signal-cyan transition-colors">warehouse</span><span>Entrepôts &amp; Sites</span></a><a class="group flex items-center gap-space-sm px-space-sm py-2 rounded text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="zones-logistiques" href="#"><span class="material-symbols-outlined text-[18px] text-text-muted group-hover:text-signal-cyan transition-colors">grid_view</span><span>Zones Logistiques</span></a><a class="group flex items-center gap-space-sm px-space-sm py-2 rounded text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="allees-et-racks-3d" href="#"><span class="material-symbols-outlined text-[18px] text-text-muted group-hover:text-signal-cyan transition-colors">view_in_ar</span><span>Allées &amp; Racks 3D</span></a><a class="group flex items-center gap-space-sm px-space-sm py-2 rounded text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="emplacements-et-bins" href="#"><span class="material-symbols-outlined text-[18px] text-text-muted group-hover:text-signal-cyan transition-colors">dataset</span><span>Emplacements &amp; Bins</span></a></nav><nav class="space-y-space-xs" data-active-classes="bg-surface-panel text-signal-cyan font-semibold"><div class="px-space-sm py-space-xs font-label-xs text-label-xs text-text-muted uppercase tracking-wider">Gouvernance &amp; Data Quality</div><a class="group flex items-center gap-space-sm px-space-sm py-2 rounded text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="detection-doublons-et-incoherences" href="#"><span class="material-symbols-outlined text-[18px] text-status-warning group-hover:text-signal-cyan transition-colors">auto_fix_high</span><span>Détection Doublons &amp; Incohérences</span><span class="ml-auto px-1.5 py-0.5 rounded-full bg-status-warning/10 text-status-warning font-label-xs text-label-xs font-semibold">14</span></a></nav></div><div class="p-space-sm bg-surface-space/80 flex items-center justify-between text-text-muted font-label-xs text-label-xs"><span>Sync Node EMEA-01</span><span class="flex items-center gap-1 text-status-success font-semibold"><span class="w-1.5 h-1.5 rounded-full bg-status-success"></span>OK (4ms)</span></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-14 bg-surface-space/95 backdrop-blur-xl z-40 px-space-md flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-md flex-1 min-w-0"><img alt="Logo futuriste StockMind-AI lumineux.png" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1WqqYSpOXuq114xsTzTt-J-dfNsthQDOJLAWALZ-PNTyGEcR23GE3Z4r7S7KAwF0elgfDyx_JHFg-zyPj6zRa85hCe5eyld1Ag-R7eJ44_w-_dELoXxrruzr2ebHX82OqUmMYMnewMoY1pkEawYbXZp8gWkekUYr4fuQpfeXGtkVnfhYP3IP4AMisVw3NFWi46OidSSg1MNrfDheefi5vPA5TCZ30ImHIeEdf16LhauIOGG0HTdEQMhF0o8jBV2EyLhhkbAEKTmtQ"/><span class="hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-surface-panel text-signal-cyan font-label-xs text-label-xs uppercase tracking-wider whitespace-nowrap"><span class="material-symbols-outlined text-[14px]">database</span>MASTER DATA REPOSITORY v4.9</span><div class="hidden lg:flex items-center gap-1.5 px-2 py-1.5 rounded bg-surface-depth text-on-surface font-body-sm text-body-sm"><span class="material-symbols-outlined text-[16px] text-signal-cyan">apartment</span><span class="font-medium">Global Logistics Corp</span><span class="material-symbols-outlined text-[16px] text-text-muted">expand_more</span></div><div class="relative flex-1 max-w-md hidden md:block"><span class="material-symbols-outlined absolute left-2.5 top-1/2 -translate-y-1/2 text-[18px] text-text-muted">search</span><input class="w-full h-8 pl-8 pr-3 rounded bg-surface-depth text-text-primary placeholder:text-text-muted font-body-sm text-body-sm focus:outline-none focus:ring-1 focus:ring-accent-electric" placeholder="Recherche universelle (SKU, Lot, N° Série, Emplacement)..." type="text"/></div></div><div class="flex items-center gap-space-md"><div class="hidden 2xl:flex items-center gap-2 px-2.5 py-1 rounded bg-surface-depth font-label-xs text-label-xs"><span class="relative flex h-2 w-2"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-status-success opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-status-success"></span></span><span class="text-on-surface-variant">Multi-Hubs :</span><span class="text-status-success font-semibold">12/12 Synchronisés</span></div><div class="hidden xl:flex items-center gap-1.5 px-2.5 py-1 rounded bg-tertiary-container text-tertiary font-label-xs text-label-xs"><span class="material-symbols-outlined text-[14px] text-tertiary animate-spin">sync</span><span class="font-medium">IA Rapprochement Actif</span></div><button aria-label="Notifications" class="relative p-1.5 text-on-surface-variant hover:text-on-surface hover:bg-surface-panel rounded transition-colors"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-1 right-1 w-2 h-2 rounded-full bg-alert-coral"></span></button><div class="flex items-center gap-2 pl-space-xs"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><div class="hidden sm:flex flex-col text-left"><span class="font-label-md text-label-md text-text-primary leading-none">Alexandre V.</span><span class="font-label-xs text-label-xs text-text-muted leading-none mt-1">Lead Data Steward</span></div></div></div></header><main class="w-full pt-14 bg-background min-h-screen px-margin-desktop py-space-lg"><div class="flex flex-col w-full gap-space-lg text-on-surface">
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-space-xs font-label-xs text-label-xs text-signal-cyan uppercase tracking-wider">
+<span class="inline-block w-1.5 h-1.5 rounded-full bg-signal-cyan animate-ping"></span>
+<span>Master Data Repository • Gouvernance Fournisseurs &amp; OEM</span>
+</div>
+<h1 class="font-headline-xl text-headline-xl text-text-primary tracking-tight">Référentiel des Marques &amp; Fabricants Homologués</h1>
+<p class="font-body-sm text-body-sm text-text-muted">Indexation centrale des OEM, accords de distribution certifiés, audits de conformité et flux PCN temps réel.</p>
+</div>
+<div class="flex items-center gap-space-sm flex-wrap">
+<button class="flex items-center gap-2 px-space-md py-2 rounded bg-surface-depth hover:bg-surface-panel text-on-surface font-label-md text-label-md transition-all shadow-sm">
+<span class="material-symbols-outlined text-[18px] text-signal-cyan">upload_file</span>
+<span>Importer Catalogue OEM</span>
+</button>
+<button class="flex items-center gap-2 px-space-md py-2 rounded bg-accent-electric hover:bg-secondary-container text-text-primary font-label-md text-label-md transition-all shadow-md">
+<span class="material-symbols-outlined text-[18px]">add_circle</span>
+<span>Ajouter une Marque</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-space-md">
+<div class="relative overflow-hidden bg-surface-depth rounded-lg p-space-md flex flex-col justify-between shadow-sm">
+<div class="flex items-start justify-between">
+<div class="flex flex-col">
+<span class="font-label-xs text-label-xs text-text-muted uppercase tracking-wider">Marques Actives</span>
+<span class="font-kpi-value text-kpi-value text-text-primary mt-1">148</span>
+</div>
+<div class="p-2.5 rounded bg-surface-panel text-signal-cyan">
+<span class="material-symbols-outlined text-[22px]">verified</span>
+</div>
+</div>
+<div class="flex items-center gap-2 mt-space-md pt-space-xs">
+<span class="px-1.5 py-0.5 rounded font-label-xs text-label-xs bg-status-success/15 text-status-success font-medium">+4 ce trimestre</span>
+<span class="font-body-sm text-body-sm text-text-muted">100% audités ISO-9001</span>
+</div>
+<div class="absolute -right-6 -bottom-6 w-24 h-24 bg-signal-cyan/5 rounded-full blur-xl pointer-events-none"></div>
+</div>
+<div class="relative overflow-hidden bg-surface-depth rounded-lg p-space-md flex flex-col justify-between shadow-sm">
+<div class="flex items-start justify-between">
+<div class="flex flex-col">
+<span class="font-label-xs text-label-xs text-text-muted uppercase tracking-wider">SKU Couverts</span>
+<span class="font-kpi-value text-kpi-value text-text-primary mt-1">18 420</span>
+</div>
+<div class="p-2.5 rounded bg-surface-panel text-accent-electric">
+<span class="material-symbols-outlined text-[22px]">inventory</span>
+</div>
+</div>
+<div class="flex items-center gap-2 mt-space-md pt-space-xs">
+<span class="font-data-mono text-data-mono text-signal-cyan font-semibold">98.4%</span>
+<span class="font-body-sm text-body-sm text-text-muted">Cartographiés avec S/N unique</span>
+</div>
+<div class="absolute -right-6 -bottom-6 w-24 h-24 bg-accent-electric/5 rounded-full blur-xl pointer-events-none"></div>
+</div>
+<div class="relative overflow-hidden bg-surface-depth rounded-lg p-space-md flex flex-col justify-between shadow-sm">
+<div class="flex items-start justify-between">
+<div class="flex flex-col">
+<span class="font-label-xs text-label-xs text-text-muted uppercase tracking-wider">Couverture Contrats Distr.</span>
+<span class="font-kpi-value text-kpi-value text-text-primary mt-1">94.2%</span>
+</div>
+<div class="p-2.5 rounded bg-surface-panel text-status-success">
+<span class="material-symbols-outlined text-[22px]">handshake</span>
+</div>
+</div>
+<div class="flex items-center gap-2 mt-space-md pt-space-xs">
+<div class="flex-1 h-1.5 rounded-full bg-surface-panel overflow-hidden">
+<div class="h-full bg-status-success rounded-full" style="width: 94.2%"></div>
+</div>
+<span class="font-label-xs text-label-xs text-status-success font-semibold">SLA Validé</span>
+</div>
+<div class="absolute -right-6 -bottom-6 w-24 h-24 bg-status-success/5 rounded-full blur-xl pointer-events-none"></div>
+</div>
+<div class="relative overflow-hidden bg-surface-depth rounded-lg p-space-md flex flex-col justify-between shadow-sm">
+<div class="flex items-start justify-between">
+<div class="flex flex-col">
+<span class="font-label-xs text-label-xs text-text-muted uppercase tracking-wider">Surveillance Qualité</span>
+<span class="font-kpi-value text-kpi-value text-status-warning mt-1">12</span>
+</div>
+<div class="p-2.5 rounded bg-surface-panel text-status-warning">
+<span class="material-symbols-outlined text-[22px]">warning</span>
+</div>
+</div>
+<div class="flex items-center gap-2 mt-space-md pt-space-xs">
+<span class="px-1.5 py-0.5 rounded font-label-xs text-label-xs bg-status-warning/15 text-status-warning font-semibold">Audit actif</span>
+<span class="font-body-sm text-body-sm text-text-muted">Écarts tolérance &gt; 1.2%</span>
+</div>
+<div class="absolute -right-6 -bottom-6 w-24 h-24 bg-status-warning/5 rounded-full blur-xl pointer-events-none"></div>
+</div>
+</div>
+<div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-space-md bg-surface-depth p-space-sm rounded-lg shadow-sm">
+<div class="flex items-center gap-space-sm flex-1 max-w-xl">
+<div class="relative flex-1">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[18px] text-text-muted">search</span>
+<input class="w-full h-10 pl-9 pr-3 rounded bg-surface-space text-text-primary placeholder:text-text-muted font-body-sm text-body-sm focus:outline-none focus:ring-1 focus:ring-signal-cyan" id="brand-search" placeholder="Filtrer par nom OEM, code CAGE, pays, gamme ou statut..." type="text"/>
+</div>
+<select class="h-10 px-3 rounded bg-surface-space text-text-primary font-body-sm text-body-sm focus:outline-none focus:ring-1 focus:ring-signal-cyan">
+<option>Tous statuts</option>
+<option>Tier-1 Strategic</option>
+<option>Partenaire Certifié</option>
+<option>Distributeur Agréé</option>
+<option>Sous Revue Qualité</option>
+</select>
+</div>
+<div class="flex items-center justify-between sm:justify-end gap-space-sm">
+<div class="flex items-center bg-surface-space p-1 rounded">
+<button class="px-2.5 py-1.5 rounded bg-surface-panel text-signal-cyan font-label-xs text-label-xs flex items-center gap-1 transition-colors" id="view-grid-btn">
+<span class="material-symbols-outlined text-[16px]">grid_view</span>
+<span class="hidden sm:inline">Grille</span>
+</button>
+<button class="px-2.5 py-1.5 rounded text-text-muted hover:text-on-surface font-label-xs text-label-xs flex items-center gap-1 transition-colors" id="view-table-btn">
+<span class="material-symbols-outlined text-[16px]">view_list</span>
+<span class="hidden sm:inline">Table dense</span>
+</button>
+</div>
+<div class="h-6 w-px bg-surface-panel hidden sm:block"></div>
+<button class="flex items-center gap-1.5 px-3 py-2 rounded bg-surface-panel text-text-primary hover:text-signal-cyan font-label-xs text-label-xs transition-colors">
+<span class="material-symbols-outlined text-[16px]">filter_list</span>
+<span>Filtres avancés</span>
+</button>
+<button class="flex items-center gap-1.5 px-3 py-2 rounded bg-surface-panel text-text-primary hover:text-signal-cyan font-label-xs text-label-xs transition-colors">
+<span class="material-symbols-outlined text-[16px]">file_download</span>
+<span>Export</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-space-lg items-start">
+<div class="xl:col-span-8 flex flex-col gap-space-md" id="brands-container">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md" id="grid-view">
+<div class="bg-surface-depth rounded-lg p-space-md flex flex-col justify-between hover:bg-surface-panel/40 transition-all cursor-pointer group shadow-sm border-l-4 border-l-signal-cyan" onclick="openDrawer('stmicro')">
+<div>
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<div class="w-12 h-12 rounded bg-surface-panel flex items-center justify-center font-headline-sm text-headline-sm font-bold text-signal-cyan shadow-inner">
+                  STM
+                </div>
+<div>
+<div class="flex items-center gap-2">
+<h3 class="font-headline-sm text-headline-sm text-text-primary group-hover:text-signal-cyan transition-colors">STMicroelectronics</h3>
+<span class="material-symbols-outlined text-[16px] text-signal-cyan" title="Compte OEM certifié">verified</span>
+</div>
+<span class="font-label-xs text-label-xs text-text-muted flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">public</span> Suisse / France • CAGE: F4129
+                  </span>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded font-label-xs text-label-xs uppercase tracking-wider bg-accent-electric/15 text-accent-electric font-semibold">Tier-1 Strategic</span>
+</div>
+<div class="grid grid-cols-3 gap-2 mt-space-md p-space-xs bg-surface-space/70 rounded">
+<div class="flex flex-col px-2 py-1">
+<span class="font-label-xs text-label-xs text-text-muted">Articles</span>
+<span class="font-headline-sm text-headline-sm text-text-primary">4 812</span>
+</div>
+<div class="flex flex-col px-2 py-1">
+<span class="font-label-xs text-label-xs text-text-muted">Indice Qualité</span>
+<span class="font-headline-sm text-headline-sm text-status-success">99.1%</span>
+</div>
+<div class="flex flex-col px-2 py-1">
+<span class="font-label-xs text-label-xs text-text-muted">Alertes PCN</span>
+<span class="font-headline-sm text-headline-sm text-alert-coral">2 Actives</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-space-md mt-space-sm font-body-sm text-body-sm text-text-muted">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px] text-status-success">support_agent</span>
+              Support Gold EMEA
+            </span>
+<span class="flex items-center gap-1 font-label-xs text-label-xs text-signal-cyan group-hover:translate-x-0.5 transition-transform">
+              Inspecter fiche <span class="material-symbols-outlined text-[14px]">chevron_right</span>
+</span>
+</div>
+</div>
+<div class="bg-surface-depth rounded-lg p-space-md flex flex-col justify-between hover:bg-surface-panel/40 transition-all cursor-pointer group shadow-sm border-l-4 border-l-accent-electric" onclick="openDrawer('thales')">
+<div>
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<div class="w-12 h-12 rounded bg-surface-panel flex items-center justify-center font-headline-sm text-headline-sm font-bold text-accent-electric shadow-inner">
+                  THA
+                </div>
+<div>
+<div class="flex items-center gap-2">
+<h3 class="font-headline-sm text-headline-sm text-text-primary group-hover:text-accent-electric transition-colors">Thales Avionics</h3>
+<span class="material-symbols-outlined text-[16px] text-accent-electric" title="Partenaire Défense &amp; Aéro">military_tech</span>
+</div>
+<span class="font-label-xs text-label-xs text-text-muted flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">public</span> France • CAGE: F0055
+                  </span>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded font-label-xs text-label-xs uppercase tracking-wider bg-status-success/15 text-status-success font-semibold">Partenaire Certifié</span>
+</div>
+<div class="grid grid-cols-3 gap-2 mt-space-md p-space-xs bg-surface-space/70 rounded">
+<div class="flex flex-col px-2 py-1">
+<span class="font-label-xs text-label-xs text-text-muted">Articles</span>
+<span class="font-headline-sm text-headline-sm text-text-primary">1 945</span>
+</div>
+<div class="flex flex-col px-2 py-1">
+<span class="font-label-xs text-label-xs text-text-muted">Indice Qualité</span>
+<span class="font-headline-sm text-headline-sm text-status-success">99.8%</span>
+</div>
+<div class="flex flex-col px-2 py-1">
+<span class="font-label-xs text-label-xs text-text-muted">Alertes PCN</span>
+<span class="font-headline-sm text-headline-sm text-text-muted">0</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-space-md mt-space-sm font-body-sm text-body-sm text-text-muted">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px] text-status-success">verified_user</span>
+              FAR/JAR 145 Habilité
+            </span>
+<span class="flex items-center gap-1 font-label-xs text-label-xs text-accent-electric group-hover:translate-x-0.5 transition-transform">
+              Inspecter fiche <span class="material-symbols-outlined text-[14px]">chevron_right</span>
+</span>
+</div>
+</div>
+<div class="bg-surface-depth rounded-lg p-space-md flex flex-col justify-between hover:bg-surface-panel/40 transition-all cursor-pointer group shadow-sm border-l-4 border-l-status-warning" onclick="openDrawer('texas')">
+<div>
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<div class="w-12 h-12 rounded bg-surface-panel flex items-center justify-center font-headline-sm text-headline-sm font-bold text-status-warning shadow-inner">
+                  TI
+                </div>
+<div>
+<div class="flex items-center gap-2">
+<h3 class="font-headline-sm text-headline-sm text-text-primary group-hover:text-status-warning transition-colors">Texas Instruments</h3>
+</div>
+<span class="font-label-xs text-label-xs text-text-muted flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">public</span> États-Unis • CAGE: 01295
+                  </span>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded font-label-xs text-label-xs uppercase tracking-wider bg-status-warning/15 text-status-warning font-semibold">Sous Revue Qualité</span>
+</div>
+<div class="grid grid-cols-3 gap-2 mt-space-md p-space-xs bg-surface-space/70 rounded">
+<div class="flex flex-col px-2 py-1">
+<span class="font-label-xs text-label-xs text-text-muted">Articles</span>
+<span class="font-headline-sm text-headline-sm text-text-primary">3 120</span>
+</div>
+<div class="flex flex-col px-2 py-1">
+<span class="font-label-xs text-label-xs text-text-muted">Indice Qualité</span>
+<span class="font-headline-sm text-headline-sm text-status-warning">92.4%</span>
+</div>
+<div class="flex flex-col px-2 py-1">
+<span class="font-label-xs text-label-xs text-text-muted">Alertes PCN</span>
+<span class="font-headline-sm text-headline-sm text-alert-coral">5 Actives</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-space-md mt-space-sm font-body-sm text-body-sm text-text-muted">
+<span class="flex items-center gap-1 text-status-warning">
+<span class="material-symbols-outlined text-[15px]">report_problem</span>
+              Audit Lot Fabs en cours
+            </span>
+<span class="flex items-center gap-1 font-label-xs text-label-xs text-status-warning group-hover:translate-x-0.5 transition-transform">
+              Consulter anomalie <span class="material-symbols-outlined text-[14px]">chevron_right</span>
+</span>
+</div>
+</div>
+<div class="bg-surface-depth rounded-lg p-space-md flex flex-col justify-between hover:bg-surface-panel/40 transition-all cursor-pointer group shadow-sm border-l-4 border-l-on-surface-variant" onclick="openDrawer('amphenol')">
+<div>
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<div class="w-12 h-12 rounded bg-surface-panel flex items-center justify-center font-headline-sm text-headline-sm font-bold text-text-primary shadow-inner">
+                  APH
+                </div>
+<div>
+<div class="flex items-center gap-2">
+<h3 class="font-headline-sm text-headline-sm text-text-primary group-hover:text-signal-cyan transition-colors">Amphenol Aerospace</h3>
+</div>
+<span class="font-label-xs text-label-xs text-text-muted flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">public</span> États-Unis / FR • CAGE: 77820
+                  </span>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded font-label-xs text-label-xs uppercase tracking-wider bg-surface-panel text-on-surface-variant font-semibold">Distributeur Agréé</span>
+</div>
+<div class="grid grid-cols-3 gap-2 mt-space-md p-space-xs bg-surface-space/70 rounded">
+<div class="flex flex-col px-2 py-1">
+<span class="font-label-xs text-label-xs text-text-muted">Articles</span>
+<span class="font-headline-sm text-headline-sm text-text-primary">890</span>
+</div>
+<div class="flex flex-col px-2 py-1">
+<span class="font-label-xs text-label-xs text-text-muted">Indice Qualité</span>
+<span class="font-headline-sm text-headline-sm text-status-success">97.8%</span>
+</div>
+<div class="flex flex-col px-2 py-1">
+<span class="font-label-xs text-label-xs text-text-muted">Alertes PCN</span>
+<span class="font-headline-sm text-headline-sm text-text-muted">1 Active</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-space-md mt-space-sm font-body-sm text-body-sm text-text-muted">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px]">verified</span>
+              MIL-DTL-38999 Accord
+            </span>
+<span class="flex items-center gap-1 font-label-xs text-label-xs text-signal-cyan group-hover:translate-x-0.5 transition-transform">
+              Inspecter fiche <span class="material-symbols-outlined text-[14px]">chevron_right</span>
+</span>
+</div>
+</div>
+<div class="bg-surface-depth rounded-lg p-space-md flex flex-col justify-between hover:bg-surface-panel/40 transition-all cursor-pointer group shadow-sm border-l-4 border-l-signal-cyan" onclick="openDrawer('infineon')">
+<div>
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<div class="w-12 h-12 rounded bg-surface-panel flex items-center justify-center font-headline-sm text-headline-sm font-bold text-signal-cyan shadow-inner">
+                  IFX
+                </div>
+<div>
+<div class="flex items-center gap-2">
+<h3 class="font-headline-sm text-headline-sm text-text-primary group-hover:text-signal-cyan transition-colors">Infineon Technologies</h3>
+</div>
+<span class="font-label-xs text-label-xs text-text-muted flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">public</span> Allemagne • CAGE: C2891
+                  </span>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded font-label-xs text-label-xs uppercase tracking-wider bg-accent-electric/15 text-accent-electric font-semibold">Tier-1 Strategic</span>
+</div>
+<div class="grid grid-cols-3 gap-2 mt-space-md p-space-xs bg-surface-space/70 rounded">
+<div class="flex flex-col px-2 py-1">
+<span class="font-label-xs text-label-xs text-text-muted">Articles</span>
+<span class="font-headline-sm text-headline-sm text-text-primary">2 630</span>
+</div>
+<div class="flex flex-col px-2 py-1">
+<span class="font-label-xs text-label-xs text-text-muted">Indice Qualité</span>
+<span class="font-headline-sm text-headline-sm text-status-success">98.9%</span>
+</div>
+<div class="flex flex-col px-2 py-1">
+<span class="font-label-xs text-label-xs text-text-muted">Alertes PCN</span>
+<span class="font-headline-sm text-headline-sm text-text-muted">0</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-space-md mt-space-sm font-body-sm text-body-sm text-text-muted">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px] text-status-success">speed</span>
+              API Stock Direct Connect
+            </span>
+<span class="flex items-center gap-1 font-label-xs text-label-xs text-signal-cyan group-hover:translate-x-0.5 transition-transform">
+              Inspecter fiche <span class="material-symbols-outlined text-[14px]">chevron_right</span>
+</span>
+</div>
+</div>
+<div class="bg-surface-depth rounded-lg p-space-md flex flex-col justify-between hover:bg-surface-panel/40 transition-all cursor-pointer group shadow-sm border-l-4 border-l-accent-electric" onclick="openDrawer('honeywell')">
+<div>
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<div class="w-12 h-12 rounded bg-surface-panel flex items-center justify-center font-headline-sm text-headline-sm font-bold text-accent-electric shadow-inner">
+                  HON
+                </div>
+<div>
+<div class="flex items-center gap-2">
+<h3 class="font-headline-sm text-headline-sm text-text-primary group-hover:text-accent-electric transition-colors">Honeywell Aerospace</h3>
+</div>
+<span class="font-label-xs text-label-xs text-text-muted flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">public</span> États-Unis • CAGE: 91929
+                  </span>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded font-label-xs text-label-xs uppercase tracking-wider bg-status-success/15 text-status-success font-semibold">Partenaire Certifié</span>
+</div>
+<div class="grid grid-cols-3 gap-2 mt-space-md p-space-xs bg-surface-space/70 rounded">
+<div class="flex flex-col px-2 py-1">
+<span class="font-label-xs text-label-xs text-text-muted">Articles</span>
+<span class="font-headline-sm text-headline-sm text-text-primary">1 240</span>
+</div>
+<div class="flex flex-col px-2 py-1">
+<span class="font-label-xs text-label-xs text-text-muted">Indice Qualité</span>
+<span class="font-headline-sm text-headline-sm text-status-success">98.2%</span>
+</div>
+<div class="flex flex-col px-2 py-1">
+<span class="font-label-xs text-label-xs text-text-muted">Alertes PCN</span>
+<span class="font-headline-sm text-headline-sm text-alert-coral">1 Active</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-space-md mt-space-sm font-body-sm text-body-sm text-text-muted">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px] text-status-success">handshake</span>
+              Contrat Cadre 2024-2028
+            </span>
+<span class="flex items-center gap-1 font-label-xs text-label-xs text-accent-electric group-hover:translate-x-0.5 transition-transform">
+              Inspecter fiche <span class="material-symbols-outlined text-[14px]">chevron_right</span>
+</span>
+</div>
+</div>
+</div>
+<div class="hidden bg-surface-depth rounded-lg overflow-hidden shadow-sm" id="table-view">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-space/80 font-label-xs text-label-xs text-text-muted uppercase tracking-wider">
+<th class="py-3 px-4">Fabricant / OEM</th>
+<th class="py-3 px-4">Origine</th>
+<th class="py-3 px-4">Statut Partenariat</th>
+<th class="py-3 px-4 text-right">SKU Liés</th>
+<th class="py-3 px-4 text-right">Fiabilité</th>
+<th class="py-3 px-4">PCN Actifs</th>
+<th class="py-3 px-4 text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-space/50 font-body-sm text-body-sm">
+<tr class="hover:bg-surface-panel/50 cursor-pointer" onclick="openDrawer('stmicro')">
+<td class="py-3 px-4">
+<div class="flex items-center gap-3">
+<span class="w-7 h-7 rounded bg-surface-panel flex items-center justify-center font-bold text-signal-cyan font-label-xs text-label-xs">STM</span>
+<span class="font-headline-sm text-headline-sm text-text-primary">STMicroelectronics</span>
+</div>
+</td>
+<td class="py-3 px-4 text-text-muted">CH / FR</td>
+<td class="py-3 px-4"><span class="px-2 py-0.5 rounded font-label-xs text-label-xs bg-accent-electric/15 text-accent-electric font-semibold uppercase">Tier-1 Strategic</span></td>
+<td class="py-3 px-4 text-right font-data-mono text-data-mono font-semibold">4 812</td>
+<td class="py-3 px-4 text-right text-status-success font-semibold">99.1%</td>
+<td class="py-3 px-4"><span class="px-1.5 py-0.5 rounded bg-alert-coral/15 text-alert-coral font-label-xs text-label-xs font-semibold">2 PCN</span></td>
+<td class="py-3 px-4 text-right"><span class="text-signal-cyan font-label-xs text-label-xs">Inspecter</span></td>
+</tr>
+<tr class="hover:bg-surface-panel/50 cursor-pointer" onclick="openDrawer('thales')">
+<td class="py-3 px-4">
+<div class="flex items-center gap-3">
+<span class="w-7 h-7 rounded bg-surface-panel flex items-center justify-center font-bold text-accent-electric font-label-xs text-label-xs">THA</span>
+<span class="font-headline-sm text-headline-sm text-text-primary">Thales Avionics</span>
+</div>
+</td>
+<td class="py-3 px-4 text-text-muted">FR</td>
+<td class="py-3 px-4"><span class="px-2 py-0.5 rounded font-label-xs text-label-xs bg-status-success/15 text-status-success font-semibold uppercase">Partenaire Certifié</span></td>
+<td class="py-3 px-4 text-right font-data-mono text-data-mono font-semibold">1 945</td>
+<td class="py-3 px-4 text-right text-status-success font-semibold">99.8%</td>
+<td class="py-3 px-4"><span class="text-text-muted font-label-xs text-label-xs">0 alerte</span></td>
+<td class="py-3 px-4 text-right"><span class="text-accent-electric font-label-xs text-label-xs">Inspecter</span></td>
+</tr>
+<tr class="hover:bg-surface-panel/50 cursor-pointer" onclick="openDrawer('texas')">
+<td class="py-3 px-4">
+<div class="flex items-center gap-3">
+<span class="w-7 h-7 rounded bg-surface-panel flex items-center justify-center font-bold text-status-warning font-label-xs text-label-xs">TI</span>
+<span class="font-headline-sm text-headline-sm text-text-primary">Texas Instruments</span>
+</div>
+</td>
+<td class="py-3 px-4 text-text-muted">US</td>
+<td class="py-3 px-4"><span class="px-2 py-0.5 rounded font-label-xs text-label-xs bg-status-warning/15 text-status-warning font-semibold uppercase">Sous Revue</span></td>
+<td class="py-3 px-4 text-right font-data-mono text-data-mono font-semibold">3 120</td>
+<td class="py-3 px-4 text-right text-status-warning font-semibold">92.4%</td>
+<td class="py-3 px-4"><span class="px-1.5 py-0.5 rounded bg-alert-coral/15 text-alert-coral font-label-xs text-label-xs font-semibold">5 PCN</span></td>
+<td class="py-3 px-4 text-right"><span class="text-status-warning font-label-xs text-label-xs">Audit</span></td>
+</tr>
+<tr class="hover:bg-surface-panel/50 cursor-pointer" onclick="openDrawer('amphenol')">
+<td class="py-3 px-4">
+<div class="flex items-center gap-3">
+<span class="w-7 h-7 rounded bg-surface-panel flex items-center justify-center font-bold text-on-surface-variant font-label-xs text-label-xs">APH</span>
+<span class="font-headline-sm text-headline-sm text-text-primary">Amphenol Aerospace</span>
+</div>
+</td>
+<td class="py-3 px-4 text-text-muted">US / FR</td>
+<td class="py-3 px-4"><span class="px-2 py-0.5 rounded font-label-xs text-label-xs bg-surface-panel text-on-surface-variant font-semibold uppercase">Distributeur Agréé</span></td>
+<td class="py-3 px-4 text-right font-data-mono text-data-mono font-semibold">890</td>
+<td class="py-3 px-4 text-right text-status-success font-semibold">97.8%</td>
+<td class="py-3 px-4"><span class="px-1.5 py-0.5 rounded bg-alert-coral/15 text-alert-coral font-label-xs text-label-xs font-semibold">1 PCN</span></td>
+<td class="py-3 px-4 text-right"><span class="text-signal-cyan font-label-xs text-label-xs">Inspecter</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="xl:col-span-4 bg-surface-depth rounded-lg p-space-md flex flex-col gap-space-md shadow-sm sticky top-20">
+<div class="flex items-center justify-between pb-space-xs">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-signal-cyan text-[20px]">manage_search</span>
+<h2 class="font-headline-sm text-headline-sm text-text-primary">Fiche Technique OEM</h2>
+</div>
+<div class="flex items-center gap-1">
+<button class="p-1 rounded hover:bg-surface-panel text-text-muted hover:text-on-surface" id="toggle-brand-prev" title="Précédent"><span class="material-symbols-outlined text-[18px]">arrow_back</span></button>
+<button class="p-1 rounded hover:bg-surface-panel text-text-muted hover:text-on-surface" id="toggle-brand-next" title="Suivant"><span class="material-symbols-outlined text-[18px]">arrow_forward</span></button>
+</div>
+</div>
+<div class="flex flex-col gap-space-md" id="inspector-content">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-14 h-14 rounded-lg bg-surface-panel flex items-center justify-center font-headline-xl text-headline-xl font-bold text-signal-cyan shadow-inner" id="oem-avatar">
+              STM
+            </div>
+<div>
+<div class="flex items-center gap-1.5">
+<h3 class="font-headline-lg text-headline-lg text-text-primary" id="oem-title">STMicroelectronics</h3>
+</div>
+<span class="font-label-xs text-label-xs text-text-muted" id="oem-cage">Code CAGE / OTAN : F4129 • Dun &amp; Bradstreet: 38-291-0941</span>
+</div>
+</div>
+<span class="px-2.5 py-0.5 rounded font-label-xs text-label-xs uppercase tracking-wider bg-accent-electric/15 text-accent-electric font-semibold" id="oem-badge">Tier-1</span>
+</div>
+<div class="bg-surface-space/60 p-space-sm rounded-lg flex flex-col gap-space-xs">
+<div class="flex items-center justify-between text-text-muted font-body-sm text-body-sm">
+<span>Accréditation légale</span>
+<span class="text-text-primary font-medium" id="oem-licence">Licence Globale Cadre #LC-STM-2026-X</span>
+</div>
+<div class="flex items-center justify-between text-text-muted font-body-sm text-body-sm">
+<span>Audit Conformité ISO</span>
+<span class="text-status-success font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">check_circle</span> ISO/IEC 17025 (Valide 2026)
+            </span>
+</div>
+<div class="flex items-center justify-between text-text-muted font-body-sm text-body-sm">
+<span>Format N° Série Reconnu</span>
+<span class="font-data-mono text-data-mono text-signal-cyan font-semibold" id="oem-sn-prefix">SN-STM-[A-Z0-9]{8}</span>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<span class="font-label-xs text-label-xs text-text-muted uppercase tracking-wider">Galles &amp; Gammes Produits Homologuées</span>
+<div class="flex flex-wrap gap-1.5" id="oem-families">
+<span class="px-2 py-1 rounded bg-surface-panel font-label-xs text-label-xs text-on-surface">STM32 Microcontrôleurs 32-bit</span>
+<span class="px-2 py-1 rounded bg-surface-panel font-label-xs text-label-xs text-on-surface">Power MOSFETs Automotive</span>
+<span class="px-2 py-1 rounded bg-surface-panel font-label-xs text-label-xs text-on-surface">Accéléromètres MEMS &amp; Gyros</span>
+<span class="px-2 py-1 rounded bg-surface-panel font-label-xs text-label-xs text-on-surface">Modules RF Sub-GHz</span>
+</div>
+</div>
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-label-xs text-label-xs text-alert-coral uppercase tracking-wider flex items-center gap-1 font-semibold">
+<span class="material-symbols-outlined text-[15px]">notification_important</span>
+              Alertes Obsolescence &amp; PCN (Temps Réel)
+            </span>
+<span class="font-label-xs text-label-xs px-1.5 py-0.5 rounded bg-alert-coral/20 text-alert-coral font-bold" id="pcn-count">2 Actives</span>
+</div>
+<div class="flex flex-col gap-2" id="oem-pcn-list">
+<div class="p-space-sm rounded bg-surface-space/80 flex flex-col gap-1">
+<div class="flex items-center justify-between">
+<span class="font-label-xs text-label-xs text-alert-coral font-bold font-data-mono">PCN-2024-STM-0412</span>
+<span class="font-label-xs text-label-xs text-text-muted">EOL: 31/12/2025</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-primary">Arrêt de production Fab Rousset (Wafer 150mm) sur série STM32F103CxT6.</p>
+<div class="flex items-center justify-between mt-1 pt-1 font-label-xs text-label-xs text-text-muted">
+<span>Remplacement suggéré: STM32G071</span>
+<span class="text-signal-cyan cursor-pointer hover:underline">Analyser impact stock (1 420 unités)</span>
+</div>
+</div>
+<div class="p-space-sm rounded bg-surface-space/80 flex flex-col gap-1">
+<div class="flex items-center justify-between">
+<span class="font-label-xs text-label-xs text-status-warning font-bold font-data-mono">PCN-2024-STM-0388</span>
+<span class="font-label-xs text-label-xs text-text-muted">Qualif: 15/09/2024</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-primary">Modification du composé de moulage boîtier LQFP-48 (RoHS sans halogène renforcé).</p>
+<div class="flex items-center justify-between mt-1 pt-1 font-label-xs text-label-xs text-text-muted">
+<span>MSL Level inchangé (MSL-3)</span>
+<span class="text-signal-cyan cursor-pointer hover:underline">Certificat FAI</span>
+</div>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-2 pt-space-xs">
+<span class="font-label-xs text-label-xs text-text-muted uppercase tracking-wider">Contacts Techniques &amp; Escalade OEM</span>
+<div class="p-space-sm rounded bg-surface-space/60 flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-full bg-surface-panel flex items-center justify-center text-signal-cyan">
+<span class="material-symbols-outlined text-[16px]">engineering</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-text-primary" id="oem-contact-name">Dr. Jean-Marc Delorme</span>
+<span class="font-body-sm text-body-sm text-text-muted" id="oem-contact-role">Ingénieur d'Application &amp; FAE ST EMEA</span>
+</div>
+</div>
+<a class="p-2 rounded hover:bg-surface-panel text-signal-cyan" href="#" id="oem-contact-email" title="Contacter"><span class="material-symbols-outlined text-[18px]">mail</span></a>
+</div>
+</div>
+<div class="flex items-center gap-space-sm pt-space-sm">
+<a class="flex-1 flex items-center justify-center gap-2 px-space-md py-2.5 rounded bg-surface-panel hover:bg-surface-space text-signal-cyan font-label-md text-label-md transition-colors" href="https://my.st.com" id="oem-portal-btn" target="_blank">
+<span class="material-symbols-outlined text-[16px]">open_in_new</span>
+<span>Portail Partenaire OEM</span>
+</a>
+<button class="p-2.5 rounded bg-surface-panel hover:bg-surface-space text-text-primary transition-colors" title="Télécharger Dossier Homologation">
+<span class="material-symbols-outlined text-[18px]">download_for_offline</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<script>
+  const oemDatabase = {
+    stmicro: {
+      avatar: 'STM',
+      color: 'text-signal-cyan',
+      title: 'STMicroelectronics',
+      cage: 'Code CAGE / OTAN : F4129 • Dun & Bradstreet: 38-291-0941',
+      badge: 'Tier-1 Strategic',
+      badgeClass: 'bg-accent-electric/15 text-accent-electric',
+      licence: 'Licence Globale Cadre #LC-STM-2026-X',
+      snPrefix: 'SN-STM-[A-Z0-9]{8}',
+      families: ['STM32 Microcontrôleurs 32-bit', 'Power MOSFETs Automotive', 'Accéléromètres MEMS & Gyros', 'Modules RF Sub-GHz'],
+      pcnCount: '2 Actives',
+      pcns: [
+        {
+          id: 'PCN-2024-STM-0412',
+          date: 'EOL: 31/12/2025',
+          color: 'text-alert-coral',
+          desc: 'Arrêt de production Fab Rousset (Wafer 150mm) sur série STM32F103CxT6.',
+          sub: 'Remplacement suggéré: STM32G071'
+        },
+        {
+          id: 'PCN-2024-STM-0388',
+          date: 'Qualif: 15/09/2024',
+          color: 'text-status-warning',
+          desc: 'Modification du composé de moulage boîtier LQFP-48 (RoHS sans halogène renforcé).',
+          sub: 'MSL Level inchangé (MSL-3)'
+        }
+      ],
+      contactName: 'Dr. Jean-Marc Delorme',
+      contactRole: "Ingénieur d'Application & FAE ST EMEA",
+      portalUrl: 'https://my.st.com'
+    },
+    thales: {
+      avatar: 'THA',
+      color: 'text-accent-electric',
+      title: 'Thales Avionics',
+      cage: 'Code CAGE / OTAN : F0055 • Dun & Bradstreet: 41-118-9201',
+      badge: 'Partenaire Certifié',
+      badgeClass: 'bg-status-success/15 text-status-success',
+      licence: 'Accord Défense & Aéro #THA-AV-2029-A',
+      snPrefix: 'TH-AV-[0-9]{5}-[A-Z]{2}',
+      families: ['Calculateurs de Vol FMS', 'Inertial Reference Units (ADIRU)', 'Écrans Multifonctions Cockpit', 'Transpondeurs Mode S / ADS-B'],
+      pcnCount: '0 Active',
+      pcns: [],
+      contactName: 'Claire Vaugirard',
+      contactRole: 'Responsable Assurance Qualité Équipements Aéro',
+      portalUrl: 'https://customer.thalesgroup.com'
+    },
+    texas: {
+      avatar: 'TI',
+      color: 'text-status-warning',
+      title: 'Texas Instruments',
+      cage: 'Code CAGE / OTAN : 01295 • Dun & Bradstreet: 00-732-2348',
+      badge: 'Sous Revue Qualité',
+      badgeClass: 'bg-status-warning/15 text-status-warning',
+      licence: 'Accord Approvisionnement #TI-DIR-2024-REV',
+      snPrefix: 'TI-[0-9]{4}-[A-Z0-9]{6}',
+      families: ['Régulateurs LDO & Buck-Boost', 'Amplificateurs Opérationnels Rail-to-Rail', 'Convertisseurs ADC/DAC Haute Vitesse'],
+      pcnCount: '5 Actives',
+      pcns: [
+        {
+          id: 'PCN-2024-TI-1102',
+          date: 'CRITIQUE : Immédiat',
+          color: 'text-status-danger',
+          desc: 'Alerte non-conformité sur lot TMS320F28379D (Tolérance packaging thermique dépassée).',
+          sub: 'Arrêt expéditions vers hubs EMEA'
+        }
+      ],
+      contactName: 'Marcus Vance',
+      contactRole: 'Lead Supplier Quality Auditor (Dallas Hub)',
+      portalUrl: 'https://ti.com/myportal'
+    },
+    amphenol: {
+      avatar: 'APH',
+      color: 'text-text-primary',
+      title: 'Amphenol Aerospace',
+      cage: 'Code CAGE / OTAN : 77820 • Dun & Bradstreet: 05-492-1182',
+      badge: 'Distributeur Agréé',
+      badgeClass: 'bg-surface-panel text-on-surface-variant',
+      licence: 'Licence Militaire Distributeur #APH-SPEC-2025',
+      snPrefix: 'APH-MIL-[0-9]{7}',
+      families: ['Connecteurs Circulaires D38999', 'Faisceaux Blindés Haute Fréquence', 'Contacts Optiques ARINC 801'],
+      pcnCount: '1 Active',
+      pcns: [
+        {
+          id: 'PCN-2024-APH-009',
+          date: 'MAJ : Octobre 2024',
+          color: 'text-status-warning',
+          desc: 'Changement de revêtement Nickel-PTFE vers Zinc-Nickel Noir Cadmium-Free.',
+          sub: 'Conformité REACH 2025'
+        }
+      ],
+      contactName: 'Sophie Bernard',
+      contactRole: 'Technical Sales Specialist Connectors',
+      portalUrl: 'https://amphenol-aerospace.com'
+    },
+    infineon: {
+      avatar: 'IFX',
+      color: 'text-signal-cyan',
+      title: 'Infineon Technologies',
+      cage: 'Code CAGE / OTAN : C2891 • Dun & Bradstreet: 31-502-9901',
+      badge: 'Tier-1 Strategic',
+      badgeClass: 'bg-accent-electric/15 text-accent-electric',
+      licence: 'Contrat Cadre Semi-Conducteurs #IFX-DIRECT-2027',
+      snPrefix: 'IFX-[0-9]{2}[A-Z]{3}[0-9]{4}',
+      families: ['IGBT Modules & SiC Mosfets', 'AURIX Microcontrôleurs Sécurisés', 'Capteurs de Courant Hall Effect'],
+      pcnCount: '0 Active',
+      pcns: [],
+      contactName: 'Klaus Reinhardt',
+      contactRole: 'Principal Field Application Engineer',
+      portalUrl: 'https://myinfineon.com'
+    },
+    honeywell: {
+      avatar: 'HON',
+      color: 'text-accent-electric',
+      title: 'Honeywell Aerospace',
+      cage: 'Code CAGE / OTAN : 91929 • Dun & Bradstreet: 04-201-9481',
+      badge: 'Partenaire Certifié',
+      badgeClass: 'bg-status-success/15 text-status-success',
+      licence: 'Master Procurement Agreement #HON-AERO-28',
+      snPrefix: 'HON-SENS-[0-9]{6}',
+      families: ['Capteurs de Pression Précision', 'Vannes Régulatrices ECS', 'Systèmes Radar Météo RDR-4000'],
+      pcnCount: '1 Active',
+      pcns: [
+        {
+          id: 'PCN-2024-HON-094',
+          date: 'EOL: 01/06/2026',
+          color: 'text-alert-coral',
+          desc: 'Obsolescence module émetteur RF Bande X ancien standard.',
+          sub: 'Migration vers unité numérique RDR-4000B'
+        }
+      ],
+      contactName: 'David Chen',
+      contactRole: 'OEM Aerospace Program Director',
+      portalUrl: 'https://aerospace.honeywell.com'
+    }
+  };
+
+  const keys = Object.keys(oemDatabase);
+  let currentKeyIndex = 0;
+
+  function openDrawer(key) {
+    const data = oemDatabase[key];
+    if (!data) return;
+    currentKeyIndex = keys.indexOf(key);
+
+    const avatar = document.getElementById('oem-avatar');
+    avatar.textContent = data.avatar;
+    avatar.className = `w-14 h-14 rounded-lg bg-surface-panel flex items-center justify-center font-headline-xl text-headline-xl font-bold ${data.color} shadow-inner`;
+
+    document.getElementById('oem-title').textContent = data.title;
+    document.getElementById('oem-cage').textContent = data.cage;
+    
+    const badge = document.getElementById('oem-badge');
+    badge.textContent = data.badge;
+    badge.className = `px-2.5 py-0.5 rounded font-label-xs text-label-xs uppercase tracking-wider font-semibold ${data.badgeClass}`;
+
+    document.getElementById('oem-licence').textContent = data.licence;
+    document.getElementById('oem-sn-prefix').textContent = data.snPrefix;
+
+    const familiesDiv = document.getElementById('oem-families');
+    familiesDiv.innerHTML = data.families.map(f => `<span class="px-2 py-1 rounded bg-surface-panel font-label-xs text-label-xs text-on-surface">${f}</span>`).join('');
+
+    document.getElementById('pcn-count').textContent = data.pcnCount;
+
+    const pcnList = document.getElementById('oem-pcn-list');
+    if (data.pcns.length === 0) {
+      pcnList.innerHTML = `<div class="p-space-sm rounded bg-surface-space/40 font-body-sm text-body-sm text-text-muted flex items-center gap-2">
+        <span class="material-symbols-outlined text-[16px] text-status-success">check_circle</span> Aucune notification d'obsolescence ou changement de packaging en cours.
+      </div>`;
+    } else {
+      pcnList.innerHTML = data.pcns.map(p => `
+        <div class="p-space-sm rounded bg-surface-space/80 flex flex-col gap-1">
+          <div class="flex items-center justify-between">
+            <span class="font-label-xs text-label-xs ${p.color} font-bold font-data-mono">${p.id}</span>
+            <span class="font-label-xs text-label-xs text-text-muted">${p.date}</span>
+          </div>
+          <p class="font-body-sm text-body-sm text-text-primary">${p.desc}</p>
+          <div class="flex items-center justify-between mt-1 pt-1 font-label-xs text-label-xs text-text-muted">
+            <span>${p.sub}</span>
+            <span class="text-signal-cyan cursor-pointer hover:underline">Analyser impact</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('oem-contact-name').textContent = data.contactName;
+    document.getElementById('oem-contact-role').textContent = data.contactRole;
+    document.getElementById('oem-portal-btn').href = data.portalUrl;
+  }
+
+  document.getElementById('toggle-brand-next').addEventListener('click', () => {
+    currentKeyIndex = (currentKeyIndex + 1) % keys.length;
+    openDrawer(keys[currentKeyIndex]);
+  });
+
+  document.getElementById('toggle-brand-prev').addEventListener('click', () => {
+    currentKeyIndex = (currentKeyIndex - 1 + keys.length) % keys.length;
+    openDrawer(keys[currentKeyIndex]);
+  });
+
+  const gridBtn = document.getElementById('view-grid-btn');
+  const tableBtn = document.getElementById('view-table-btn');
+  const gridView = document.getElementById('grid-view');
+  const tableView = document.getElementById('table-view');
+
+  gridBtn.addEventListener('click', () => {
+    gridBtn.className = "px-2.5 py-1.5 rounded bg-surface-panel text-signal-cyan font-label-xs text-label-xs flex items-center gap-1 transition-colors";
+    tableBtn.className = "px-2.5 py-1.5 rounded text-text-muted hover:text-on-surface font-label-xs text-label-xs flex items-center gap-1 transition-colors";
+    gridView.classList.remove('hidden');
+    tableView.classList.add('hidden');
+  });
+
+  tableBtn.addEventListener('click', () => {
+    tableBtn.className = "px-2.5 py-1.5 rounded bg-surface-panel text-signal-cyan font-label-xs text-label-xs flex items-center gap-1 transition-colors";
+    gridBtn.className = "px-2.5 py-1.5 rounded text-text-muted hover:text-on-surface font-label-xs text-label-xs flex items-center gap-1 transition-colors";
+    tableView.classList.remove('hidden');
+    gridView.classList.add('hidden');
+  });
+
+  document.getElementById('brand-search').addEventListener('input', (e) => {
+    const term = e.target.value.toLowerCase();
+    const cards = gridView.querySelectorAll('div[onclick]');
+    cards.forEach(c => {
+      const text = c.innerText.toLowerCase();
+      c.style.display = text.includes(term) ? 'flex' : 'none';
+    });
+  });
+</script></main></div></body></html>

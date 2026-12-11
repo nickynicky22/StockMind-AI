@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="fr"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {"darkMode":"class","theme":{"extend":{"colors":{"inverse-primary":"#535e7b","on-primary-fixed":"#0f1b34","on-secondary":"#002a78","on-secondary-fixed":"#00174b","surface-dim":"#051424","surface-variant":"#273647","surface-panel":"#14233F","on-error-container":"#ffdad6","text-muted":"#64748B","accent-electric":"#3678FF","surface-tint":"#bbc6e7","on-primary-container":"#76819f","secondary-container":"#0053db","tertiary":"#3fdae2","signal-cyan":"#48E0E8","surface-space":"#0B1224","secondary":"#b4c5ff","tertiary-fixed-dim":"#3fdae2","surface-container-highest":"#273647","inverse-surface":"#d4e4fa","tertiary-fixed":"#65f7ff","on-background":"#d4e4fa","on-tertiary-fixed-variant":"#004f53","error-container":"#93000a","tertiary-container":"#001c1e","surface-depth":"#0B1730","on-primary-fixed-variant":"#3b4662","on-primary":"#25304a","surface-container":"#122131","primary-fixed":"#d9e2ff","border-subtle":"#1E293B","on-tertiary":"#003739","surface-bright":"#2c3a4c","secondary-fixed":"#dbe1ff","border-interactive":"#334155","outline":"#8f9098","status-warning":"#F59E0B","status-success":"#10B981","primary-fixed-dim":"#bbc6e7","inverse-on-surface":"#233143","on-tertiary-fixed":"#002021","background":"#051424","on-secondary-container":"#cdd7ff","on-secondary-fixed-variant":"#003ea8","text-primary":"#F8FAFC","surface-container-lowest":"#010f1f","surface-container-high":"#1c2b3c","primary-container":"#0b1730","surface-container-low":"#0d1c2d","secondary-fixed-dim":"#b4c5ff","alert-coral":"#FF855E","status-danger":"#EF4444","on-surface":"#d4e4fa","on-tertiary-container":"#009096","on-surface-variant":"#c6c6ce","on-error":"#690005","primary":"#bbc6e7","error":"#ffb4ab","outline-variant":"#45464d","surface":"#051424"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"space-lg":"1.5rem","space-2xl":"3rem","margin":"1rem","space-xs":"0.25rem","space-md":"1rem","gutter-desktop":"1.5rem","margin-desktop":"2rem","space-sm":"0.5rem","gutter":"1rem","space-xl":"2rem"},"fontFamily":{"headline-lg":["Manrope"],"display-lg":["Manrope"],"data-mono":["Inter"],"display-lg-mobile":["Manrope"],"label-md":["Inter"],"headline-xl":["Manrope"],"body-sm":["Inter"],"headline-sm":["Manrope"],"label-xs":["Inter"],"kpi-value":["Manrope"],"body-md":["Inter"],"body-lg":["Inter"]},"fontSize":{"headline-lg":["20px",{"lineHeight":"28px","letterSpacing":"-0.01em","fontWeight":"600"}],"display-lg":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"700"}],"data-mono":["13px",{"lineHeight":"18px","letterSpacing":"0.01em","fontWeight":"500"}],"display-lg-mobile":["26px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"700"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"600"}],"headline-xl":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"600"}],"body-sm":["13px",{"lineHeight":"18px","fontWeight":"400"}],"headline-sm":["16px",{"lineHeight":"24px","letterSpacing":"-0.005em","fontWeight":"600"}],"label-xs":["11px",{"lineHeight":"14px","letterSpacing":"0.04em","fontWeight":"600"}],"kpi-value":["28px",{"lineHeight":"34px","letterSpacing":"-0.02em","fontWeight":"700"}],"body-md":["14px",{"lineHeight":"20px","fontWeight":"400"}],"body-lg":["16px",{"lineHeight":"24px","fontWeight":"400"}]}}}};</script></head><body class="bg-surface font-body-md text-on-surface antialiased selection:bg-accent-electric selection:text-text-primary"><aside class="fixed left-0 top-0 h-full w-64 bg-surface-depth z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.35)]"><div class="flex flex-col flex-1 overflow-hidden"><div class="h-14 px-space-md flex items-center gap-space-sm bg-surface-depth/90"><img alt="Logo futuriste StockMind-AI lumineux.png" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1WqqYSpOXuq114xsTzTt-J-dfNsthQDOJLAWALZ-PNTyGEcR23GE3Z4r7S7KAwF0elgfDyx_JHFg-zyPj6zRa85hCe5eyld1Ag-R7eJ44_w-_dELoXxrruzr2ebHX82OqUmMYMnewMoY1pkEawYbXZp8gWkekUYr4fuQpfeXGtkVnfhYP3IP4AMisVw3NFWi46OidSSg1MNrfDheefi5vPA5TCZ30ImHIeEdf16LhauIOGG0HTdEQMhF0o8jBV2EyLhhkbAEKTmtQ"/><div class="flex flex-col min-w-0 leading-none"><span class="font-headline-sm text-headline-sm text-text-primary font-bold tracking-tight truncate">StockMind<span class="text-signal-cyan">.AI</span></span><span class="font-label-xs text-label-xs text-text-muted uppercase tracking-wider truncate">Procurement Intel</span></div></div><div class="px-space-md py-space-xs"><div class="px-space-sm py-1.5 rounded-lg bg-surface-panel flex items-center justify-between text-text-muted"><span class="font-label-xs text-label-xs uppercase tracking-wider text-text-muted">Portail Achats v4.2</span><span class="flex h-2 w-2 relative"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-signal-cyan opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-signal-cyan"></span></span></div></div><nav class="flex-1 px-space-sm py-space-xs space-y-space-md overflow-y-auto" data-active-classes="bg-surface-panel text-signal-cyan font-semibold"><div class="space-y-1"><div class="px-space-sm py-1 font-label-xs text-label-xs uppercase text-text-muted tracking-wider">Pilotage Achats</div><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="tableau-de-bord-achats" href="#"><span class="material-symbols-outlined text-[18px]">space_dashboard</span><span class="truncate">Tableau de bord Achats</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="decision-preconisations-ia" href="#"><span class="material-symbols-outlined text-[18px] text-signal-cyan">psychology</span><span class="truncate">Préconisations IA</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="demandes-achat-da" href="#"><span class="material-symbols-outlined text-[18px]">assignment</span><span class="truncate">Demandes d'Achat (DA)</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="workflow-approbation" href="#"><span class="material-symbols-outlined text-[18px]">verified</span><span class="truncate">Workflow d'Approbation</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="commandes-fournisseurs-po" href="#"><span class="material-symbols-outlined text-[18px]">shopping_cart_checkout</span><span class="truncate">Commandes Fournisseurs (PO)</span></a></div><div class="space-y-1"><div class="px-space-sm py-1 font-label-xs text-label-xs uppercase text-text-muted tracking-wider">Réceptions &amp; Contrôle</div><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="suivi-receptions-ecarts" href="#"><span class="material-symbols-outlined text-[18px]">package_2</span><span class="truncate">Réceptions &amp; Écarts</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="gestion-contrats-tarifs" href="#"><span class="material-symbols-outlined text-[18px]">request_quote</span><span class="truncate">Contrats &amp; Grilles Tarifs</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="historique-depenses" href="#"><span class="material-symbols-outlined text-[18px]">history_edu</span><span class="truncate">Historique &amp; Dépenses</span></a></div><div class="space-y-1"><div class="px-space-sm py-1 font-label-xs text-label-xs uppercase text-text-muted tracking-wider">Intelligence Fournisseurs</div><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="comparaison-fournisseurs" href="#"><span class="material-symbols-outlined text-[18px]">balance</span><span class="truncate">Comparatif Fournisseurs</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="analyse-performance-risques" href="#"><span class="material-symbols-outlined text-[18px]">query_stats</span><span class="truncate">Performance &amp; Risques</span></a></div></nav></div><div class="p-space-sm bg-surface-depth space-y-space-xs"><div class="p-2.5 rounded-lg bg-surface-panel flex items-center justify-between text-on-surface-variant"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-signal-cyan text-[16px]">sync_alt</span><div class="flex flex-col leading-tight"><span class="font-label-xs text-label-xs font-semibold text-text-primary uppercase">SAP S/4HANA</span><span class="font-label-xs text-label-xs text-text-muted">Sync Live SCM</span></div></div><div class="flex items-center gap-1 font-data-mono text-label-xs text-status-success font-medium"><span class="inline-block w-1.5 h-1.5 rounded-full bg-status-success"></span>14ms</div></div><div class="p-2 rounded-lg bg-surface-space flex items-center gap-2"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><div class="flex flex-col min-w-0 flex-1 leading-tight"><span class="font-label-md text-label-md font-semibold text-text-primary truncate">J. Delacroix</span><span class="font-label-xs text-label-xs text-text-muted truncate">Resp. Achats &amp; SCM</span></div><button class="text-on-surface-variant hover:text-text-primary transition-colors p-1"><span class="material-symbols-outlined text-[16px]">more_vert</span></button></div></div></aside><div class="pl-64"><header class="fixed top-0 left-64 right-0 h-14 bg-surface-depth/90 backdrop-blur-xl z-40 px-space-md flex items-center justify-between gap-space-md shadow-[0_1px_8px_rgba(0,0,0,0.35)]"><div class="flex items-center gap-space-md flex-1 max-w-2xl"><div class="flex items-center gap-space-xs px-2.5 py-1 rounded bg-surface-panel text-on-surface shrink-0"><span class="material-symbols-outlined text-accent-electric text-[18px]">corporate_fare</span><span class="font-label-xs text-label-xs font-semibold text-text-primary uppercase tracking-wide">Hub Europe (Paris-Nord)</span><span class="material-symbols-outlined text-text-muted text-[16px]">expand_more</span></div><div class="relative flex-1"><span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-text-muted text-[18px]">search</span><input class="w-full h-8 pl-9 pr-3 rounded bg-surface-space text-text-primary placeholder:text-text-muted font-body-sm text-body-sm focus:outline-none focus:ring-1 focus:ring-accent-electric transition-all" placeholder="Recherche DA, Bon de Commande (PO), Fournisseur, Contrat..." type="text"/></div></div><div class="flex items-center gap-space-md"><div class="hidden xl:flex items-center gap-2 px-2.5 py-1 rounded-full bg-surface-panel"><span class="material-symbols-outlined text-signal-cyan text-[16px] animate-pulse">auto_awesome</span><span class="font-label-xs text-label-xs font-semibold uppercase text-signal-cyan">Copilote IA Actif</span></div><div class="hidden lg:flex items-center gap-space-md px-3 py-1 rounded bg-surface-panel"><div class="flex flex-col leading-none text-right"><span class="font-label-xs text-label-xs text-text-muted uppercase">Engagé MTD</span><span class="font-data-mono text-body-sm text-text-primary font-semibold">1 428 500 €</span></div><div class="h-5 w-px bg-surface-variant"></div><div class="flex flex-col leading-none text-left"><span class="font-label-xs text-label-xs text-status-success uppercase">Dispo Q3</span><span class="font-data-mono text-body-sm text-status-success font-semibold">571 500 €</span></div></div><div class="flex items-center gap-1"><button class="relative p-1.5 text-on-surface-variant hover:text-on-surface rounded-lg hover:bg-surface-panel transition-colors"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-1 right-1 w-2 h-2 rounded-full bg-alert-coral ring-2 ring-surface-depth"></span></button><button class="p-1.5 text-on-surface-variant hover:text-on-surface rounded-lg hover:bg-surface-panel transition-colors"><span class="material-symbols-outlined text-[20px]">help_outline</span></button></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="relative pt-14 w-full px-margin-desktop bg-surface min-h-screen"><div class="flex flex-col w-full space-y-space-md pb-space-2xl">
+<!-- Top Level Command Bar & Segment Switcher -->
+<div class="flex flex-col xl:flex-row xl:items-center justify-between gap-space-md bg-surface-depth p-space-md rounded-xl shadow-lg">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2">
+<span class="inline-flex items-center justify-center w-7 h-7 rounded bg-surface-panel text-signal-cyan font-semibold">
+<span class="material-symbols-outlined text-[18px]">balance</span>
+</span>
+<h1 class="font-headline-xl text-headline-xl text-text-primary tracking-tight">Comparateur Multi-Fournisseurs &amp; Analyse TCO</h1>
+</div>
+<p class="font-body-sm text-body-sm text-text-muted">Arbitrage multidimensionnel continu : TCO unitaire réel, Lead Times réels, PPM Qualité, Carbone et Risque Financier.</p>
+</div>
+<!-- Actions & Family Selector -->
+<div class="flex flex-wrap items-center gap-space-sm">
+<div class="relative flex items-center bg-surface-panel rounded-lg px-3 py-1.5 min-w-[260px] shadow-sm">
+<span class="material-symbols-outlined text-signal-cyan text-[18px] mr-2">category</span>
+<div class="flex flex-col text-left flex-1">
+<span class="font-label-xs text-label-xs text-text-muted uppercase">Famille Achat / RFQ Actif</span>
+<span class="font-body-sm text-body-sm text-text-primary font-semibold truncate">Microcontrôleurs &amp; Semi-conducteurs</span>
+</div>
+<span class="material-symbols-outlined text-text-muted text-[16px] ml-2">unfold_more</span>
+</div>
+<div class="flex items-center bg-surface-panel rounded-lg p-1 text-on-surface-variant">
+<button class="px-3 py-1 rounded bg-secondary-container text-text-primary font-label-md text-label-md">3 Fournisseurs</button>
+<button class="px-3 py-1 rounded hover:text-text-primary text-text-muted font-label-md text-label-md transition-colors">Vue Grille RFQ</button>
+</div>
+<button class="flex items-center gap-2 px-4 py-2 bg-accent-electric text-text-primary rounded-lg font-headline-sm text-headline-sm font-semibold hover:brightness-110 active:scale-95 transition-all shadow-md">
+<span class="material-symbols-outlined text-[18px]">post_add</span>
+<span>Lancer un Appel d'Offres (RFQ)</span>
+</button>
+</div>
+</div>
+<!-- AI Recommendation Banner with Algorithmic Verdict -->
+<div class="relative overflow-hidden rounded-xl bg-surface-depth p-space-md shadow-xl">
+<div class="absolute -right-8 -top-8 w-60 h-60 bg-signal-cyan/10 rounded-full blur-3xl pointer-events-none"></div>
+<div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-space-md">
+<div class="flex items-start gap-space-sm">
+<div class="relative flex items-center justify-center w-12 h-12 rounded-xl bg-surface-panel shrink-0 shadow-inner">
+<span class="material-symbols-outlined text-signal-cyan text-[28px] animate-pulse">psychology</span>
+<span class="absolute top-1 right-1 w-2.5 h-2.5 rounded-full bg-status-success ring-2 ring-surface-depth"></span>
+</div>
+<div class="space-y-1 max-w-3xl">
+<div class="flex items-center gap-2 flex-wrap">
+<span class="font-label-xs text-label-xs uppercase px-2 py-0.5 rounded bg-signal-cyan/10 text-signal-cyan font-bold tracking-wider">Verdict Moteur Bayésien v4.2</span>
+<span class="font-label-xs text-label-xs text-text-muted">| Hypothèse annuelle : 420 000 unités / Lot de réserve sécurisé</span>
+</div>
+<div class="font-headline-sm text-headline-sm text-text-primary">
+            Recommandation Mix Stratégique : <span class="text-signal-cyan font-bold">Split 70% NXP / 30% STMicro</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-muted leading-relaxed">
+            La bascule vers <span class="text-text-primary font-medium">NXP Semiconductors</span> débloque un gain direct de <span class="text-status-success font-semibold font-data-mono">148 200 € TCO net</span> tout en divisant les ruptures critiques par 2.3x grâce à leur double wafer-fab européenne certifiée IATF. Conserver <span class="text-text-primary font-medium">STMicroelectronics</span> en secondary-source à 30% neutralise tout risque de rupture unilatérale.
+          </p>
+</div>
+</div>
+<div class="flex flex-row lg:flex-col items-center lg:items-end justify-between w-full lg:w-auto gap-3 shrink-0">
+<div class="flex flex-col lg:text-right">
+<span class="font-label-xs text-label-xs text-text-muted uppercase">Gain Net Projeté TCO</span>
+<span class="font-kpi-value text-kpi-value text-status-success font-bold font-data-mono">+8.7%</span>
+</div>
+<button class="px-3 py-1.5 rounded-lg bg-surface-panel hover:bg-surface-variant text-signal-cyan font-label-md text-label-md transition-colors flex items-center gap-1.5 shadow-sm">
+<span>Exporter le dossier d'arbitrage</span>
+<span class="material-symbols-outlined text-[16px]">download</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Benchmarking Hero Cards: 3 Selected Contenders -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<!-- Supplier 1: STMicro -->
+<div class="flex flex-col justify-between bg-surface-depth rounded-xl p-space-md relative overflow-hidden shadow-md">
+<div class="absolute top-0 left-0 right-0 h-1 bg-accent-electric"></div>
+<div class="space-y-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-xs text-label-xs uppercase px-2 py-0.5 rounded bg-accent-electric/15 text-accent-electric font-semibold">Fournisseur Titulaire (80% vol.)</span>
+<span class="font-data-mono text-label-xs text-text-muted">SAP-ID: #FR-88412</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-panel flex items-center justify-center font-bold text-accent-electric font-headline-lg">
+            ST
+          </div>
+<div class="flex flex-col">
+<h2 class="font-headline-lg text-headline-lg text-text-primary leading-tight">STMicroelectronics</h2>
+<span class="font-label-xs text-label-xs text-text-muted">Siège : Plan-les-Ouates (CH) / Fab FR-IT</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-2 pt-2 bg-surface-panel/40 p-2.5 rounded-lg">
+<div>
+<span class="font-label-xs text-label-xs text-text-muted block">Score Global StockMind</span>
+<span class="font-headline-xl text-headline-xl text-text-primary font-bold font-data-mono">81.4<span class="text-body-sm text-text-muted">/100</span></span>
+</div>
+<div>
+<span class="font-label-xs text-label-xs text-text-muted block">TCO Unitaire Calculé</span>
+<span class="font-headline-xl text-headline-xl text-text-primary font-bold font-data-mono">14.80 €</span>
+</div>
+</div>
+</div>
+<div class="mt-4 pt-3 flex items-center justify-between font-label-md text-label-md text-text-muted bg-surface-space/50 -mx-space-md -mb-space-md px-space-md py-2.5">
+<span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-status-warning"></span>Contrat expire dans 48j</span>
+<button class="text-accent-electric hover:underline flex items-center gap-0.5">Fiche <span class="material-symbols-outlined text-[14px]">arrow_forward</span></button>
+</div>
+</div>
+<!-- Supplier 2: NXP (Recommended) -->
+<div class="flex flex-col justify-between bg-surface-depth rounded-xl p-space-md relative overflow-hidden shadow-lg">
+<div class="absolute top-0 left-0 right-0 h-1 bg-signal-cyan"></div>
+<div class="space-y-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-xs text-label-xs uppercase px-2 py-0.5 rounded bg-signal-cyan/15 text-signal-cyan font-bold tracking-wide flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">star</span> Recommandé IA
+          </span>
+<span class="font-data-mono text-label-xs text-text-muted">SAP-ID: #NL-20391</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-panel flex items-center justify-center font-bold text-signal-cyan font-headline-lg">
+            NXP
+          </div>
+<div class="flex flex-col">
+<h2 class="font-headline-lg text-headline-lg text-text-primary leading-tight">NXP Semiconductors</h2>
+<span class="font-label-xs text-label-xs text-text-muted">Siège : Eindhoven (NL) / Fab NL-DE</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-2 pt-2 bg-surface-panel/40 p-2.5 rounded-lg">
+<div>
+<span class="font-label-xs text-label-xs text-text-muted block">Score Global StockMind</span>
+<span class="font-headline-xl text-headline-xl text-signal-cyan font-bold font-data-mono">92.8<span class="text-body-sm text-text-muted">/100</span></span>
+</div>
+<div>
+<span class="font-label-xs text-label-xs text-text-muted block">TCO Unitaire Calculé</span>
+<span class="font-headline-xl text-headline-xl text-status-success font-bold font-data-mono">13.45 €</span>
+</div>
+</div>
+</div>
+<div class="mt-4 pt-3 flex items-center justify-between font-label-md text-label-md text-text-muted bg-surface-space/50 -mx-space-md -mb-space-md px-space-md py-2.5">
+<span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-status-success"></span>Capacité réservable J+7</span>
+<button class="text-signal-cyan hover:underline flex items-center gap-0.5">Fiche <span class="material-symbols-outlined text-[14px]">arrow_forward</span></button>
+</div>
+</div>
+<!-- Supplier 3: Infineon -->
+<div class="flex flex-col justify-between bg-surface-depth rounded-xl p-space-md relative overflow-hidden shadow-md">
+<div class="absolute top-0 left-0 right-0 h-1 bg-secondary-fixed"></div>
+<div class="space-y-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-xs text-label-xs uppercase px-2 py-0.5 rounded bg-surface-panel text-on-surface-variant font-medium">Alternative Qualifiée</span>
+<span class="font-data-mono text-label-xs text-text-muted">SAP-ID: #DE-99104</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-panel flex items-center justify-center font-bold text-secondary-fixed font-headline-lg">
+            IFX
+          </div>
+<div class="flex flex-col">
+<h2 class="font-headline-lg text-headline-lg text-text-primary leading-tight">Infineon Technologies</h2>
+<span class="font-label-xs text-label-xs text-text-muted">Siège : Neubiberg (DE) / Fab AT-DE</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-2 pt-2 bg-surface-panel/40 p-2.5 rounded-lg">
+<div>
+<span class="font-label-xs text-label-xs text-text-muted block">Score Global StockMind</span>
+<span class="font-headline-xl text-headline-xl text-text-primary font-bold font-data-mono">86.2<span class="text-body-sm text-text-muted">/100</span></span>
+</div>
+<div>
+<span class="font-label-xs text-label-xs text-text-muted block">TCO Unitaire Calculé</span>
+<span class="font-headline-xl text-headline-xl text-text-primary font-bold font-data-mono">14.10 €</span>
+</div>
+</div>
+</div>
+<div class="mt-4 pt-3 flex items-center justify-between font-label-md text-label-md text-text-muted bg-surface-space/50 -mx-space-md -mb-space-md px-space-md py-2.5">
+<span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-status-success"></span>Audit QSE valide 2026</span>
+<button class="text-secondary-fixed hover:underline flex items-center gap-0.5">Fiche <span class="material-symbols-outlined text-[14px]">arrow_forward</span></button>
+</div>
+</div>
+</div>
+<!-- Deep Confrontation Matrix & Visual Radar / Breakdown -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-md">
+<!-- Multi-criteria Matrix (8 Cols) -->
+<div class="lg:col-span-8 flex flex-col bg-surface-depth rounded-xl p-space-md shadow-lg space-y-space-md">
+<div class="flex items-center justify-between pb-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-signal-cyan text-[20px]">table_chart</span>
+<h3 class="font-headline-lg text-headline-lg text-text-primary">Matrice de Confrontation Détaillée</h3>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-label-xs text-label-xs text-text-muted">Base de calcul standardisée : FCA Hub Paris</span>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left font-body-sm text-body-sm">
+<thead>
+<tr class="bg-surface-panel/70 text-text-muted font-label-xs text-label-xs uppercase">
+<th class="py-2.5 px-3 rounded-l-lg">Dimension / Critère</th>
+<th class="py-2.5 px-3">Pond.</th>
+<th class="py-2.5 px-3 text-accent-electric">STMicroelectronics</th>
+<th class="py-2.5 px-3 text-signal-cyan font-bold">NXP Semiconductors</th>
+<th class="py-2.5 px-3 text-secondary rounded-r-lg">Infineon Tech.</th>
+</tr>
+</thead>
+<tbody class="divide-y-0 space-y-1">
+<!-- Row 1: TCO Details -->
+<tr class="hover:bg-surface-panel/50 transition-colors">
+<td class="py-3 px-3">
+<div class="font-semibold text-text-primary flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-signal-cyan">payments</span>
+<span>Coût Total de Possession (TCO)</span>
+</div>
+<span class="font-label-xs text-label-xs text-text-muted">Achat net + transport + non-qualité</span>
+</td>
+<td class="py-3 px-3 font-data-mono text-label-xs text-text-muted">30%</td>
+<td class="py-3 px-3">
+<div class="font-data-mono font-bold text-text-primary">14.80 €</div>
+<div class="font-label-xs text-label-xs text-status-warning">+10.0% vs benchmark</div>
+</td>
+<td class="py-3 px-3 bg-surface-space/40 rounded">
+<div class="font-data-mono font-bold text-status-success">13.45 €</div>
+<div class="font-label-xs text-label-xs text-status-success">Meilleur TCO unitaire</div>
+</td>
+<td class="py-3 px-3">
+<div class="font-data-mono font-bold text-text-primary">14.10 €</div>
+<div class="font-label-xs text-label-xs text-text-muted">+4.8% vs benchmark</div>
+</td>
+</tr>
+<!-- Row 2: Lead Times -->
+<tr class="hover:bg-surface-panel/50 transition-colors">
+<td class="py-3 px-3">
+<div class="font-semibold text-text-primary flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-accent-electric">schedule</span>
+<span>Délai Moyen (Lead Time)</span>
+</div>
+<span class="font-label-xs text-label-xs text-text-muted">Temps de cycle &amp; ponctualité OTD</span>
+</td>
+<td class="py-3 px-3 font-data-mono text-label-xs text-text-muted">20%</td>
+<td class="py-3 px-3">
+<div class="font-data-mono text-text-primary font-semibold">18 sem. <span class="font-label-xs text-text-muted font-normal">(OTD: 88%)</span></div>
+<span class="font-label-xs text-label-xs px-1.5 py-0.5 rounded bg-status-warning/15 text-status-warning">Dérives récurrentes</span>
+</td>
+<td class="py-3 px-3 bg-surface-space/40 rounded">
+<div class="font-data-mono text-signal-cyan font-bold">12 sem. <span class="font-label-xs text-text-muted font-normal">(OTD: 97%)</span></div>
+<span class="font-label-xs text-label-xs px-1.5 py-0.5 rounded bg-status-success/15 text-status-success">Haute ponctualité</span>
+</td>
+<td class="py-3 px-3">
+<div class="font-data-mono text-text-primary font-semibold">14 sem. <span class="font-label-xs text-text-muted font-normal">(OTD: 94%)</span></div>
+<span class="font-label-xs text-label-xs px-1.5 py-0.5 rounded bg-status-success/15 text-status-success">Conforme SLA</span>
+</td>
+</tr>
+<!-- Row 3: Quality Defect Rate -->
+<tr class="hover:bg-surface-panel/50 transition-colors">
+<td class="py-3 px-3">
+<div class="font-semibold text-text-primary flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-status-warning">verified</span>
+<span>Taux de Rebuts (PPM)</span>
+</div>
+<span class="font-label-xs text-label-xs text-text-muted">Défauts usine par million de pièces</span>
+</td>
+<td class="py-3 px-3 font-data-mono text-label-xs text-text-muted">15%</td>
+<td class="py-3 px-3">
+<div class="font-data-mono font-bold text-status-warning">42 PPM</div>
+<div class="font-label-xs text-label-xs text-text-muted">Tolérance max : 50 PPM</div>
+</td>
+<td class="py-3 px-3 bg-surface-space/40 rounded">
+<div class="font-data-mono font-bold text-status-success">14 PPM</div>
+<div class="font-label-xs text-label-xs text-status-success">Zéro défaut ligne test</div>
+</td>
+<td class="py-3 px-3">
+<div class="font-data-mono font-bold text-status-success">18 PPM</div>
+<div class="font-label-xs text-label-xs text-text-muted">Standard Grade Auto</div>
+</td>
+</tr>
+<!-- Row 4: Capacity & Flexibility -->
+<tr class="hover:bg-surface-panel/50 transition-colors">
+<td class="py-3 px-3">
+<div class="font-semibold text-text-primary flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-tertiary">speed</span>
+<span>Flexibilité &amp; Montée Cadence</span>
+</div>
+<span class="font-label-xs text-label-xs text-text-muted">Capacité buffer sous 30 jours</span>
+</td>
+<td class="py-3 px-3 font-data-mono text-label-xs text-text-muted">15%</td>
+<td class="py-3 px-3">
+<div class="font-data-mono text-text-primary font-semibold">+15% max</div>
+<div class="font-label-xs text-label-xs text-text-muted">Lignes saturées Q3</div>
+</td>
+<td class="py-3 px-3 bg-surface-space/40 rounded">
+<div class="font-data-mono text-signal-cyan font-bold">+35% buffer</div>
+<div class="font-label-xs text-label-xs text-status-success">Réservation automatique</div>
+</td>
+<td class="py-3 px-3">
+<div class="font-data-mono text-text-primary font-semibold">+25% max</div>
+<div class="font-label-xs text-label-xs text-text-muted">Usine Villach extensible</div>
+</td>
+</tr>
+<!-- Row 5: ESG & Carbon Footprint -->
+<tr class="hover:bg-surface-panel/50 transition-colors">
+<td class="py-3 px-3">
+<div class="font-semibold text-text-primary flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-status-success">eco</span>
+<span>Empreinte Carbone &amp; ESG</span>
+</div>
+<span class="font-label-xs text-label-xs text-text-muted">Scope 1-2-3 (kg CO₂e / unité)</span>
+</td>
+<td class="py-3 px-3 font-data-mono text-label-xs text-text-muted">10%</td>
+<td class="py-3 px-3">
+<div class="font-data-mono text-text-primary font-semibold">1.42 kg CO₂e</div>
+<span class="font-label-xs text-label-xs text-text-muted">Score ESG : BBB (EcoVadis)</span>
+</td>
+<td class="py-3 px-3 bg-surface-space/40 rounded">
+<div class="font-data-mono text-status-success font-bold">0.86 kg CO₂e</div>
+<span class="font-label-xs text-label-xs text-status-success">Score ESG : Gold (98% vert)</span>
+</td>
+<td class="py-3 px-3">
+<div class="font-data-mono text-text-primary font-semibold">0.94 kg CO₂e</div>
+<span class="font-label-xs text-label-xs text-text-muted">Score ESG : Platinum</span>
+</td>
+</tr>
+<!-- Row 6: Financial Solidness -->
+<tr class="hover:bg-surface-panel/50 transition-colors">
+<td class="py-3 px-3">
+<div class="font-semibold text-text-primary flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-primary">account_balance</span>
+<span>Solidité Financière &amp; Risque</span>
+</div>
+<span class="font-label-xs text-label-xs text-text-muted">Dun &amp; Bradstreet / Altman Z-Score</span>
+</td>
+<td class="py-3 px-3 font-data-mono text-label-xs text-text-muted">10%</td>
+<td class="py-3 px-3">
+<div class="font-data-mono text-text-primary font-semibold">Z = 3.42 (Faible)</div>
+<span class="font-label-xs text-label-xs text-status-success">Risque défaillance &lt; 0.5%</span>
+</td>
+<td class="py-3 px-3 bg-surface-space/40 rounded">
+<div class="font-data-mono text-signal-cyan font-bold">Z = 4.10 (Très Solide)</div>
+<span class="font-label-xs text-label-xs text-status-success">Notation D&amp;B : 5A1</span>
+</td>
+<td class="py-3 px-3">
+<div class="font-data-mono text-text-primary font-semibold">Z = 3.95 (Très Solide)</div>
+<span class="font-label-xs text-label-xs text-status-success">Notation D&amp;B : 5A1</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Action Footer for comparison table -->
+<div class="flex items-center justify-between pt-2">
+<div class="flex items-center gap-3 text-label-xs font-label-xs text-text-muted">
+<span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-accent-electric"></span> STMicro</span>
+<span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-signal-cyan"></span> NXP Semiconductors</span>
+<span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-secondary"></span> Infineon</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="px-3 py-1.5 rounded-lg bg-surface-panel hover:bg-surface-variant font-label-md text-label-md text-text-primary transition-colors">
+            Ajuster la pondération
+          </button>
+<button class="px-3 py-1.5 rounded-lg bg-secondary-container hover:brightness-110 font-label-md text-label-md text-text-primary transition-colors">
+            Initier Négociation Ciblée
+          </button>
+</div>
+</div>
+</div>
+<!-- Visual Benchmarking Analytics: Spider Radar & TCO Breakdown (4 Cols) -->
+<div class="lg:col-span-4 flex flex-col space-y-space-md">
+<!-- Radar / Spider Chart Card -->
+<div class="bg-surface-depth rounded-xl p-space-md shadow-lg flex flex-col items-center">
+<div class="w-full flex items-center justify-between mb-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-signal-cyan text-[18px]">hub</span>
+<span class="font-headline-sm text-headline-sm text-text-primary">Profils d'Excellence (Radar)</span>
+</div>
+<span class="font-label-xs text-label-xs text-text-muted font-data-mono">6 Axes</span>
+</div>
+<!-- Inline SVG Radar Visualization -->
+<div class="relative w-64 h-64 flex items-center justify-center my-2">
+<svg class="w-full h-full overflow-visible" viewbox="0 0 240 240">
+<!-- Concentric Polygons (Web) -->
+<polygon class="text-surface-variant/40" fill="none" points="120,20 206,70 206,170 120,220 34,170 34,70" stroke="currentColor" stroke-width="1"></polygon>
+<polygon class="text-surface-variant/40" fill="none" points="120,50 178,85 178,155 120,190 62,155 62,85" stroke="currentColor" stroke-width="1"></polygon>
+<polygon class="text-surface-variant/40" fill="none" points="120,80 150,97 150,143 120,160 90,143 90,97" stroke="currentColor" stroke-width="1"></polygon>
+<!-- Axis lines -->
+<line class="text-surface-variant/60" stroke="currentColor" stroke-dasharray="2 2" stroke-width="1" x1="120" x2="120" y1="120" y2="20"></line>
+<line class="text-surface-variant/60" stroke="currentColor" stroke-dasharray="2 2" stroke-width="1" x1="120" x2="206" y1="120" y2="70"></line>
+<line class="text-surface-variant/60" stroke="currentColor" stroke-dasharray="2 2" stroke-width="1" x1="120" x2="206" y1="120" y2="170"></line>
+<line class="text-surface-variant/60" stroke="currentColor" stroke-dasharray="2 2" stroke-width="1" x1="120" x2="120" y1="120" y2="220"></line>
+<line class="text-surface-variant/60" stroke="currentColor" stroke-dasharray="2 2" stroke-width="1" x1="120" x2="34" y1="120" y2="170"></line>
+<line class="text-surface-variant/60" stroke="currentColor" stroke-dasharray="2 2" stroke-width="1" x1="120" x2="34" y1="120" y2="70"></line>
+<!-- STMicro Polygon (Accent Electric) -->
+<polygon class="opacity-70" fill="none" points="120,55 180,88 170,160 120,195 55,148 60,95" stroke="#3678FF" stroke-width="2"></polygon>
+<!-- Infineon Polygon (Secondary) -->
+<polygon class="opacity-80" fill="none" points="120,40 185,80 190,165 120,200 68,155 52,80" stroke="#b4c5ff" stroke-dasharray="3 3" stroke-width="1.5"></polygon>
+<!-- NXP Polygon (Signal Cyan) - Dominated -->
+<polygon fill="rgba(72, 224, 232, 0.18)" points="120,28 198,73 195,168 120,212 40,166 42,76" stroke="#48E0E8" stroke-width="2.5"></polygon>
+<!-- Axis Labels -->
+<text class="fill-on-surface-variant text-[9px] font-sans" text-anchor="middle" x="120" y="12">TCO (Prix)</text>
+<text class="fill-on-surface-variant text-[9px] font-sans" text-anchor="start" x="212" y="68">Lead Time</text>
+<text class="fill-on-surface-variant text-[9px] font-sans" text-anchor="start" x="212" y="176">Qualité PPM</text>
+<text class="fill-on-surface-variant text-[9px] font-sans" text-anchor="middle" x="120" y="235">ESG Carbone</text>
+<text class="fill-on-surface-variant text-[9px] font-sans" text-anchor="end" x="28" y="176">Finance</text>
+<text class="fill-on-surface-variant text-[9px] font-sans" text-anchor="end" x="28" y="68">Flexibilité</text>
+</svg>
+</div>
+<div class="w-full flex items-center justify-between text-label-xs font-label-xs pt-2">
+<span class="text-text-muted">Couverture globale des risques :</span>
+<span class="text-signal-cyan font-bold font-data-mono">NXP +14 pts d'avance</span>
+</div>
+</div>
+<!-- TCO Anatomy Breakdown Card -->
+<div class="bg-surface-depth rounded-xl p-space-md shadow-lg flex flex-col space-y-space-sm flex-1">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-signal-cyan text-[18px]">pie_chart</span>
+<span class="font-headline-sm text-headline-sm text-text-primary">Décomposition du TCO Unitaire</span>
+</div>
+<span class="font-label-xs text-label-xs text-status-success font-data-mono">-1.35 €/u</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-muted">
+          Comparaison structurelle du coût complet unitaire entre le titulaire actuel (STMicro) et le challenger préconisé (NXP).
+        </p>
+<!-- Comparative Stacked Bars -->
+<div class="space-y-3 pt-2">
+<!-- STMicro Bar -->
+<div class="space-y-1">
+<div class="flex justify-between font-label-xs text-label-xs">
+<span class="text-text-primary font-semibold">STMicroelectronics</span>
+<span class="font-data-mono text-text-muted">14.80 € Total</span>
+</div>
+<div class="h-3 w-full bg-surface-space rounded-full overflow-hidden flex">
+<div class="bg-accent-electric h-full" style="width: 72%" title="Prix Achat Base : 10.65 €"></div>
+<div class="bg-signal-cyan h-full" style="width: 12%" title="Fret &amp; Droits : 1.80 €"></div>
+<div class="bg-status-warning h-full" style="width: 16%" title="Coûts Rebuts/Non-Qualité : 2.35 €"></div>
+</div>
+</div>
+<!-- NXP Bar -->
+<div class="space-y-1">
+<div class="flex justify-between font-label-xs text-label-xs">
+<span class="text-signal-cyan font-semibold">NXP Semiconductors (Optimisé)</span>
+<span class="font-data-mono text-status-success font-bold">13.45 € (-9.1%)</span>
+</div>
+<div class="h-3 w-full bg-surface-space rounded-full overflow-hidden flex ring-1 ring-signal-cyan/40">
+<div class="bg-accent-electric h-full" style="width: 75%" title="Prix Achat Base : 10.10 €"></div>
+<div class="bg-signal-cyan h-full" style="width: 16%" title="Fret &amp; Droits : 2.15 €"></div>
+<div class="bg-status-warning h-full" style="width: 9%" title="Coûts Rebuts/Non-Qualité : 1.20 €"></div>
+</div>
+</div>
+</div>
+<!-- Legend for TCO Breakdown -->
+<div class="grid grid-cols-3 gap-1 pt-2 font-label-xs text-label-xs text-text-muted">
+<div class="flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-accent-electric shrink-0"></span>
+<span class="truncate">Prix Usine</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-signal-cyan shrink-0"></span>
+<span class="truncate">Fret/Douane</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-status-warning shrink-0"></span>
+<span class="truncate">PPM/Assurance</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Operational Facilities & Global Lead Logistics Section -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-space-md">
+<!-- Facility 1: STMicro Crolles -->
+<div class="bg-surface-depth rounded-xl p-space-md shadow-md space-y-space-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-xs text-label-xs uppercase text-accent-electric font-semibold">Site de Fabrication Principal</span>
+<span class="font-label-xs text-label-xs px-2 py-0.5 rounded bg-surface-panel text-text-muted">France</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-text-primary">Fab 300mm - Crolles (FR)</h4>
+<p class="font-body-sm text-body-sm text-text-muted mt-1">Capacité nominale saturée à 94%. Expéditions régulières par fret routier direct vers Hub Paris-Nord (Lead Time logistique : 24h).</p>
+</div>
+<div class="pt-2 flex items-center justify-between font-label-xs text-label-xs text-text-muted">
+<span>Taux de service logistique :</span>
+<span class="font-data-mono text-status-warning font-semibold">88.2%</span>
+</div>
+</div>
+<!-- Facility 2: NXP Nijmegen -->
+<div class="bg-surface-depth rounded-xl p-space-md shadow-md space-y-space-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-xs text-label-xs uppercase text-signal-cyan font-semibold">Site Haut Volume Homologué</span>
+<span class="font-label-xs text-label-xs px-2 py-0.5 rounded bg-surface-panel text-text-muted">Pays-Bas</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-text-primary">IC Wafer Fab - Nijmegen (NL)</h4>
+<p class="font-body-sm text-body-sm text-text-muted mt-1">Capacité disponible à 78%. Lignes automatisées sous azote avec hub tampon à Rotterdam pour expédition rail/route sous 36h.</p>
+</div>
+<div class="pt-2 flex items-center justify-between font-label-xs text-label-xs text-text-muted">
+<span>Taux de service logistique :</span>
+<span class="font-data-mono text-status-success font-semibold">97.6%</span>
+</div>
+</div>
+<!-- Facility 3: Infineon Dresden -->
+<div class="bg-surface-depth rounded-xl p-space-md shadow-md space-y-space-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-xs text-label-xs uppercase text-secondary font-semibold">Site Smart Power &amp; Sensor</span>
+<span class="font-label-xs text-label-xs px-2 py-0.5 rounded bg-surface-panel text-text-muted">Allemagne</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-text-primary">Smart Power Fab - Dresden (DE)</h4>
+<p class="font-body-sm text-body-sm text-text-muted mt-1">Extension Phase 4 active. Forte résilience énergétique avec certification ISO 50001 et corridors de fret vert.</p>
+</div>
+<div class="pt-2 flex items-center justify-between font-label-xs text-label-xs text-text-muted">
+<span>Taux de service logistique :</span>
+<span class="font-data-mono text-status-success font-semibold">94.8%</span>
+</div>
+</div>
+</div>
+<!-- Bottom Execution Bar: Contract Transition & Multi-Sourcing Allocation -->
+<div class="bg-surface-panel rounded-xl p-space-md flex flex-col md:flex-row items-center justify-between gap-space-md shadow-xl">
+<div class="flex items-center gap-space-md">
+<div class="w-10 h-10 rounded-full bg-signal-cyan/15 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-signal-cyan text-[22px]">swap_horiz</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-text-primary">Générer le projet de contrat cadre (Multi-sourcing 70/30)</span>
+<span class="font-body-sm text-body-sm text-text-muted">Intègre les grilles dégressives NXP dès 250k pcs et le maintien de la qualification STMicro.</span>
+</div>
+</div>
+<div class="flex items-center gap-space-sm w-full md:w-auto justify-end">
+<button class="px-4 py-2 bg-surface-depth hover:bg-surface-variant text-on-surface rounded-lg font-headline-sm text-headline-sm transition-colors">
+        Simuler autre volume
+      </button>
+<button class="px-5 py-2 bg-signal-cyan text-on-tertiary-fixed font-bold rounded-lg font-headline-sm text-headline-sm hover:brightness-110 active:scale-95 transition-all shadow-md">
+        Valider &amp; Transmettre au CPO
+      </button>
+</div>
+</div>
+</div></main></div></body></html>

@@ -1,0 +1,43 @@
+# ============================================================================
+#  StockMind AI — fichiers exclus du versionnement et du livrable
+# ============================================================================
+
+# --- Secrets et configuration locale ---------------------------------------
+# Le .env contient les identifiants de base et la clé API Gemini :
+# il ne doit JAMAIS être versionné ni livré. Seuls les modèles sont conservés.
+.env
+.env.*
+!.env.example
+!.env.production.example
+
+# --- Journaux et fichiers d'exécution --------------------------------------
+storage/logs/*
+!storage/logs/.gitignore
+storage/cache/*
+!storage/cache/.gitignore
+storage/backups/*
+!storage/backups/.gitignore
+storage/tmp/
+*.log
+
+# --- Fichiers temporaires de test ------------------------------------------
+tmp-*
+tmp_*
+*.tmp
+
+# --- Livrable produit localement ------------------------------------------
+dist/
+
+# --- Dépendances et outils ------------------------------------------------
+# vendor/ est réinstallable par « composer install » ; composer.lock est
+# versionné pour garantir des versions identiques du côté de l'outillage.
+vendor/
+.phpunit.cache/
+node_modules/
+
+# --- Divers ---------------------------------------------------------------
+.DS_Store
+Thumbs.db
+*.swp
+*.bak
+debug_*.php

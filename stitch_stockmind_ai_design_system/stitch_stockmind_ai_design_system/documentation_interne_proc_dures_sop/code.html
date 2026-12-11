@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="fr"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-primary":"#25304a","on-tertiary-fixed-variant":"#004f53","surface-variant":"#273647","on-surface":"#d4e4fa","surface-panel":"#14233F","surface-container-high":"#1c2b3c","surface-container-lowest":"#010f1f","on-surface-variant":"#c6c6ce","on-error-container":"#ffdad6","on-tertiary-fixed":"#002021","on-primary-container":"#76819f","accent-electric":"#3678FF","on-error":"#690005","surface-container":"#122131","on-secondary-container":"#cdd7ff","alert-coral":"#FF855E","surface":"#051424","on-secondary-fixed":"#00174b","signal-cyan":"#48E0E8","on-tertiary-container":"#009096","inverse-primary":"#535e7b","surface-tint":"#bbc6e7","surface-bright":"#2c3a4c","error-container":"#93000a","tertiary":"#3fdae2","text-primary":"#F8FAFC","on-primary-fixed-variant":"#3b4662","primary":"#bbc6e7","secondary-container":"#0053db","error":"#ffb4ab","secondary-fixed-dim":"#b4c5ff","surface-container-low":"#0d1c2d","status-warning":"#F59E0B","secondary-fixed":"#dbe1ff","primary-container":"#0b1730","status-success":"#10B981","surface-dim":"#051424","tertiary-fixed-dim":"#3fdae2","tertiary-fixed":"#65f7ff","secondary":"#b4c5ff","border-interactive":"#334155","on-primary-fixed":"#0f1b34","outline":"#8f9098","on-secondary":"#002a78","on-background":"#d4e4fa","surface-depth":"#0B1730","primary-fixed":"#d9e2ff","status-danger":"#EF4444","inverse-on-surface":"#233143","on-tertiary":"#003739","outline-variant":"#45464d","surface-space":"#0B1224","background":"#051424","tertiary-container":"#001c1e","primary-fixed-dim":"#bbc6e7","inverse-surface":"#d4e4fa","surface-container-highest":"#273647","border-subtle":"#1E293B","on-secondary-fixed-variant":"#003ea8","text-muted":"#64748B"},borderRadius:{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},spacing:{"space-lg":"1.5rem","space-xs":"0.25rem","margin":"1rem","gutter-desktop":"1.5rem","gutter":"1rem","space-md":"1rem","space-sm":"0.5rem","space-2xl":"3rem","margin-desktop":"2rem","space-xl":"2rem"},fontFamily:{"body-sm":["Inter"],"body-lg":["Inter"],"data-mono":["Inter"],"headline-lg":["Manrope"],"label-xs":["Inter"],"label-md":["Inter"],"body-md":["Inter"],"display-lg":["Manrope"],"headline-sm":["Manrope"],"display-lg-mobile":["Manrope"],"kpi-value":["Manrope"],"headline-xl":["Manrope"]},fontSize:{"body-sm":["13px",{lineHeight:"18px",fontWeight:"400"}],"body-lg":["16px",{lineHeight:"24px",fontWeight:"400"}],"data-mono":["13px",{lineHeight:"18px",letterSpacing:"0.01em",fontWeight:"500"}],"headline-lg":["20px",{lineHeight:"28px",letterSpacing:"-0.01em",fontWeight:"600"}],"label-xs":["11px",{lineHeight:"14px",letterSpacing:"0.04em",fontWeight:"600"}],"label-md":["12px",{lineHeight:"16px",letterSpacing:"0.02em",fontWeight:"600"}],"body-md":["14px",{lineHeight:"20px",fontWeight:"400"}],"display-lg":["32px",{lineHeight:"40px",letterSpacing:"-0.02em",fontWeight:"700"}],"headline-sm":["16px",{lineHeight:"24px",letterSpacing:"-0.005em",fontWeight:"600"}],"display-lg-mobile":["26px",{lineHeight:"32px",letterSpacing:"-0.015em",fontWeight:"700"}],"kpi-value":["28px",{lineHeight:"34px",letterSpacing:"-0.02em",fontWeight:"700"}],"headline-xl":["24px",{lineHeight:"32px",letterSpacing:"-0.015em",fontWeight:"600"}]}}}}</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-72 bg-surface-depth z-50 flex flex-col justify-between py-space-md"><div class="flex flex-col gap-space-md"><div class="px-space-md flex items-center justify-between"><div class="flex items-center gap-space-sm"><div class="w-8 h-8 rounded-lg bg-surface-panel flex items-center justify-center"><span class="material-symbols-outlined text-signal-cyan text-[20px]">hub</span></div><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-text-primary tracking-tight">StockMind<span class="text-signal-cyan">.AI</span></span><span class="font-label-xs text-label-xs uppercase tracking-wider text-text-muted">SCM Command Center</span></div></div><div class="flex items-center gap-1.5 px-2 py-0.5 rounded bg-surface-space"><span class="w-1.5 h-1.5 rounded-full bg-status-success"></span><span class="font-label-xs text-label-xs text-on-surface-variant font-mono">v4.2</span></div></div><nav class="flex-1 px-space-sm space-y-space-md overflow-y-auto" data-active-classes="bg-surface-panel text-signal-cyan font-bold"><div class="space-y-1"><div class="px-space-sm py-1 font-label-xs text-label-xs uppercase tracking-wider text-text-muted">Supervision Globale</div><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-all" data-path="tableau-de-bord" href="#"><span class="material-symbols-outlined text-[18px]">dashboard</span><span class="font-body-sm text-body-sm">Tableau de bord</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-all" data-path="stocks-et-inventaires" href="#"><span class="material-symbols-outlined text-[18px]">inventory_2</span><span class="font-body-sm text-body-sm">Stocks &amp; Inventaires</span></a></div><div class="space-y-1"><div class="px-space-sm py-1 font-label-xs text-label-xs uppercase tracking-wider text-text-muted">Event Streaming &amp; Temps Réel</div><a class="flex items-center justify-between px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-all" data-path="flux-devenements-live" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px]">stream</span><span class="font-body-sm text-body-sm">Flux d'Événements Live</span></div><span class="w-2 h-2 rounded-full bg-status-success"></span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-all" data-path="pipeline-telemetrique-e2e" href="#"><span class="material-symbols-outlined text-[18px]">conversion_path</span><span class="font-body-sm text-body-sm">Pipeline Télémétrique E2E</span></a></div><div class="space-y-1"><div class="px-space-sm py-1 font-label-xs text-label-xs uppercase tracking-wider text-text-muted">IA Prédictive &amp; Télémétrie SCM</div><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-all" data-path="ia-predictive-et-telemetrie-scm" href="#"><span class="material-symbols-outlined text-[18px] text-signal-cyan">psychology</span><span class="font-body-sm text-body-sm">Moteurs Prédictifs &amp; IA</span></a></div><div class="space-y-1"><div class="px-space-sm py-1 font-label-xs text-label-xs uppercase tracking-wider text-text-muted">Analytics &amp; Stratégie</div><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-all" data-path="analytics-et-strategie" href="#"><span class="material-symbols-outlined text-[18px]">analytics</span><span class="font-body-sm text-body-sm">Analytics &amp; Stratégie</span></a></div><div class="space-y-1"><div class="px-space-sm py-1 font-label-xs text-label-xs uppercase tracking-wider text-text-muted">Exécution Supply Chain</div><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-all" data-path="execution-supply-chain" href="#"><span class="material-symbols-outlined text-[18px]">local_shipping</span><span class="font-body-sm text-body-sm">Exécution Supply Chain</span></a></div><div class="space-y-1"><div class="px-space-sm py-1 font-label-xs text-label-xs uppercase tracking-wider text-text-muted">Gouvernance &amp; Audit</div><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-panel hover:text-on-surface transition-all" data-path="gouvernance-et-audit" href="#"><span class="material-symbols-outlined text-[18px]">verified_user</span><span class="font-body-sm text-body-sm">Gouvernance &amp; Audit</span></a></div></nav></div><div class="px-space-sm pt-space-sm"><div class="p-space-sm rounded-lg bg-surface-space flex flex-col gap-2"><div class="flex items-center justify-between"><span class="font-label-xs text-label-xs text-text-muted uppercase">SCM Engine Core</span><span class="font-label-xs text-label-xs text-status-success">99.98% UP</span></div><div class="w-full h-1 bg-surface-container rounded-full overflow-hidden"><div class="w-4/5 h-full bg-signal-cyan rounded-full"></div></div></div></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-16 bg-surface-depth/90 backdrop-blur-xl z-40 flex items-center justify-between px-space-lg shadow-[0_1px_8px_rgba(0,0,0,0.25)]"><div class="flex items-center gap-space-md"><div class="relative w-80"><span class="material-symbols-outlined absolute left-3 top-2.5 text-text-muted text-[18px]">search</span><input class="w-full h-10 pl-9 pr-4 rounded-lg bg-surface-space text-text-primary placeholder:text-text-muted font-body-sm text-body-sm focus:outline-none focus:ring-1 focus:ring-accent-electric transition-all" placeholder="Rechercher SKU, nœud, lot, télémétrie..." type="text"/></div><div class="hidden xl:flex items-center gap-space-sm"><div class="flex items-center gap-2 px-space-sm py-1 rounded bg-surface-space"><span class="w-2 h-2 rounded-full bg-signal-cyan animate-pulse"></span><span class="font-label-xs text-label-xs text-on-surface uppercase">Kafka: Active</span></div><div class="flex items-center gap-2 px-space-sm py-1 rounded bg-surface-space"><span class="w-2 h-2 rounded-full bg-status-success"></span><span class="font-label-xs text-label-xs text-on-surface uppercase">SSE/WS: Sync</span></div><div class="flex items-center gap-2 px-space-sm py-1 rounded bg-surface-space"><span class="font-data-mono text-data-mono text-signal-cyan">12ms</span><span class="font-label-xs text-label-xs text-text-muted">RTT</span></div><div class="flex items-center gap-1.5 px-space-sm py-1 rounded bg-surface-panel"><span class="font-label-xs text-label-xs text-accent-electric uppercase font-bold">PROD-EU-CENTRAL</span></div></div></div><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-sm"><button class="w-9 h-9 rounded-lg bg-surface-panel hover:bg-surface-container-high flex items-center justify-center transition-colors relative"><span class="material-symbols-outlined text-on-surface-variant text-[20px]">notifications</span><span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-alert-coral"></span></button><button class="w-9 h-9 rounded-lg bg-surface-panel hover:bg-surface-container-high flex items-center justify-center transition-colors"><span class="material-symbols-outlined text-on-surface-variant text-[20px]">tune</span></button></div><div class="flex items-center gap-space-sm pl-space-sm"><div class="flex flex-col items-end"><span class="font-body-sm text-body-sm text-text-primary font-medium">Cmd. R. Vance</span><span class="font-label-xs text-label-xs text-signal-cyan uppercase">Logistics Director</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="relative pt-16 bg-surface min-h-screen"><div class="flex flex-col w-full">
+<!-- Command Header & Breadcrumb Info -->
+<div class="px-space-lg py-space-md bg-surface-space border-b border-border-subtle flex flex-col gap-space-md">
+<div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-space-md">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-space-sm">
+<span class="font-label-xs text-label-xs uppercase tracking-wider text-signal-cyan font-mono">SCM-DOC // GOUVERNANCE &amp; QUALITÉ</span>
+<span class="w-1 h-1 rounded-full bg-text-muted"></span>
+<span class="font-label-xs text-label-xs text-text-muted">Répertoire Centralisé SOP v4.8</span>
+</div>
+<h1 class="font-headline-xl text-headline-xl text-text-primary tracking-tight">Procédures Opérationnelles Standard (SOP) &amp; Règles de Gestion Métier</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant max-w-4xl">Gouvernance logistique, protocoles d'intervention quai/entrepôt et politiques d'approbation automatisées par IA prédictive sous certification continue.</p>
+</div>
+<!-- Action Group -->
+<div class="flex items-center flex-wrap gap-space-sm">
+<button class="h-10 px-4 rounded-lg bg-surface-panel hover:bg-surface-container-high text-text-primary font-body-sm text-body-sm flex items-center gap-2 transition-all">
+<span class="material-symbols-outlined text-[18px] text-signal-cyan">history</span>
+<span>Changelog v4.8</span>
+</button>
+<button class="h-10 px-4 rounded-lg bg-surface-panel hover:bg-surface-container-high text-text-primary font-body-sm text-body-sm flex items-center gap-2 transition-all">
+<span class="material-symbols-outlined text-[18px] text-accent-electric">picture_as_pdf</span>
+<span>Exporter Recueil PDF</span>
+</button>
+<button class="h-10 px-4 rounded-lg bg-accent-electric hover:bg-secondary-container text-text-primary font-body-sm text-body-sm font-medium flex items-center gap-2 shadow-lg shadow-accent-electric/20 active:scale-[0.98] transition-all">
+<span class="material-symbols-outlined text-[18px]">add_task</span>
+<span>Nouvelle Procédure / RFC</span>
+</button>
+</div>
+</div>
+<!-- Governance Badges & Compliance Bar -->
+<div class="flex flex-wrap items-center justify-between gap-space-sm pt-space-xs">
+<div class="flex items-center flex-wrap gap-2">
+<div class="h-6 px-2.5 rounded-full bg-status-success/10 border border-status-success/30 flex items-center gap-1.5">
+<span class="material-symbols-outlined text-status-success text-[14px]">verified</span>
+<span class="font-label-xs text-label-xs uppercase tracking-wider text-status-success">ISO 9001:2015 Certifié</span>
+</div>
+<div class="h-6 px-2.5 rounded-full bg-signal-cyan/10 border border-signal-cyan/30 flex items-center gap-1.5">
+<span class="material-symbols-outlined text-signal-cyan text-[14px]">published_with_changes</span>
+<span class="font-label-xs text-label-xs tracking-wide text-signal-cyan">Dernière révision: 12 Fév 2025</span>
+</div>
+<div class="h-6 px-2.5 rounded-full bg-surface-panel flex items-center gap-1.5">
+<span class="material-symbols-outlined text-on-surface-variant text-[14px]">security</span>
+<span class="font-label-xs text-label-xs text-on-surface-variant">Direction Qualité SCM Core</span>
+</div>
+</div>
+<div class="flex items-center gap-4 text-text-muted">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-status-success"></span>
+<span class="font-data-mono text-data-mono text-text-primary">142</span>
+<span class="font-label-xs text-label-xs uppercase">Règles En Vigueur</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-status-warning"></span>
+<span class="font-data-mono text-data-mono text-text-primary">4</span>
+<span class="font-label-xs text-label-xs uppercase">RFC En Révision</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Main Body Grid: Dual Column Layout -->
+<div class="p-space-lg flex flex-col gap-space-lg">
+<!-- Semantic Search and Multi-Dimensional Filter Deck -->
+<div class="bg-surface-depth rounded-xl p-space-md border border-border-subtle shadow-md flex flex-col gap-space-md">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-sm items-center">
+<!-- Natural Language / Semantic Search Bar -->
+<div class="lg:col-span-6 relative">
+<span class="material-symbols-outlined absolute left-3.5 top-2.5 text-signal-cyan text-[20px]">smart_toy</span>
+<input class="w-full h-11 pl-11 pr-24 rounded-lg bg-surface-space border border-border-interactive text-text-primary placeholder:text-text-muted font-body-sm text-body-sm focus:outline-none focus:border-signal-cyan transition-colors" placeholder="Rechercher par sémantique, mot-clé, code SOP ou seuil d'arbitrage..." type="text" value="écart de pesée quai litige déchargement"/>
+<div class="absolute right-2.5 top-2 flex items-center gap-1 bg-surface-panel px-2 py-1 rounded text-text-muted font-label-xs text-label-xs">
+<span>⌘</span><span>K</span>
+</div>
+</div>
+<!-- Semantic Query Suggestions -->
+<div class="lg:col-span-6 flex items-center gap-2 overflow-x-auto text-nowrap pb-1 lg:pb-0">
+<span class="font-label-xs text-label-xs uppercase tracking-wider text-text-muted flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">bolt</span> Suggestions:
+          </span>
+<button class="px-2.5 py-1 rounded bg-surface-panel hover:bg-surface-variant text-signal-cyan font-label-xs text-label-xs border border-signal-cyan/20 transition-colors">Tolérance pesée ±2.5%</button>
+<button class="px-2.5 py-1 rounded bg-surface-panel hover:bg-surface-variant text-on-surface-variant font-label-xs text-label-xs border border-border-subtle hover:text-text-primary transition-colors">Dérive froid &gt;6°C</button>
+<button class="px-2.5 py-1 rounded bg-surface-panel hover:bg-surface-variant text-on-surface-variant font-label-xs text-label-xs border border-border-subtle hover:text-text-primary transition-colors">Seuil PO 15 000 € IA</button>
+</div>
+</div>
+<!-- Filters Ribbon -->
+<div class="pt-space-xs border-t border-border-subtle grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<!-- Domaine SCM -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-xs text-label-xs uppercase tracking-wider text-text-muted">Domaine Opérationnel</label>
+<div class="relative">
+<select class="w-full h-9 px-3 rounded-lg bg-surface-space border border-border-subtle text-text-primary font-body-sm text-body-sm appearance-none focus:outline-none focus:border-accent-electric">
+<option selected="">Tous les domaines (6 actifs)</option>
+<option>Réception Quai &amp; Inbound</option>
+<option>Gestion des Litiges &amp; Déchargement</option>
+<option>Chaîne du Froid &amp; Pharma</option>
+<option>Picking, Emballage &amp; Sortie</option>
+<option>Arbitrage IA &amp; Dérogations</option>
+<option>Sécurité &amp; Sites Seveso</option>
+</select>
+<span class="material-symbols-outlined absolute right-2.5 top-2 text-text-muted pointer-events-none text-[18px]">expand_more</span>
+</div>
+</div>
+<!-- Criticité -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-xs text-label-xs uppercase tracking-wider text-text-muted">Niveau de Criticité &amp; Audit</label>
+<div class="relative">
+<select class="w-full h-9 px-3 rounded-lg bg-surface-space border border-border-subtle text-text-primary font-body-sm text-body-sm appearance-none focus:outline-none focus:border-accent-electric">
+<option selected="">Toutes les criticités</option>
+<option>Critique (Obligatoire &amp; Auditée)</option>
+<option>Élevée (Recommandée avec logs)</option>
+<option>Standard (Guide Pratique)</option>
+</select>
+<span class="material-symbols-outlined absolute right-2.5 top-2 text-text-muted pointer-events-none text-[18px]">expand_more</span>
+</div>
+</div>
+<!-- Statut d'application -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-xs text-label-xs uppercase tracking-wider text-text-muted">Cycle de Vie &amp; Statut</label>
+<div class="relative">
+<select class="w-full h-9 px-3 rounded-lg bg-surface-space border border-border-subtle text-text-primary font-body-sm text-body-sm appearance-none focus:outline-none focus:border-accent-electric">
+<option selected="">En vigueur (Live Prod)</option>
+<option>En consultation / RFC</option>
+<option>Révision planifiée (Q2 2025)</option>
+<option>Archivée / Obsolète</option>
+</select>
+<span class="material-symbols-outlined absolute right-2.5 top-2 text-text-muted pointer-events-none text-[18px]">expand_more</span>
+</div>
+</div>
+</div>
+</div>
+<!-- 2-Tier Content: Left = Rules Matrix (35%) / Right = Interactive SOP Viewer (65%) -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-space-lg items-start">
+<!-- LEFT PANE: Active Business Rules Matrix & Catalog -->
+<div class="xl:col-span-5 flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-signal-cyan text-[20px]">rule_folder</span>
+<h2 class="font-headline-sm text-headline-sm text-text-primary">Règles Métier &amp; Dérogations Actives</h2>
+</div>
+<span class="font-label-xs text-label-xs bg-surface-panel px-2 py-0.5 rounded text-signal-cyan font-mono">4 Règles Clés</span>
+</div>
+<!-- Rule Card 1: Active selection -->
+<div class="rounded-xl bg-surface-depth border-2 border-accent-electric p-space-md flex flex-col gap-space-sm relative shadow-lg shadow-accent-electric/5">
+<div class="flex items-start justify-between gap-2">
+<div class="flex items-center gap-2">
+<span class="font-data-mono text-data-mono text-signal-cyan font-semibold">REG-SCM-104</span>
+<span class="h-5 px-2 rounded bg-status-danger/15 text-status-danger border border-status-danger/30 font-label-xs text-label-xs uppercase">Auditée</span>
+</div>
+<span class="h-5 px-2 rounded bg-status-success/15 text-status-success font-label-xs text-label-xs uppercase">En Vigueur</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-text-primary">Tolérance Pesée Quai &amp; Détection Écarts</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Seuil critique fixé à <strong class="text-alert-coral font-medium">±2.5%</strong> par rapport au manifeste de fret WMS. Tout différentiel supérieur déclenche le blocage automatique de la palette, assignation du statut <span class="font-mono text-signal-cyan">QUARANTINE</span> et gel du bon de réception.
+          </p>
+<div class="bg-surface-space rounded-lg p-space-sm flex items-center justify-between text-text-muted font-label-xs text-label-xs">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px] text-signal-cyan">sensors</span> LiDAR &amp; Pont-Bascule IoT</span>
+<span class="text-text-primary font-mono">Déclenchement instantané &lt;250ms</span>
+</div>
+</div>
+<!-- Rule Card 2 -->
+<div class="rounded-xl bg-surface-depth border border-border-subtle hover:border-border-interactive p-space-md flex flex-col gap-space-sm transition-all cursor-pointer">
+<div class="flex items-start justify-between gap-2">
+<div class="flex items-center gap-2">
+<span class="font-data-mono text-data-mono text-accent-electric font-semibold">REG-IA-042</span>
+<span class="h-5 px-2 rounded bg-signal-cyan/15 text-signal-cyan border border-signal-cyan/30 font-label-xs text-label-xs uppercase">IA Autonome</span>
+</div>
+<span class="h-5 px-2 rounded bg-status-success/15 text-status-success font-label-xs text-label-xs uppercase">En Vigueur</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-text-primary">Seuils d'Autonomie d'Achat PO sans Validation</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Génération et passation d'ordres d'achat (PO) jusqu'à <strong class="text-text-primary">15 000 €</strong> validées par l'agent IA sans intervention humaine, conditionnées à un <span class="text-signal-cyan">F1-score &gt; 92%</span> et un Fournisseur certifié Rang A.
+          </p>
+<div class="bg-surface-space rounded-lg p-space-sm flex items-center justify-between text-text-muted font-label-xs text-label-xs">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px] text-accent-electric">psychology</span> Copilot SCM Autonomous</span>
+<span class="text-text-primary font-mono">Plafond Hebdo: 180k€</span>
+</div>
+</div>
+<!-- Rule Card 3 -->
+<div class="rounded-xl bg-surface-depth border border-border-subtle hover:border-border-interactive p-space-md flex flex-col gap-space-sm transition-all cursor-pointer">
+<div class="flex items-start justify-between gap-2">
+<div class="flex items-center gap-2">
+<span class="font-data-mono text-data-mono text-alert-coral font-semibold">REG-COLD-019</span>
+<span class="h-5 px-2 rounded bg-status-danger/15 text-status-danger border border-status-danger/30 font-label-xs text-label-xs uppercase">Seveso / Pharma</span>
+</div>
+<span class="h-5 px-2 rounded bg-status-success/15 text-status-success font-label-xs text-label-xs uppercase">En Vigueur</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-text-primary">Protocole Dérive Chaîne du Froid ARN &amp; Produits Sensibles</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Isolement sous sas cryogénique garanti sous <strong class="text-status-danger">15 minutes</strong> dès que la température dépasse <strong class="text-text-primary">+6.0°C</strong> pendant une durée continue supérieure à 30 minutes. Rejet du lot immédiat.
+          </p>
+<div class="bg-surface-space rounded-lg p-space-sm flex items-center justify-between text-text-muted font-label-xs text-label-xs">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px] text-alert-coral">ac_unit</span> Télémétrie BLE Quotidienne</span>
+<span class="text-status-danger font-mono">Zéro Tolérance</span>
+</div>
+</div>
+<!-- Rule Card 4 -->
+<div class="rounded-xl bg-surface-depth border border-border-subtle hover:border-border-interactive p-space-md flex flex-col gap-space-sm transition-all cursor-pointer">
+<div class="flex items-start justify-between gap-2">
+<div class="flex items-center gap-2">
+<span class="font-data-mono text-data-mono text-secondary font-semibold">REG-RMA-008</span>
+<span class="h-5 px-2 rounded bg-status-warning/15 text-status-warning border border-status-warning/30 font-label-xs text-label-xs uppercase">Finance / RMA</span>
+</div>
+<span class="h-5 px-2 rounded bg-status-success/15 text-status-success font-label-xs text-label-xs uppercase">En Vigueur</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-text-primary">Traitement des Retours &amp; Avoirs Commerciaux</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Délai d'arbitrage max fixé à <strong class="text-text-primary">48h ouvrées</strong>. Destruction et constat d'huissier obligatoires si le scellé d'origine est rompu pour la catégorie <span class="text-signal-cyan">Aéronautique critique</span>.
+          </p>
+<div class="bg-surface-space rounded-lg p-space-sm flex items-center justify-between text-text-muted font-label-xs text-label-xs">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px] text-status-warning">assignment_late</span> Audit Douane &amp; Conformité</span>
+<span class="text-text-primary font-mono">Audit Log Automatisé</span>
+</div>
+</div>
+</div>
+<!-- RIGHT PANE: Interactive Active SOP Viewer -->
+<div class="xl:col-span-7 flex flex-col gap-space-md">
+<!-- Viewer Document Box -->
+<div class="bg-surface-depth rounded-xl border border-border-interactive p-space-lg flex flex-col gap-space-lg shadow-xl">
+<!-- Document Header -->
+<div class="flex flex-col gap-space-sm border-b border-border-subtle pb-space-md">
+<div class="flex flex-wrap items-center justify-between gap-2">
+<div class="flex items-center gap-2">
+<span class="px-2.5 py-1 rounded bg-accent-electric text-white font-mono font-bold text-label-xs">SOP-WMS-208</span>
+<span class="text-text-muted text-label-xs font-mono">REV 3.4 // COMPLIANCE-SLA-01</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="h-8 px-3 rounded bg-surface-space hover:bg-surface-panel text-on-surface-variant text-label-xs flex items-center gap-1 transition-colors">
+<span class="material-symbols-outlined text-[16px]">print</span> Imprimer
+                </button>
+<button class="h-8 px-3 rounded bg-surface-space hover:bg-surface-panel text-on-surface-variant text-label-xs flex items-center gap-1 transition-colors">
+<span class="material-symbols-outlined text-[16px]">share</span> Partager
+                </button>
+</div>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-text-primary">Protocole de Gestion des Litiges &amp; Écarts au Déchargement</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Ce protocole détaille la conduite opérationnelle à adopter dès l'identification d'une non-conformité pondérale, volumétrique ou d'intégrité de palette sur les quais récepteurs de l'organisation.</p>
+<!-- Metadata Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-space-sm pt-space-xs">
+<div class="bg-surface-space rounded-lg p-space-sm flex flex-col">
+<span class="font-label-xs text-label-xs text-text-muted uppercase">Responsable Rédacteur</span>
+<span class="font-body-sm text-body-sm text-text-primary font-medium flex items-center gap-1.5 mt-0.5">
+<span class="material-symbols-outlined text-signal-cyan text-[16px]">account_circle</span>
+                  Alexandre V. (Resp. Quai)
+                </span>
+</div>
+<div class="bg-surface-space rounded-lg p-space-sm flex flex-col">
+<span class="font-label-xs text-label-xs text-text-muted uppercase">Périmètre d'Application</span>
+<span class="font-body-sm text-body-sm text-text-primary font-medium flex items-center gap-1.5 mt-0.5">
+<span class="material-symbols-outlined text-accent-electric text-[16px]">hub</span>
+                  Hubs CDG, Satolas, Duisbourg
+                </span>
+</div>
+<div class="bg-surface-space rounded-lg p-space-sm flex flex-col">
+<span class="font-label-xs text-label-xs text-text-muted uppercase">Rôles Intervenants</span>
+<span class="font-body-sm text-body-sm text-text-primary font-medium flex items-center gap-1.5 mt-0.5">
+<span class="material-symbols-outlined text-status-warning text-[16px]">groups</span>
+                  Cariste, Contrôleur QA, Acheteur
+                </span>
+</div>
+</div>
+</div>
+<!-- Section: Step-by-Step Interactive Workflow Diagram -->
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-xs text-label-xs uppercase tracking-wider text-signal-cyan font-mono">PROCÉDURE D'EXÉCUTION TECHNIQUE // FLUX LINÉAIRE</span>
+<span class="font-label-xs text-label-xs text-text-muted">4 Jalons Obligatoires</span>
+</div>
+<!-- Visual Flowchart Cards -->
+<div class="relative flex flex-col gap-3">
+<!-- Step 1 -->
+<div class="relative bg-surface-space rounded-xl p-space-md border border-border-interactive flex gap-space-md items-start group hover:border-signal-cyan transition-colors">
+<div class="w-8 h-8 rounded-full bg-signal-cyan/20 text-signal-cyan flex items-center justify-center font-mono font-bold text-label-md flex-shrink-0">
+                  01
+                </div>
+<div class="flex flex-col gap-1 flex-1">
+<div class="flex items-center justify-between">
+<span class="font-headline-sm text-headline-sm text-text-primary">Constat Contradictoire LiDAR / Poids</span>
+<span class="font-label-xs text-label-xs text-signal-cyan uppercase font-mono">Déclenchement T0</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                    Passage obligatoire de l'unité de manutention sur le portique d'inspection automatique. Détection d'un écart &gt; ±2.5% ou anomalie géométrique volumétrique. Arrêt immédiat de la chaîne de transit.
+                  </p>
+<div class="flex items-center gap-2 mt-1">
+<span class="font-label-xs text-label-xs bg-surface-panel px-2 py-0.5 rounded text-on-surface">Acteur : Cariste Réception</span>
+<span class="font-label-xs text-label-xs bg-surface-panel px-2 py-0.5 rounded text-signal-cyan font-mono">Tolérance ±2.5%</span>
+</div>
+</div>
+</div>
+<!-- Connecting Line Down -->
+<div class="w-0.5 h-3 bg-border-interactive ml-7"></div>
+<!-- Step 2 -->
+<div class="relative bg-surface-space rounded-xl p-space-md border border-border-interactive flex gap-space-md items-start group hover:border-accent-electric transition-colors">
+<div class="w-8 h-8 rounded-full bg-accent-electric/20 text-accent-electric flex items-center justify-center font-mono font-bold text-label-md flex-shrink-0">
+                  02
+                </div>
+<div class="flex flex-col gap-1 flex-1">
+<div class="flex items-center justify-between">
+<span class="font-headline-sm text-headline-sm text-text-primary">Numérisation CMR et Prise de Vues 3D</span>
+<span class="font-label-xs text-label-xs text-accent-electric uppercase font-mono">T0 + 10 min</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                    Téléversement via terminal mobile durci du bordereau de livraison émargé avec réserves écrites précises. Capture de 4 clichés géoréférencés sous éclairage calibré du litige (avarie, déconditionnement).
+                  </p>
+<div class="flex items-center gap-2 mt-1">
+<span class="font-label-xs text-label-xs bg-surface-panel px-2 py-0.5 rounded text-on-surface">Acteur : Contrôleur QA</span>
+<span class="font-label-xs text-label-xs bg-surface-panel px-2 py-0.5 rounded text-text-muted">Format RAW + Métadonnées GPS</span>
+</div>
+</div>
+</div>
+<!-- Connecting Line Down -->
+<div class="w-0.5 h-3 bg-border-interactive ml-7"></div>
+<!-- Step 3 -->
+<div class="relative bg-surface-space rounded-xl p-space-md border border-border-interactive flex gap-space-md items-start group hover:border-status-warning transition-colors">
+<div class="w-8 h-8 rounded-full bg-status-warning/20 text-status-warning flex items-center justify-center font-mono font-bold text-label-md flex-shrink-0">
+                  03
+                </div>
+<div class="flex flex-col gap-1 flex-1">
+<div class="flex items-center justify-between">
+<span class="font-headline-sm text-headline-sm text-text-primary">Basculement Statut QUARANTINE dans WMS</span>
+<span class="font-label-xs text-label-xs text-status-warning uppercase font-mono">Systémique</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                    Le stock est verrouillé virtuellement. Déplacement physique de la palette vers l'allée grillagée sécurisée Zone Z-LITIGE. Émission d'une étiquette rouge RFID d'interdiction de picking.
+                  </p>
+<div class="flex items-center gap-2 mt-1">
+<span class="font-label-xs text-label-xs bg-surface-panel px-2 py-0.5 rounded text-on-surface">Acteur : Système WMS / Contrôleur</span>
+<span class="font-label-xs text-label-xs bg-surface-panel px-2 py-0.5 rounded text-alert-coral font-mono">Tag RFID #E200-LOCK</span>
+</div>
+</div>
+</div>
+<!-- Connecting Line Down -->
+<div class="w-0.5 h-3 bg-border-interactive ml-7"></div>
+<!-- Step 4 -->
+<div class="relative bg-surface-space rounded-xl p-space-md border border-border-interactive flex gap-space-md items-start group hover:border-status-success transition-colors">
+<div class="w-8 h-8 rounded-full bg-status-success/20 text-status-success flex items-center justify-center font-mono font-bold text-label-md flex-shrink-0">
+                  04
+                </div>
+<div class="flex flex-col gap-1 flex-1">
+<div class="flex items-center justify-between">
+<span class="font-headline-sm text-headline-sm text-text-primary">Notification EDI Automatique &amp; Recours Transporteur</span>
+<span class="font-label-xs text-label-xs text-status-success uppercase font-mono">T0 + 30 min</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                    Envoi automatique du protocole EDI INVOIC/CONTRL avec dossier de preuves zippé au donneur d'ordre et transporteur. Gel des échéances financières jusqu'à clôture du litige.
+                  </p>
+<div class="flex items-center gap-2 mt-1">
+<span class="font-label-xs text-label-xs bg-surface-panel px-2 py-0.5 rounded text-on-surface">Acteur : Acheteur &amp; Broker EDI</span>
+<span class="font-label-xs text-label-xs bg-surface-panel px-2 py-0.5 rounded text-status-success font-mono">SLA Litige: &lt; 48H</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Section: Exception Handling Matrix Table -->
+<div class="flex flex-col gap-space-sm pt-space-xs">
+<span class="font-label-xs text-label-xs uppercase tracking-wider text-text-muted">Tableau des Dérogations &amp; Escalade d'Alerte</span>
+<div class="overflow-x-auto rounded-lg border border-border-subtle">
+<table class="w-full text-left font-body-sm text-body-sm">
+<thead class="bg-surface-space border-b border-border-subtle text-text-muted font-label-xs text-label-xs uppercase tracking-wider">
+<tr>
+<th class="py-2.5 px-4 font-semibold">Type d'Écart</th>
+<th class="py-2.5 px-4 font-semibold">Gravité</th>
+<th class="py-2.5 px-4 font-semibold">Pouvoir d'Arbitrage</th>
+<th class="py-2.5 px-4 font-semibold">Action Requise</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border-subtle bg-surface-depth/60">
+<tr class="hover:bg-surface-panel transition-colors">
+<td class="py-2.5 px-4 font-medium text-text-primary">Écart pesée 2.5% à 5% (Emballage humide)</td>
+<td class="py-2.5 px-4"><span class="h-5 px-2 rounded bg-status-warning/15 text-status-warning text-label-xs font-mono">Moyenne</span></td>
+<td class="py-2.5 px-4 text-on-surface-variant">Chef d'Équipe Quai</td>
+<td class="py-2.5 px-4 text-text-muted">Pesée manuelle témoin + recalcul tare</td>
+</tr>
+<tr class="hover:bg-surface-panel transition-colors">
+<td class="py-2.5 px-4 font-medium text-text-primary">Écart &gt; 5% ou colis manquant physique</td>
+<td class="py-2.5 px-4"><span class="h-5 px-2 rounded bg-status-danger/15 text-status-danger text-label-xs font-mono">Critique</span></td>
+<td class="py-2.5 px-4 text-on-surface-variant">Resp. Logistique Site</td>
+<td class="py-2.5 px-4 text-alert-coral font-medium">Refus partiel ou total avec réserve légale</td>
+</tr>
+<tr class="hover:bg-surface-panel transition-colors">
+<td class="py-2.5 px-4 font-medium text-text-primary">Scellé douanier / sécurisé brisé</td>
+<td class="py-2.5 px-4"><span class="h-5 px-2 rounded bg-status-danger/25 text-alert-coral border border-alert-coral/30 text-label-xs font-mono">Bloquant</span></td>
+<td class="py-2.5 px-4 text-on-surface-variant">Direction Qualité &amp; Juridique</td>
+<td class="py-2.5 px-4 text-text-muted">Mise sous séquestre immédiate + constat huissier</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Section: Attachments & Printable Forms -->
+<div class="flex flex-col gap-space-sm pt-space-xs border-t border-border-subtle">
+<span class="font-label-xs text-label-xs uppercase tracking-wider text-text-muted">Documents Associés &amp; Formulaires Types</span>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-sm">
+<div class="bg-surface-space p-space-sm rounded-lg border border-border-subtle flex items-center justify-between hover:border-border-interactive transition-colors">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded bg-surface-panel flex items-center justify-center text-accent-electric">
+<span class="material-symbols-outlined text-[20px]">description</span>
+</div>
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm text-text-primary font-medium">Modèle Constat d'Avarie Cerfa/CMR</span>
+<span class="font-label-xs text-label-xs text-text-muted">PDF Interactif // 412 KB</span>
+</div>
+</div>
+<button class="w-8 h-8 rounded hover:bg-surface-panel text-on-surface-variant flex items-center justify-center transition-colors">
+<span class="material-symbols-outlined text-[18px]">download</span>
+</button>
+</div>
+<div class="bg-surface-space p-space-sm rounded-lg border border-border-subtle flex items-center justify-between hover:border-border-interactive transition-colors">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded bg-surface-panel flex items-center justify-center text-signal-cyan">
+<span class="material-symbols-outlined text-[20px]">table_chart</span>
+</div>
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm text-text-primary font-medium">Grille d'Audit Fournisseur Inbound</span>
+<span class="font-label-xs text-label-xs text-text-muted">XLSX / Formulaire // 185 KB</span>
+</div>
+</div>
+<button class="w-8 h-8 rounded hover:bg-surface-panel text-on-surface-variant flex items-center justify-center transition-colors">
+<span class="material-symbols-outlined text-[18px]">download</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Section: Electronic Signature, Approval Ledger & Training Coverage -->
+<div class="bg-surface-depth rounded-xl border border-border-subtle p-space-md flex flex-col gap-space-md shadow-md">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-border-subtle pb-space-sm">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-status-success text-[20px]">draw</span>
+<h3 class="font-headline-sm text-headline-sm text-text-primary">Gouvernance, Signatures &amp; Émargement Terrain</h3>
+</div>
+<!-- Operator Readiness Metric -->
+<div class="flex items-center gap-3 bg-surface-space px-3 py-1.5 rounded-lg border border-border-subtle">
+<div class="flex flex-col items-end">
+<span class="font-label-xs text-label-xs text-text-muted uppercase">Conformité Terrain</span>
+<span class="font-mono font-bold text-status-success text-body-sm">94% Certifiés (188/200 Ops)</span>
+</div>
+<div class="w-9 h-9 rounded-full bg-surface-panel flex items-center justify-center relative">
+<svg class="w-8 h-8 transform -rotate-90" viewbox="0 0 36 36">
+<path class="text-surface-space" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3"></path>
+<path class="text-status-success" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="94, 100" stroke-width="3"></path>
+</svg>
+</div>
+</div>
+</div>
+<!-- Signers Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-sm">
+<!-- Signer 1 -->
+<div class="bg-surface-space rounded-lg p-space-sm border border-border-subtle flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<span class="font-label-xs text-label-xs text-text-muted uppercase">Qualité SCM Core</span>
+<span class="material-symbols-outlined text-status-success text-[16px]">check_circle</span>
+</div>
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm text-text-primary font-medium">Dr. Marc L.</span>
+<span class="font-label-xs text-label-xs text-text-muted">Directeur Assurance Qualité</span>
+</div>
+<div class="text-nowrap font-mono text-[11px] text-signal-cyan bg-surface-panel px-2 py-1 rounded flex items-center justify-between">
+<span>SHA-256 eIDAS</span>
+<span>08 Fév 2025</span>
+</div>
+</div>
+<!-- Signer 2 -->
+<div class="bg-surface-space rounded-lg p-space-sm border border-border-subtle flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<span class="font-label-xs text-label-xs text-text-muted uppercase">Opérations Logistiques</span>
+<span class="material-symbols-outlined text-status-success text-[16px]">check_circle</span>
+</div>
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm text-text-primary font-medium">Cmd. R. Vance</span>
+<span class="font-label-xs text-label-xs text-text-muted">Logistics Operations VP</span>
+</div>
+<div class="text-nowrap font-mono text-[11px] text-signal-cyan bg-surface-panel px-2 py-1 rounded flex items-center justify-between">
+<span>SHA-256 eIDAS</span>
+<span>10 Fév 2025</span>
+</div>
+</div>
+<!-- Signer 3 -->
+<div class="bg-surface-space rounded-lg p-space-sm border border-border-subtle flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<span class="font-label-xs text-label-xs text-text-muted uppercase">Conformité Légale</span>
+<span class="material-symbols-outlined text-status-success text-[16px]">check_circle</span>
+</div>
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm text-text-primary font-medium">Clara Benali</span>
+<span class="font-label-xs text-label-xs text-text-muted">Legal Compliance Officer</span>
+</div>
+<div class="text-nowrap font-mono text-[11px] text-signal-cyan bg-surface-panel px-2 py-1 rounded flex items-center justify-between">
+<span>SHA-256 eIDAS</span>
+<span>12 Fév 2025</span>
+</div>
+</div>
+</div>
+<!-- Bottom Action Confirmation -->
+<div class="bg-surface-space/60 rounded-lg p-space-sm flex flex-col sm:flex-row items-center justify-between gap-space-sm">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-signal-cyan text-[18px]">verified_user</span>
+<span class="font-body-sm text-body-sm text-on-surface">Vous êtes authentifié en tant que validateur d'entrepôt : <strong class="text-text-primary">Cmd. R. Vance</strong></span>
+</div>
+<button class="px-4 py-2 rounded-lg bg-surface-panel hover:bg-surface-variant border border-border-interactive text-signal-cyan font-label-md text-label-md flex items-center gap-2 transition-all">
+<span class="material-symbols-outlined text-[16px]">how_to_reg</span>
+<span>Déclarer Prise de Connaissance / Quittance</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div></main></div></body></html>
