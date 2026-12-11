@@ -73,7 +73,7 @@ B1 → B3, puis les lots metier restants.
 
 ## Lot 9 : scripts SQL de production et de démonstration — LIVRÉ
 - `database/stockmind_ai_production.sql` : schéma, référentiels, rôles et permissions, **un seul compte** `admin` (prénom et nom « Administrateur », e-mail `a-renseigner@example.invalid` à remplacer, mot de passe provisoire hors documentation, `must_change_pwd = 1`), **aucune** marque, catégorie, produit, client, simulation ni autre donnée fictive.
-- `database/stockmind_ai_demo.sql` régénéré depuis la base courante : 7 comptes, 66 produits, 12 marques, 19 catégories, 2 transferts, 3 simulations, 5 codes-barres, 184 prévisions.
+- `database/stockmind_ai_demo.sql` régénéré depuis la base courante : 7 comptes, 67 produits, 12 marques, 19 catégories, 2 transferts, 3 simulations, 5 codes-barres, 184 prévisions.
 - Preuve du 24/10/2026 sur **MySQL 8.4.7** (pas MariaDB) : deux bases vides créées, imports `EXIT=0`, smoke-test `12/12` sur chaque base importée. Sorties brutes dans `docs/TEST-RESULTS.md` § 14.
 
 ## Lot 10 : archive et intégration continue — LIVRÉ
@@ -102,7 +102,7 @@ B1 → B3, puis les lots metier restants.
   - La vue `operations/list.php` reste en service pour `/movements`.
 
 ## Lot 4 : scripts SQL livrables — LIVRÉ
-- `php cli/export-sql.php` produit `database/stockmind_ai_demo.sql` (7,4 Mo) et `database/stockmind_ai_production.sql` (161 Ko) depuis la base courante ; `--check` valide leur présence.
+- `php cli/export-sql.php` produit `database/stockmind_ai_demo.sql` (9,0 Mo) et `database/stockmind_ai_production.sql` (154 Ko) depuis la base courante ; `--check` valide leur présence.
 - Le script de démo purge les artefacts de test, ne garde qu'une génération de prévisions/recommandations et injecte des exemples dans `transfers`, `simulations` et `product_barcodes` pour qu'aucun écran ne s'ouvre vide ; le script de production ne contient que schéma, référentiels, rôles et un seul administrateur.
 - Restauration vérifiée en base vierge (`mysql sm_demo_check < database/stockmind_ai_demo.sql`) ; preuve enregistrée dans `docs/TEST-RESULTS.md`.
 

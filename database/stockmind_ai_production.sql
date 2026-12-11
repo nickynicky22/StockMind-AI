@@ -1,6 +1,6 @@
 -- ============================================================================
 -- StockMind AI — base de PRODUCTION
--- Généré le 2026-11-11 21:18 par cli/export-sql.php
+-- Généré le 2026-12-11 23:20 par cli/export-sql.php
 -- Import : mysql -u root -p stockmind_ai < database/stockmind_ai_production.sql
 -- Aucune donnée fictive : ni produits, ni clients, ni marques, ni catégories.
 -- Un seul compte : admin (prénom et nom « Administrateur »).
@@ -32,7 +32,7 @@ CREATE TABLE `ai_conversations` (
   UNIQUE KEY `uq_aiconv_uuid` (`uuid`),
   KEY `idx_aiconv_user` (`user_id`,`last_message_at`),
   CONSTRAINT `fk_aiconv_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=12 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 DROP TABLE IF EXISTS `ai_decisions`;
 CREATE TABLE `ai_decisions` (
@@ -69,7 +69,7 @@ CREATE TABLE `ai_decisions` (
   KEY `fk_dec_user` (`decided_by`),
   CONSTRAINT `fk_dec_rec` FOREIGN KEY (`recommendation_id`) REFERENCES `ai_recommendations` (`id`) ON DELETE SET NULL,
   CONSTRAINT `fk_dec_user` FOREIGN KEY (`decided_by`) REFERENCES `users` (`id`) ON DELETE SET NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=144 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 DROP TABLE IF EXISTS `ai_messages`;
 CREATE TABLE `ai_messages` (
@@ -92,7 +92,7 @@ CREATE TABLE `ai_messages` (
   PRIMARY KEY (`id`),
   KEY `idx_aimsg_conversation` (`conversation_id`,`created_at`),
   CONSTRAINT `fk_aimsg_conversation` FOREIGN KEY (`conversation_id`) REFERENCES `ai_conversations` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=23 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 DROP TABLE IF EXISTS `ai_recommendations`;
 CREATE TABLE `ai_recommendations` (
@@ -133,7 +133,7 @@ CREATE TABLE `ai_recommendations` (
   CONSTRAINT `fk_rec_product` FOREIGN KEY (`product_id`) REFERENCES `products` (`id`) ON DELETE CASCADE,
   CONSTRAINT `fk_rec_supplier` FOREIGN KEY (`supplier_id`) REFERENCES `suppliers` (`id`) ON DELETE CASCADE,
   CONSTRAINT `fk_rec_warehouse` FOREIGN KEY (`warehouse_id`) REFERENCES `warehouses` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=229 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 DROP TABLE IF EXISTS `alerts`;
 CREATE TABLE `alerts` (
@@ -176,7 +176,7 @@ CREATE TABLE `alerts` (
   CONSTRAINT `fk_alert_product` FOREIGN KEY (`product_id`) REFERENCES `products` (`id`) ON DELETE CASCADE,
   CONSTRAINT `fk_alert_supplier` FOREIGN KEY (`supplier_id`) REFERENCES `suppliers` (`id`) ON DELETE CASCADE,
   CONSTRAINT `fk_alert_warehouse` FOREIGN KEY (`warehouse_id`) REFERENCES `warehouses` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=321 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=503 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 DROP TABLE IF EXISTS `anomaly_detections`;
 CREATE TABLE `anomaly_detections` (
@@ -220,7 +220,7 @@ CREATE TABLE `anomaly_detections` (
   CONSTRAINT `fk_anom_product` FOREIGN KEY (`product_id`) REFERENCES `products` (`id`) ON DELETE CASCADE,
   CONSTRAINT `fk_anom_supplier` FOREIGN KEY (`supplier_id`) REFERENCES `suppliers` (`id`) ON DELETE CASCADE,
   CONSTRAINT `fk_anom_warehouse` FOREIGN KEY (`warehouse_id`) REFERENCES `warehouses` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=12 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=30 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 DROP TABLE IF EXISTS `audit_log`;
 CREATE TABLE `audit_log` (
@@ -246,7 +246,7 @@ CREATE TABLE `audit_log` (
   KEY `idx_audit_action` (`action`,`created_at`),
   KEY `idx_audit_created` (`created_at`),
   CONSTRAINT `fk_audit_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE SET NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=892 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 DROP TABLE IF EXISTS `backorders`;
 CREATE TABLE `backorders` (
@@ -270,7 +270,7 @@ CREATE TABLE `backorders` (
   CONSTRAINT `fk_bo_line` FOREIGN KEY (`sales_line_id`) REFERENCES `sales_order_lines` (`id`) ON DELETE CASCADE,
   CONSTRAINT `fk_bo_order` FOREIGN KEY (`sales_order_id`) REFERENCES `sales_orders` (`id`) ON DELETE CASCADE,
   CONSTRAINT `fk_bo_product` FOREIGN KEY (`product_id`) REFERENCES `products` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=259 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=297 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 DROP TABLE IF EXISTS `brands`;
 CREATE TABLE `brands` (
@@ -348,7 +348,7 @@ CREATE TABLE `customer_return_lines` (
   CONSTRAINT `fk_crl_dest` FOREIGN KEY (`destination_location_id`) REFERENCES `locations` (`id`) ON DELETE SET NULL,
   CONSTRAINT `fk_crl_product` FOREIGN KEY (`product_id`) REFERENCES `products` (`id`) ON DELETE RESTRICT,
   CONSTRAINT `fk_crl_return` FOREIGN KEY (`return_id`) REFERENCES `customer_returns` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=148 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=131 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 DROP TABLE IF EXISTS `customer_returns`;
 CREATE TABLE `customer_returns` (
@@ -389,7 +389,7 @@ CREATE TABLE `customer_returns` (
   CONSTRAINT `fk_ret_inspector` FOREIGN KEY (`inspected_by`) REFERENCES `users` (`id`) ON DELETE SET NULL,
   CONSTRAINT `fk_ret_order` FOREIGN KEY (`sales_order_id`) REFERENCES `sales_orders` (`id`) ON DELETE SET NULL,
   CONSTRAINT `fk_ret_warehouse` FOREIGN KEY (`warehouse_id`) REFERENCES `warehouses` (`id`) ON DELETE RESTRICT
-) ENGINE=InnoDB AUTO_INCREMENT=66 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=64 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 DROP TABLE IF EXISTS `customers`;
 CREATE TABLE `customers` (
@@ -456,7 +456,7 @@ CREATE TABLE `deliveries` (
   CONSTRAINT `fk_del_customer` FOREIGN KEY (`customer_id`) REFERENCES `customers` (`id`) ON DELETE SET NULL,
   CONSTRAINT `fk_del_order` FOREIGN KEY (`sales_order_id`) REFERENCES `sales_orders` (`id`) ON DELETE CASCADE,
   CONSTRAINT `fk_del_warehouse` FOREIGN KEY (`warehouse_id`) REFERENCES `warehouses` (`id`) ON DELETE RESTRICT
-) ENGINE=InnoDB AUTO_INCREMENT=847 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=884 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 DROP TABLE IF EXISTS `delivery_lines`;
 CREATE TABLE `delivery_lines` (
@@ -475,7 +475,7 @@ CREATE TABLE `delivery_lines` (
   CONSTRAINT `fk_dl_delivery` FOREIGN KEY (`delivery_id`) REFERENCES `deliveries` (`id`) ON DELETE CASCADE,
   CONSTRAINT `fk_dl_product` FOREIGN KEY (`product_id`) REFERENCES `products` (`id`) ON DELETE RESTRICT,
   CONSTRAINT `fk_dl_sales_line` FOREIGN KEY (`sales_line_id`) REFERENCES `sales_order_lines` (`id`) ON DELETE SET NULL
-) ENGINE=InnoDB AUTO_INCREMENT=2061 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=2217 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 DROP TABLE IF EXISTS `demand_forecasts`;
 CREATE TABLE `demand_forecasts` (
@@ -508,7 +508,7 @@ CREATE TABLE `demand_forecasts` (
   KEY `fk_fc_warehouse` (`warehouse_id`),
   CONSTRAINT `fk_fc_product` FOREIGN KEY (`product_id`) REFERENCES `products` (`id`) ON DELETE CASCADE,
   CONSTRAINT `fk_fc_warehouse` FOREIGN KEY (`warehouse_id`) REFERENCES `warehouses` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=529 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=3697 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 DROP TABLE IF EXISTS `documents`;
 CREATE TABLE `documents` (
@@ -545,7 +545,7 @@ CREATE TABLE `events` (
   KEY `idx_events_type_date` (`event_type`,`occurred_at`),
   KEY `idx_events_aggregate` (`aggregate_type`,`aggregate_id`),
   KEY `idx_events_unprocessed` (`processed`,`occurred_at`)
-) ENGINE=InnoDB AUTO_INCREMENT=392 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=1920 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 DROP TABLE IF EXISTS `goods_receipt_lines`;
 CREATE TABLE `goods_receipt_lines` (
@@ -582,7 +582,7 @@ CREATE TABLE `goods_receipt_lines` (
   CONSTRAINT `fk_grl_product` FOREIGN KEY (`product_id`) REFERENCES `products` (`id`) ON DELETE RESTRICT,
   CONSTRAINT `fk_grl_putaway` FOREIGN KEY (`putaway_location_id`) REFERENCES `locations` (`id`) ON DELETE SET NULL,
   CONSTRAINT `fk_grl_receipt` FOREIGN KEY (`receipt_id`) REFERENCES `goods_receipts` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=679 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=594 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 DROP TABLE IF EXISTS `goods_receipts`;
 CREATE TABLE `goods_receipts` (
@@ -627,7 +627,7 @@ CREATE TABLE `goods_receipts` (
   CONSTRAINT `fk_gr_receiver` FOREIGN KEY (`received_by`) REFERENCES `users` (`id`) ON DELETE SET NULL,
   CONSTRAINT `fk_gr_supplier` FOREIGN KEY (`supplier_id`) REFERENCES `suppliers` (`id`) ON DELETE RESTRICT,
   CONSTRAINT `fk_gr_warehouse` FOREIGN KEY (`warehouse_id`) REFERENCES `warehouses` (`id`) ON DELETE RESTRICT
-) ENGINE=InnoDB AUTO_INCREMENT=201 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=189 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 DROP TABLE IF EXISTS `inventories`;
 CREATE TABLE `inventories` (
@@ -659,7 +659,7 @@ CREATE TABLE `inventories` (
   KEY `fk_inv_creator` (`created_by`),
   CONSTRAINT `fk_inv_creator` FOREIGN KEY (`created_by`) REFERENCES `users` (`id`) ON DELETE SET NULL,
   CONSTRAINT `fk_inv_warehouse` FOREIGN KEY (`warehouse_id`) REFERENCES `warehouses` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=17 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 DROP TABLE IF EXISTS `inventory_lines`;
 CREATE TABLE `inventory_lines` (
@@ -691,7 +691,7 @@ CREATE TABLE `inventory_lines` (
   CONSTRAINT `fk_il_inventory` FOREIGN KEY (`inventory_id`) REFERENCES `inventories` (`id`) ON DELETE CASCADE,
   CONSTRAINT `fk_il_location` FOREIGN KEY (`location_id`) REFERENCES `locations` (`id`) ON DELETE CASCADE,
   CONSTRAINT `fk_il_product` FOREIGN KEY (`product_id`) REFERENCES `products` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=273 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=449 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 DROP TABLE IF EXISTS `kpi_snapshots`;
 CREATE TABLE `kpi_snapshots` (
@@ -708,7 +708,7 @@ CREATE TABLE `kpi_snapshots` (
   UNIQUE KEY `uq_kpi` (`snapshot_date`,`scope_type`,`scope_id`,`metric_code`),
   KEY `idx_kpi_metric_date` (`metric_code`,`snapshot_date`),
   KEY `idx_kpi_scope` (`scope_type`,`scope_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=397 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 DROP TABLE IF EXISTS `locations`;
 CREATE TABLE `locations` (
@@ -774,7 +774,7 @@ CREATE TABLE `lots` (
   KEY `idx_lots_expiry` (`expiry_date`),
   KEY `idx_lots_status` (`status`),
   CONSTRAINT `fk_lots_product` FOREIGN KEY (`product_id`) REFERENCES `products` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=293 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=256 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 DROP TABLE IF EXISTS `notifications`;
 CREATE TABLE `notifications` (
@@ -797,6 +797,22 @@ CREATE TABLE `notifications` (
   CONSTRAINT `fk_notif_alert` FOREIGN KEY (`alert_id`) REFERENCES `alerts` (`id`) ON DELETE CASCADE,
   CONSTRAINT `fk_notif_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+DROP TABLE IF EXISTS `password_resets`;
+CREATE TABLE `password_resets` (
+  `id` bigint unsigned NOT NULL AUTO_INCREMENT,
+  `user_id` bigint unsigned NOT NULL,
+  `token_hash` char(64) NOT NULL,
+  `requested_ip` varchar(45) DEFAULT NULL,
+  `expires_at` datetime NOT NULL,
+  `used_at` datetime DEFAULT NULL,
+  `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uq_password_resets_token` (`token_hash`),
+  KEY `idx_password_resets_user` (`user_id`),
+  KEY `idx_password_resets_expiry` (`expires_at`),
+  CONSTRAINT `fk_password_resets_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 DROP TABLE IF EXISTS `permissions`;
 CREATE TABLE `permissions` (
@@ -1058,7 +1074,7 @@ CREATE TABLE `products` (
   CONSTRAINT `fk_products_creator` FOREIGN KEY (`created_by`) REFERENCES `users` (`id`) ON DELETE SET NULL,
   CONSTRAINT `fk_products_punit` FOREIGN KEY (`purchase_unit_id`) REFERENCES `units` (`id`) ON DELETE SET NULL,
   CONSTRAINT `fk_products_unit` FOREIGN KEY (`unit_id`) REFERENCES `units` (`id`) ON DELETE SET NULL
-) ENGINE=InnoDB AUTO_INCREMENT=67 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=68 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 DROP TABLE IF EXISTS `purchase_order_lines`;
 CREATE TABLE `purchase_order_lines` (
@@ -1089,7 +1105,7 @@ CREATE TABLE `purchase_order_lines` (
   CONSTRAINT `fk_pol_order` FOREIGN KEY (`purchase_order_id`) REFERENCES `purchase_orders` (`id`) ON DELETE CASCADE,
   CONSTRAINT `fk_pol_product` FOREIGN KEY (`product_id`) REFERENCES `products` (`id`) ON DELETE RESTRICT,
   CONSTRAINT `fk_pol_variant` FOREIGN KEY (`variant_id`) REFERENCES `product_variants` (`id`) ON DELETE SET NULL
-) ENGINE=InnoDB AUTO_INCREMENT=700 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=622 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 DROP TABLE IF EXISTS `purchase_orders`;
 CREATE TABLE `purchase_orders` (
@@ -1124,18 +1140,18 @@ CREATE TABLE `purchase_orders` (
   UNIQUE KEY `uq_po_reference` (`reference`),
   KEY `idx_po_supplier` (`supplier_id`),
   KEY `idx_po_warehouse` (`warehouse_id`),
-  KEY `idx_po_status` (`status`),
   KEY `idx_po_date` (`order_date`),
   KEY `idx_po_expected` (`expected_date`),
   KEY `fk_po_request` (`request_id`),
   KEY `fk_po_creator` (`created_by`),
   KEY `fk_po_approver` (`approved_by`),
+  KEY `idx_po_status_date` (`status`,`order_date`),
   CONSTRAINT `fk_po_approver` FOREIGN KEY (`approved_by`) REFERENCES `users` (`id`) ON DELETE SET NULL,
   CONSTRAINT `fk_po_creator` FOREIGN KEY (`created_by`) REFERENCES `users` (`id`) ON DELETE SET NULL,
   CONSTRAINT `fk_po_request` FOREIGN KEY (`request_id`) REFERENCES `purchase_requests` (`id`) ON DELETE SET NULL,
   CONSTRAINT `fk_po_supplier` FOREIGN KEY (`supplier_id`) REFERENCES `suppliers` (`id`) ON DELETE RESTRICT,
   CONSTRAINT `fk_po_warehouse` FOREIGN KEY (`warehouse_id`) REFERENCES `warehouses` (`id`) ON DELETE RESTRICT
-) ENGINE=InnoDB AUTO_INCREMENT=208 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=202 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 DROP TABLE IF EXISTS `purchase_request_lines`;
 CREATE TABLE `purchase_request_lines` (
@@ -1156,7 +1172,7 @@ CREATE TABLE `purchase_request_lines` (
   KEY `idx_prl_product` (`product_id`),
   CONSTRAINT `fk_prl_product` FOREIGN KEY (`product_id`) REFERENCES `products` (`id`) ON DELETE CASCADE,
   CONSTRAINT `fk_prl_request` FOREIGN KEY (`request_id`) REFERENCES `purchase_requests` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 DROP TABLE IF EXISTS `purchase_requests`;
 CREATE TABLE `purchase_requests` (
@@ -1188,7 +1204,7 @@ CREATE TABLE `purchase_requests` (
   CONSTRAINT `fk_pr_requester` FOREIGN KEY (`requester_id`) REFERENCES `users` (`id`) ON DELETE SET NULL,
   CONSTRAINT `fk_pr_supplier` FOREIGN KEY (`supplier_id`) REFERENCES `suppliers` (`id`) ON DELETE SET NULL,
   CONSTRAINT `fk_pr_warehouse` FOREIGN KEY (`warehouse_id`) REFERENCES `warehouses` (`id`) ON DELETE SET NULL
-) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 DROP TABLE IF EXISTS `racks`;
 CREATE TABLE `racks` (
@@ -1576,13 +1592,13 @@ CREATE TABLE `roles` (
   UNIQUE KEY `uq_roles_code` (`code`)
 ) ENGINE=InnoDB AUTO_INCREMENT=8 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
-INSERT INTO `roles` (`id`, `code`, `name`, `description`, `scope`, `is_system`, `level`, `created_at`, `updated_at`) VALUES (1, 'ADMIN', 'Administrateur', 'Accès complet à la plateforme, gestion des utilisateurs, rôles et paramètres.', 'GLOBAL', 1, 100, '2026-11-11 20:17:38', '2026-11-11 20:17:38');
-INSERT INTO `roles` (`id`, `code`, `name`, `description`, `scope`, `is_system`, `level`, `created_at`, `updated_at`) VALUES (2, 'DIRECTION', 'Direction', 'Vision stratégique : KPI, performances, risques, coûts, validations majeures.', 'GLOBAL', 1, 90, '2026-11-11 20:17:38', '2026-11-11 20:17:38');
-INSERT INTO `roles` (`id`, `code`, `name`, `description`, `scope`, `is_system`, `level`, `created_at`, `updated_at`) VALUES (3, 'STOCK_MANAGER', 'Responsable stock', 'Pilotage des stocks, mouvements, inventaires, ajustements et alertes.', 'GLOBAL', 1, 70, '2026-11-11 20:17:38', '2026-11-11 20:17:38');
-INSERT INTO `roles` (`id`, `code`, `name`, `description`, `scope`, `is_system`, `level`, `created_at`, `updated_at`) VALUES (4, 'WAREHOUSE_OPERATOR', 'Magasinier', 'Opérations physiques : réception, rangement, picking, colisage, expédition.', 'GLOBAL', 1, 40, '2026-11-11 20:17:38', '2026-11-11 20:17:38');
-INSERT INTO `roles` (`id`, `code`, `name`, `description`, `scope`, `is_system`, `level`, `created_at`, `updated_at`) VALUES (5, 'PURCHASING', 'Responsable achats', 'Demandes d\'achat, commandes fournisseurs, réceptions et performance fournisseur.', 'GLOBAL', 1, 70, '2026-11-11 20:17:38', '2026-11-11 20:17:38');
-INSERT INTO `roles` (`id`, `code`, `name`, `description`, `scope`, `is_system`, `level`, `created_at`, `updated_at`) VALUES (6, 'SALES', 'Responsable commercial', 'Commandes clients, disponibilités, réservations, livraisons et retours.', 'GLOBAL', 1, 70, '2026-11-11 20:17:38', '2026-11-11 20:17:38');
-INSERT INTO `roles` (`id`, `code`, `name`, `description`, `scope`, `is_system`, `level`, `created_at`, `updated_at`) VALUES (7, 'ANALYST', 'Analyste / Data Analyst', 'Analyse des données, KPI, tendances, rapports et exploitation de l\'historique.', 'GLOBAL', 1, 60, '2026-11-11 20:17:38', '2026-11-11 20:17:38');
+INSERT INTO `roles` (`id`, `code`, `name`, `description`, `scope`, `is_system`, `level`, `created_at`, `updated_at`) VALUES (1, 'ADMIN', 'Administrateur', 'Accès complet à la plateforme, gestion des utilisateurs, rôles et paramètres.', 'GLOBAL', 1, 100, '2026-12-11 20:19:06', '2026-12-11 20:19:06');
+INSERT INTO `roles` (`id`, `code`, `name`, `description`, `scope`, `is_system`, `level`, `created_at`, `updated_at`) VALUES (2, 'DIRECTION', 'Direction', 'Vision stratégique : KPI, performances, risques, coûts, validations majeures.', 'GLOBAL', 1, 90, '2026-12-11 20:19:06', '2026-12-11 20:19:06');
+INSERT INTO `roles` (`id`, `code`, `name`, `description`, `scope`, `is_system`, `level`, `created_at`, `updated_at`) VALUES (3, 'STOCK_MANAGER', 'Responsable stock', 'Pilotage des stocks, mouvements, inventaires, ajustements et alertes.', 'GLOBAL', 1, 70, '2026-12-11 20:19:06', '2026-12-11 20:19:06');
+INSERT INTO `roles` (`id`, `code`, `name`, `description`, `scope`, `is_system`, `level`, `created_at`, `updated_at`) VALUES (4, 'WAREHOUSE_OPERATOR', 'Magasinier', 'Opérations physiques : réception, rangement, picking, colisage, expédition.', 'GLOBAL', 1, 40, '2026-12-11 20:19:06', '2026-12-11 20:19:06');
+INSERT INTO `roles` (`id`, `code`, `name`, `description`, `scope`, `is_system`, `level`, `created_at`, `updated_at`) VALUES (5, 'PURCHASING', 'Responsable achats', 'Demandes d\'achat, commandes fournisseurs, réceptions et performance fournisseur.', 'GLOBAL', 1, 70, '2026-12-11 20:19:06', '2026-12-11 20:19:06');
+INSERT INTO `roles` (`id`, `code`, `name`, `description`, `scope`, `is_system`, `level`, `created_at`, `updated_at`) VALUES (6, 'SALES', 'Responsable commercial', 'Commandes clients, disponibilités, réservations, livraisons et retours.', 'GLOBAL', 1, 70, '2026-12-11 20:19:06', '2026-12-11 20:19:06');
+INSERT INTO `roles` (`id`, `code`, `name`, `description`, `scope`, `is_system`, `level`, `created_at`, `updated_at`) VALUES (7, 'ANALYST', 'Analyste / Data Analyst', 'Analyse des données, KPI, tendances, rapports et exploitation de l\'historique.', 'GLOBAL', 1, 60, '2026-12-11 20:19:06', '2026-12-11 20:19:06');
 
 DROP TABLE IF EXISTS `sales_order_lines`;
 CREATE TABLE `sales_order_lines` (
@@ -1617,7 +1633,7 @@ CREATE TABLE `sales_order_lines` (
   CONSTRAINT `fk_sol_order` FOREIGN KEY (`sales_order_id`) REFERENCES `sales_orders` (`id`) ON DELETE CASCADE,
   CONSTRAINT `fk_sol_product` FOREIGN KEY (`product_id`) REFERENCES `products` (`id`) ON DELETE RESTRICT,
   CONSTRAINT `fk_sol_variant` FOREIGN KEY (`variant_id`) REFERENCES `product_variants` (`id`) ON DELETE SET NULL
-) ENGINE=InnoDB AUTO_INCREMENT=2209 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=2432 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 DROP TABLE IF EXISTS `sales_orders`;
 CREATE TABLE `sales_orders` (
@@ -1657,14 +1673,22 @@ CREATE TABLE `sales_orders` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `uq_so_reference` (`reference`),
   KEY `idx_so_customer` (`customer_id`),
-  KEY `idx_so_status` (`status`),
   KEY `idx_so_date` (`order_date`),
   KEY `idx_so_warehouse` (`warehouse_id`),
   KEY `fk_so_creator` (`created_by`),
+  KEY `idx_so_status_date` (`status`,`order_date`),
   CONSTRAINT `fk_so_creator` FOREIGN KEY (`created_by`) REFERENCES `users` (`id`) ON DELETE SET NULL,
   CONSTRAINT `fk_so_customer` FOREIGN KEY (`customer_id`) REFERENCES `customers` (`id`) ON DELETE RESTRICT,
   CONSTRAINT `fk_so_warehouse` FOREIGN KEY (`warehouse_id`) REFERENCES `warehouses` (`id`) ON DELETE RESTRICT
-) ENGINE=InnoDB AUTO_INCREMENT=906 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=961 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+DROP TABLE IF EXISTS `schema_migrations`;
+CREATE TABLE `schema_migrations` (
+  `version` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `checksum` char(64) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `applied_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`version`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 DROP TABLE IF EXISTS `serial_numbers`;
 CREATE TABLE `serial_numbers` (
@@ -1686,7 +1710,7 @@ CREATE TABLE `serial_numbers` (
   KEY `fk_serial_lot` (`lot_id`),
   CONSTRAINT `fk_serial_lot` FOREIGN KEY (`lot_id`) REFERENCES `lots` (`id`) ON DELETE SET NULL,
   CONSTRAINT `fk_serial_product` FOREIGN KEY (`product_id`) REFERENCES `products` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=232 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=246 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 DROP TABLE IF EXISTS `settings`;
 CREATE TABLE `settings` (
@@ -1705,36 +1729,36 @@ CREATE TABLE `settings` (
   KEY `idx_settings_category` (`category`)
 ) ENGINE=InnoDB AUTO_INCREMENT=31 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
-INSERT INTO `settings` (`id`, `setting_key`, `setting_value`, `value_type`, `category`, `label`, `description`, `is_editable`, `updated_by`, `updated_at`) VALUES (1, 'company_name', 'NovaDistrib Industrie', 'STRING', 'general', 'Raison sociale', 'Nom affiché dans l\'interface', 1, NULL, '2026-11-11 20:17:39');
-INSERT INTO `settings` (`id`, `setting_key`, `setting_value`, `value_type`, `category`, `label`, `description`, `is_editable`, `updated_by`, `updated_at`) VALUES (2, 'company_currency', 'EUR', 'STRING', 'general', 'Devise', 'Devise par défaut de la plateforme', 1, NULL, '2026-11-11 20:17:39');
-INSERT INTO `settings` (`id`, `setting_key`, `setting_value`, `value_type`, `category`, `label`, `description`, `is_editable`, `updated_by`, `updated_at`) VALUES (3, 'company_timezone', 'Europe/Paris', 'STRING', 'general', 'Fuseau horaire', 'Fuseau de référence', 1, NULL, '2026-11-11 20:17:39');
-INSERT INTO `settings` (`id`, `setting_key`, `setting_value`, `value_type`, `category`, `label`, `description`, `is_editable`, `updated_by`, `updated_at`) VALUES (4, 'stock.valuation_method', 'AVERAGE', 'STRING', 'stock', 'Méthode de valorisation', 'AVERAGE, FIFO, LIFO ou STANDARD', 1, NULL, '2026-11-11 20:17:39');
-INSERT INTO `settings` (`id`, `setting_key`, `setting_value`, `value_type`, `category`, `label`, `description`, `is_editable`, `updated_by`, `updated_at`) VALUES (5, 'stock.low_stock_ratio', '1.0', 'DECIMAL', 'stock', 'Ratio de seuil bas', 'Multiplicateur appliqué au point de commande', 1, NULL, '2026-11-11 20:17:39');
-INSERT INTO `settings` (`id`, `setting_key`, `setting_value`, `value_type`, `category`, `label`, `description`, `is_editable`, `updated_by`, `updated_at`) VALUES (6, 'stock.overstock_days', '90', 'INTEGER', 'stock', 'Seuil de surstock (jours)', 'Couverture au-delà de laquelle le stock est jugé excédentaire', 1, NULL, '2026-11-11 20:17:39');
-INSERT INTO `settings` (`id`, `setting_key`, `setting_value`, `value_type`, `category`, `label`, `description`, `is_editable`, `updated_by`, `updated_at`) VALUES (7, 'stock.dead_stock_days', '90', 'INTEGER', 'stock', 'Seuil de stock dormant (jours)', 'Durée sans mouvement déclenchant une alerte', 1, NULL, '2026-11-11 20:17:39');
-INSERT INTO `settings` (`id`, `setting_key`, `setting_value`, `value_type`, `category`, `label`, `description`, `is_editable`, `updated_by`, `updated_at`) VALUES (8, 'stock.expiry_warning_days', '30', 'INTEGER', 'stock', 'Alerte expiration (jours)', 'Délai avant expiration déclenchant une alerte', 1, NULL, '2026-11-11 20:17:39');
-INSERT INTO `settings` (`id`, `setting_key`, `setting_value`, `value_type`, `category`, `label`, `description`, `is_editable`, `updated_by`, `updated_at`) VALUES (9, 'stock.allow_negative', 'false', 'BOOLEAN', 'stock', 'Autoriser le stock négatif', 'Déconseillé : garantit l\'intégrité des quantités', 1, NULL, '2026-11-11 20:17:39');
-INSERT INTO `settings` (`id`, `setting_key`, `setting_value`, `value_type`, `category`, `label`, `description`, `is_editable`, `updated_by`, `updated_at`) VALUES (10, 'abc.a_threshold', '80', 'DECIMAL', 'analytics', 'Seuil classe A (%)', 'Part cumulée de valeur définissant la classe A', 1, NULL, '2026-11-11 20:17:39');
-INSERT INTO `settings` (`id`, `setting_key`, `setting_value`, `value_type`, `category`, `label`, `description`, `is_editable`, `updated_by`, `updated_at`) VALUES (11, 'abc.b_threshold', '95', 'DECIMAL', 'analytics', 'Seuil classe B (%)', 'Part cumulée de valeur définissant la classe B', 1, NULL, '2026-11-11 20:17:39');
-INSERT INTO `settings` (`id`, `setting_key`, `setting_value`, `value_type`, `category`, `label`, `description`, `is_editable`, `updated_by`, `updated_at`) VALUES (12, 'xyz.x_threshold', '0.25', 'DECIMAL', 'analytics', 'Seuil classe X (CV)', 'Coefficient de variation maximal pour la classe X', 1, NULL, '2026-11-11 20:17:39');
-INSERT INTO `settings` (`id`, `setting_key`, `setting_value`, `value_type`, `category`, `label`, `description`, `is_editable`, `updated_by`, `updated_at`) VALUES (13, 'xyz.y_threshold', '0.5', 'DECIMAL', 'analytics', 'Seuil classe Y (CV)', 'Coefficient de variation maximal pour la classe Y', 1, NULL, '2026-11-11 20:17:39');
-INSERT INTO `settings` (`id`, `setting_key`, `setting_value`, `value_type`, `category`, `label`, `description`, `is_editable`, `updated_by`, `updated_at`) VALUES (14, 'abc.refresh_days', '7', 'INTEGER', 'analytics', 'Période de recalcul ABC/XYZ (jours)', 'Fréquence de reclassification', 1, NULL, '2026-11-11 20:17:39');
-INSERT INTO `settings` (`id`, `setting_key`, `setting_value`, `value_type`, `category`, `label`, `description`, `is_editable`, `updated_by`, `updated_at`) VALUES (15, 'forecast.default_horizon', '30', 'INTEGER', 'ai', 'Horizon de prévision (jours)', 'Horizon par défaut des prévisions de demande', 1, NULL, '2026-11-11 20:17:39');
-INSERT INTO `settings` (`id`, `setting_key`, `setting_value`, `value_type`, `category`, `label`, `description`, `is_editable`, `updated_by`, `updated_at`) VALUES (16, 'forecast.history_days', '365', 'INTEGER', 'ai', 'Profondeur historique (jours)', 'Volume d\'historique utilisé par les modèles', 1, NULL, '2026-11-11 20:17:39');
-INSERT INTO `settings` (`id`, `setting_key`, `setting_value`, `value_type`, `category`, `label`, `description`, `is_editable`, `updated_by`, `updated_at`) VALUES (17, 'forecast.min_observations', '14', 'INTEGER', 'ai', 'Observations minimales', 'Nombre minimal de points pour produire une prévision fiable', 1, NULL, '2026-11-11 20:17:39');
-INSERT INTO `settings` (`id`, `setting_key`, `setting_value`, `value_type`, `category`, `label`, `description`, `is_editable`, `updated_by`, `updated_at`) VALUES (18, 'ai.confidence_threshold', '60', 'DECIMAL', 'ai', 'Seuil de confiance IA (%)', 'En dessous, la recommandation est signalée comme incertaine', 1, NULL, '2026-11-11 20:17:39');
-INSERT INTO `settings` (`id`, `setting_key`, `setting_value`, `value_type`, `category`, `label`, `description`, `is_editable`, `updated_by`, `updated_at`) VALUES (19, 'ai.auto_execute_threshold', '85', 'DECIMAL', 'ai', 'Seuil d\'automatisation (%)', 'Au-dessus, une automatisation peut être envisagée (avec validation)', 1, NULL, '2026-11-11 20:17:39');
-INSERT INTO `settings` (`id`, `setting_key`, `setting_value`, `value_type`, `category`, `label`, `description`, `is_editable`, `updated_by`, `updated_at`) VALUES (20, 'ai.require_human_validation', 'true', 'BOOLEAN', 'ai', 'Validation humaine obligatoire', 'Conserve le contrôle humain sur les décisions à impact', 1, NULL, '2026-11-11 20:17:39');
-INSERT INTO `settings` (`id`, `setting_key`, `setting_value`, `value_type`, `category`, `label`, `description`, `is_editable`, `updated_by`, `updated_at`) VALUES (21, 'alert.dedup_window_hours', '24', 'INTEGER', 'alerts', 'Fenêtre d\'anti-doublon (heures)', 'Délai avant de re-signaler une alerte identique', 1, NULL, '2026-11-11 20:17:39');
-INSERT INTO `settings` (`id`, `setting_key`, `setting_value`, `value_type`, `category`, `label`, `description`, `is_editable`, `updated_by`, `updated_at`) VALUES (22, 'alert.max_per_scan', '500', 'INTEGER', 'alerts', 'Alertes maximales par analyse', 'Protection contre les tempêtes d\'alertes', 1, NULL, '2026-11-11 20:17:39');
-INSERT INTO `settings` (`id`, `setting_key`, `setting_value`, `value_type`, `category`, `label`, `description`, `is_editable`, `updated_by`, `updated_at`) VALUES (23, 'purchasing.approval_threshold', '5000', 'DECIMAL', 'purchasing', 'Seuil d\'approbation (montant)', 'Au-dessus, une validation supplémentaire est requise', 1, NULL, '2026-11-11 20:17:39');
-INSERT INTO `settings` (`id`, `setting_key`, `setting_value`, `value_type`, `category`, `label`, `description`, `is_editable`, `updated_by`, `updated_at`) VALUES (24, 'wms.pick_strategy', 'FEFO', 'STRING', 'wms', 'Stratégie de prélèvement', 'FIFO, FEFO ou LIFO', 1, NULL, '2026-11-11 20:17:39');
-INSERT INTO `settings` (`id`, `setting_key`, `setting_value`, `value_type`, `category`, `label`, `description`, `is_editable`, `updated_by`, `updated_at`) VALUES (25, 'wms.auto_putaway', 'true', 'BOOLEAN', 'wms', 'Rangement automatique suggéré', 'Propose un emplacement à la réception', 1, NULL, '2026-11-11 20:17:39');
-INSERT INTO `settings` (`id`, `setting_key`, `setting_value`, `value_type`, `category`, `label`, `description`, `is_editable`, `updated_by`, `updated_at`) VALUES (26, 'wms.crossdock_enabled', 'true', 'BOOLEAN', 'wms', 'Cross-docking activé', 'Permet l\'expédition directe sans stockage', 1, NULL, '2026-11-11 20:17:39');
-INSERT INTO `settings` (`id`, `setting_key`, `setting_value`, `value_type`, `category`, `label`, `description`, `is_editable`, `updated_by`, `updated_at`) VALUES (27, 'sales.allow_backorder', 'true', 'BOOLEAN', 'sales', 'Backorders autorisés', 'Accepte les commandes au-delà du stock disponible', 1, NULL, '2026-11-11 20:17:39');
-INSERT INTO `settings` (`id`, `setting_key`, `setting_value`, `value_type`, `category`, `label`, `description`, `is_editable`, `updated_by`, `updated_at`) VALUES (28, 'sales.reservation_ttl_hours', '72', 'INTEGER', 'sales', 'Durée de validité d\'une réservation (heures)', 'Au-delà, la réservation peut être libérée', 1, NULL, '2026-11-11 20:17:39');
-INSERT INTO `settings` (`id`, `setting_key`, `setting_value`, `value_type`, `category`, `label`, `description`, `is_editable`, `updated_by`, `updated_at`) VALUES (29, 'returns.auto_restock', 'false', 'BOOLEAN', 'returns', 'Remise en stock automatique', 'Déconseillé : préférer un contrôle qualité', 1, NULL, '2026-11-11 20:17:39');
-INSERT INTO `settings` (`id`, `setting_key`, `setting_value`, `value_type`, `category`, `label`, `description`, `is_editable`, `updated_by`, `updated_at`) VALUES (30, 'audit.retention_days', '730', 'INTEGER', 'audit', 'Durée de conservation du journal (jours)', 'Conformité et analyse des incidents', 1, NULL, '2026-11-11 20:17:39');
+INSERT INTO `settings` (`id`, `setting_key`, `setting_value`, `value_type`, `category`, `label`, `description`, `is_editable`, `updated_by`, `updated_at`) VALUES (1, 'company_name', 'NovaDistrib Industrie', 'STRING', 'general', 'Raison sociale', 'Nom affiché dans l\'interface', 1, NULL, '2026-12-11 20:19:07');
+INSERT INTO `settings` (`id`, `setting_key`, `setting_value`, `value_type`, `category`, `label`, `description`, `is_editable`, `updated_by`, `updated_at`) VALUES (2, 'company_currency', 'EUR', 'STRING', 'general', 'Devise', 'Devise par défaut de la plateforme', 1, NULL, '2026-12-11 20:19:07');
+INSERT INTO `settings` (`id`, `setting_key`, `setting_value`, `value_type`, `category`, `label`, `description`, `is_editable`, `updated_by`, `updated_at`) VALUES (3, 'company_timezone', 'Europe/Paris', 'STRING', 'general', 'Fuseau horaire', 'Fuseau de référence', 1, NULL, '2026-12-11 20:19:07');
+INSERT INTO `settings` (`id`, `setting_key`, `setting_value`, `value_type`, `category`, `label`, `description`, `is_editable`, `updated_by`, `updated_at`) VALUES (4, 'stock.valuation_method', 'AVERAGE', 'STRING', 'stock', 'Méthode de valorisation', 'AVERAGE, FIFO, LIFO ou STANDARD', 1, NULL, '2026-12-11 20:19:07');
+INSERT INTO `settings` (`id`, `setting_key`, `setting_value`, `value_type`, `category`, `label`, `description`, `is_editable`, `updated_by`, `updated_at`) VALUES (5, 'stock.low_stock_ratio', '1.0', 'DECIMAL', 'stock', 'Ratio de seuil bas', 'Multiplicateur appliqué au point de commande', 1, NULL, '2026-12-11 20:19:07');
+INSERT INTO `settings` (`id`, `setting_key`, `setting_value`, `value_type`, `category`, `label`, `description`, `is_editable`, `updated_by`, `updated_at`) VALUES (6, 'stock.overstock_days', '90', 'INTEGER', 'stock', 'Seuil de surstock (jours)', 'Couverture au-delà de laquelle le stock est jugé excédentaire', 1, NULL, '2026-12-11 20:19:07');
+INSERT INTO `settings` (`id`, `setting_key`, `setting_value`, `value_type`, `category`, `label`, `description`, `is_editable`, `updated_by`, `updated_at`) VALUES (7, 'stock.dead_stock_days', '90', 'INTEGER', 'stock', 'Seuil de stock dormant (jours)', 'Durée sans mouvement déclenchant une alerte', 1, NULL, '2026-12-11 20:19:07');
+INSERT INTO `settings` (`id`, `setting_key`, `setting_value`, `value_type`, `category`, `label`, `description`, `is_editable`, `updated_by`, `updated_at`) VALUES (8, 'stock.expiry_warning_days', '30', 'INTEGER', 'stock', 'Alerte expiration (jours)', 'Délai avant expiration déclenchant une alerte', 1, NULL, '2026-12-11 20:19:07');
+INSERT INTO `settings` (`id`, `setting_key`, `setting_value`, `value_type`, `category`, `label`, `description`, `is_editable`, `updated_by`, `updated_at`) VALUES (9, 'stock.allow_negative', 'false', 'BOOLEAN', 'stock', 'Autoriser le stock négatif', 'Déconseillé : garantit l\'intégrité des quantités', 1, NULL, '2026-12-11 20:19:07');
+INSERT INTO `settings` (`id`, `setting_key`, `setting_value`, `value_type`, `category`, `label`, `description`, `is_editable`, `updated_by`, `updated_at`) VALUES (10, 'abc.a_threshold', '80', 'DECIMAL', 'analytics', 'Seuil classe A (%)', 'Part cumulée de valeur définissant la classe A', 1, NULL, '2026-12-11 20:19:07');
+INSERT INTO `settings` (`id`, `setting_key`, `setting_value`, `value_type`, `category`, `label`, `description`, `is_editable`, `updated_by`, `updated_at`) VALUES (11, 'abc.b_threshold', '95', 'DECIMAL', 'analytics', 'Seuil classe B (%)', 'Part cumulée de valeur définissant la classe B', 1, NULL, '2026-12-11 20:19:08');
+INSERT INTO `settings` (`id`, `setting_key`, `setting_value`, `value_type`, `category`, `label`, `description`, `is_editable`, `updated_by`, `updated_at`) VALUES (12, 'xyz.x_threshold', '0.25', 'DECIMAL', 'analytics', 'Seuil classe X (CV)', 'Coefficient de variation maximal pour la classe X', 1, NULL, '2026-12-11 20:19:08');
+INSERT INTO `settings` (`id`, `setting_key`, `setting_value`, `value_type`, `category`, `label`, `description`, `is_editable`, `updated_by`, `updated_at`) VALUES (13, 'xyz.y_threshold', '0.5', 'DECIMAL', 'analytics', 'Seuil classe Y (CV)', 'Coefficient de variation maximal pour la classe Y', 1, NULL, '2026-12-11 20:19:08');
+INSERT INTO `settings` (`id`, `setting_key`, `setting_value`, `value_type`, `category`, `label`, `description`, `is_editable`, `updated_by`, `updated_at`) VALUES (14, 'abc.refresh_days', '7', 'INTEGER', 'analytics', 'Période de recalcul ABC/XYZ (jours)', 'Fréquence de reclassification', 1, NULL, '2026-12-11 20:19:08');
+INSERT INTO `settings` (`id`, `setting_key`, `setting_value`, `value_type`, `category`, `label`, `description`, `is_editable`, `updated_by`, `updated_at`) VALUES (15, 'forecast.default_horizon', '30', 'INTEGER', 'ai', 'Horizon de prévision (jours)', 'Horizon par défaut des prévisions de demande', 1, NULL, '2026-12-11 20:19:08');
+INSERT INTO `settings` (`id`, `setting_key`, `setting_value`, `value_type`, `category`, `label`, `description`, `is_editable`, `updated_by`, `updated_at`) VALUES (16, 'forecast.history_days', '365', 'INTEGER', 'ai', 'Profondeur historique (jours)', 'Volume d\'historique utilisé par les modèles', 1, NULL, '2026-12-11 20:19:08');
+INSERT INTO `settings` (`id`, `setting_key`, `setting_value`, `value_type`, `category`, `label`, `description`, `is_editable`, `updated_by`, `updated_at`) VALUES (17, 'forecast.min_observations', '14', 'INTEGER', 'ai', 'Observations minimales', 'Nombre minimal de points pour produire une prévision fiable', 1, NULL, '2026-12-11 20:19:08');
+INSERT INTO `settings` (`id`, `setting_key`, `setting_value`, `value_type`, `category`, `label`, `description`, `is_editable`, `updated_by`, `updated_at`) VALUES (18, 'ai.confidence_threshold', '60', 'DECIMAL', 'ai', 'Seuil de confiance IA (%)', 'En dessous, la recommandation est signalée comme incertaine', 1, NULL, '2026-12-11 20:19:08');
+INSERT INTO `settings` (`id`, `setting_key`, `setting_value`, `value_type`, `category`, `label`, `description`, `is_editable`, `updated_by`, `updated_at`) VALUES (19, 'ai.auto_execute_threshold', '85', 'DECIMAL', 'ai', 'Seuil d\'automatisation (%)', 'Au-dessus, une automatisation peut être envisagée (avec validation)', 1, 1, '2026-12-11 22:09:37');
+INSERT INTO `settings` (`id`, `setting_key`, `setting_value`, `value_type`, `category`, `label`, `description`, `is_editable`, `updated_by`, `updated_at`) VALUES (20, 'ai.require_human_validation', 'true', 'BOOLEAN', 'ai', 'Validation humaine obligatoire', 'Conserve le contrôle humain sur les décisions à impact', 1, NULL, '2026-12-11 20:19:08');
+INSERT INTO `settings` (`id`, `setting_key`, `setting_value`, `value_type`, `category`, `label`, `description`, `is_editable`, `updated_by`, `updated_at`) VALUES (21, 'alert.dedup_window_hours', '24', 'INTEGER', 'alerts', 'Fenêtre d\'anti-doublon (heures)', 'Délai avant de re-signaler une alerte identique', 1, NULL, '2026-12-11 20:19:08');
+INSERT INTO `settings` (`id`, `setting_key`, `setting_value`, `value_type`, `category`, `label`, `description`, `is_editable`, `updated_by`, `updated_at`) VALUES (22, 'alert.max_per_scan', '500', 'INTEGER', 'alerts', 'Alertes maximales par analyse', 'Protection contre les tempêtes d\'alertes', 1, NULL, '2026-12-11 20:19:08');
+INSERT INTO `settings` (`id`, `setting_key`, `setting_value`, `value_type`, `category`, `label`, `description`, `is_editable`, `updated_by`, `updated_at`) VALUES (23, 'purchasing.approval_threshold', '5000', 'DECIMAL', 'purchasing', 'Seuil d\'approbation (montant)', 'Au-dessus, une validation supplémentaire est requise', 1, NULL, '2026-12-11 20:19:08');
+INSERT INTO `settings` (`id`, `setting_key`, `setting_value`, `value_type`, `category`, `label`, `description`, `is_editable`, `updated_by`, `updated_at`) VALUES (24, 'wms.pick_strategy', 'FEFO', 'STRING', 'wms', 'Stratégie de prélèvement', 'FIFO, FEFO ou LIFO', 1, NULL, '2026-12-11 20:19:08');
+INSERT INTO `settings` (`id`, `setting_key`, `setting_value`, `value_type`, `category`, `label`, `description`, `is_editable`, `updated_by`, `updated_at`) VALUES (25, 'wms.auto_putaway', 'true', 'BOOLEAN', 'wms', 'Rangement automatique suggéré', 'Propose un emplacement à la réception', 1, NULL, '2026-12-11 20:19:08');
+INSERT INTO `settings` (`id`, `setting_key`, `setting_value`, `value_type`, `category`, `label`, `description`, `is_editable`, `updated_by`, `updated_at`) VALUES (26, 'wms.crossdock_enabled', 'true', 'BOOLEAN', 'wms', 'Cross-docking activé', 'Permet l\'expédition directe sans stockage', 1, NULL, '2026-12-11 20:19:08');
+INSERT INTO `settings` (`id`, `setting_key`, `setting_value`, `value_type`, `category`, `label`, `description`, `is_editable`, `updated_by`, `updated_at`) VALUES (27, 'sales.allow_backorder', 'true', 'BOOLEAN', 'sales', 'Backorders autorisés', 'Accepte les commandes au-delà du stock disponible', 1, NULL, '2026-12-11 20:19:08');
+INSERT INTO `settings` (`id`, `setting_key`, `setting_value`, `value_type`, `category`, `label`, `description`, `is_editable`, `updated_by`, `updated_at`) VALUES (28, 'sales.reservation_ttl_hours', '72', 'INTEGER', 'sales', 'Durée de validité d\'une réservation (heures)', 'Au-delà, la réservation peut être libérée', 1, NULL, '2026-12-11 20:19:08');
+INSERT INTO `settings` (`id`, `setting_key`, `setting_value`, `value_type`, `category`, `label`, `description`, `is_editable`, `updated_by`, `updated_at`) VALUES (29, 'returns.auto_restock', 'false', 'BOOLEAN', 'returns', 'Remise en stock automatique', 'Déconseillé : préférer un contrôle qualité', 1, NULL, '2026-12-11 20:19:08');
+INSERT INTO `settings` (`id`, `setting_key`, `setting_value`, `value_type`, `category`, `label`, `description`, `is_editable`, `updated_by`, `updated_at`) VALUES (30, 'audit.retention_days', '730', 'INTEGER', 'audit', 'Durée de conservation du journal (jours)', 'Conformité et analyse des incidents', 1, NULL, '2026-12-11 20:19:08');
 
 DROP TABLE IF EXISTS `simulations`;
 CREATE TABLE `simulations` (
@@ -1813,7 +1837,7 @@ CREATE TABLE `stock_items` (
   CONSTRAINT `fk_stock_product` FOREIGN KEY (`product_id`) REFERENCES `products` (`id`) ON DELETE CASCADE,
   CONSTRAINT `fk_stock_variant` FOREIGN KEY (`variant_id`) REFERENCES `product_variants` (`id`) ON DELETE CASCADE,
   CONSTRAINT `fk_stock_warehouse` FOREIGN KEY (`warehouse_id`) REFERENCES `warehouses` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=137 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=155 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 DROP TABLE IF EXISTS `stock_movements`;
 CREATE TABLE `stock_movements` (
@@ -1858,7 +1882,7 @@ CREATE TABLE `stock_movements` (
   CONSTRAINT `fk_mv_product` FOREIGN KEY (`product_id`) REFERENCES `products` (`id`) ON DELETE CASCADE,
   CONSTRAINT `fk_mv_to_loc` FOREIGN KEY (`to_location_id`) REFERENCES `locations` (`id`) ON DELETE SET NULL,
   CONSTRAINT `fk_mv_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE SET NULL
-) ENGINE=InnoDB AUTO_INCREMENT=2809 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=2960 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 DROP TABLE IF EXISTS `stock_reservations`;
 CREATE TABLE `stock_reservations` (
@@ -1888,7 +1912,7 @@ CREATE TABLE `stock_reservations` (
   CONSTRAINT `fk_res_location` FOREIGN KEY (`location_id`) REFERENCES `locations` (`id`) ON DELETE CASCADE,
   CONSTRAINT `fk_res_product` FOREIGN KEY (`product_id`) REFERENCES `products` (`id`) ON DELETE CASCADE,
   CONSTRAINT `fk_res_user` FOREIGN KEY (`created_by`) REFERENCES `users` (`id`) ON DELETE SET NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=22 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 DROP TABLE IF EXISTS `supplier_contracts`;
 CREATE TABLE `supplier_contracts` (
@@ -1941,7 +1965,7 @@ CREATE TABLE `supplier_scorecards` (
   UNIQUE KEY `uq_scorecard_period` (`supplier_id`,`period_start`,`period_end`),
   KEY `idx_scorecard_supplier` (`supplier_id`),
   CONSTRAINT `fk_scorecard_supplier` FOREIGN KEY (`supplier_id`) REFERENCES `suppliers` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=13 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=24 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 DROP TABLE IF EXISTS `suppliers`;
 CREATE TABLE `suppliers` (
@@ -2060,13 +2084,13 @@ CREATE TABLE `unit_conversions` (
   KEY `fk_conv_to` (`to_unit_id`),
   CONSTRAINT `fk_conv_from` FOREIGN KEY (`from_unit_id`) REFERENCES `units` (`id`) ON DELETE CASCADE,
   CONSTRAINT `fk_conv_to` FOREIGN KEY (`to_unit_id`) REFERENCES `units` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=12 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
-INSERT INTO `unit_conversions` (`id`, `from_unit_id`, `to_unit_id`, `factor`, `product_id`, `created_at`) VALUES (1, 2, 1, '12.00000000', NULL, '2026-11-11 20:17:39');
-INSERT INTO `unit_conversions` (`id`, `from_unit_id`, `to_unit_id`, `factor`, `product_id`, `created_at`) VALUES (2, 3, 2, '48.00000000', NULL, '2026-11-11 20:17:39');
-INSERT INTO `unit_conversions` (`id`, `from_unit_id`, `to_unit_id`, `factor`, `product_id`, `created_at`) VALUES (3, 6, 4, '1000.00000000', NULL, '2026-11-11 20:17:39');
-INSERT INTO `unit_conversions` (`id`, `from_unit_id`, `to_unit_id`, `factor`, `product_id`, `created_at`) VALUES (4, 4, 5, '1000.00000000', NULL, '2026-11-11 20:17:39');
-INSERT INTO `unit_conversions` (`id`, `from_unit_id`, `to_unit_id`, `factor`, `product_id`, `created_at`) VALUES (5, 7, 8, '1000.00000000', NULL, '2026-11-11 20:17:39');
+INSERT INTO `unit_conversions` (`id`, `from_unit_id`, `to_unit_id`, `factor`, `product_id`, `created_at`) VALUES (1, 2, 1, '12.00000000', NULL, '2026-12-11 20:19:07');
+INSERT INTO `unit_conversions` (`id`, `from_unit_id`, `to_unit_id`, `factor`, `product_id`, `created_at`) VALUES (2, 3, 2, '48.00000000', NULL, '2026-12-11 20:19:07');
+INSERT INTO `unit_conversions` (`id`, `from_unit_id`, `to_unit_id`, `factor`, `product_id`, `created_at`) VALUES (3, 6, 4, '1000.00000000', NULL, '2026-12-11 20:19:07');
+INSERT INTO `unit_conversions` (`id`, `from_unit_id`, `to_unit_id`, `factor`, `product_id`, `created_at`) VALUES (4, 4, 5, '1000.00000000', NULL, '2026-12-11 20:19:07');
+INSERT INTO `unit_conversions` (`id`, `from_unit_id`, `to_unit_id`, `factor`, `product_id`, `created_at`) VALUES (5, 7, 8, '1000.00000000', NULL, '2026-12-11 20:19:07');
 
 DROP TABLE IF EXISTS `units`;
 CREATE TABLE `units` (
@@ -2111,7 +2135,7 @@ CREATE TABLE `user_roles` (
   CONSTRAINT `fk_ur_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
-INSERT INTO `user_roles` (`user_id`, `role_id`, `granted_by`, `granted_at`) VALUES (1, 1, NULL, '2026-11-11 20:17:39');
+INSERT INTO `user_roles` (`user_id`, `role_id`, `granted_by`, `granted_at`) VALUES (1, 1, NULL, '2026-12-11 20:19:07');
 
 DROP TABLE IF EXISTS `user_sessions`;
 CREATE TABLE `user_sessions` (
@@ -2157,9 +2181,9 @@ CREATE TABLE `users` (
   UNIQUE KEY `uq_users_username` (`username`),
   UNIQUE KEY `uq_users_email` (`email`),
   KEY `idx_users_active` (`is_active`,`deleted_at`)
-) ENGINE=InnoDB AUTO_INCREMENT=8 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=21 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
-INSERT INTO `users` (`id`, `uuid`, `username`, `email`, `password_hash`, `first_name`, `last_name`, `phone`, `job_title`, `department`, `avatar_color`, `locale`, `is_active`, `must_change_pwd`, `failed_attempts`, `locked_until`, `last_login_at`, `last_login_ip`, `created_at`, `updated_at`, `deleted_at`) VALUES (1, '19ef825b-3422-4efc-842b-29639ee04b8a', 'admin', 'a-renseigner@example.invalid', '$2y$10$EqEi7T0/lHnjRLxSVechA.pE1gNqAGIM4C6WlhdF7rab2p3lEGuEy', 'Administrateur', 'Administrateur', NULL, 'Administrateur de la plateforme', 'Systèmes', '#4f46e5', 'fr', 1, 1, 0, NULL, NULL, NULL, '2026-11-11 20:17:39', '2026-11-11 20:17:39', NULL);
+INSERT INTO `users` (`id`, `uuid`, `username`, `email`, `password_hash`, `first_name`, `last_name`, `phone`, `job_title`, `department`, `avatar_color`, `locale`, `is_active`, `must_change_pwd`, `failed_attempts`, `locked_until`, `last_login_at`, `last_login_ip`, `created_at`, `updated_at`, `deleted_at`) VALUES (1, 'a0b74a22-1fa2-4ebb-a8fd-87346a1504ef', 'admin', 'a-renseigner@example.invalid', '$2y$10$xHdc.PO.5MkmWT6SQ6zotO2iQKIO8c6lmhD/jSxcaklNjmlhz9uva', 'Administrateur', 'Administrateur', NULL, 'Administrateur de la plateforme', 'Systèmes', '#4f46e5', 'fr', 1, 1, 0, NULL, NULL, NULL, '2026-12-11 20:19:07', '2026-12-11 22:10:11', NULL);
 
 DROP TABLE IF EXISTS `warehouse_task_lines`;
 CREATE TABLE `warehouse_task_lines` (
@@ -2191,7 +2215,7 @@ CREATE TABLE `warehouse_task_lines` (
   CONSTRAINT `fk_tskline_product` FOREIGN KEY (`product_id`) REFERENCES `products` (`id`) ON DELETE CASCADE,
   CONSTRAINT `fk_tskline_task` FOREIGN KEY (`task_id`) REFERENCES `warehouse_tasks` (`id`) ON DELETE CASCADE,
   CONSTRAINT `fk_tskline_to` FOREIGN KEY (`to_location_id`) REFERENCES `locations` (`id`) ON DELETE SET NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=28 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 DROP TABLE IF EXISTS `warehouse_tasks`;
 CREATE TABLE `warehouse_tasks` (
@@ -2229,7 +2253,7 @@ CREATE TABLE `warehouse_tasks` (
   CONSTRAINT `fk_task_assignee` FOREIGN KEY (`assigned_to`) REFERENCES `users` (`id`) ON DELETE SET NULL,
   CONSTRAINT `fk_task_creator` FOREIGN KEY (`created_by`) REFERENCES `users` (`id`) ON DELETE SET NULL,
   CONSTRAINT `fk_task_warehouse` FOREIGN KEY (`warehouse_id`) REFERENCES `warehouses` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=28 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 DROP TABLE IF EXISTS `warehouses`;
 CREATE TABLE `warehouses` (

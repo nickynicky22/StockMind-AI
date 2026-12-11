@@ -32,7 +32,8 @@ restauration dans une base jetable.
 
 La source de vérité est `database/schema.sql` : 64 tables métier et 3 vues
 analytiques. Le suivi des migrations ajoute la table `schema_migrations`, soit
-65 tables dans une base à jour.
+65 tables dans une base à jour. Les scripts `stockmind_ai_demo.sql` et
+`stockmind_ai_production.sql` ont été régénérés depuis ce schéma.
 
 | Domaine | Tables |
 | --- | --- |
@@ -178,6 +179,8 @@ compte temporaire de test de réinitialisation a été créé puis supprimé.
 | `EXPLAIN` commandes filtrées par statut | index composite utilisé, aucun `filesort` |
 | Index dupliqués | 0 |
 | `php cli/install.php --schema` | OK |
+| Import du dump de production | 65 tables, 3 vues, 1 compte admin |
+| Import du dump de démonstration | 65 tables, 3 vues, 7 comptes |
 | `vendor/bin/phpunit` | 95 tests, 233 assertions |
 
 ## Limites
