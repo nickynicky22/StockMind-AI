@@ -87,10 +87,27 @@ function initSidebarDrawer() {
     });
 }
 
+/** Raccourci clavier de la recherche globale (Ctrl+K ou Cmd+K). */
+function initGlobalSearch() {
+    const input = document.getElementById('global-search');
+    if (!(input instanceof HTMLInputElement)) {
+        return;
+    }
+
+    document.addEventListener('keydown', (event) => {
+        if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+            event.preventDefault();
+            input.focus();
+            input.select();
+        }
+    });
+}
+
 function initApp() {
     initSidebarDrawer();
     initMenus(document);
     initTheme();
+    initGlobalSearch();
 }
 
 if (document.readyState === 'loading') {

@@ -132,7 +132,7 @@ $cellule = static function (array $colonne, array $ligne) use ($severite): strin
     $format  = (string) ($colonne['format'] ?? 'text');
     $valeur  = $ligne[$cle] ?? null;
 
-    if ($valeur  || $valeur === '') {
+    if ($valeur === null || $valeur === '') {
         return '<span class="text-3">—</span>';
     }
 
@@ -166,7 +166,7 @@ $cellule = static function (array $colonne, array $ligne) use ($severite): strin
                 }
                 $faux = $colonne['faux'] ?? null;
 
-                return $faux  || $faux === ''
+                return $faux === null || $faux === ''
                     ? '<span class="text-3">—</span>'
                     : '<span class="status-pill status-pill--info"><span class="dot"></span>' . htmlspecialchars((string) $faux) . '</span>';
             }

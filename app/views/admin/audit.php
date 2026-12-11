@@ -314,7 +314,7 @@ $modulesDisponibles = ['products', 'stock', 'purchases', 'sales', 'users', 'role
                     const oldVal = before ? before[key] : '—';
                     const newVal = after ? after[key] : '—';
                     const formatVal = (v) => {
-                        if (v  || v === undefined) return '<em>null</em>';
+                        if (v === null || v === undefined) return '<em>null</em>';
                         if (typeof v === 'object') return JSON.stringify(v);
                         return String(v);
                     };

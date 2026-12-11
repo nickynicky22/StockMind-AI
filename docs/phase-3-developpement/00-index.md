@@ -2,12 +2,13 @@
 
 **Projet :** StockMind AI
 **Date :** 11 décembre 2026
-**Sous-phase traitée :** 3.1 — Préparer l'environnement de développement
+**Sous-phases traitées :** 3.1 — Environnement de développement, 3.2 — Frontend
 
 ## But
 
 Transformer la conception en une application exécutable, avec un environnement
-reproductible, des règles de code vérifiées et un dépôt versionné.
+reproductible, des règles de code vérifiées, un dépôt versionné et une interface
+web vérifiée sur les écrans, les formulaires, les états et le responsive.
 
 Le produit est déjà développé (phases techniques 1 à 5 du `README.md`). Cette
 sous-phase **outille et sécurise** le développement existant : outils, règles,
@@ -25,6 +26,19 @@ environnements et CI.
 | 3.1.6 Règles de code | PHPStan, ESLint, Prettier, EditorConfig | `phpstan.neon`, `eslint.config.js`, `.prettierrc.json`, `.editorconfig` | Fait |
 | 3.1.7 Environnements | Local, test, staging | `01-environnement.md` § 3.1.7 | Local et test prêts ; staging à provisionner |
 
+## Livrables de la sous-phase 3.2
+
+| Étape | Livrable | Fichier / preuve | État |
+| --- | --- | --- | --- |
+| 3.2.1 Structure | Coque, navigation, 63 écrans | `02-frontend.md` § 3.2.1 | Fait |
+| 3.2.2 Composants | Boutons, formulaires, tableaux, menus, états | `02-frontend.md` § 3.2.2 | Fait |
+| 3.2.3 Pages | 47 vues pour 63 écrans | `02-frontend.md` § 3.2.3 | Fait |
+| 3.2.4 Formulaires | Formulaire produit, référentiels, validation | `02-frontend.md` § 3.2.4 | Fait |
+| 3.2.5 États | Chargement, erreur, succès, vide | `02-frontend.md` § 3.2.5 | Fait |
+| 3.2.6 Interactions | Recherche, filtres, tiroir, menus, thème | `02-frontend.md` § 3.2.6 | Fait |
+| 3.2.7 Responsive | Mobile, tablette, ordinateur | `02-frontend.md` § 3.2.7 | Fait |
+| 3.2.8 Optimisation | Accessibilité, performance, CSP | `02-frontend.md` § 3.2.8 | Fait ; audit WCAG automatisé non exécuté |
+
 ## Vérifications de référence
 
 | Contrôle | Commande | Résultat |
@@ -33,14 +47,16 @@ environnements et CI.
 | Lint JavaScript | `npm run lint:js` | 0 erreur |
 | Formatage JavaScript | `npm run format:check` | conforme |
 | Tests PHP | `./vendor/bin/phpunit` | 87 tests, 220 assertions |
+| Tests de bout en bout | `php cli/e2e.php` | 141/141 |
+| Tous les écrans | `php cli/screens.php` | 63/63 en 200, 47 refus par rôle |
 | Socle | `php cli/smoke-test.php` | 12/12 |
 | Archive | `php cli/package.php --check` | conforme |
 
 ## Suite
 
-Les sous-phases suivantes de la phase 3 (développement des modules, itérations
-et corrections) sont déjà livrées dans le code. Les prochaines étapes sont la
-phase 6 (modèles Python), le déploiement et le pilote client.
+Les sous-phases 3.3 et suivantes restent à traiter avec leur cahier des charges.
+Les prochaines étapes connues sont la phase 6 (modèles Python), le déploiement
+et le pilote client.
 
 ## Limite
 

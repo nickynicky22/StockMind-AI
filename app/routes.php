@@ -356,9 +356,18 @@ $router->get('/products', static function (Request $request) use ($render): Resp
     $total = (int) Database::scalar("SELECT COUNT(*) FROM products p WHERE {$where}", $params);
     $produits = Database::select(
         "SELECT p.id, p.sku, p.name, p.product_type, p.cost_price, p.selling_price, p.is_active,
-                c.name AS category_name
+                c.name AS category, p.min_stock,
+                COALESCE(st.qty_available, 0) AS qty_available,
+                COALESCE(st.stock_value, 0) AS stock_value
            FROM products p
            LEFT JOIN categories c ON c.id = p.category_id
+           LEFT JOIN (
+               SELECT product_id,
+                      SUM(qty_on_hand - qty_reserved - qty_blocked) AS qty_available,
+                      SUM((qty_on_hand - qty_reserved - qty_blocked) * unit_cost) AS stock_value
+                 FROM stock_items
+                GROUP BY product_id
+           ) st ON st.product_id = p.id
           WHERE {$where}
           ORDER BY p.name ASC
           LIMIT {$parPage} OFFSET " . (($page - 1) * $parPage),

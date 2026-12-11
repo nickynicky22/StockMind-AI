@@ -121,7 +121,7 @@ $reel   = array_map(static fn (array $l): ?float => ($l['reel'] ?? null)  ? null
                                         <td class="num"><?php echo (int) ($p['horizon_days'] ?? 0); ?> j</td>
                                         <td class="num"><?php echo qty((float) ($p['forecast_qty'] ?? 0)); ?></td>
                                         <?php // Une quantité ne peut pas être négative : la borne basse d'un intervalle de prévision, si, on la ramène à zéro à l'affichage. ?>
-                                        <td class="num"><?php echo ($borneBas  && $borneHaut ) ? '—' : (qty(max(0.0, (float) $borneBas)) . ' – ' . qty((float) $borneHaut)); ?></td>
+                                        <td class="num"><?php echo ($borneBas !== null && $borneHaut !== null) ? '—' : (qty(max(0.0, (float) $borneBas)) . ' – ' . qty((float) $borneHaut)); ?></td>
                                         <td><span class="status-pill status-pill--<?php echo htmlspecialchars($sevConf); ?>"><span class="dot"></span><?php echo $confiance  ? 'n/d' : percent($confiance); ?></span></td>
                                         <td><?php echo htmlspecialchars($methodes[$p['method'] ?? ''] ?? (string) ($p['method'] ?? '—')); ?></td>
                                         <td class="num"><?php echo $p['actual_qty']  ? '<span class="status-pill status-pill--info"><span class="dot"></span>En attente</span>' : qty((float) $p['actual_qty']); ?></td>

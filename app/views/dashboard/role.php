@@ -39,7 +39,7 @@ $pillClass = static function (string $valeur): string {
 
 /** Rend une cellule selon son format déclaré. */
 $cellule = static function (mixed $valeur, string $format) use ($pillClass): string {
-    if ($valeur  || $valeur === '') {
+    if ($valeur === null || $valeur === '') {
         return '<span class="text-3">—</span>';
     }
 

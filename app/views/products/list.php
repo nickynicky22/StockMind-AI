@@ -25,6 +25,7 @@ $filters = $filters ?? [];
     <?php include __DIR__ . '/../partials/theme.php'; ?>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="<?php echo htmlspecialchars(\App\Core\Auth::csrfToken() ?? ''); ?>">
     <title>Produits — StockMind AI</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📦</text></svg>">
     <link rel="stylesheet" href="/assets/css/tokens.css">
@@ -98,16 +99,19 @@ $filters = $filters ?? [];
                             <p class="page-header__description">Référentiel des produits, variantes et articles commandables.</p>
                         </div>
                         <div class="page-header__actions">
-                            <div class="toolbar">
+                            <form class="toolbar" method="get" action="/products" role="search">
                                 <div class="toolbar__search">
                                     <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-                                    <input type="search" id="search-input" placeholder="Rechercher…" value="<?php echo htmlspecialchars($search); ?>">
+                                    <input type="search" id="search-input" name="search" aria-label="Rechercher un produit" placeholder="SKU, nom ou code-barres…" value="<?php echo htmlspecialchars($search); ?>">
                                 </div>
-                            </div>
+                                <button class="btn btn--sm btn--secondary" type="submit">Rechercher</button>
+                                <?php if ($search !== ''): ?><a class="btn btn--sm btn--ghost" href="/products">Réinitialiser</a><?php endif; ?>
+                            </form>
                         </div>
                     </div>
                     <div class="table-wrap">
                         <table class="table">
+                            <caption class="visually-hidden">Liste des produits</caption>
                             <thead>
                                 <tr>
                                     <th>Produit</th>
@@ -120,6 +124,9 @@ $filters = $filters ?? [];
                                 </tr>
                             </thead>
                             <tbody>
+                                <?php if ($products === []): ?>
+                                    <tr><td colspan="7"><div class="empty">Aucun produit ne correspond à la recherche.</div></td></tr>
+                                <?php endif; ?>
                                 <?php foreach ($products as $p): ?>
                                 <tr>
                                     <td><div class="cluster"><div><b><?php echo htmlspecialchars($p['name'] ?? 'N/A'); ?></b><?php if (!empty($p['variant'])): ?><span class="text-13">· <?php echo htmlspecialchars($p['variant']); ?></span><?php endif; ?></div></div></td>
@@ -136,10 +143,14 @@ $filters = $filters ?? [];
                             </tbody>
                         </table>
                     </div>
-                    <?php if (!empty($meta)): ?>
+                    <?php $pageCourante = (int) ($meta['page'] ?? 1); $totalPages = (int) ($meta['total_pages'] ?? 1); ?>
+                    <?php if ($totalPages > 1): ?>
                         <div class="pagination">
-                            <span class="pagination__count"><?php echo (int)$meta['page']; ?>/<?php echo (int)$meta['total_pages'] ?? '0'; ?> · <?php echo (int)$meta['total']; ?> produit(s)</span>
-                            <div class="pagination__nav"><a class="btn btn--sm btn--secondary" href="/products?page=<?php echo (int)$meta['page'] - 1; ?>">Précédent</a><a class="btn btn--sm btn--primary" href="/products?page=<?php echo (int)$meta['page'] + 1; ?>">Suivant</a></div>
+                            <span class="pagination__count">Page <?php echo $pageCourante; ?>/<?php echo $totalPages; ?> · <?php echo (int) ($meta['total'] ?? 0); ?> produit(s)</span>
+                            <div class="pagination__nav">
+                                <?php if ($pageCourante > 1): ?><a class="btn btn--sm btn--secondary" href="/products?page=<?php echo $pageCourante - 1; ?><?php echo $search !== '' ? '&search=' . urlencode($search) : ''; ?>">Précédent</a><?php endif; ?>
+                                <?php if ($pageCourante < $totalPages): ?><a class="btn btn--sm btn--secondary" href="/products?page=<?php echo $pageCourante + 1; ?><?php echo $search !== '' ? '&search=' . urlencode($search) : ''; ?>">Suivant</a><?php endif; ?>
+                            </div>
                         </div>
                     <?php endif; ?>
                 <?php endif; ?>
@@ -218,6 +229,7 @@ $filters = $filters ?? [];
     const errorBadge = document.getElementById('preview-error-badge');
 
     let currentToken = '';
+    const csrf = document.querySelector('meta[name="csrf-token"]')?.content ?? '';
 
     if (openBtn) openBtn.addEventListener('click', () => { if (importModal) importModal.style.display = 'flex'; });
     if (closeBtn) closeBtn.addEventListener('click', () => { if (importModal) importModal.style.display = 'none'; });
@@ -244,7 +256,7 @@ $filters = $filters ?? [];
             try {
                 const res = await fetch('/api/products/import/preview', {
                     method: 'POST',
-                    headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
+                    headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest', 'X-CSRF-Token': csrf },
                     body: JSON.stringify({ csv_content: content })
                 });
                 const json = await res.json();
@@ -301,7 +313,7 @@ $filters = $filters ?? [];
             try {
                 const res = await fetch('/api/products/import/confirm', {
                     method: 'POST',
-                    headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
+                    headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest', 'X-CSRF-Token': csrf },
                     body: JSON.stringify({ token: currentToken })
                 });
                 const json = await res.json();

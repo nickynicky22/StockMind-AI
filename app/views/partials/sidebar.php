@@ -125,7 +125,7 @@ $liens = [
                 $itemsFiltres = [];
                 foreach ($items as $item) {
                     $perm = $item[3] ?? null;
-                    if ($perm  || $can($perm)) {
+                    if ($perm === null || $can($perm)) {
                         $itemsFiltres[] = $item;
                     }
                 }
@@ -138,6 +138,7 @@ $liens = [
                     <?php foreach ($itemsFiltres as [$href, $label, $icone, $perm]): ?>
                         <a class="nav-item<?php echo $estActif($href) ? ' nav-item--active is-active' : ''; ?>"
                            href="<?php echo htmlspecialchars($href); ?>"
+                           aria-label="<?php echo htmlspecialchars($label); ?>"
                            <?php echo $estActif($href) ? 'aria-current="page"' : ''; ?>>
                             <svg class="nav-item__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><?php echo $icone; ?></svg>
                             <span class="nav-item__label"><?php echo htmlspecialchars($label); ?></span>
