@@ -112,6 +112,15 @@ final class Notification
     {
         $user = Database::selectOne('SELECT email, phone FROM users WHERE id = :id', [':id' => $userId]);
 
+        if ($channel === 'EMAIL' && !empty($user['email'])) {
+            \App\Services\MailService::send(
+                (string) $user['email'],
+                $title,
+                $message
+            );
+            return;
+        }
+
         Logger::info('Notification externe en attente de fournisseur', [
             'channel' => $channel,
             'user_id' => $userId,

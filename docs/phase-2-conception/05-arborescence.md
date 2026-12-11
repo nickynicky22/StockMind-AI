@@ -85,7 +85,7 @@ Les alias suivants redirigent vers leur route courte (302) :
 
 ## 5.4 Arborescence API
 
-Les 232 routes `/api` se regroupent ainsi :
+Les 234 routes `/api` se regroupent ainsi :
 
 ```
 /api

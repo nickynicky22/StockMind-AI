@@ -80,7 +80,7 @@ php cli/test-security.php   # OWASP, CSRF, en-têtes, mots de passe          (37
 php cli/test-perf.php       # temps de réponse et robustesse                (12 vérifications)
 php cli/screens.php         # 63 écrans : 200 ADMIN, 401 anonyme, 403 par rôle
 composer install            # outillage de test uniquement (PHPUnit)
-./vendor/bin/phpunit        # tests unitaires et d'intégration              (87 tests, 220 assertions)
+./vendor/bin/phpunit        # tests unitaires et d'intégration              (91 tests, 228 assertions)
 ```
 
 ### Qualité du code
@@ -206,7 +206,7 @@ app/
 
 bootstrap/    Autoloader PSR-4 maison + amorçage commun (web et CLI)
 cli/          install.php, smoke-test.php, test-services.php, e2e.php
-database/     schema.sql — 63 tables, 3 vues analytiques
+database/     schema.sql — 64 tables, 3 vues analytiques
 public/       index.php — point d'entrée unique
 storage/logs/ Journaux applicatifs
 ```
@@ -383,7 +383,7 @@ impact élevé créent une décision soumise à validation humaine.
 | 2 — Backend PHP (architecture, RBAC, règles métier, API) | Terminée |
 | 3 — Intelligence artificielle (fournisseur Gemini isolé, moteur local) | Terminée |
 | 4 — Frontend (interfaces, formulaires, tableaux, graphiques Chart.js) | Terminée — 63 écrans, cycle d'anomalie complet, comparaison de scénarios, thème partagé |
-| 5 — Intégration et qualité (parcours complets, sécurité, documentation) | Terminée — 7 suites, 63 écrans, 12/12 · 36/36 · 141 · 37 · 12 · 63/63 · 87 tests |
+| 5 — Intégration et qualité (parcours complets, sécurité, documentation) | Terminée — 7 suites, 63 écrans, 12/12 · 36/36 · 141 · 37 · 12 · 63/63 · 91 tests |
 | 6 — Modèles d'IA propriétaires (Python) et déploiement | À venir |
 
 Compatibilité SGBD vérifiée : import des deux scripts SQL et suites complètes

@@ -150,9 +150,11 @@ final class Auth
         self::startSession();
         session_regenerate_id(true);
 
-        $_SESSION['user_id']    = $userId;
-        $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
-        $_SESSION['login_at']   = time();
+        $_SESSION['user_id']       = $userId;
+        $_SESSION['csrf_token']    = bin2hex(random_bytes(32));
+        $_SESSION['login_at']      = time();
+        $_SESSION['last_activity'] = time();
+        $_SESSION['last_db_touch'] = time();
 
         Database::update(
             'users',
@@ -238,6 +240,34 @@ final class Auth
         $userId = self::isCli() ? null : ($_SESSION['user_id'] ?? null);
         if ($userId === null) {
             return self::$user = null;
+        }
+
+        // Expiration par inactivité : la session et son enregistrement en base
+        // ne doivent pas rester valides au-delà de SESSION_LIFETIME.
+        $lifetime = max(1, Config::int('SESSION_LIFETIME', 7200));
+        $derniere = (int) ($_SESSION['last_activity'] ?? 0);
+        if ($derniere > 0 && (time() - $derniere) > $lifetime) {
+            self::logout();
+            return self::$user = null;
+        }
+
+        $_SESSION['last_activity'] = time();
+        $dernierPassage = (int) ($_SESSION['last_db_touch'] ?? 0);
+        if ((time() - $dernierPassage) >= 60) {
+            try {
+                Database::update(
+                    'user_sessions',
+                    [
+                        'last_activity' => gmdate('Y-m-d H:i:s'),
+                        'expires_at'    => gmdate('Y-m-d H:i:s', time() + $lifetime),
+                    ],
+                    'id = :id',
+                    [':id' => session_id()]
+                );
+                $_SESSION['last_db_touch'] = time();
+            } catch (\Throwable $e) {
+                Logger::warning('Session non actualisée en base', ['error' => $e->getMessage()]);
+            }
         }
 
         $user = Database::selectOne(

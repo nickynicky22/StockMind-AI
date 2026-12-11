@@ -37,7 +37,7 @@
 
 - Couvrir le cycle complet du stock et de la chaîne logistique.
 - Servir 7 rôles avec un contrôle d'accès vérifié par le routeur.
-- Fournir 63 écrans utilisables et 232 routes API documentées.
+- Fournir 63 écrans utilisables et 234 routes API documentées.
 - Fonctionner sans clé Gemini.
 
 ### Objectifs business (à mesurer)

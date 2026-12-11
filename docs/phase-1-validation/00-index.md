@@ -38,7 +38,7 @@ validation » décrite ici.
 - diagnostic du socle : 12/12 ; PHP 8.3.28, MySQL 8.4.7, 63 tables, 129 permissions ;
 - tests PHPUnit : 87 tests, 220 assertions, tous OK ;
 - 7 suites de tests documentées dans `docs/TEST-RESULTS.md` ;
-- 63 écrans, 232 routes API, 7 rôles.
+- 63 écrans, 234 routes API, 7 rôles.
 
 **Non prouvé à ce jour :**
 - l'existence d'un besoin solvable chez des clients réels (aucun entretien

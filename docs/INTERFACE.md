@@ -10,7 +10,7 @@
 ## 1. Objectif de l'étape
 
 Produire le socle visuel et comportemental d'une interface Enterprise de gestion
-de stocks, ancré sur **le backend réellement existant** : 232 routes REST, 129
+de stocks, ancré sur **le backend réellement existant** : 234 routes REST, 129
 permissions réparties en 27 modules, 7 rôles.
 
 Le travail a commencé par la lecture du contrat réel plutôt que par la maquette :

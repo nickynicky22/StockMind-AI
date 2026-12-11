@@ -2,13 +2,14 @@
 
 **Projet :** StockMind AI
 **Date :** 11 décembre 2026
-**Sous-phases traitées :** 3.1 — Environnement de développement, 3.2 — Frontend
+**Sous-phases traitées :** 3.1 — Environnement, 3.2 — Frontend, 3.3 — Backend
 
 ## But
 
 Transformer la conception en une application exécutable, avec un environnement
-reproductible, des règles de code vérifiées, un dépôt versionné et une interface
-web vérifiée sur les écrans, les formulaires, les états et le responsive.
+reproductible, des règles de code vérifiées, un dépôt versionné, une interface
+web vérifiée et un backend contrôlé sur la validation, les erreurs, les
+permissions, les sessions et les services.
 
 Le produit est déjà développé (phases techniques 1 à 5 du `README.md`). Cette
 sous-phase **outille et sécurise** le développement existant : outils, règles,
@@ -39,6 +40,19 @@ environnements et CI.
 | 3.2.7 Responsive | Mobile, tablette, ordinateur | `02-frontend.md` § 3.2.7 | Fait |
 | 3.2.8 Optimisation | Accessibilité, performance, CSP | `02-frontend.md` § 3.2.8 | Fait ; audit WCAG automatisé non exécuté |
 
+## Livrables de la sous-phase 3.3
+
+| Étape | Livrable | Fichier / preuve | État |
+| --- | --- | --- | --- |
+| 3.3.1 Configurer le backend | Amorçage, modules, base | `03-backend.md` § 3.3.1 | Fait |
+| 3.3.2 Logique métier | Services stock, achats, ventes, WMS, IA | `03-backend.md` § 3.3.2 | Fait |
+| 3.3.3 API | 234 routes REST | `03-backend.md` § 3.3.3 | Fait |
+| 3.3.4 Validation | Validator, 422 par champ, politique mot de passe | `03-backend.md` § 3.3.4 | Fait |
+| 3.3.5 Erreurs | Exceptions et réponses normalisées | `03-backend.md` § 3.3.5 | Fait |
+| 3.3.6 Permissions | RBAC sur 222 routes métier | `03-backend.md` § 3.3.6 | Fait |
+| 3.3.7 Sessions | Cookie sûr, CSRF, expiration, suivi | `03-backend.md` § 3.3.7 | Fait |
+| 3.3.8 Services | E-mails, réinitialisation, notifications | `03-backend.md` § 3.3.8 | Fait ; paiement non applicable |
+
 ## Vérifications de référence
 
 | Contrôle | Commande | Résultat |
@@ -46,15 +60,17 @@ environnements et CI.
 | Analyse statique PHP | `composer analyse` | 0 erreur (15 écarts historiques en baseline) |
 | Lint JavaScript | `npm run lint:js` | 0 erreur |
 | Formatage JavaScript | `npm run format:check` | conforme |
-| Tests PHP | `./vendor/bin/phpunit` | 87 tests, 220 assertions |
+| Tests PHP | `./vendor/bin/phpunit` | 91 tests, 228 assertions |
 | Tests de bout en bout | `php cli/e2e.php` | 141/141 |
 | Tous les écrans | `php cli/screens.php` | 63/63 en 200, 47 refus par rôle |
+| Sécurité | `php cli/test-security.php` | 37 vérifications |
+| Services | `php cli/test-services.php` | 36/36 |
 | Socle | `php cli/smoke-test.php` | 12/12 |
 | Archive | `php cli/package.php --check` | conforme |
 
 ## Suite
 
-Les sous-phases 3.3 et suivantes restent à traiter avec leur cahier des charges.
+Les sous-phases 3.4 et suivantes restent à traiter avec leur cahier des charges.
 Les prochaines étapes connues sont la phase 6 (modèles Python), le déploiement
 et le pilote client.
 

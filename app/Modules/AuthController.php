@@ -7,8 +7,10 @@ use App\Core\Auth;
 use App\Core\Controller;
 use App\Core\Database;
 use App\Core\Notification;
+use App\Core\Config;
 use App\Core\Request;
 use App\Core\Response;
+use App\Services\PasswordResetService;
 
 /**
  * AuthController — authentification et session.
@@ -113,6 +115,61 @@ final class AuthController extends Controller
         }
 
         return Response::success(null, $outcome['message']);
+    }
+
+    /** POST /api/auth/forgot-password — envoie un lien de réinitialisation. */
+    public function forgotPassword(Request $request): Response
+    {
+        [$ok, $data] = $this->validate($request, [
+            'email' => 'required|email|max:190',
+        ], ['email' => 'adresse e-mail']);
+
+        if (!$ok) {
+            return $data;
+        }
+
+        PasswordResetService::request(
+            (string) $data['email'],
+            rtrim(Config::string('APP_URL', 'http://localhost'), '/'),
+            $request->ip()
+        );
+
+        // Message identique pour un compte existant ou non : aucune énumération.
+        return Response::success(
+            null,
+            'Si un compte correspond à cette adresse, un lien de réinitialisation a été envoyé.'
+        );
+    }
+
+    /** POST /api/auth/reset-password — consomme le lien et change le mot de passe. */
+    public function resetPassword(Request $request): Response
+    {
+        [$ok, $data] = $this->validate($request, [
+            'token'            => 'required|string|size:64',
+            'password'         => 'required|string|min:12|max:200',
+            'confirm_password' => 'required|string|same:password',
+        ], [
+            'token'            => 'lien de réinitialisation',
+            'password'         => 'nouveau mot de passe',
+            'confirm_password' => 'confirmation',
+        ]);
+
+        if (!$ok) {
+            return $data;
+        }
+
+        $resultat = PasswordResetService::reset(
+            (string) $data['token'],
+            (string) $data['password'],
+            (string) $data['confirm_password']
+        );
+
+        if (!$resultat['ok']) {
+            $champ = (string) ($resultat['field'] ?? 'token');
+            return Response::validation([$champ => [$resultat['message']]]);
+        }
+
+        return Response::success(null, $resultat['message']);
     }
 
     /** GET /api/auth/notifications */

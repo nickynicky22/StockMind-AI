@@ -121,6 +121,8 @@ $router->publicRoute(
 // session. Déclarée protégée, elle renvoyait 401 avant même de lire les
 // identifiants, ce qui rendait toute connexion impossible.
 $router->publicRoute('POST', '/api/auth/login', [AuthController::class, 'login'], 'auth.login');
+$router->publicRoute('POST', '/api/auth/forgot-password', [AuthController::class, 'forgotPassword'], 'auth.forgot_password');
+$router->publicRoute('POST', '/api/auth/reset-password', [AuthController::class, 'resetPassword'], 'auth.reset_password');
 
 $router->group('/api/auth', null, static function (Router $router): void {
     $router->post('/logout', [AuthController::class, 'logout'], null, 'auth.logout');

@@ -17,7 +17,7 @@
 | Élément | Valeur |
 | --- | --- |
 | Routes déclarées | 303 |
-| Routes `/api` | 232 |
+| Routes `/api` | 234 |
 | GET | 182 |
 | POST | 79 |
 | PUT | 22 |

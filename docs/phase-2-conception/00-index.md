@@ -41,7 +41,7 @@ remplace pas la documentation d'exploitation (`README.md`, `docs/GUIDE.md`).
 | Élément | Valeur |
 | --- | --- |
 | Routes déclarées | 303 (182 GET, 79 POST, 22 PUT, 20 DELETE) |
-| Routes sous `/api` | 232 |
+| Routes sous `/api` | 234 |
 | Écrans HTML | 63 |
 | Tables | 63 |
 | Vues analytiques | 3 |
@@ -52,7 +52,7 @@ remplace pas la documentation d'exploitation (`README.md`, `docs/GUIDE.md`).
 
 Ces chiffres sont mesurés sur le routeur. Certains documents antérieurs citent
 222 routes : cette valeur est dépassée. Le `README.md` et `docs/INTERFACE.md`
-sont alignés sur 232 routes API.
+sont alignés sur 234 routes API.
 
 ## Ce qui reste ouvert
 
