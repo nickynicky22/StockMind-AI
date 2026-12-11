@@ -2,7 +2,7 @@
 
 **Projet :** StockMind AI
 **Date :** 11 décembre 2026
-**Sous-phases traitées :** 3.1 — Environnement, 3.2 — Frontend, 3.3 — Backend
+**Sous-phases traitées :** 3.1 — Environnement, 3.2 — Frontend, 3.3 — Backend, 3.4 — Base de données
 
 ## But
 
@@ -53,6 +53,19 @@ environnements et CI.
 | 3.3.7 Sessions | Cookie sûr, CSRF, expiration, suivi | `03-backend.md` § 3.3.7 | Fait |
 | 3.3.8 Services | E-mails, réinitialisation, notifications | `03-backend.md` § 3.3.8 | Fait ; paiement non applicable |
 
+## Livrables de la sous-phase 3.4
+
+| Étape | Livrable | Fichier / preuve | État |
+| --- | --- | --- | --- |
+| 3.4.1 Configurer la base | MySQL 8.4, schéma, sauvegarde | `04-database.md` § 3.4.1 | Fait |
+| 3.4.2 Créer les tables | 64 tables métier, 3 vues, table de suivi | `04-database.md` § 3.4.2 | Fait |
+| 3.4.3 Créer les relations | 134 clés étrangères | `04-database.md` § 3.4.3 | Fait |
+| 3.4.4 Définir les contraintes | Clés, unicité, ENUM, règles métier | `04-database.md` § 3.4.4 | Fait |
+| 3.4.5 Créer les migrations | Runner, baseline, empreintes, CI | `04-database.md` § 3.4.5 | Fait |
+| 3.4.6 Développer les requêtes | PDO préparé, QueryBuilder, transactions | `04-database.md` § 3.4.6 | Fait |
+| 3.4.7 Optimiser les données | 313 index, 2 index composites, EXPLAIN | `04-database.md` § 3.4.7 | Fait |
+| 3.4.8 Préparer les données de test | Seeders et tests transactionnels | `04-database.md` § 3.4.8 | Fait |
+
 ## Vérifications de référence
 
 | Contrôle | Commande | Résultat |
@@ -60,17 +73,18 @@ environnements et CI.
 | Analyse statique PHP | `composer analyse` | 0 erreur (15 écarts historiques en baseline) |
 | Lint JavaScript | `npm run lint:js` | 0 erreur |
 | Formatage JavaScript | `npm run format:check` | conforme |
-| Tests PHP | `./vendor/bin/phpunit` | 91 tests, 228 assertions |
+| Tests PHP | `./vendor/bin/phpunit` | 95 tests, 233 assertions |
 | Tests de bout en bout | `php cli/e2e.php` | 141/141 |
 | Tous les écrans | `php cli/screens.php` | 63/63 en 200, 47 refus par rôle |
 | Sécurité | `php cli/test-security.php` | 37 vérifications |
 | Services | `php cli/test-services.php` | 36/36 |
 | Socle | `php cli/smoke-test.php` | 12/12 |
+| Migrations | `php cli/migrate.php --check` | 0 en attente |
 | Archive | `php cli/package.php --check` | conforme |
 
 ## Suite
 
-Les sous-phases 3.4 et suivantes restent à traiter avec leur cahier des charges.
+Les sous-phases 3.5 et suivantes restent à traiter avec leur cahier des charges.
 Les prochaines étapes connues sont la phase 6 (modèles Python), le déploiement
 et le pilote client.
 

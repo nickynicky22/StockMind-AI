@@ -16,6 +16,7 @@ declare(strict_types=1);
 
 use App\Core\Config;
 use App\Core\Database;
+use App\Core\Migrator;
 use App\Seeders\NetworkSeeder;
 use App\Seeders\OperationsSeeder;
 use App\Seeders\ReferenceSeeder;
@@ -205,6 +206,13 @@ if ($doSchema) {
         }
 
         return $created;
+    });
+
+    step('Migrations de base de données', static function (): int {
+        $appliquees = Migrator::migrate(__DIR__ . '/../database/migrations', static function (string $version, string $description): void {
+            echo "\n     ↳ {$version} — {$description}";
+        });
+        return count($appliquees);
     });
 }
 

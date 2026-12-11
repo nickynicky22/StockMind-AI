@@ -82,7 +82,7 @@ B1 → B3, puis les lots metier restants.
 - CI : étape `php cli/screens.php` (63 écrans, 200 ADMIN, 401 anonyme, 47 refus 403) et étape archive (`php cli/package.php` puis `--check`).
 
 # Validation
-- `php cli/smoke-test.php`, `php cli/test-services.php` (36/36), `php cli/test-security.php` (37 vérifications), `php cli/test-perf.php` (12 vérifications), `php cli/openapi.php --check`, `vendor/bin/phpunit` (91 tests, 228 assertions) : tous OK
+- `php cli/smoke-test.php`, `php cli/test-services.php` (36/36), `php cli/test-security.php` (37 vérifications), `php cli/test-perf.php` (12 vérifications), `php cli/openapi.php --check`, `vendor/bin/phpunit` (95 tests, 233 assertions) : tous OK
 - `php cli/e2e.php` : 141 contrôles, dont le rendu des quatre tableaux de bord par rôle, de la matrice `/roles`, des quatre écrans du lot B, des dix référentiels du lot C et des trois référentiels du lot D, la recherche et l'état vide, ainsi que les refus RBAC (`/forecasts` magasinier, `/ai/simulations` ventes, `/contacts` magasinier, `/supplier-contracts` ventes, `/dashboard/purchases` ventes, `/dashboard/sales` achats, `/dashboard/analytics` magasinier, `/roles` ventes), le cycle d'anomalie (422 commentaire, 403, 409, historique) et la comparaison de scénarios (200, 422, 403)
 - `php cli/screens.php` : 63/63 écrans en 200 pour ADMIN, 63/63 en 401 sans session, 47 refus 403 par rôle
 - Réinstallation complète (`php cli/install.php --reset`) puis contrôle des volumes : 67 contacts, 21 variantes, 239 numéros de série ; aucune unité en stock sans emplacement, aucun numéro expédié sans client ni date

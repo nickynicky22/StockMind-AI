@@ -142,6 +142,9 @@ jobs:
       - name: Installation du schéma et du jeu de démonstration
         run: php cli/install.php
 
+      - name: Vérification des migrations
+        run: php cli/migrate.php --check
+
       - name: Socle applicatif (smoke test)
         run: php cli/smoke-test.php
 

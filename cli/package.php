@@ -48,6 +48,7 @@ $cliAutorise = [
     'cli/e2e.php',
     'cli/export-sql.php',
     'cli/install.php',
+    'cli/migrate.php',
     'cli/openapi.php',
     'cli/package.php',
     'cli/prepare_production.php',

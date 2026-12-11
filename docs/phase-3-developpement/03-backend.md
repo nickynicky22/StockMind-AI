@@ -170,7 +170,7 @@ donc nécessaire. Cette absence est volontaire, pas un oubli.
 | `php cli/e2e.php` | 141/141 |
 | `php cli/test-security.php` | 37 vérifications conformes |
 | `php cli/test-services.php` | 36/36 |
-| `vendor/bin/phpunit` | 91 tests, 228 assertions |
+| `vendor/bin/phpunit` | 95 tests, 233 assertions |
 | `php cli/screens.php` | 63/63 écrans en 200 |
 | `composer analyse` | 0 erreur |
 | Réinitialisation réelle | e-mail `.eml` créé, jeton accepté, connexion réussie |

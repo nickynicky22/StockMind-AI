@@ -1,0 +1,5 @@
+-- @include ../schema.sql
+--
+-- Baseline du 11/12/2026 : schéma initial complet (64 tables, 3 vues).
+-- Le fichier schema.sql reste la source de vérité de cette version. Les
+-- évolutions suivantes doivent être ajoutées dans une nouvelle migration.

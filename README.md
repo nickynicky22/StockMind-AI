@@ -79,8 +79,9 @@ php cli/e2e.php             # parcours réels via l'API HTTP                 (14
 php cli/test-security.php   # OWASP, CSRF, en-têtes, mots de passe          (37 vérifications)
 php cli/test-perf.php       # temps de réponse et robustesse                (12 vérifications)
 php cli/screens.php         # 63 écrans : 200 ADMIN, 401 anonyme, 403 par rôle
+php cli/migrate.php --check # aucune migration en attente
 composer install            # outillage de test uniquement (PHPUnit)
-./vendor/bin/phpunit        # tests unitaires et d'intégration              (91 tests, 228 assertions)
+./vendor/bin/phpunit        # tests unitaires et d'intégration              (95 tests, 233 assertions)
 ```
 
 ### Qualité du code
@@ -202,11 +203,12 @@ app/
 │       ├── CopilotService.php   Copilote : intention, RAG, réponse
 │       └── IntelligenceEngine.php Moteur local : recommandations, décisions
 ├── Seeders/              Jeu de démonstration (référentiels, réseau, opérations)
-└── routes.php            303 routes déclarées avec leur permission requise
+└── routes.php            305 routes déclarées avec leur permission requise
 
 bootstrap/    Autoloader PSR-4 maison + amorçage commun (web et CLI)
 cli/          install.php, smoke-test.php, test-services.php, e2e.php
-database/     schema.sql — 64 tables, 3 vues analytiques
+database/     schema.sql — 65 tables (dont le suivi des migrations), 3 vues
+              migrations/ — évolutions versionnées et baseline
 public/       index.php — point d'entrée unique
 storage/logs/ Journaux applicatifs
 ```
@@ -255,7 +257,7 @@ ne peut pas être promis à un client.
 ## 5. API REST
 
 - **Base** : `/api`
-- **Catalogue** : `GET /api/docs` décrit les 303 routes (méthode, chemin,
+- **Catalogue** : `GET /api/docs` décrit les 234 routes API (méthode, chemin,
   permission requise) depuis le routeur lui-même — cette description ne peut
   donc pas dériver du code. C'est le point de départ d'une future OpenAPI.
 - **Authentification** : cookie de session `HttpOnly` + `SameSite=Lax`
@@ -383,7 +385,7 @@ impact élevé créent une décision soumise à validation humaine.
 | 2 — Backend PHP (architecture, RBAC, règles métier, API) | Terminée |
 | 3 — Intelligence artificielle (fournisseur Gemini isolé, moteur local) | Terminée |
 | 4 — Frontend (interfaces, formulaires, tableaux, graphiques Chart.js) | Terminée — 63 écrans, cycle d'anomalie complet, comparaison de scénarios, thème partagé |
-| 5 — Intégration et qualité (parcours complets, sécurité, documentation) | Terminée — 7 suites, 63 écrans, 12/12 · 36/36 · 141 · 37 · 12 · 63/63 · 91 tests |
+| 5 — Intégration et qualité (parcours complets, sécurité, documentation) | Terminée — 7 suites, 63 écrans, 12/12 · 36/36 · 141 · 37 · 12 · 63/63 · 95 tests |
 | 6 — Modèles d'IA propriétaires (Python) et déploiement | À venir |
 
 Compatibilité SGBD vérifiée : import des deux scripts SQL et suites complètes
