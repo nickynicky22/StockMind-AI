@@ -33,6 +33,7 @@
         "test:unit": "phpunit --testsuite Unitaire",
         "test:integration": "phpunit --testsuite Integration",
         "lint": "php -l app/Core/Application.php && php -l app/Core/Router.php && php -l app/Core/Validator.php",
+        "analyse": "phpstan analyse -c phpstan.neon --memory-limit=1G --no-progress",
         "openapi": "php cli/openapi.php --out=public/openapi.json --check"
     },
     "config": {

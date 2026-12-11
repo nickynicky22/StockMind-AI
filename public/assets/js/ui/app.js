@@ -33,7 +33,9 @@ function setDrawer(open) {
         if (open) {
             scrim.hidden = false;
             // Transition d'opacité : on affiche d'abord, puis on marque visible.
-            requestAnimationFrame(() => { scrim.dataset.visible = 'true'; });
+            requestAnimationFrame(() => {
+                scrim.dataset.visible = 'true';
+            });
         } else {
             scrim.dataset.visible = 'false';
             // Le voile reste affiché le temps de la transition d'opacité

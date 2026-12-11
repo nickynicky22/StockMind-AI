@@ -1,19 +1,19 @@
-﻿<?php
+<?php
 /**
- * Achats â€” commandes fournisseurs et suivi d'approvisionnement.
+ * Achats — commandes fournisseurs et suivi d'approvisionnement.
  *
- * DonnÃ©es servies par la route /purchases (FlowController).
+ * Données servies par la route /purchases (FlowController).
  *   $orders  lignes po.* + supplier_name, warehouse_name, lignes, jours_restants
  *   $meta    pagination
  */
 
-$orders = $orders  [];
-$meta   = $meta  [];
+$orders = $orders ?? [];
+$meta   = $meta ?? [];
 
 $statuts = [
     'DRAFT' => ['info', 'Brouillon'], 'PENDING_APPROVAL' => ['warn', 'Attente validation'],
-    'APPROVED' => ['ok', 'ApprouvÃ©e'], 'SENT' => ['info', 'EnvoyÃ©e'], 'PARTIALLY_RECEIVED' => ['warn', 'RÃ©ception partielle'],
-    'RECEIVED' => ['ok', 'ReÃ§ue'], 'CANCELLED' => ['danger', 'AnnulÃ©e'], 'CLOSED' => ['info', 'ClÃ´turÃ©e'],
+    'APPROVED' => ['ok', 'Approuvée'], 'SENT' => ['info', 'Envoyée'], 'PARTIALLY_RECEIVED' => ['warn', 'Réception partielle'],
+    'RECEIVED' => ['ok', 'Reçue'], 'CANCELLED' => ['danger', 'Annulée'], 'CLOSED' => ['info', 'Clôturée'],
 ];
 ?>
 <!DOCTYPE html>
@@ -22,8 +22,8 @@ $statuts = [
     <?php include __DIR__ . '/../partials/theme.php'; ?>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Achats â€” StockMind AI</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>ðŸ›’</text></svg>">
+    <title>Achats — StockMind AI</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛒</text></svg>">
     <link rel="stylesheet" href="/assets/css/tokens.css">
     <link rel="stylesheet" href="/assets/css/base.css">
     <link rel="stylesheet" href="/assets/css/layout.css">
@@ -42,7 +42,7 @@ $statuts = [
                 <div class="page-head">
                     <div>
                         <h1>Commandes fournisseurs</h1>
-                        <span class="page-head__hint"><?php echo (int) ($meta['total']  count($orders)); ?> commande(s)</span>
+                        <span class="page-head__hint"><?php echo (int) ($meta['total'] ?? count($orders)); ?> commande(s)</span>
                     </div>
                     <div class="btn-group">
                         <a class="btn btn--sm btn--secondary" href="/api/export/purchases?format=csv" title="Exporter en CSV" download>
@@ -61,11 +61,11 @@ $statuts = [
                         <table class="table">
                             <thead>
                                 <tr>
-                                    <th scope="col">RÃ©fÃ©rence</th>
+                                    <th scope="col">Référence</th>
                                     <th scope="col">Fournisseur</th>
-                                    <th scope="col">EntrepÃ´t</th>
+                                    <th scope="col">Entrepôt</th>
                                     <th scope="col">Statut</th>
-                                    <th scope="col">CommandÃ©e le</th>
+                                    <th scope="col">Commandée le</th>
                                     <th scope="col">Attendue</th>
                                     <th scope="col">Lignes</th>
                                     <th scope="col">Total</th>
@@ -74,21 +74,21 @@ $statuts = [
                             </thead>
                             <tbody>
                                 <?php foreach ($orders as $o): ?>
-                                    <?php [$sev, $libelle] = $statuts[$o['status']  '']  ['info', (string) ($o['status']  'â€”')]; ?>
+                                    <?php [$sev, $libelle] = $statuts[$o['status'] ?? ''] ?? ['info', (string) ($o['status'] ?? '—')]; ?>
                                     <tr>
-                                        <td class="mono"><?php echo htmlspecialchars((string) ($o['reference']  'â€”')); ?></td>
-                                        <td><?php echo htmlspecialchars((string) ($o['supplier_name']  'â€”')); ?></td>
-                                        <td><?php echo htmlspecialchars((string) ($o['warehouse_name']  'â€”')); ?></td>
+                                        <td class="mono"><?php echo htmlspecialchars((string) ($o['reference'] ?? '—')); ?></td>
+                                        <td><?php echo htmlspecialchars((string) ($o['supplier_name'] ?? '—')); ?></td>
+                                        <td><?php echo htmlspecialchars((string) ($o['warehouse_name'] ?? '—')); ?></td>
                                         <td><span class="status-pill status-pill--<?php echo htmlspecialchars($sev); ?>"><span class="dot"></span><?php echo htmlspecialchars($libelle); ?></span></td>
-                                        <td><?php echo htmlspecialchars((string) ($o['order_date']  'â€”')); ?></td>
-                                        <td><?php echo htmlspecialchars((string) ($o['expected_date']  'â€”')); ?></td>
-                                        <td class="num"><?php echo (int) ($o['lignes']  0); ?></td>
-                                        <td class="num"><?php echo money((float) ($o['total_amount']  0), $o['currency']  null, 2); ?></td>
+                                        <td><?php echo htmlspecialchars((string) ($o['order_date'] ?? '—')); ?></td>
+                                        <td><?php echo htmlspecialchars((string) ($o['expected_date'] ?? '—')); ?></td>
+                                        <td class="num"><?php echo (int) ($o['lignes'] ?? 0); ?></td>
+                                        <td class="num"><?php echo money((float) ($o['total_amount'] ?? 0), $o['currency'] ?? null, 2); ?></td>
                                         <td>
-                                            <?php if ((int) ($o['is_late']  0) === 1): ?>
+                                            <?php if ((int) ($o['is_late'] ?? 0) === 1): ?>
                                                 <span class="status-pill status-pill--danger"><span class="dot"></span>En retard</span>
                                             <?php else: ?>
-                                                <span class="text-3">â€”</span>
+                                                <span class="text-3">—</span>
                                             <?php endif; ?>
                                         </td>
                                     </tr>
@@ -96,12 +96,12 @@ $statuts = [
                             </tbody>
                         </table>
                     </div>
-                    <?php if ((int) ($meta['total_pages']  1) > 1): ?>
+                    <?php if ((int) ($meta['total_pages'] ?? 1) > 1): ?>
                         <div class="pagination">
-                            <span class="pagination__count">Page <?php echo (int) ($meta['page']  1); ?>/<?php echo (int) ($meta['total_pages']  1); ?></span>
+                            <span class="pagination__count">Page <?php echo (int) ($meta['page'] ?? 1); ?>/<?php echo (int) ($meta['total_pages'] ?? 1); ?></span>
                             <div class="pagination__nav">
-                                <a class="btn btn--sm btn--secondary" href="/purchases?page=<?php echo max(1, (int) ($meta['page']  1) - 1); ?>">PrÃ©cÃ©dent</a>
-                                <a class="btn btn--sm btn--primary" href="/purchases?page=<?php echo (int) ($meta['page']  1) + 1; ?>">Suivant</a>
+                                <a class="btn btn--sm btn--secondary" href="/purchases?page=<?php echo max(1, (int) ($meta['page'] ?? 1) - 1); ?>">Précédent</a>
+                                <a class="btn btn--sm btn--primary" href="/purchases?page=<?php echo (int) ($meta['page'] ?? 1) + 1; ?>">Suivant</a>
                             </div>
                         </div>
                     <?php endif; ?>

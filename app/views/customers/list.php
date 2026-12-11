@@ -1,9 +1,9 @@
-﻿<?php
-$state = $state  'loading';
-$error = $error  null;
-$customers = $customers  [];
-$meta = $meta  [];
-$search = $search  '';
+<?php
+$state = $state ?? 'loading';
+$error = $error ?? null;
+$customers = $customers ?? [];
+$meta = $meta ?? [];
+$search = $search ?? '';
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -11,14 +11,14 @@ $search = $search  '';
     <?php include __DIR__ . '/../partials/theme.php'; ?>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Clients â€” StockMind AI</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>ðŸ‘¥</text></svg>">
+    <title>Clients — StockMind AI</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👥</text></svg>">
     <link rel="stylesheet" href="/assets/css/tokens.css">
     <link rel="stylesheet" href="/assets/css/base.css">
     <link rel="stylesheet" href="/assets/css/layout.css">
     <link rel="stylesheet" href="/assets/css/components.css">
     <link rel="stylesheet" href="/assets/css/utilities.css">
-    <style nonce="<?php echo htmlspecialchars($cspNonce  ''); ?>">
+    <style nonce="<?php echo htmlspecialchars($cspNonce ?? ''); ?>">
         .table-wrap { overflow-x: auto; border: 1px solid var(--border-1); border-radius: var(--r-md); background-color: var(--surface-1); }
         .table { width: 100%; border-collapse: collapse; font-size: var(--fs-13); }
         .table th { text-align: left; padding: var(--sp-12) var(--sp-16); background-color: var(--surface-2); font-weight: var(--fw-medium); border-bottom: 1px solid var(--border-1); white-space: nowrap; }
@@ -36,7 +36,7 @@ $search = $search  '';
                 <div class="page-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--sp-16);">
                     <div class="page-header__main">
                         <h1 class="page-header__title">Clients</h1>
-                        <p class="page-header__description">RÃ©fÃ©rentiel des clients.</p>
+                        <p class="page-header__description">Référentiel des clients.</p>
                     </div>
                     <div class="btn-group">
                         <a class="btn btn--sm btn--secondary" href="/api/export/customers?format=csv" title="Exporter en CSV" download>
@@ -54,18 +54,18 @@ $search = $search  '';
                                 <th>Code</th>
                                 <th>Raison sociale</th>
                                 <th>Email</th>
-                                <th>TÃ©lÃ©phone</th>
+                                <th>Téléphone</th>
                                 <th>Statut</th>
                             </tr>
                         </thead>
                         <tbody>
                             <?php foreach ($customers as $c): ?>
                             <tr>
-                                <td><?php echo htmlspecialchars($c['code']  'â€”'); ?></td>
-                                <td><?php echo htmlspecialchars($c['name']  'â€”'); ?></td>
-                                <td><?php echo htmlspecialchars($c['email']  'â€”'); ?></td>
-                                <td><?php echo htmlspecialchars($c['phone']  'â€”'); ?></td>
-                                <td><?php echo htmlspecialchars($c['status']  'â€”'); ?></td>
+                                <td><?php echo htmlspecialchars($c['code'] ?? '—'); ?></td>
+                                <td><?php echo htmlspecialchars($c['name'] ?? '—'); ?></td>
+                                <td><?php echo htmlspecialchars($c['email'] ?? '—'); ?></td>
+                                <td><?php echo htmlspecialchars($c['phone'] ?? '—'); ?></td>
+                                <td><?php echo htmlspecialchars($c['status'] ?? '—'); ?></td>
                             </tr>
                             <?php endforeach; ?>
                         </tbody>

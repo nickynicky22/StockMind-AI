@@ -288,7 +288,15 @@ sauvegarde locale ne protège pas d'une panne de disque.
 
 ## 8. Intégration continue
 
-`.github/workflows/ci.yml` exécute à chaque `push` et `pull_request` :
+`.github/workflows/ci.yml` exécute à chaque `push` et `pull_request` deux jobs :
+
+**Qualité du code**
+
+1. PHPStan niveau 5 (`phpstan.neon`) ;
+2. ESLint sur `public/assets/js` ;
+3. Prettier en mode contrôle.
+
+**Tests**
 
 1. démarrage d'un service MySQL 8 ;
 2. installation de PHP avec les extensions requises ;

@@ -1,17 +1,17 @@
-﻿<?php
+<?php
 /**
- * Calendrier â€” vue de planification et de consultation.
+ * Calendrier — vue de planification et de consultation.
  *
  * Consomme l'API :
- *   GET /api/events (flux d'Ã©vÃ©nements)
+ *   GET /api/events (flux d'événements)
  *   GET /api/events/statistics
- *   GET /api/ai/forecasts (prÃ©visions pour la planification)
+ *   GET /api/ai/forecasts (prévisions pour la planification)
  */
 
-$state = $state  'loading';
-$events = $events  [];
-$stats = $stats  [];
-$forecasts = $forecasts  [];
+$state = $state ?? 'loading';
+$events = $events ?? [];
+$stats = $stats ?? [];
+$forecasts = $forecasts ?? [];
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -19,8 +19,8 @@ $forecasts = $forecasts  [];
     <?php include __DIR__ . '/partials/theme.php'; ?>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Calendrier â€” StockMind AI</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>ðŸ“…</text></svg>">
+    <title>Calendrier — StockMind AI</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📅</text></svg>">
     <link rel="stylesheet" href="/assets/css/tokens.css">
     <link rel="stylesheet" href="/assets/css/base.css">
     <link rel="stylesheet" href="/assets/css/layout.css">
@@ -65,16 +65,16 @@ $forecasts = $forecasts  [];
                 <div class="app-topbar__scope">Calendrier</div>
             </div>
             <div class="app-topbar__right">
-                <button class="btn btn--icon btn--sm" id="theme-selector" type="button" title="Basculer clair / sombre" aria-label="Basculer le thÃ¨me clair ou sombre">â˜€ï¸</button>
-                <a class="btn btn--sm btn--primary" href="/tasks">Nouvelle tÃ¢che</a>
+                <button class="btn btn--icon btn--sm" id="theme-selector" type="button" title="Basculer clair / sombre" aria-label="Basculer le thème clair ou sombre">☀️</button>
+                <a class="btn btn--sm btn--primary" href="/tasks">Nouvelle tâche</a>
             </div>
         </header>
         <main class="app-content" id="main">
             <div class="app-content__inner">
                 <?php if ($state === 'loading'): ?>
-                    <div class="loading"><span class="spinner"></span>Chargement du calendrierâ€¦</div>
+                    <div class="loading"><span class="spinner"></span>Chargement du calendrier…</div>
                 <?php elseif ($state === 'unauthorized'): ?>
-                    <div class="error-banner">Session expirÃ©e â€” veuillez vous reconnecter.</div>
+                    <div class="error-banner">Session expirée — veuillez vous reconnecter.</div>
                     <script>window.location.href = '/login';</script>
                 <?php elseif ($state === 'forbidden'): ?>
                     <div class="error-banner">Permission requise : wms.view.</div>
@@ -94,12 +94,12 @@ $forecasts = $forecasts  [];
                             <div class="cal-grid__day <?php echo $d === (int)date('d') ? 'cal-grid__day--today' : ''; ?>" data-day="<?php echo $d; ?>">
                                 <div class="cal-grid__day-num"><?php echo $d; ?></div>
                                 <div class="cal-grid__day-events">
-                                    <?php $dayEvents = array_filter($events  [], fn($e) => (int)date('d', strtotime($e['date']  '')) === $d); ?>
+                                    <?php $dayEvents = array_filter($events ?? [], fn($e) => (int)date('d', strtotime($e['date'] ?? '')) === $d); ?>
                                     <?php foreach (array_slice($dayEvents, 0, 3) as $ev): ?>
                                         <?php $isAlert = !empty($ev['alert']); ?>
                                         <div class="cal-grid__event <?php echo $isAlert ? 'cal-grid__event--alert' : 'cal-grid__event--success'; ?>">
                                             <svg class="icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><?php echo $isAlert ? '<path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/>' : '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>'; ?></svg>
-                                            <span><?php echo htmlspecialchars($ev['title']  'TÃ¢che'); ?></span>
+                                            <span><?php echo htmlspecialchars($ev['title'] ?? 'Tâche'); ?></span>
                                         </div>
                                     <?php endforeach; ?>
                                 </div>
@@ -109,26 +109,26 @@ $forecasts = $forecasts  [];
 
                     <div class="cal-detail" id="cal-detail">
                         <div class="cal-detail__header">
-                            <h2 class="cal-detail__title">TÃ¢che nÂ° <span id="detail-id">-</span></h2>
+                            <h2 class="cal-detail__title">Tâche n° <span id="detail-id">-</span></h2>
                             <button class="btn btn--sm btn--ghost" id="close-detail">Fermer</button>
                         </div>
                         <div class="cal-detail__actions">
                             <a class="btn btn--sm btn--primary" href="/tasks/<span id="detail-id-url"></span>">Ouvrir</a>
-                            <a class="btn btn--sm btn--ghost" href="#" id="toggle-complete">Marquer terminÃ©e</a>
+                            <a class="btn btn--sm btn--ghost" href="#" id="toggle-complete">Marquer terminée</a>
                         </div>
                         <div class="cal-detail__body">
-                            <p><b>AssignÃ©e Ã  :</b> <span id="detail-assigned">â€”</span></p>
-                            <p><b>Emplacement :</b> <span id="detail-location">â€”</span></p>
-                            <p><b>PrioritÃ© :</b> <span id="detail-priority">â€”</span></p>
-                            <p><b>Statut :</b> <span id="detail-status">â€”</span></p>
-                            <p class="text-13"><b>Description :</b> <span id="detail-desc">â€”</span></p>
+                            <p><b>Assignée à :</b> <span id="detail-assigned">—</span></p>
+                            <p><b>Emplacement :</b> <span id="detail-location">—</span></p>
+                            <p><b>Priorité :</b> <span id="detail-priority">—</span></p>
+                            <p><b>Statut :</b> <span id="detail-status">—</span></p>
+                            <p class="text-13"><b>Description :</b> <span id="detail-desc">—</span></p>
                         </div>
                     </div>
 
                     <div class="stat-strip" style="margin-top: var(--sp-16);">
-                        <div class="stat-row"><div class="stat-num"><?php echo (int)($stats['total']  0); ?></div><div class="stat-lbl">Ã‰vÃ©nements</div></div>
-                        <div class="stat-row"><div class="stat-num"><?php echo (int)($stats['by_day']['today']  0); ?></div><div class="stat-lbl">Aujourd'hui</div></div>
-                        <div class="stat-row"><div class="stat-num"><?php echo (int)($stats['by_day']['this_week']  0); ?></div><div class="stat-lbl">Cette semaine</div></div>
+                        <div class="stat-row"><div class="stat-num"><?php echo (int)($stats['total'] ?? 0); ?></div><div class="stat-lbl">Événements</div></div>
+                        <div class="stat-row"><div class="stat-num"><?php echo (int)($stats['by_day']['today'] ?? 0); ?></div><div class="stat-lbl">Aujourd'hui</div></div>
+                        <div class="stat-row"><div class="stat-num"><?php echo (int)($stats['by_day']['this_week'] ?? 0); ?></div><div class="stat-lbl">Cette semaine</div></div>
                     </div>
                 <?php endif; ?>
             </div>
@@ -161,7 +161,7 @@ $forecasts = $forecasts  [];
             detailId.textContent = id;
             detailIdUrl.textContent = id;
             detail.querySelector('.cal-detail__body p').style.display = 'none';
-            toggleComplete.textContent = 'Ã‰tat initial';
+            toggleComplete.textContent = 'État initial';
         });
 
         closeDetail.addEventListener('click', () => { detail.style.display = 'none'; });
@@ -173,14 +173,14 @@ $forecasts = $forecasts  [];
                 const res = await fetch('/api/tasks/999/complete', { method: 'POST' });
                 const data = await res.json();
                 if (res.ok) {
-                    btn.textContent = data.message || 'TerminÃ©e';
+                    btn.textContent = data.message || 'Terminée';
                     btn.style.color = 'var(--state-success)';
                 } else {
-                    btn.textContent = 'Ã‰chec : ' + data.error?.message;
+                    btn.textContent = 'Échec : ' + data.error?.message;
                     btn.style.color = 'var(--state-danger)';
                 }
             } catch (e) {
-                btn.textContent = 'Erreur rÃ©seau';
+                btn.textContent = 'Erreur réseau';
                 btn.style.color = 'var(--state-danger)';
             } finally {
                 btn.disabled = false;

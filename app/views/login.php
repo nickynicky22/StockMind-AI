@@ -1,30 +1,29 @@
-﻿<?php
+<?php
 /**
- * Connexion â€” formulaire d'authentification.
+ * Connexion — formulaire d'authentification.
  *
- * L'authentification se fait cÃ´tÃ© serveur (session PHP + cookie HttpOnly).
- * Le frontend ne traite que la soumission, la rÃ©ponse et les 5 cas d'erreur.
+ * L'authentification se fait côté serveur (session PHP + cookie HttpOnly).
+ * Le frontend ne traite que la soumission, la réponse et les 5 cas d'erreur.
  *
- * Cas d'erreur affichÃ©s :
- *   401  â†’ identifiants incorrects (VALIDATION_ERROR / UNAUTHENTICATED)
- *   403  â†’ compte dÃ©sactivÃ© (mÃªme message serveur)
- *   422  â†’ champs manquants
- *   500  â†’ erreur serveur
- *   401  â†’ session expirÃ©e â†’ redirection
+ * Cas d'erreur affichés :
+ *   401  → identifiants incorrects (VALIDATION_ERROR / UNAUTHENTICATED)
+ *   403  → compte désactivé (même message serveur)
+ *   422  → champs manquants
+ *   500  → erreur serveur
+ *   401  → session expirée → redirection
  */
 
-$state = $state  'idle';
-$error = $error  null;
+$state = $state ?? 'idle';
+$error = $error ?? null;
 ?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Connexion â€” StockMind AI</title>
+    <title>Connexion — StockMind AI</title>
     <?php include __DIR__ . '/partials/theme.php'; ?>
-    </script>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>ðŸ”’</text></svg>">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔒</text></svg>">
     <link rel="stylesheet" href="/assets/css/tokens.css">
     <link rel="stylesheet" href="/assets/css/base.css">
     <link rel="stylesheet" href="/assets/css/layout.css">
@@ -67,19 +66,19 @@ $error = $error  null;
 
         <?php if ($state === 'authenticating'): ?>
             <div class="loading" style="display: flex; align-items: center; gap: var(--sp-8); padding: var(--sp-16); color: var(--text-3);">
-                <span class="spinner-lg"></span>VÃ©rificationâ€¦
+                <span class="spinner-lg"></span>Vérification…
             </div>
         <?php endif; ?>
 
         <?php if (!empty($error)): ?>
             <div class="error-summary">
                 <svg class="icon icon--danger" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
-                <span><?php echo htmlspecialchars($error['message']  'Erreur de connexion.'); ?></span>
+                <span><?php echo htmlspecialchars($error['message'] ?? 'Erreur de connexion.'); ?></span>
             </div>
         <?php endif; ?>
 
         <form method="POST" action="/api/auth/login" id="login-form">
-            <input type="hidden" name="_csrf" value="<?php echo htmlspecialchars(\App\Core\Auth::csrfToken()  ''); ?>">
+            <input type="hidden" name="_csrf" value="<?php echo htmlspecialchars(\App\Core\Auth::csrfToken() ?? ''); ?>">
 
             <div class="field">
                 <label class="field__label" for="username">Identifiant</label>
@@ -97,7 +96,7 @@ $error = $error  null;
         </form>
 
         <div class="links">
-            <a href="/reset-password">Mot de passe oubliÃ© ?</a>
+            <a href="/reset-password">Mot de passe oublié ?</a>
         </div>
     </div>
 </div>
@@ -111,7 +110,7 @@ $error = $error  null;
         form.addEventListener('submit', async (e) => {
             e.preventDefault();
             btn.disabled = true;
-            btn.textContent = 'Connexionâ€¦';
+            btn.textContent = 'Connexion…';
 
             const payload = new FormData(form);
             try {
@@ -123,15 +122,15 @@ $error = $error  null;
                 const data = await res.json();
 
                 if (res.ok) {
-                    // Mot de passe provisoire (compte crÃ©Ã© ou rÃ©initialisÃ© par un
+                    // Mot de passe provisoire (compte créé ou réinitialisé par un
                     // administrateur) : le routeur exige son remplacement avant
-                    // toute autre opÃ©ration, on y conduit directement.
+                    // toute autre opération, on y conduit directement.
                     const doitChanger = data?.data?.user?.must_change_pwd;
                     window.location.href = (doitChanger === 1 || doitChanger === true || doitChanger === '1')
                         ? '/settings/password'
                         : '/dashboard';
                 } else {
-                    // 422 (champs manquants) â†’ message dÃ©taillÃ©
+                    // 422 (champs manquants) → message détaillé
                     if (res.status === 422) {
                         const details = data.error?.details || {};
                         Object.entries(details).forEach(([field, messages]) => {
@@ -148,7 +147,7 @@ $error = $error  null;
                         return;
                     }
 
-                    // 401 (mot de passe incorrect / session expirÃ©e)
+                    // 401 (mot de passe incorrect / session expirée)
                     if (res.status === 401) {
                         document.querySelector('.error-summary').innerHTML =
                             '<svg class="icon icon--danger" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>' +
@@ -161,7 +160,7 @@ $error = $error  null;
                     // 500 ou autre erreur serveur
                     document.querySelector('.error-summary').innerHTML =
                         '<svg class="icon icon--danger" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>' +
-                        (data.error?.message || 'Une erreur est survenue. Veuillez rÃ©essayer.');
+                        (data.error?.message || 'Une erreur est survenue. Veuillez réessayer.');
                     btn.disabled = false;
                     btn.textContent = 'Se connecter';
                 }

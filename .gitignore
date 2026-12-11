@@ -9,6 +9,8 @@
 .env.*
 !.env.example
 !.env.production.example
+!.env.testing.example
+!.env.staging.example
 
 # --- Journaux et fichiers d'exécution --------------------------------------
 storage/logs/*

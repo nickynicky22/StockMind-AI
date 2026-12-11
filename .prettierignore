@@ -1,0 +1,12 @@
+node_modules/
+vendor/
+dist/
+stitch_stockmind_ai_design_system/
+public/assets/js/vendor/
+storage/
+*.php
+*.css
+*.md
+*.yml
+*.yaml
+*.json

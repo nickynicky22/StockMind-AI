@@ -1,23 +1,23 @@
-﻿<?php
+<?php
 /**
- * Produits â€” liste des produits.
+ * Produits — liste des produits.
  *
  * Consomme l'API : GET /api/catalog/products
  *
  * Comporte les 5 cas d'erreur standards :
- *   401  â†’ session expirÃ©e, redirection vers /login
- *   403  â†’ permission manquante (products.view)
- *   409  â†’ Ã©tat mÃ©tier bloquÃ©
- *   422  â†’ donnÃ©es invalides cÃ´tÃ© client/serveur
- *   500  â†’ erreur serveur
+ *   401  → session expirée, redirection vers /login
+ *   403  → permission manquante (products.view)
+ *   409  → état métier bloqué
+ *   422  → données invalides côté client/serveur
+ *   500  → erreur serveur
  */
 
-$state = $state  'loading'; // loading | error | empty | data
-$error = $error  null;
-$products = $products  [];
-$meta = $meta  [];
-$search = $search  '';
-$filters = $filters  [];
+$state = $state ?? 'loading'; // loading | error | empty | data
+$error = $error ?? null;
+$products = $products ?? [];
+$meta = $meta ?? [];
+$search = $search ?? '';
+$filters = $filters ?? [];
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -25,8 +25,8 @@ $filters = $filters  [];
     <?php include __DIR__ . '/../partials/theme.php'; ?>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Produits â€” StockMind AI</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>ðŸ“¦</text></svg>">
+    <title>Produits — StockMind AI</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📦</text></svg>">
     <link rel="stylesheet" href="/assets/css/tokens.css">
     <link rel="stylesheet" href="/assets/css/base.css">
     <link rel="stylesheet" href="/assets/css/layout.css">
@@ -62,7 +62,7 @@ $filters = $filters  [];
                 <div class="app-topbar__scope">Produits</div>
             </div>
             <div class="app-topbar__right">
-                <button class="btn btn--icon btn--sm" id="theme-selector" type="button" title="Basculer clair / sombre" aria-label="Basculer le thÃ¨me clair ou sombre">â˜€ï¸</button>
+                <button class="btn btn--icon btn--sm" id="theme-selector" type="button" title="Basculer clair / sombre" aria-label="Basculer le thème clair ou sombre">☀️</button>
                 <div class="btn-group">
                     <a class="btn btn--sm btn--secondary" href="/api/export/products?format=csv" title="Exporter en CSV" download>
                         <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> CSV
@@ -82,26 +82,26 @@ $filters = $filters  [];
         <main class="app-content" id="main">
             <div class="app-content__inner">
                 <?php if ($state === 'loading'): ?>
-                    <div class="loading"><span class="spinner"></span>Chargement des produitsâ€¦</div>
+                    <div class="loading"><span class="spinner"></span>Chargement des produits…</div>
                 <?php elseif ($state === 'unauthorized'): ?>
-                    <div class="error-banner">Session expirÃ©e â€” veuillez vous reconnecter.</div>
+                    <div class="error-banner">Session expirée — veuillez vous reconnecter.</div>
                     <script>window.location.href = '/login';</script>
                 <?php elseif ($state === 'forbidden'): ?>
-                    <div class="error-banner">Vous n'avez pas la permission d'accÃ©der Ã  cette liste (products.view).</div>
+                    <div class="error-banner">Vous n'avez pas la permission d'accéder à cette liste (products.view).</div>
                 <?php elseif ($state === 'error'): ?>
-                    <div class="error-banner"><?php echo htmlspecialchars($error['message']  'Erreur'); ?></div>
-                    <p class="text-13 text-3">Code <?php echo (int)$error['code']  '0'; ?></p>
+                    <div class="error-banner"><?php echo htmlspecialchars($error['message'] ?? 'Erreur'); ?></div>
+                    <p class="text-13 text-3">Code <?php echo (int)$error['code'] ?? '0'; ?></p>
                 <?php else: ?>
                     <div class="page-header">
                         <div class="page-header__main">
                             <h1 class="page-header__title">Produits</h1>
-                            <p class="page-header__description">RÃ©fÃ©rentiel des produits, variantes et articles commandables.</p>
+                            <p class="page-header__description">Référentiel des produits, variantes et articles commandables.</p>
                         </div>
                         <div class="page-header__actions">
                             <div class="toolbar">
                                 <div class="toolbar__search">
                                     <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-                                    <input type="search" id="search-input" placeholder="Rechercherâ€¦" value="<?php echo htmlspecialchars($search); ?>">
+                                    <input type="search" id="search-input" placeholder="Rechercher…" value="<?php echo htmlspecialchars($search); ?>">
                                 </div>
                             </div>
                         </div>
@@ -111,8 +111,8 @@ $filters = $filters  [];
                             <thead>
                                 <tr>
                                     <th>Produit</th>
-                                    <th>CatÃ©gorie</th>
-                                    <th>RÃ©fÃ©rence</th>
+                                    <th>Catégorie</th>
+                                    <th>Référence</th>
                                     <th>Stock (disponible)</th>
                                     <th>Seuil</th>
                                     <th>Valeur</th>
@@ -122,14 +122,14 @@ $filters = $filters  [];
                             <tbody>
                                 <?php foreach ($products as $p): ?>
                                 <tr>
-                                    <td><div class="cluster"><div><b><?php echo htmlspecialchars($p['name']  'N/A'); ?></b><?php if (!empty($p['variant'])): ?><span class="text-13">Â· <?php echo htmlspecialchars($p['variant']); ?></span><?php endif; ?></div></div></td>
-                                    <td><?php echo htmlspecialchars($p['category']  'â€”'); ?></td>
-                                    <td><?php echo htmlspecialchars($p['sku']  'â€”'); ?></td>
-                                    <td><?php echo htmlspecialchars(qty($p['qty_available']  0)); ?></td>
-                                    <td><?php echo qty($p['min_stock']  0); ?></td>
-                                    <td><?php echo htmlspecialchars(money($p['stock_value']  0)); ?></td>
+                                    <td><div class="cluster"><div><b><?php echo htmlspecialchars($p['name'] ?? 'N/A'); ?></b><?php if (!empty($p['variant'])): ?><span class="text-13">· <?php echo htmlspecialchars($p['variant']); ?></span><?php endif; ?></div></div></td>
+                                    <td><?php echo htmlspecialchars($p['category'] ?? '—'); ?></td>
+                                    <td><?php echo htmlspecialchars($p['sku'] ?? '—'); ?></td>
+                                    <td><?php echo htmlspecialchars(qty($p['qty_available'] ?? 0)); ?></td>
+                                    <td><?php echo qty($p['min_stock'] ?? 0); ?></td>
+                                    <td><?php echo htmlspecialchars(money($p['stock_value'] ?? 0)); ?></td>
                                     <td class="actions">
-                                        <a class="btn btn--sm btn--ghost" href="/products/<?php echo (int)($p['id']  0); ?>"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>DÃ©tail</a>
+                                        <a class="btn btn--sm btn--ghost" href="/products/<?php echo (int)($p['id'] ?? 0); ?>"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Détail</a>
                                     </td>
                                 </tr>
                                 <?php endforeach; ?>
@@ -138,8 +138,8 @@ $filters = $filters  [];
                     </div>
                     <?php if (!empty($meta)): ?>
                         <div class="pagination">
-                            <span class="pagination__count"><?php echo (int)$meta['page']; ?>/<?php echo (int)$meta['total_pages']  '0'; ?> Â· <?php echo (int)$meta['total']; ?> produit(s)</span>
-                            <div class="pagination__nav"><a class="btn btn--sm btn--secondary" href="/products?page=<?php echo (int)$meta['page'] - 1; ?>">PrÃ©cÃ©dent</a><a class="btn btn--sm btn--primary" href="/products?page=<?php echo (int)$meta['page'] + 1; ?>">Suivant</a></div>
+                            <span class="pagination__count"><?php echo (int)$meta['page']; ?>/<?php echo (int)$meta['total_pages'] ?? '0'; ?> · <?php echo (int)$meta['total']; ?> produit(s)</span>
+                            <div class="pagination__nav"><a class="btn btn--sm btn--secondary" href="/products?page=<?php echo (int)$meta['page'] - 1; ?>">Précédent</a><a class="btn btn--sm btn--primary" href="/products?page=<?php echo (int)$meta['page'] + 1; ?>">Suivant</a></div>
                         </div>
                     <?php endif; ?>
                 <?php endif; ?>
@@ -149,7 +149,7 @@ $filters = $filters  [];
     <div class="app-scrim" data-sidebar-close hidden></div>
 </div>
 
-<!-- Modal Importation CSV Produits avec aperÃ§u des erreurs -->
+<!-- Modal Importation CSV Produits avec aperçu des erreurs -->
 <div class="modal" id="modal-import" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 1000; align-items: center; justify-content: center; padding: var(--sp-16);">
     <div style="background: var(--surface-1); border: 1px solid var(--border-1); border-radius: var(--r-lg); max-width: 900px; width: 100%; max-height: 85vh; display: flex; flex-direction: column; box-shadow: var(--sh-xl);">
         <div style="padding: var(--sp-16); border-bottom: 1px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: center;">
@@ -158,13 +158,13 @@ $filters = $filters  [];
         </div>
         <div style="padding: var(--sp-16); overflow-y: auto; flex: 1;">
             <p class="text-13 text-2" style="margin-top: 0;">
-                TÃ©lÃ©versez un fichier CSV ou collez son contenu ci-dessous. Les en-tÃªtes reconnus sont : <code>sku</code>, <code>name</code> (ou <code>nom</code>), <code>category</code>, <code>brand</code>, <code>purchase_price</code>, <code>selling_price</code>, <code>min_stock</code>, <code>max_stock</code>.
+                Téléversez un fichier CSV ou collez son contenu ci-dessous. Les en-têtes reconnus sont : <code>sku</code>, <code>name</code> (ou <code>nom</code>), <code>category</code>, <code>brand</code>, <code>purchase_price</code>, <code>selling_price</code>, <code>min_stock</code>, <code>max_stock</code>.
             </p>
             <div style="display: flex; gap: var(--sp-12); align-items: center; margin-bottom: var(--sp-12);">
                 <input type="file" id="import-file-input" accept=".csv,text/csv,text/plain" style="font-size: var(--fs-13);">
                 <button class="btn btn--sm btn--primary" id="btn-preview-import" type="button">Analyser le fichier</button>
             </div>
-            <textarea id="import-csv-text" placeholder="...ou collez le contenu CSV ici avec sÃ©parateur point-virgule ou virgule" style="width: 100%; height: 90px; font-family: var(--font-mono); font-size: var(--fs-12); padding: var(--sp-8); border: 1px solid var(--border-2); border-radius: var(--r-md); background: var(--surface-2); color: var(--text-1);"></textarea>
+            <textarea id="import-csv-text" placeholder="...ou collez le contenu CSV ici avec séparateur point-virgule ou virgule" style="width: 100%; height: 90px; font-family: var(--font-mono); font-size: var(--fs-12); padding: var(--sp-8); border: 1px solid var(--border-2); border-radius: var(--r-md); background: var(--surface-2); color: var(--text-1);"></textarea>
 
             <div id="import-preview-section" style="display: none; margin-top: var(--sp-16);">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--sp-8);">
@@ -182,10 +182,10 @@ $filters = $filters  [];
                             <tr>
                                 <th>Ligne</th>
                                 <th>SKU</th>
-                                <th>DÃ©signation</th>
+                                <th>Désignation</th>
                                 <th>Prix achat</th>
                                 <th>Prix vente</th>
-                                <th>Ã‰tat</th>
+                                <th>État</th>
                                 <th>Remarques / Erreurs</th>
                             </tr>
                         </thead>
@@ -236,11 +236,11 @@ $filters = $filters  [];
         previewBtn.addEventListener('click', async () => {
             const content = textArea.value.trim();
             if (!content) {
-                window.alert('Veuillez sÃ©lectionner un fichier ou coller des lignes CSV.');
+                window.alert('Veuillez sélectionner un fichier ou coller des lignes CSV.');
                 return;
             }
             previewBtn.disabled = true;
-            previewBtn.textContent = 'Analyse en coursâ€¦';
+            previewBtn.textContent = 'Analyse en cours…';
             try {
                 const res = await fetch('/api/products/import/preview', {
                     method: 'POST',
@@ -268,15 +268,15 @@ $filters = $filters  [];
                     const isOk = r.status === 'VALID';
                     tr.style.backgroundColor = isOk ? 'transparent' : 'rgba(220, 38, 38, 0.08)';
                     const errorsHtml = isOk
-                        ? (r.is_update ? '<span style="color: var(--state-warning);">Mise Ã  jour</span>' : '<span style="color: var(--state-success);">Nouveau</span>')
+                        ? (r.is_update ? '<span style="color: var(--state-warning);">Mise à jour</span>' : '<span style="color: var(--state-success);">Nouveau</span>')
                         : `<strong style="color: var(--state-danger);">${r.errors.join(', ')}</strong>`;
 
                     tr.innerHTML = `
                         <td class="mono">${r.line}</td>
-                        <td class="mono font-semibold">${r.sku || 'â€”'}</td>
-                        <td>${r.name || 'â€”'}</td>
-                        <td class="mono">${r.purchase_price} â‚¬</td>
-                        <td class="mono">${r.selling_price} â‚¬</td>
+                        <td class="mono font-semibold">${r.sku || '—'}</td>
+                        <td>${r.name || '—'}</td>
+                        <td class="mono">${r.purchase_price} €</td>
+                        <td class="mono">${r.selling_price} €</td>
                         <td><span class="status-pill ${isOk ? 'status-pill--ok' : 'status-pill--danger'}"><span class="dot"></span>${r.status}</span></td>
                         <td>${errorsHtml}</td>
                     `;
@@ -285,7 +285,7 @@ $filters = $filters  [];
 
                 previewSection.style.display = 'block';
             } catch (err) {
-                window.alert('Erreur rÃ©seau lors de la prÃ©visualisation.');
+                window.alert('Erreur réseau lors de la prévisualisation.');
             } finally {
                 previewBtn.disabled = false;
                 previewBtn.textContent = 'Analyser le fichier';
@@ -297,7 +297,7 @@ $filters = $filters  [];
         confirmBtn.addEventListener('click', async () => {
             if (!currentToken) return;
             confirmBtn.disabled = true;
-            confirmBtn.textContent = 'Importation en coursâ€¦';
+            confirmBtn.textContent = 'Importation en cours…';
             try {
                 const res = await fetch('/api/products/import/confirm', {
                     method: 'POST',
@@ -306,13 +306,13 @@ $filters = $filters  [];
                 });
                 const json = await res.json();
                 if (res.ok) {
-                    window.alert(json.data?.message || 'Importation terminÃ©e avec succÃ¨s.');
+                    window.alert(json.data?.message || 'Importation terminée avec succès.');
                     window.location.reload();
                 } else {
-                    window.alert(json.error?.message || 'L\'importation a Ã©chouÃ©.');
+                    window.alert(json.error?.message || 'L\'importation a échoué.');
                 }
             } catch (err) {
-                window.alert('Erreur rÃ©seau lors de la confirmation.');
+                window.alert('Erreur réseau lors de la confirmation.');
             } finally {
                 confirmBtn.disabled = false;
             }

@@ -1,31 +1,31 @@
-﻿<?php
+<?php
 /**
- * Tableau de bord par rÃ´le â€” vue partagÃ©e.
+ * Tableau de bord par rôle — vue partagée.
  *
  * Variables attendues :
- *   $titre, $sousTitre   en-tÃªte de page
+ *   $titre, $sousTitre   en-tête de page
  *   $kpis                liste de cartes [label, value, hint, tone]
  *   $alertes             liste [severity, title, message, meta, link]
  *   $tables              liste de blocs [titre, lien, colonnes, lignes, vide]
  *   $actions             liste de liens [href, label]
- *   $pdfUrl              lien de tÃ©lÃ©chargement du rapport PDF (facultatif)
- *   $note                remarque facultative affichÃ©e sous les KPI
+ *   $pdfUrl              lien de téléchargement du rapport PDF (facultatif)
+ *   $note                remarque facultative affichée sous les KPI
  *
- * L'ordre de la page suit la prioritÃ© mÃ©tier : alertes d'abord, puis KPI,
+ * L'ordre de la page suit la priorité métier : alertes d'abord, puis KPI,
  * puis tableaux d'analyse, puis raccourcis.
  */
 
-$titre     = $titre  'Tableau de bord';
-$sousTitre = $sousTitre  '';
-$kpis      = $kpis  [];
-$alertes   = $alertes  [];
-$tables    = $tables  [];
-$actions   = $actions  [];
-$pdfUrl    = $pdfUrl  null;
-$note      = $note  null;
+$titre     = $titre ?? 'Tableau de bord';
+$sousTitre = $sousTitre ?? '';
+$kpis      = $kpis ?? [];
+$alertes   = $alertes ?? [];
+$tables    = $tables ?? [];
+$actions   = $actions ?? [];
+$pdfUrl    = $pdfUrl ?? null;
+$note      = $note ?? null;
 $scope     = $titre;
 
-/** Classe de pastille pour un statut ou une gravitÃ©. */
+/** Classe de pastille pour un statut ou une gravité. */
 $pillClass = static function (string $valeur): string {
     return match (strtoupper($valeur)) {
         'CRITICAL', 'RUPTURE_PROBABLE', 'HIGH', 'ELEVE', 'DANGER',
@@ -37,10 +37,10 @@ $pillClass = static function (string $valeur): string {
     };
 };
 
-/** Rend une cellule selon son format dÃ©clarÃ©. */
+/** Rend une cellule selon son format déclaré. */
 $cellule = static function (mixed $valeur, string $format) use ($pillClass): string {
     if ($valeur  || $valeur === '') {
-        return '<span class="text-3">â€”</span>';
+        return '<span class="text-3">—</span>';
     }
 
     return match ($format) {
@@ -71,8 +71,8 @@ $tonKpi = static fn (string $tone): string => match ($tone) {
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="<?php echo htmlspecialchars(\App\Core\Auth::csrfToken()); ?>">
-    <title><?php echo htmlspecialchars($titre); ?> â€” StockMind AI</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>ðŸ“¦</text></svg>">
+    <title><?php echo htmlspecialchars($titre); ?> — StockMind AI</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📦</text></svg>">
     <link rel="stylesheet" href="/assets/css/tokens.css">
     <link rel="stylesheet" href="/assets/css/base.css">
     <link rel="stylesheet" href="/assets/css/layout.css">
@@ -116,7 +116,7 @@ $tonKpi = static fn (string $tone): string => match ($tone) {
                     </div>
                     <div class="page-head__actions">
                         <?php if ($pdfUrl !== null): ?>
-                            <a class="btn btn--sm btn--secondary" href="<?php echo htmlspecialchars($pdfUrl); ?>" title="TÃ©lÃ©charger ce tableau de bord au format PDF">TÃ©lÃ©charger le PDF</a>
+                            <a class="btn btn--sm btn--secondary" href="<?php echo htmlspecialchars($pdfUrl); ?>" title="Télécharger ce tableau de bord au format PDF">Télécharger le PDF</a>
                         <?php endif; ?>
                         <?php foreach (array_slice($actions, 0, 2) as $action): ?>
                             <a class="btn btn--sm btn--secondary" href="<?php echo htmlspecialchars($action['href']); ?>"><?php echo htmlspecialchars($action['label']); ?></a>
@@ -126,7 +126,7 @@ $tonKpi = static fn (string $tone): string => match ($tone) {
 
                 <?php if ($alertes !== []): ?>
                     <section aria-label="Alertes prioritaires">
-                        <div class="section__header"><h2 class="section__title">Ã€ traiter en prioritÃ©</h2><a class="btn btn--sm btn--ghost" href="/alerts">Toutes les alertes</a></div>
+                        <div class="section__header"><h2 class="section__title">À traiter en priorité</h2><a class="btn btn--sm btn--ghost" href="/alerts">Toutes les alertes</a></div>
                         <div class="role-alerts">
                             <?php foreach ($alertes as $alerte): ?>
                                 <?php $niveau = in_array($alerte['severity'], ['CRITICAL', 'HIGH'], true) ? 'danger' : 'warn'; ?>
@@ -147,13 +147,13 @@ $tonKpi = static fn (string $tone): string => match ($tone) {
                     <div class="role-note"><?php echo htmlspecialchars($note); ?></div>
                 <?php endif; ?>
 
-                <section aria-label="Indicateurs clÃ©s">
+                <section aria-label="Indicateurs clés">
                     <div class="role-kpis">
                         <?php foreach ($kpis as $kpi): ?>
                             <div class="role-kpi">
                                 <div class="role-kpi__label"><?php echo htmlspecialchars($kpi['label']); ?></div>
-                                <div class="role-kpi__value <?php echo $tonKpi($kpi['tone']  'neutral'); ?>"><?php echo htmlspecialchars($kpi['value']); ?></div>
-                                <div class="role-kpi__hint"><?php echo htmlspecialchars($kpi['hint']  ''); ?></div>
+                                <div class="role-kpi__value <?php echo $tonKpi($kpi['tone'] ?? 'neutral'); ?>"><?php echo htmlspecialchars($kpi['value']); ?></div>
+                                <div class="role-kpi__hint"><?php echo htmlspecialchars($kpi['hint'] ?? ''); ?></div>
                             </div>
                         <?php endforeach; ?>
                     </div>
@@ -167,8 +167,8 @@ $tonKpi = static fn (string $tone): string => match ($tone) {
                                 <a class="btn btn--sm btn--ghost" href="<?php echo htmlspecialchars($table['lien']['href']); ?>"><?php echo htmlspecialchars($table['lien']['label']); ?></a>
                             <?php endif; ?>
                         </div>
-                        <?php if (($table['lignes']  []) === []): ?>
-                            <p class="empty-state"><?php echo htmlspecialchars($table['vide']  'Aucune donnÃ©e.'); ?></p>
+                        <?php if (($table['lignes'] ?? []) === []): ?>
+                            <p class="empty-state"><?php echo htmlspecialchars($table['vide'] ?? 'Aucune donnée.'); ?></p>
                         <?php else: ?>
                             <div class="table-wrap">
                                 <table class="table">
@@ -183,7 +183,7 @@ $tonKpi = static fn (string $tone): string => match ($tone) {
                                         <?php foreach ($table['lignes'] as $ligne): ?>
                                             <tr>
                                                 <?php foreach ($table['colonnes'] as $colonne): ?>
-                                                    <td><?php echo $cellule($ligne[$colonne['key']]  null, $colonne['format']  'text'); ?></td>
+                                                    <td><?php echo $cellule($ligne[$colonne['key']] ?? null, $colonne['format'] ?? 'text'); ?></td>
                                                 <?php endforeach; ?>
                                             </tr>
                                         <?php endforeach; ?>

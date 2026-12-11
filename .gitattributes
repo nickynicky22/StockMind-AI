@@ -1,0 +1,12 @@
+# Normalise les fins de ligne : le dépôt reste en LF sur tous les postes.
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.zip binary
+*.phar binary
+*.gz binary

@@ -1,19 +1,19 @@
-﻿<?php
+<?php
 /**
- * Rapport stratÃ©gique IA Supply Chain (stocks immobilisÃ©s, fournisseurs en retard, ruptures).
+ * Rapport stratégique IA Supply Chain (stocks immobilisés, fournisseurs en retard, ruptures).
  *
  * Variables attendues :
- *   $report  donnÃ©es issues de AiReportService::generate()
+ *   $report  données issues de AiReportService::generate()
  */
 
-$report              = $report  [];
-$source              = $report['source']  'LOCAL';
-$metrics             = $report['metrics']  [];
-$stocksImmobilises   = $report['stocks_immobilises']  [];
-$fournisseursRetard  = $report['fournisseurs_retard']  [];
-$rupturesProbables   = $report['ruptures_probables']  [];
-$markdownContent     = $report['report_markdown']  '';
-$generatedAt         = $report['generated_at']  now();
+$report              = $report ?? [];
+$source              = $report['source'] ?? 'LOCAL';
+$metrics             = $report['metrics'] ?? [];
+$stocksImmobilises   = $report['stocks_immobilises'] ?? [];
+$fournisseursRetard  = $report['fournisseurs_retard'] ?? [];
+$rupturesProbables   = $report['ruptures_probables'] ?? [];
+$markdownContent     = $report['report_markdown'] ?? '';
+$generatedAt         = $report['generated_at'] ?? now();
 $scope               = 'Rapport IA Supply Chain';
 ?>
 <!DOCTYPE html>
@@ -22,8 +22,8 @@ $scope               = 'Rapport IA Supply Chain';
     <?php include __DIR__ . '/../partials/theme.php'; ?>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Rapport StratÃ©gique IA â€” StockMind AI</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>ðŸ“Š</text></svg>">
+    <title>Rapport Stratégique IA — StockMind AI</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>">
     <link rel="stylesheet" href="/assets/css/tokens.css">
     <link rel="stylesheet" href="/assets/css/base.css">
     <link rel="stylesheet" href="/assets/css/layout.css">
@@ -64,14 +64,14 @@ $scope               = 'Rapport IA Supply Chain';
             <div class="app-content__inner">
                 <div class="page-head">
                     <div>
-                        <h1>Rapport StratÃ©gique Supply Chain IA</h1>
+                        <h1>Rapport Stratégique Supply Chain IA</h1>
                         <span class="page-head__hint">
-                            Moteur actif : <strong><?php echo $source === 'GEMINI' ? 'Gemini 2.5 Flash' : 'Moteur analytique local (mode dÃ©terministe)'; ?></strong> &bull; GÃ©nÃ©rÃ© le <?php echo htmlspecialchars((string) $generatedAt); ?>
+                            Moteur actif : <strong><?php echo $source === 'GEMINI' ? 'Gemini 2.5 Flash' : 'Moteur analytique local (mode déterministe)'; ?></strong> &bull; Généré le <?php echo htmlspecialchars((string) $generatedAt); ?>
                         </span>
                     </div>
                     <div class="btn-group">
                         <button class="btn btn--sm btn--primary" id="btn-regen" type="button">
-                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg> RÃ©gÃ©nÃ©rer le rapport
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg> Régénérer le rapport
                         </button>
                         <button class="btn btn--sm btn--secondary" type="button" onclick="window.print();">
                             <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg> Imprimer / PDF
@@ -82,42 +82,42 @@ $scope               = 'Rapport IA Supply Chain';
                 <div class="kpi-grid">
                     <div class="kpi-card">
                         <span class="kpi-card__val" style="color: var(--state-warning, #d97706);">
-                            <?php echo number_format((float) ($metrics['capital_immobilise']  0), 2, ',', ' '); ?> â‚¬
+                            <?php echo number_format((float) ($metrics['capital_immobilise'] ?? 0), 2, ',', ' '); ?> €
                         </span>
-                        <span class="kpi-card__lbl">Capital immobilisÃ© (Surstock)</span>
+                        <span class="kpi-card__lbl">Capital immobilisé (Surstock)</span>
                     </div>
                     <div class="kpi-card">
                         <span class="kpi-card__val" style="color: var(--state-danger, #dc2626);">
-                            <?php echo (int) ($metrics['commandes_retard']  0); ?>
-                            <span class="text-13" style="font-weight: normal; color: var(--text-3);">(<?php echo number_format((float) ($metrics['montant_commandes_retard']  0), 0, ',', ' '); ?> â‚¬)</span>
+                            <?php echo (int) ($metrics['commandes_retard'] ?? 0); ?>
+                            <span class="text-13" style="font-weight: normal; color: var(--text-3);">(<?php echo number_format((float) ($metrics['montant_commandes_retard'] ?? 0), 0, ',', ' '); ?> €)</span>
                         </span>
                         <span class="kpi-card__lbl">Commandes fournisseurs en retard</span>
                     </div>
                     <div class="kpi-card">
                         <span class="kpi-card__val" style="color: var(--state-danger, #dc2626);">
-                            <?php echo (int) ($metrics['ruptures_probables']  0); ?>
+                            <?php echo (int) ($metrics['ruptures_probables'] ?? 0); ?>
                         </span>
                         <span class="kpi-card__lbl">Ruptures probables (30 j)</span>
                     </div>
                     <div class="kpi-card">
                         <span class="kpi-card__val" style="color: var(--c-primary-600);">
-                            <?php echo (int) ($metrics['score_sante_supply']  80); ?> / 100
+                            <?php echo (int) ($metrics['score_sante_supply'] ?? 80); ?> / 100
                         </span>
-                        <span class="kpi-card__lbl">Score de santÃ© Supply Chain</span>
+                        <span class="kpi-card__lbl">Score de santé Supply Chain</span>
                     </div>
                 </div>
 
                 <div class="tab-nav">
-                    <button class="tab-btn is-active" data-tab="tab-synthesis">SynthÃ¨se RÃ©dactionnelle</button>
-                    <button class="tab-btn" data-tab="tab-overstock">Stocks immobilisÃ©s (<?php echo count($stocksImmobilises); ?>)</button>
+                    <button class="tab-btn is-active" data-tab="tab-synthesis">Synthèse Rédactionnelle</button>
+                    <button class="tab-btn" data-tab="tab-overstock">Stocks immobilisés (<?php echo count($stocksImmobilises); ?>)</button>
                     <button class="tab-btn" data-tab="tab-delays">Fournisseurs en retard (<?php echo count($fournisseursRetard); ?>)</button>
                     <button class="tab-btn" data-tab="tab-ruptures">Ruptures probables (<?php echo count($rupturesProbables); ?>)</button>
                 </div>
 
                 <div class="tab-content is-active" id="tab-synthesis">
                     <article class="report-paper" id="report-body">
-                        <!-- Rendu HTML dynamique du Markdown cÃ´tÃ© client pour un rendu soignÃ© -->
-                        <div id="markdown-container">Chargement de la synthÃ¨seâ€¦</div>
+                        <!-- Rendu HTML dynamique du Markdown côté client pour un rendu soigné -->
+                        <div id="markdown-container">Chargement de la synthèse…</div>
                     </article>
                 </div>
 
@@ -127,25 +127,25 @@ $scope               = 'Rapport IA Supply Chain';
                             <thead>
                                 <tr>
                                     <th scope="col">SKU</th>
-                                    <th scope="col">DÃ©signation</th>
+                                    <th scope="col">Désignation</th>
                                     <th scope="col">Stock dispo</th>
                                     <th scope="col">Couverture</th>
                                     <th scope="col">Jours sans mouvement</th>
-                                    <th scope="col">Capital immobilisÃ© (â‚¬)</th>
+                                    <th scope="col">Capital immobilisé (€)</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 <?php if ($stocksImmobilises === []): ?>
-                                    <tr><td colspan="6" style="text-align: center; color: var(--text-3); padding: var(--sp-16);">Aucun surstock dÃ©tectÃ©.</td></tr>
+                                    <tr><td colspan="6" style="text-align: center; color: var(--text-3); padding: var(--sp-16);">Aucun surstock détecté.</td></tr>
                                 <?php else: ?>
                                     <?php foreach ($stocksImmobilises as $s): ?>
                                         <tr>
-                                            <td class="mono font-semibold"><?php echo htmlspecialchars((string) ($s['sku']  'â€”')); ?></td>
-                                            <td><?php echo htmlspecialchars((string) ($s['name']  'â€”')); ?></td>
-                                            <td class="mono"><?php echo round((float) ($s['qty_disponible']  $s['stock_disponible']  0)); ?></td>
-                                            <td class="mono"><?php echo round((float) ($s['couverture_jours']  0)); ?> j</td>
-                                            <td class="mono"><?php echo htmlspecialchars((string) ($s['jours_sans_mouvement']  '0')); ?> j</td>
-                                            <td class="mono font-semibold" style="color: var(--state-warning);"><?php echo number_format((float) ($s['valeur_immobilisee']  0), 2, ',', ' '); ?> â‚¬</td>
+                                            <td class="mono font-semibold"><?php echo htmlspecialchars((string) ($s['sku'] ?? '—')); ?></td>
+                                            <td><?php echo htmlspecialchars((string) ($s['name'] ?? '—')); ?></td>
+                                            <td class="mono"><?php echo round((float) ($s['qty_disponible'] ?? $s['stock_disponible'] ?? 0)); ?></td>
+                                            <td class="mono"><?php echo round((float) ($s['couverture_jours'] ?? 0)); ?> j</td>
+                                            <td class="mono"><?php echo htmlspecialchars((string) ($s['jours_sans_mouvement'] ?? '0')); ?> j</td>
+                                            <td class="mono font-semibold" style="color: var(--state-warning);"><?php echo number_format((float) ($s['valeur_immobilisee'] ?? 0), 2, ',', ' '); ?> €</td>
                                         </tr>
                                     <?php endforeach; ?>
                                 <?php endif; ?>
@@ -159,12 +159,12 @@ $scope               = 'Rapport IA Supply Chain';
                         <table class="table">
                             <thead>
                                 <tr>
-                                    <th scope="col">NÂ° Commande</th>
+                                    <th scope="col">N° Commande</th>
                                     <th scope="col">Fournisseur</th>
-                                    <th scope="col">Date prÃ©vue</th>
-                                    <th scope="col">DÃ©passement</th>
+                                    <th scope="col">Date prévue</th>
+                                    <th scope="col">Dépassement</th>
                                     <th scope="col">Statut</th>
-                                    <th scope="col">Montant engagÃ©</th>
+                                    <th scope="col">Montant engagé</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -173,12 +173,12 @@ $scope               = 'Rapport IA Supply Chain';
                                 <?php else: ?>
                                     <?php foreach ($fournisseursRetard as $fr): ?>
                                         <tr>
-                                            <td class="mono font-semibold"><?php echo htmlspecialchars((string) ($fr['po_number']  'â€”')); ?></td>
-                                            <td><?php echo htmlspecialchars((string) ($fr['supplier_name']  'â€”')); ?></td>
-                                            <td><?php echo htmlspecialchars((string) ($fr['expected_date']  'â€”')); ?></td>
-                                            <td><span class="badge badge--danger">+<?php echo (int) ($fr['jours_retard']  0); ?> jours</span></td>
-                                            <td><span class="badge"><?php echo htmlspecialchars((string) ($fr['status']  'â€”')); ?></span></td>
-                                            <td class="mono font-semibold"><?php echo number_format((float) ($fr['total_amount']  0), 2, ',', ' '); ?> â‚¬</td>
+                                            <td class="mono font-semibold"><?php echo htmlspecialchars((string) ($fr['po_number'] ?? '—')); ?></td>
+                                            <td><?php echo htmlspecialchars((string) ($fr['supplier_name'] ?? '—')); ?></td>
+                                            <td><?php echo htmlspecialchars((string) ($fr['expected_date'] ?? '—')); ?></td>
+                                            <td><span class="badge badge--danger">+<?php echo (int) ($fr['jours_retard'] ?? 0); ?> jours</span></td>
+                                            <td><span class="badge"><?php echo htmlspecialchars((string) ($fr['status'] ?? '—')); ?></span></td>
+                                            <td class="mono font-semibold"><?php echo number_format((float) ($fr['total_amount'] ?? 0), 2, ',', ' '); ?> €</td>
                                         </tr>
                                     <?php endforeach; ?>
                                 <?php endif; ?>
@@ -195,25 +195,25 @@ $scope               = 'Rapport IA Supply Chain';
                                     <th scope="col">SKU</th>
                                     <th scope="col">Produit</th>
                                     <th scope="col">Stock actuel</th>
-                                    <th scope="col">Consommation journaliÃ¨re</th>
+                                    <th scope="col">Consommation journalière</th>
                                     <th scope="col">Couverture</th>
-                                    <th scope="col">ProbabilitÃ© de rupture</th>
+                                    <th scope="col">Probabilité de rupture</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 <?php if ($rupturesProbables === []): ?>
-                                    <tr><td colspan="6" style="text-align: center; color: var(--text-3); padding: var(--sp-16);">Aucune rupture imminente projetÃ©e.</td></tr>
+                                    <tr><td colspan="6" style="text-align: center; color: var(--text-3); padding: var(--sp-16);">Aucune rupture imminente projetée.</td></tr>
                                 <?php else: ?>
                                     <?php foreach ($rupturesProbables as $rp): ?>
                                         <tr>
-                                            <td class="mono font-semibold"><?php echo htmlspecialchars((string) ($rp['sku']  'â€”')); ?></td>
-                                            <td><?php echo htmlspecialchars((string) ($rp['name']  $rp['nom']  'â€”')); ?></td>
-                                            <td class="mono"><?php echo round((float) ($rp['stock_disponible']  $rp['stock_actuel']  0)); ?></td>
-                                            <td class="mono"><?php echo number_format((float) ($rp['demande_journaliere']  $rp['consommation_jour']  0), 2, ',', ' '); ?> u/j</td>
-                                            <td class="mono"><?php echo round((float) ($rp['couverture_jours']  0)); ?> j</td>
+                                            <td class="mono font-semibold"><?php echo htmlspecialchars((string) ($rp['sku'] ?? '—')); ?></td>
+                                            <td><?php echo htmlspecialchars((string) ($rp['name'] ?? $rp['nom'] ?? '—')); ?></td>
+                                            <td class="mono"><?php echo round((float) ($rp['stock_disponible'] ?? $rp['stock_actuel'] ?? 0)); ?></td>
+                                            <td class="mono"><?php echo number_format((float) ($rp['demande_journaliere'] ?? $rp['consommation_jour'] ?? 0), 2, ',', ' '); ?> u/j</td>
+                                            <td class="mono"><?php echo round((float) ($rp['couverture_jours'] ?? 0)); ?> j</td>
                                             <td>
                                                 <span class="status-pill status-pill--danger">
-                                                    <span class="dot"></span><?php echo round((float) ($rp['probabilite']  $rp['probabilite_rupture']  0)); ?> %
+                                                    <span class="dot"></span><?php echo round((float) ($rp['probabilite'] ?? $rp['probabilite_rupture'] ?? 0)); ?> %
                                                 </span>
                                             </td>
                                         </tr>
@@ -249,7 +249,7 @@ $scope               = 'Rapport IA Supply Chain';
         });
     });
 
-    // Parseur markdown basique et Ã©lÃ©gant
+    // Parseur markdown basique et élégant
     function renderMarkdown(md) {
         if (!md) return '<p>Aucun contenu.</p>';
         let html = md
@@ -279,12 +279,12 @@ $scope               = 'Rapport IA Supply Chain';
         container.innerHTML = renderMarkdown(rawMarkdown);
     }
 
-    // RÃ©gÃ©nÃ©ration AJAX
+    // Régénération AJAX
     const regenBtn = document.getElementById('btn-regen');
     if (regenBtn) {
         regenBtn.addEventListener('click', async () => {
             regenBtn.disabled = true;
-            regenBtn.textContent = 'GÃ©nÃ©ration en coursâ€¦';
+            regenBtn.textContent = 'Génération en cours…';
             try {
                 const res = await fetch('/api/ai/report', {
                     method: 'POST',
@@ -293,13 +293,13 @@ $scope               = 'Rapport IA Supply Chain';
                 if (res.ok) {
                     window.location.reload();
                 } else {
-                    window.alert('La gÃ©nÃ©ration a Ã©chouÃ©.');
+                    window.alert('La génération a échoué.');
                 }
             } catch (e) {
-                window.alert('Erreur rÃ©seau lors de la gÃ©nÃ©ration.');
+                window.alert('Erreur réseau lors de la génération.');
             } finally {
                 regenBtn.disabled = false;
-                regenBtn.textContent = 'RÃ©gÃ©nÃ©rer le rapport';
+                regenBtn.textContent = 'Régénérer le rapport';
             }
         });
     }

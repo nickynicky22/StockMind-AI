@@ -1,16 +1,16 @@
-﻿<?php
+<?php
 /**
- * CatÃ©gories â€” liste des catÃ©gories de produits.
+ * Catégories — liste des catégories de produits.
  *
- * Ã‰tats gÃ©rÃ©s : loading | unauthorized | forbidden | error | data (dont vide).
- * Recherche et pagination sont portÃ©es par l'URL (GET), sans JavaScript.
+ * États gérés : loading | unauthorized | forbidden | error | data (dont vide).
+ * Recherche et pagination sont portées par l'URL (GET), sans JavaScript.
  */
 
-$state      = $state  'loading';
-$error      = $error  null;
-$categories = $categories  [];
-$meta       = $meta  [];
-$search     = $search  '';
+$state      = $state ?? 'loading';
+$error      = $error ?? null;
+$categories = $categories ?? [];
+$meta       = $meta ?? [];
+$search     = $search ?? '';
 
 $lienPagination = static function (int $page) use ($meta, $search): string {
     $params = array_filter([
@@ -26,8 +26,8 @@ $lienPagination = static function (int $page) use ($meta, $search): string {
     <?php include __DIR__ . '/../partials/theme.php'; ?>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>CatÃ©gories â€” StockMind AI</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>ðŸ—‚ï¸</text></svg>">
+    <title>Catégories — StockMind AI</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗂️</text></svg>">
     <link rel="stylesheet" href="/assets/css/tokens.css">
     <link rel="stylesheet" href="/assets/css/base.css">
     <link rel="stylesheet" href="/assets/css/layout.css">
@@ -53,43 +53,43 @@ $lienPagination = static function (int $page) use ($meta, $search): string {
 <div class="app" data-sidebar="compact">
     <?php include __DIR__ . '/../partials/sidebar.php'; ?>
     <div class="app-main">
-        <?php $scope = 'CatÃ©gories'; include __DIR__ . '/../partials/topbar.php'; ?>
+        <?php $scope = 'Catégories'; include __DIR__ . '/../partials/topbar.php'; ?>
         <main class="app-content" id="main">
             <div class="app-content__inner">
                 <?php if ($state === 'loading'): ?>
-                    <div class="loading"><span class="spinner"></span>Chargement des catÃ©goriesâ€¦</div>
+                    <div class="loading"><span class="spinner"></span>Chargement des catégories…</div>
                 <?php elseif ($state === 'unauthorized'): ?>
-                    <div class="error-banner">Session expirÃ©e â€” veuillez vous reconnecter.</div>
+                    <div class="error-banner">Session expirée — veuillez vous reconnecter.</div>
                     <script>window.location.href = '/login';</script>
                 <?php elseif ($state === 'forbidden'): ?>
-                    <div class="error-banner">Vous n'avez pas la permission d'accÃ©der Ã  cette liste (categories.view).</div>
+                    <div class="error-banner">Vous n'avez pas la permission d'accéder à cette liste (categories.view).</div>
                 <?php elseif ($state === 'error'): ?>
-                    <div class="error-banner"><?php echo htmlspecialchars($error['message']  'Erreur serveur.'); ?></div>
+                    <div class="error-banner"><?php echo htmlspecialchars($error['message'] ?? 'Erreur serveur.'); ?></div>
                     <?php if (!empty($error['code'])): ?>
                         <p class="text-13 text-3">Code <?php echo (int) $error['code']; ?></p>
                     <?php endif; ?>
                 <?php else: ?>
                     <div class="page-header">
                         <div class="page-header__main">
-                            <h1 class="page-header__title">CatÃ©gories</h1>
+                            <h1 class="page-header__title">Catégories</h1>
                             <p class="page-header__description">Classification des produits.</p>
                         </div>
                         <div class="page-header__actions">
                             <form class="toolbar" method="get" action="/categories">
                                 <div class="toolbar__search">
                                     <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-                                    <input type="search" name="search" placeholder="Rechercherâ€¦" value="<?php echo htmlspecialchars((string) $search); ?>">
+                                    <input type="search" name="search" placeholder="Rechercher…" value="<?php echo htmlspecialchars((string) $search); ?>">
                                 </div>
                                 <button class="btn btn--sm btn--secondary" type="submit">Rechercher</button>
                                 <?php if ((string) $search !== ''): ?>
-                                    <a class="btn btn--sm btn--ghost" href="/categories">RÃ©initialiser</a>
+                                    <a class="btn btn--sm btn--ghost" href="/categories">Réinitialiser</a>
                                 <?php endif; ?>
                             </form>
                         </div>
                     </div>
                     <?php if ($categories === []): ?>
                         <div class="empty">
-                            <p><?php echo (string) $search !== '' ? 'Aucune catÃ©gorie ne correspond Ã  cette recherche.' : 'Aucune catÃ©gorie enregistrÃ©e pour le moment.'; ?></p>
+                            <p><?php echo (string) $search !== '' ? 'Aucune catégorie ne correspond à cette recherche.' : 'Aucune catégorie enregistrée pour le moment.'; ?></p>
                             <?php if ((string) $search !== ''): ?>
                                 <p><a class="back-link" href="/categories">Effacer la recherche</a></p>
                             <?php endif; ?>
@@ -108,11 +108,11 @@ $lienPagination = static function (int $page) use ($meta, $search): string {
                                 <tbody>
                                     <?php foreach ($categories as $cat): ?>
                                     <tr>
-                                        <td><b><?php echo htmlspecialchars($cat['code']  'â€”'); ?></b></td>
-                                        <td><?php echo htmlspecialchars($cat['name']  'â€”'); ?></td>
-                                        <td><?php echo htmlspecialchars($cat['description']  'â€”'); ?></td>
+                                        <td><b><?php echo htmlspecialchars($cat['code'] ?? '—'); ?></b></td>
+                                        <td><?php echo htmlspecialchars($cat['name'] ?? '—'); ?></td>
+                                        <td><?php echo htmlspecialchars($cat['description'] ?? '—'); ?></td>
                                         <td>
-                                            <?php if ((int) ($cat['is_active']  1) === 1): ?>
+                                            <?php if ((int) ($cat['is_active'] ?? 1) === 1): ?>
                                                 <span class="status status--available">Actif</span>
                                             <?php else: ?>
                                                 <span class="status status--neutral">Inactif</span>
@@ -126,11 +126,11 @@ $lienPagination = static function (int $page) use ($meta, $search): string {
                         <?php if (!empty($meta['total_pages'])): ?>
                             <div class="pagination">
                                 <span class="pagination__count">
-                                    Page <?php echo (int) $meta['page']; ?>/<?php echo (int) $meta['total_pages']; ?> Â· <?php echo (int) $meta['total']; ?> catÃ©gorie(s)
+                                    Page <?php echo (int) $meta['page']; ?>/<?php echo (int) $meta['total_pages']; ?> · <?php echo (int) $meta['total']; ?> catégorie(s)
                                 </span>
                                 <div class="pagination__nav">
                                     <?php if ((int) $meta['page'] > 1): ?>
-                                        <a class="btn btn--sm btn--secondary" href="<?php echo htmlspecialchars($lienPagination((int) $meta['page'] - 1)); ?>">PrÃ©cÃ©dent</a>
+                                        <a class="btn btn--sm btn--secondary" href="<?php echo htmlspecialchars($lienPagination((int) $meta['page'] - 1)); ?>">Précédent</a>
                                     <?php endif; ?>
                                     <?php if ((int) $meta['page'] < (int) $meta['total_pages']): ?>
                                         <a class="btn btn--sm btn--primary" href="<?php echo htmlspecialchars($lienPagination((int) $meta['page'] + 1)); ?>">Suivant</a>

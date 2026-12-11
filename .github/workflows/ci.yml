@@ -14,6 +14,42 @@ permissions:
   contents: read
 
 jobs:
+  quality:
+    name: Qualité du code
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Récupération du code
+        uses: actions/checkout@v4
+
+      - name: Installation de PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: pdo, pdo_mysql, mbstring, curl, openssl, json
+          coverage: none
+
+      - name: Installation des outils PHP
+        run: composer install --no-interaction --prefer-dist
+
+      - name: Analyse statique (PHPStan niveau 5)
+        run: vendor/bin/phpstan analyse -c phpstan.neon --memory-limit=1G --no-progress
+
+      - name: Installation de Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+
+      - name: Installation des outils frontend
+        run: npm ci
+
+      - name: Lint JavaScript (ESLint)
+        run: npm run lint:js
+
+      - name: Formatage JavaScript (Prettier)
+        run: npm run format:check
+
   tests:
     name: Tests (PHP ${{ matrix.php }})
     runs-on: ubuntu-latest

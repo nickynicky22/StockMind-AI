@@ -1,30 +1,30 @@
-﻿<?php
+<?php
 /**
- * Copilote IA â€” conversation en langage naturel.
+ * Copilote IA — conversation en langage naturel.
  *
- * DonnÃ©es servies par la route /ai/copilot :
- *   $iaEtat  Ã©tat de la couche IA (fournisseur, modÃ¨le, mode, indicateurs)
+ * Données servies par la route /ai/copilot :
+ *   $iaEtat  état de la couche IA (fournisseur, modèle, mode, indicateurs)
  *
- * Le contenu de la conversation est chargÃ© par le client via l'API :
+ * Le contenu de la conversation est chargé par le client via l'API :
  *   GET  /api/ai/copilot/conversations
  *   GET  /api/ai/copilot/conversations/{uuid}
  *   POST /api/ai/copilot/ask
  *   POST /api/ai/copilot/messages/{id}/rate
  */
 
-$iaEtat = is_array($iaEtat  null) ? $iaEtat : [];
+$iaEtat = is_array($iaEtat ?? null) ? $iaEtat : [];
 
-$configure  = (bool) ($iaEtat['configure']  false);
-$mode       = (string) ($iaEtat['mode']  'moteur analytique local');
-$fournisseur = (string) ($iaEtat['fournisseur']  'local');
-$modele     = (string) ($iaEtat['modele']  '');
+$configure  = (bool) ($iaEtat['configure'] ?? false);
+$mode       = (string) ($iaEtat['mode'] ?? 'moteur analytique local');
+$fournisseur = (string) ($iaEtat['fournisseur'] ?? 'local');
+$modele     = (string) ($iaEtat['modele'] ?? '');
 
 $suggestions = [
     'Quels produits risquent la rupture de stock ?',
     'Quel est mon taux de service ces 30 derniers jours ?',
-    'OÃ¹ sont mes surstocks et quel capital immobilisent-ils ?',
+    'Où sont mes surstocks et quel capital immobilisent-ils ?',
     'Quels fournisseurs livrent en retard ?',
-    'Comment se dÃ©roule la rÃ©ception des marchandises ?',
+    'Comment se déroule la réception des marchandises ?',
 ];
 ?>
 <!DOCTYPE html>
@@ -34,8 +34,8 @@ $suggestions = [
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="<?php echo htmlspecialchars(\App\Core\Auth::csrfToken()); ?>">
-    <title>Copilote IA â€” StockMind AI</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>âœ¨</text></svg>">
+    <title>Copilote IA — StockMind AI</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✨</text></svg>">
     <link rel="stylesheet" href="/assets/css/tokens.css">
     <link rel="stylesheet" href="/assets/css/base.css">
     <link rel="stylesheet" href="/assets/css/layout.css">
@@ -52,8 +52,8 @@ $suggestions = [
         <main class="app-content page-enter" id="main">
             <div class="app-content__inner">
                 <div class="page-head">
-                    <h1>Copilote IA & TÃ©lÃ©mÃ©trie DÃ©cisionnelle</h1>
-                    <span class="page-head__hint"><?php echo (int) ($iaEtat['conversations']  0); ?> conversation(s) Â· <?php echo (int) ($iaEtat['documents_indexes']  0); ?> document(s) indexÃ©(s)</span>
+                    <h1>Copilote IA & Télémétrie Décisionnelle</h1>
+                    <span class="page-head__hint"><?php echo (int) ($iaEtat['conversations'] ?? 0); ?> conversation(s) · <?php echo (int) ($iaEtat['documents_indexes'] ?? 0); ?> document(s) indexé(s)</span>
                 </div>
 
                 <div class="copilot">
@@ -71,10 +71,10 @@ $suggestions = [
                             <span>
                                 <?php if ($configure): ?>
                                     Fournisseur <strong><?php echo htmlspecialchars($fournisseur); ?></strong>
-                                    <?php if ($modele !== ''): ?>Â· modÃ¨le <strong><?php echo htmlspecialchars($modele); ?></strong><?php endif; ?>
-                                    â€” rÃ©ponse produite par le modÃ¨le, appuyÃ©e sur les donnÃ©es et la documentation internes.
+                                    <?php if ($modele !== ''): ?>· modèle <strong><?php echo htmlspecialchars($modele); ?></strong><?php endif; ?>
+                                    — réponse produite par le modèle, appuyée sur les données et la documentation internes.
                                 <?php else: ?>
-                                    Aucune clÃ© Gemini configurÃ©e : les rÃ©ponses proviennent du <strong>moteur analytique local</strong> (calculs dÃ©terministes sur les donnÃ©es rÃ©elles).
+                                    Aucune clé Gemini configurée : les réponses proviennent du <strong>moteur analytique local</strong> (calculs déterministes sur les données réelles).
                                 <?php endif; ?>
                             </span>
                         </div>
@@ -93,7 +93,7 @@ $suggestions = [
                             <form class="copilot-form" id="copilot-form" autocomplete="off">
                                 <label class="visually-hidden" for="copilot-input">Votre question</label>
                                 <textarea class="copilot-input" id="copilot-input" name="question" rows="2"
-                                          placeholder="Posez votre question : stocks, ruptures, fournisseurs, procÃ©duresâ€¦"
+                                          placeholder="Posez votre question : stocks, ruptures, fournisseurs, procédures…"
                                           maxlength="4000" required></textarea>
                                 <button class="btn btn--primary" type="submit" id="copilot-send">Envoyer</button>
                             </form>

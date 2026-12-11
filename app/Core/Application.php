@@ -177,14 +177,16 @@ final class Application
             http_response_code($response->status);
             header('Content-Type: ' . $contentType);
 
-            foreach (self::securityHeaders($nonce) as $name => $value) {
-                header("{$name}: {$value}");
-            }
-
             foreach ($response->headers as $name => $value) {
                 if (strtolower($name) !== 'content-type') {
                     header("{$name}: {$value}");
                 }
+            }
+
+            // Après les en-têtes du middleware : le nonce du corps doit être
+            // celui de la CSP, sinon les scripts en ligne sont bloqués.
+            foreach (self::securityHeaders($nonce) as $name => $value) {
+                header("{$name}: {$value}");
             }
 
             // Les réponses personnalisées ne doivent jamais être mises en cache

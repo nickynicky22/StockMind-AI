@@ -1,24 +1,24 @@
-﻿<?php
+<?php
 /**
- * PrÃ©diction de rupture et de surstock.
+ * Prédiction de rupture et de surstock.
  *
- * DonnÃ©es servies par la route /risks.
- *   $state       'data' | 'error'
- *   $error       ['message' => ...]
+ * Données servies par la route /risks.
+ *   $state ?? 'data' | 'error'
+ *   $error ?? ['message' => ...]
  *   $rupture     liste stockoutRisk
  *   $surstock    liste overstockRisk
- *   $entrepots   liste entrepÃ´ts
- *   $categories  liste catÃ©gories
- *   $filtres     ['warehouse_id' => ?, 'category_id' => ?]
+ *   $entrepots   liste entrepôts
+ *   $categories  liste catégories
+ *   $filtres ?? ['warehouse_id' => ?, 'category_id' => ?]
  */
 
-$state      = $state  'error';
-$error      = $error  ['message' => 'Aucune donnÃ©e disponible.'];
-$rupture    = $rupture  [];
-$surstock   = $surstock  [];
-$entrepots  = $entrepots  [];
-$categories = $categories  [];
-$filtres    = $filtres  ['warehouse_id' => null, 'category_id' => null];
+$state      = $state ?? 'error';
+$error      = $error ?? ['message' => 'Aucune donnée disponible.'];
+$rupture    = $rupture ?? [];
+$surstock   = $surstock ?? [];
+$entrepots  = $entrepots ?? [];
+$categories = $categories ?? [];
+$filtres    = $filtres ?? ['warehouse_id' => null, 'category_id' => null];
 
 $niveauClass = static function (string $niveau): string {
     return match ($niveau) {
@@ -33,7 +33,7 @@ $niveauClass = static function (string $niveau): string {
 $niveauLabel = static function (string $niveau): string {
     return match ($niveau) {
         'RUPTURE_PROBABLE' => 'Rupture probable',
-        'ELEVE'            => 'Ã‰levÃ©',
+        'ELEVE'            => 'Élevé',
         'MOYEN'            => 'Moyen',
         'FAIBLE'           => 'Faible',
         'CRITIQUE'         => 'Critique',
@@ -47,8 +47,8 @@ $niveauLabel = static function (string $niveau): string {
     <?php include __DIR__ . '/../partials/theme.php'; ?>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>PrÃ©diction de rupture et de surstock â€” StockMind AI</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>ðŸ“ˆ</text></svg>">
+    <title>Prédiction de rupture et de surstock — StockMind AI</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📈</text></svg>">
     <link rel="stylesheet" href="/assets/css/tokens.css">
     <link rel="stylesheet" href="/assets/css/base.css">
     <link rel="stylesheet" href="/assets/css/layout.css">
@@ -79,27 +79,27 @@ $niveauLabel = static function (string $niveau): string {
         <main class="app-content" id="main">
             <div class="app-content__inner">
                 <div class="page-head">
-                    <h1>PrÃ©diction de rupture et de surstock</h1>
-                    <span class="page-head__hint">Niveaux, facteurs explicatifs et filtres par entrepÃ´t et catÃ©gorie</span>
+                    <h1>Prédiction de rupture et de surstock</h1>
+                    <span class="page-head__hint">Niveaux, facteurs explicatifs et filtres par entrepôt et catégorie</span>
                 </div>
 
                 <?php if ($state !== 'data'): ?>
-                    <div class="banner-warning"><?php echo htmlspecialchars((string) ($error['message']  'Erreur de chargement.')); ?></div>
+                    <div class="banner-warning"><?php echo htmlspecialchars((string) ($error['message'] ?? 'Erreur de chargement.')); ?></div>
                 <?php else: ?>
                     <section class="section" aria-label="Filtres">
                         <div class="section__header"><h2 class="section__title">Filtres</h2></div>
                         <form class="filters" method="get">
                             <div class="filters__group">
-                                <label class="filters__label" for="warehouse_id">EntrepÃ´t</label>
+                                <label class="filters__label" for="warehouse_id">Entrepôt</label>
                                 <select id="warehouse_id" name="warehouse_id" class="input">
                                     <option value="">Tous</option>
                                     <?php foreach ($entrepots as $e): ?>
-                                        <option value="<?php echo (int) $e['id']; ?>" <?php echo ($filtres['warehouse_id'] == $e['id']) ? 'selected' : ''; ?>><?php echo htmlspecialchars((string) ($e['name']  $e['code']  '')); ?></option>
+                                        <option value="<?php echo (int) $e['id']; ?>" <?php echo ($filtres['warehouse_id'] == $e['id']) ? 'selected' : ''; ?>><?php echo htmlspecialchars((string) ($e['name'] ?? $e['code'] ?? '')); ?></option>
                                     <?php endforeach; ?>
                                 </select>
                             </div>
                             <div class="filters__group">
-                                <label class="filters__label" for="category_id">CatÃ©gorie</label>
+                                <label class="filters__label" for="category_id">Catégorie</label>
                                 <select id="category_id" name="category_id" class="input">
                                     <option value="">Toutes</option>
                                     <?php foreach ($categories as $c): ?>
@@ -109,7 +109,7 @@ $niveauLabel = static function (string $niveau): string {
                             </div>
                             <div class="filters__group">
                                 <button class="btn btn--primary" type="submit">Appliquer</button>
-                                <a class="btn btn--ghost" href="/risks">RÃ©initialiser</a>
+                                <a class="btn btn--ghost" href="/risks">Réinitialiser</a>
                             </div>
                         </form>
                     </section>
@@ -120,7 +120,7 @@ $niveauLabel = static function (string $niveau): string {
                             <span class="section__hint"><?php echo count($rupture); ?> produit(s)</span>
                         </div>
                         <?php if (empty($rupture)): ?>
-                            <p class="empty-state">Aucun risque de rupture identifiÃ© avec ces filtres.</p>
+                            <p class="empty-state">Aucun risque de rupture identifié avec ces filtres.</p>
                         <?php else: ?>
                             <div class="table-wrap">
                                 <table class="table">
@@ -128,12 +128,12 @@ $niveauLabel = static function (string $niveau): string {
                                         <tr>
                                             <th scope="col">Produit</th>
                                             <th scope="col">Niveau</th>
-                                            <th scope="col">ProbabilitÃ©</th>
+                                            <th scope="col">Probabilité</th>
                                             <th scope="col">Stock disponible</th>
                                             <th scope="col">Couverture (j)</th>
-                                            <th scope="col">DÃ©lai (j)</th>
-                                            <th scope="col">Stock projetÃ©</th>
-                                            <th scope="col">Qte recommandÃ©e</th>
+                                            <th scope="col">Délai (j)</th>
+                                            <th scope="col">Stock projeté</th>
+                                            <th scope="col">Qte recommandée</th>
                                             <th scope="col">Justification</th>
                                         </tr>
                                     </thead>
@@ -141,17 +141,17 @@ $niveauLabel = static function (string $niveau): string {
                                         <?php foreach ($rupture as $r): ?>
                                             <tr>
                                                 <td>
-                                                    <div><?php echo htmlspecialchars((string) ($r['sku']  '')); ?> â€” <?php echo htmlspecialchars((string) ($r['name']  '')); ?></div>
-                                                    <div class="cell-muted">ABC/XYZ: <?php echo htmlspecialchars((string) ($r['abc_class']  '')); ?><?php echo htmlspecialchars((string) ($r['xyz_class']  '')); ?></div>
+                                                    <div><?php echo htmlspecialchars((string) ($r['sku'] ?? '')); ?> — <?php echo htmlspecialchars((string) ($r['name'] ?? '')); ?></div>
+                                                    <div class="cell-muted">ABC/XYZ: <?php echo htmlspecialchars((string) ($r['abc_class'] ?? '')); ?><?php echo htmlspecialchars((string) ($r['xyz_class'] ?? '')); ?></div>
                                                 </td>
-                                                <td><span class="sev <?php echo $niveauClass((string) ($r['niveau_risque']  'FAIBLE')); ?>"><?php echo $niveauLabel((string) ($r['niveau_risque']  'FAIBLE')); ?></span></td>
-                                                <td class="num"><?php echo number_format((float) ($r['probabilite']  0), 1, ',', ' '); ?> %</td>
-                                                <td class="num"><?php echo number_format((float) ($r['stock_disponible']  0), 0, ',', ' '); ?></td>
-                                                <td class="num"><?php echo number_format((float) ($r['couverture_jours']  0), 1, ',', ' '); ?></td>
-                                                <td class="num"><?php echo (int) ($r['delai_fournisseur']  0); ?></td>
-                                                <td class="num"><?php echo number_format((float) ($r['stock_projete']  0), 0, ',', ' '); ?></td>
-                                                <td class="num"><?php echo (int) ($r['quantite_recommandee']  0); ?></td>
-                                                <td><div class="cell-message"><?php echo htmlspecialchars((string) ($r['justification']  '')); ?></div></td>
+                                                <td><span class="sev <?php echo $niveauClass((string) ($r['niveau_risque'] ?? 'FAIBLE')); ?>"><?php echo $niveauLabel((string) ($r['niveau_risque'] ?? 'FAIBLE')); ?></span></td>
+                                                <td class="num"><?php echo number_format((float) ($r['probabilite'] ?? 0), 1, ',', ' '); ?> %</td>
+                                                <td class="num"><?php echo number_format((float) ($r['stock_disponible'] ?? 0), 0, ',', ' '); ?></td>
+                                                <td class="num"><?php echo number_format((float) ($r['couverture_jours'] ?? 0), 1, ',', ' '); ?></td>
+                                                <td class="num"><?php echo (int) ($r['delai_fournisseur'] ?? 0); ?></td>
+                                                <td class="num"><?php echo number_format((float) ($r['stock_projete'] ?? 0), 0, ',', ' '); ?></td>
+                                                <td class="num"><?php echo (int) ($r['quantite_recommandee'] ?? 0); ?></td>
+                                                <td><div class="cell-message"><?php echo htmlspecialchars((string) ($r['justification'] ?? '')); ?></div></td>
                                             </tr>
                                         <?php endforeach; ?>
                                     </tbody>
@@ -166,7 +166,7 @@ $niveauLabel = static function (string $niveau): string {
                             <span class="section__hint"><?php echo count($surstock); ?> produit(s)</span>
                         </div>
                         <?php if (empty($surstock)): ?>
-                            <p class="empty-state">Aucun risque de surstock identifiÃ© avec ces filtres.</p>
+                            <p class="empty-state">Aucun risque de surstock identifié avec ces filtres.</p>
                         <?php else: ?>
                             <div class="table-wrap">
                                 <table class="table">
@@ -176,9 +176,9 @@ $niveauLabel = static function (string $niveau): string {
                                             <th scope="col">Niveau</th>
                                             <th scope="col">Stock disponible</th>
                                             <th scope="col">Stock max</th>
-                                            <th scope="col">ExcÃ©dent</th>
+                                            <th scope="col">Excédent</th>
                                             <th scope="col">Couverture (j)</th>
-                                            <th scope="col">Valeur immobilisÃ©e</th>
+                                            <th scope="col">Valeur immobilisée</th>
                                             <th scope="col">Dernier mouvement</th>
                                             <th scope="col">Justification</th>
                                         </tr>
@@ -187,17 +187,17 @@ $niveauLabel = static function (string $niveau): string {
                                         <?php foreach ($surstock as $s): ?>
                                             <tr>
                                                 <td>
-                                                    <div><?php echo htmlspecialchars((string) ($s['sku']  '')); ?> â€” <?php echo htmlspecialchars((string) ($s['name']  '')); ?></div>
-                                                    <div class="cell-muted">ABC/XYZ: <?php echo htmlspecialchars((string) ($s['abc_class']  '')); ?><?php echo htmlspecialchars((string) ($s['xyz_class']  '')); ?></div>
+                                                    <div><?php echo htmlspecialchars((string) ($s['sku'] ?? '')); ?> — <?php echo htmlspecialchars((string) ($s['name'] ?? '')); ?></div>
+                                                    <div class="cell-muted">ABC/XYZ: <?php echo htmlspecialchars((string) ($s['abc_class'] ?? '')); ?><?php echo htmlspecialchars((string) ($s['xyz_class'] ?? '')); ?></div>
                                                 </td>
-                                                <td><span class="sev <?php echo $niveauClass((string) ($s['niveau_risque']  'FAIBLE')); ?>"><?php echo $niveauLabel((string) ($s['niveau_risque']  'FAIBLE')); ?></span></td>
-                                                <td class="num"><?php echo number_format((float) ($s['qty_disponible']  0), 0, ',', ' '); ?></td>
-                                                <td class="num"><?php echo number_format((float) ($s['stock_max']  0), 0, ',', ' '); ?></td>
-                                                <td class="num"><?php echo number_format((float) ($s['excedent']  0), 0, ',', ' '); ?></td>
-                                                <td class="num"><?php echo number_format((float) ($s['couverture_jours']  0), 1, ',', ' '); ?></td>
-                                                <td class="num"><?php echo money((float) ($s['valeur_immobilisee']  0)); ?></td>
-                                                <td class="cell-muted"><?php echo htmlspecialchars((string) ($s['dernier_mouvement']  'â€”')); ?></td>
-                                                <td><div class="cell-message"><?php echo htmlspecialchars((string) ($s['justification']  '')); ?></div></td>
+                                                <td><span class="sev <?php echo $niveauClass((string) ($s['niveau_risque'] ?? 'FAIBLE')); ?>"><?php echo $niveauLabel((string) ($s['niveau_risque'] ?? 'FAIBLE')); ?></span></td>
+                                                <td class="num"><?php echo number_format((float) ($s['qty_disponible'] ?? 0), 0, ',', ' '); ?></td>
+                                                <td class="num"><?php echo number_format((float) ($s['stock_max'] ?? 0), 0, ',', ' '); ?></td>
+                                                <td class="num"><?php echo number_format((float) ($s['excedent'] ?? 0), 0, ',', ' '); ?></td>
+                                                <td class="num"><?php echo number_format((float) ($s['couverture_jours'] ?? 0), 1, ',', ' '); ?></td>
+                                                <td class="num"><?php echo money((float) ($s['valeur_immobilisee'] ?? 0)); ?></td>
+                                                <td class="cell-muted"><?php echo htmlspecialchars((string) ($s['dernier_mouvement'] ?? '—')); ?></td>
+                                                <td><div class="cell-message"><?php echo htmlspecialchars((string) ($s['justification'] ?? '')); ?></div></td>
                                             </tr>
                                         <?php endforeach; ?>
                                     </tbody>

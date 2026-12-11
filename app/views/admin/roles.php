@@ -1,24 +1,24 @@
-﻿<?php
+<?php
 /**
- * Matrice des rÃ´les et permissions.
+ * Matrice des rôles et permissions.
  *
  * Variables fournies par la route /roles (AdminController::matrix) :
- *   $roles       liste des rÃ´les (id, code, name, level, is_system)
- *   $arbre       permissions groupÃ©es par module
+ *   $roles       liste des rôles (id, code, name, level, is_system)
+ *   $arbre       permissions groupées par module
  *   $role_perms  map role_id => [code => true]
  *
- * Les cases sont enregistrÃ©es par rÃ´le via
+ * Les cases sont enregistrées par rôle via
  * PUT /api/admin/roles/{id}/permissions (public/assets/js/ui/admin-matrix.js).
- * Le serveur revÃ©rifie `users.manage_roles` : dÃ©sactiver une case n'est qu'un
- * confort d'affichage, jamais un contrÃ´le d'accÃ¨s.
+ * Le serveur revérifie `users.manage_roles` : désactiver une case n'est qu'un
+ * confort d'affichage, jamais un contrôle d'accès.
  */
 
-$roles      = $roles  [];
-$arbre      = $arbre  [];
-$role_perms = $role_perms  [];
+$roles      = $roles ?? [];
+$arbre      = $arbre ?? [];
+$role_perms = $role_perms ?? [];
 
 $peutModifier = \App\Core\Rbac::can('users.manage_roles');
-$scope        = 'RÃ´les & permissions';
+$scope        = 'Rôles & permissions';
 $totalPerms   = 0;
 foreach ($arbre as $permissions) {
     $totalPerms += count($permissions);
@@ -30,8 +30,8 @@ foreach ($arbre as $permissions) {
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="<?php echo htmlspecialchars(\App\Core\Auth::csrfToken()); ?>">
-    <title>RÃ´les &amp; permissions â€” StockMind AI</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>ðŸ”</text></svg>">
+    <title>Rôles &amp; permissions — StockMind AI</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔐</text></svg>">
     <link rel="stylesheet" href="/assets/css/tokens.css">
     <link rel="stylesheet" href="/assets/css/base.css">
     <link rel="stylesheet" href="/assets/css/layout.css">
@@ -73,8 +73,8 @@ foreach ($arbre as $permissions) {
             <div class="app-content__inner">
                 <div class="page-head">
                     <div>
-                        <h1>RÃ´les &amp; permissions</h1>
-                        <p class="text-2 text-3"><?php echo count($roles); ?> rÃ´le(s) Â· <?php echo $totalPerms; ?> permission(s)</p>
+                        <h1>Rôles &amp; permissions</h1>
+                        <p class="text-2 text-3"><?php echo count($roles); ?> rôle(s) · <?php echo $totalPerms; ?> permission(s)</p>
                     </div>
                 </div>
 
@@ -85,9 +85,9 @@ foreach ($arbre as $permissions) {
                 <div class="matrix-toolbar">
                     <label class="text-13">
                         Filtrer
-                        <input type="search" id="matrix-filter" placeholder="module, code ou descriptionâ€¦" aria-label="Filtrer les permissions">
+                        <input type="search" id="matrix-filter" placeholder="module, code ou description…" aria-label="Filtrer les permissions">
                     </label>
-                    <span class="text-12 text-3">Le rÃ´le ADMIN conserve toujours l'ensemble des permissions.</span>
+                    <span class="text-12 text-3">Le rôle ADMIN conserve toujours l'ensemble des permissions.</span>
                 </div>
 
                 <div class="matrix-wrap">
@@ -115,7 +115,7 @@ foreach ($arbre as $permissions) {
                                     <tr data-perm-row data-code="<?php echo htmlspecialchars($permission['code']); ?>">
                                         <th scope="row">
                                             <span class="matrix-perm__code"><?php echo htmlspecialchars($permission['code']); ?></span>
-                                            <span class="matrix-perm__desc"><?php echo htmlspecialchars((string) ($permission['description']  '')); ?></span>
+                                            <span class="matrix-perm__desc"><?php echo htmlspecialchars((string) ($permission['description'] ?? '')); ?></span>
                                         </th>
                                         <?php foreach ($roles as $role): ?>
                                             <?php
@@ -127,7 +127,7 @@ foreach ($arbre as $permissions) {
                                                 <input type="checkbox"
                                                        data-role="<?php echo $roleId; ?>"
                                                        value="<?php echo htmlspecialchars($permission['code']); ?>"
-                                                       aria-label="<?php echo htmlspecialchars($permission['code'] . ' â€” ' . $role['name']); ?>"
+                                                       aria-label="<?php echo htmlspecialchars($permission['code'] . ' — ' . $role['name']); ?>"
                                                        <?php echo ($checked || $systeme) ? 'checked' : ''; ?>
                                                        <?php echo ($systeme || !$peutModifier) ? 'disabled' : ''; ?>>
                                             </td>
@@ -138,11 +138,11 @@ foreach ($arbre as $permissions) {
                         </tbody>
                         <tfoot>
                             <tr>
-                                <td>Permissions accordÃ©es</td>
+                                <td>Permissions accordées</td>
                                 <?php foreach ($roles as $role): ?>
                                     <?php $roleId = (int) $role['id']; ?>
                                     <td>
-                                        <span class="matrix-count" data-role-count="<?php echo $roleId; ?>">â€”</span>
+                                        <span class="matrix-count" data-role-count="<?php echo $roleId; ?>">—</span>
                                         <?php if ($peutModifier && (string) $role['code'] !== 'ADMIN'): ?>
                                             <button class="btn btn--sm btn--primary" type="button" data-save-role="<?php echo $roleId; ?>">Enregistrer</button>
                                         <?php endif; ?>
@@ -154,8 +154,8 @@ foreach ($arbre as $permissions) {
                 </div>
 
                 <div class="matrix-legend">
-                    <span>Case cochÃ©e = permission accordÃ©e au rÃ´le.</span>
-                    <span>Les modifications sont journalisÃ©es dans l'audit.</span>
+                    <span>Case cochée = permission accordée au rôle.</span>
+                    <span>Les modifications sont journalisées dans l'audit.</span>
                 </div>
             </div>
         </main>

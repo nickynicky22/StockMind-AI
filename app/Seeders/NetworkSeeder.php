@@ -295,7 +295,7 @@ final class NetworkSeeder
             ['F-005', 'SafeGuard Protection', 'SafeGuard SAS', 'Lyon', 'France', 5, 15, 'EUR', 0.93, 'LOW'],
             ['F-006', 'PackPro Solutions BV', 'PackPro Solutions B.V.', 'Rotterdam', 'Pays-Bas', 9, 30, 'EUR', 0.86, 'LOW'],
             ['F-007', 'NutriFarm Alimentación', 'NutriFarm S.L.', 'Valence', 'Espagne', 16, 45, 'EUR', 0.74, 'MEDIUM'],
-            ['F-008', 'RobustTools Sp. z o.o.', 'RobustTools Sp. z o.o.', 'Poznań', 'Pologne', 18, 60, 'EUR', 0.58, 'HIGH'],
+            ['F-008', 'RobustTools Sp. z o.o.', 'RobustTools Sp. z o.o.', 'Pozna?', 'Pologne', 18, 60, 'EUR', 0.58, 'HIGH'],
             ['F-009', 'OmniTech Components', 'OmniTech Electronics Ltd', 'Shenzhen', 'Chine', 45, 30, 'USD', 0.61, 'HIGH'],
             ['F-010', 'CleanLab Professional', 'CleanLab NV', 'Anvers', 'Belgique', 8, 30, 'EUR', 0.89, 'LOW'],
             ['F-011', 'Mediterra Fresh', 'Mediterra Fresh SARL', 'Marseille', 'France', 4, 15, 'EUR', 0.91, 'LOW'],

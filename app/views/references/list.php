@@ -1,57 +1,57 @@
-﻿<?php
+<?php
 /**
- * RÃ©fÃ©rentiels secondaires â€” Ã©cran gÃ©nÃ©rique de consultation et de saisie.
+ * Référentiels secondaires — écran générique de consultation et de saisie.
  *
- * Une seule vue sert les dix rÃ©fÃ©rentiels secondaires (lots, numÃ©ros de sÃ©rie,
- * sites, zones, racks, emplacements, variantes, conversions d'unitÃ©s, contacts,
- * contrats fournisseurs) : leurs listes ne diffÃ¨rent que par les colonnes et le
- * libellÃ©, dÃ©crits par la route. La requÃªte, la recherche et la pagination sont
+ * Une seule vue sert les dix référentiels secondaires (lots, numéros de série,
+ * sites, zones, racks, emplacements, variantes, conversions d'unités, contacts,
+ * contrats fournisseurs) : leurs listes ne diffèrent que par les colonnes et le
+ * libellé, décrits par la route. La requête, la recherche et la pagination sont
  * celles de l'API catalogue (CatalogController::listResource), donc identiques
- * Ã  ce que renvoie /api/catalog/{ressource}.
+ * à ce que renvoie /api/catalog/{ressource}.
  *
- * La page Ã©crit par la mÃªme API : le formulaire de la modale est construit Ã 
- * partir de $champs et les boutons n'apparaissent que si le rÃ´le porte les
- * permissions correspondantes ($droits). L'API revÃ©rifie tout : masquer un
- * bouton est un confort d'interface, jamais un contrÃ´le d'accÃ¨s.
+ * La page écrit par la même API : le formulaire de la modale est construit à
+ * partir de $champs et les boutons n'apparaissent que si le rôle porte les
+ * permissions correspondantes ($droits). L'API revérifie tout : masquer un
+ * bouton est un confort d'interface, jamais un contrôle d'accès.
  *
  * Variables attendues :
  *   $titre, $description, $icone, $permission, $chemin, $ressource
  *   $recherchePlaceholder
- *   $colonnes  [{cle, libelle, format?, vrai?, faux?, libelles?, classe?}]
+ *   $colonnes ?? [{cle, libelle, format?, vrai?, faux?, libelles?, classe?}]
  *              format : text | code | date | datetime | money | qty | int | num | bool | pill | enum
- *   $champs    [{cle, libelle, type, requis, aide?, pas?, options[], depends_on?}]
+ *   $champs ?? [{cle, libelle, type, requis, aide?, pas?, options[], depends_on?}]
  *              type : text | email | tel | number | date | textarea | json | select | checkbox
- *   $droits    ['creer' => bool, 'modifier' => bool, 'supprimer' => bool]
+ *   $droits ?? ['creer' => bool, 'modifier' => bool, 'supprimer' => bool]
  *   $lignes, $meta, $recherche
  *   $state ('loading' | 'unauthorized' | 'forbidden' | 'error' | 'data'), $error
  */
 
-$titre        = $titre  'RÃ©fÃ©rentiel';
-$description  = $description  '';
-$icone        = $icone  'ðŸ“‹';
-$permission   = $permission  '';
-$chemin       = $chemin  '/';
-$ressource    = $ressource  '';
-$recherchePlaceholder = $recherchePlaceholder  'Rechercherâ€¦';
-$colonnes     = $colonnes  [];
-$lignes       = $lignes  [];
-$meta         = $meta  [];
-$recherche    = $recherche  '';
-$state        = $state  'data';
-$error        = $error  null;
-$champs       = $champs  [];
-$droits       = $droits  ['creer' => false, 'modifier' => false, 'supprimer' => false];
+$titre        = $titre ?? 'Référentiel';
+$description  = $description ?? '';
+$icone        = $icone ?? '📋';
+$permission   = $permission ?? '';
+$chemin       = $chemin ?? '/';
+$ressource    = $ressource ?? '';
+$recherchePlaceholder = $recherchePlaceholder ?? 'Rechercher…';
+$colonnes     = $colonnes ?? [];
+$lignes       = $lignes ?? [];
+$meta         = $meta ?? [];
+$recherche    = $recherche ?? '';
+$state        = $state ?? 'data';
+$error        = $error ?? null;
+$champs       = $champs ?? [];
+$droits       = $droits ?? ['creer' => false, 'modifier' => false, 'supprimer' => false];
 
-// Un rÃ©fÃ©rentiel n'est un formulaire que si des champs sont dÃ©crits : une
-// ressource sans champ Ã©ditable reste en consultation pure.
+// Un référentiel n'est un formulaire que si des champs sont décrits : une
+// ressource sans champ éditable reste en consultation pure.
 $modifiable = $champs !== [];
 $droits['creer']     = $modifiable && $droits['creer'];
 $droits['modifier']  = $modifiable && $droits['modifier'];
 $droits['supprimer'] = $modifiable && $droits['supprimer'];
 $aDesActions = $droits['modifier'] || $droits['supprimer'];
 
-/** SÃ©vÃ©ritÃ© d'affichage d'un statut ou d'un niveau : mÃªmes couleurs que les
- *  autres Ã©crans (status-pill--ok / warn / danger / info). */
+/** Sévérité d'affichage d'un statut ou d'un niveau : mêmes couleurs que les
+ *  autres écrans (status-pill--ok / warn / danger / info). */
 $severite = static function (?string $valeur): string {
     return match (strtoupper((string) $valeur)) {
         'COMPLETED', 'RECEIVED', 'DELIVERED', 'VALIDATED', 'APPROVED', 'RESOLVED', 'CLOSED',
@@ -64,20 +64,20 @@ $severite = static function (?string $valeur): string {
     };
 };
 
-/** Rend un contrÃ´le de saisie dÃ©crit par `$champs`.
+/** Rend un contrôle de saisie décrit par `$champs`.
  *
- *  Le contrÃ´le ne porte que des attributs de prÃ©sentation : la valeur initiale
- *  et l'identifiant de l'enregistrement sont posÃ©s par le client Ã  l'ouverture
- *  de la modale, Ã  partir des lignes dÃ©jÃ  chargÃ©es par la page. */
+ *  Le contrôle ne porte que des attributs de présentation : la valeur initiale
+ *  et l'identifiant de l'enregistrement sont posés par le client à l'ouverture
+ *  de la modale, à partir des lignes déjà chargées par la page. */
 $controle = static function (array $champ): string {
-    $cle     = (string) ($champ['cle']  '');
-    $type    = (string) ($champ['type']  'text');
+    $cle     = (string) ($champ['cle'] ?? '');
+    $type    = (string) ($champ['type'] ?? 'text');
     $ident   = 'ref-' . $cle;
-    $requis  = (bool) ($champ['requis']  false);
-    $aide    = trim((string) ($champ['aide']  ''));
-    $options = is_array($champ['options']  null) ? $champ['options'] : [];
-    $depend  = trim((string) ($champ['depends_on']  ''));
-    $libelle = htmlspecialchars((string) ($champ['libelle']  $cle));
+    $requis  = (bool) ($champ['requis'] ?? false);
+    $aide    = trim((string) ($champ['aide'] ?? ''));
+    $options = is_array($champ['options'] ?? null) ? $champ['options'] : [];
+    $depend  = trim((string) ($champ['depends_on'] ?? ''));
+    $libelle = htmlspecialchars((string) ($champ['libelle'] ?? $cle));
     $marque  = $requis ? ' <span class="field__required">Obligatoire</span>' : '';
 
     $ouvrant = '<div class="field" data-champ="' . htmlspecialchars($cle) . '">';
@@ -100,13 +100,13 @@ $controle = static function (array $champ): string {
         $html .= '<select class="input" id="' . htmlspecialchars($ident) . '" name="' . htmlspecialchars($cle) . '"'
             . ($depend === '' ? '' : ' data-depend-de="' . htmlspecialchars($depend) . '"') . '>';
         if (!$requis) {
-            $html .= '<option value="">â€”</option>';
+            $html .= '<option value="">—</option>';
         }
         foreach ($options as $option) {
-            $groupe = $option['groupe']  null;
-            $html .= '<option value="' . htmlspecialchars((string) ($option['valeur']  '')) . '"'
+            $groupe = $option['groupe'] ?? null;
+            $html .= '<option value="' . htmlspecialchars((string) ($option['valeur'] ?? '')) . '"'
                 . ($groupe  ? '' : ' data-groupe="' . htmlspecialchars((string) $groupe) . '"') . '>'
-                . htmlspecialchars((string) ($option['libelle']  '')) . '</option>';
+                . htmlspecialchars((string) ($option['libelle'] ?? '')) . '</option>';
         }
         $html .= '</select>';
     } elseif ($type === 'textarea' || $type === 'json') {
@@ -114,7 +114,7 @@ $controle = static function (array $champ): string {
             . ($type === 'json' ? ' data-format="json"' : '') . '></textarea>';
     } else {
         $attribut = $type === 'number'
-            ? ' type="number" step="' . htmlspecialchars((string) ($champ['pas']  '0.01')) . '"'
+            ? ' type="number" step="' . htmlspecialchars((string) ($champ['pas'] ?? '0.01')) . '"'
             : ' type="' . htmlspecialchars($type) . '"';
         $html .= '<input class="input"' . $attribut . ' id="' . htmlspecialchars($ident) . '" name="' . htmlspecialchars($cle) . '">';
     }
@@ -126,14 +126,14 @@ $controle = static function (array $champ): string {
     return $html . $erreur . '</div>';
 };
 
-/** Rend une cellule selon le format dÃ©crit par la colonne. */
+/** Rend une cellule selon le format décrit par la colonne. */
 $cellule = static function (array $colonne, array $ligne) use ($severite): string {
-    $cle     = (string) ($colonne['cle']  '');
-    $format  = (string) ($colonne['format']  'text');
-    $valeur  = $ligne[$cle]  null;
+    $cle     = (string) ($colonne['cle'] ?? '');
+    $format  = (string) ($colonne['format'] ?? 'text');
+    $valeur  = $ligne[$cle] ?? null;
 
     if ($valeur  || $valeur === '') {
-        return '<span class="text-3">â€”</span>';
+        return '<span class="text-3">—</span>';
     }
 
     switch ($format) {
@@ -152,32 +152,32 @@ $cellule = static function (array $colonne, array $ligne) use ($severite): strin
         case 'num':
             return htmlspecialchars(number_format((float) $valeur, 2, ',', ' '));
         case 'enum':
-            // Ã‰numÃ©ration mÃ©tier : le vocabulaire du domaine prime sur la
-            // traduction gÃ©nÃ©rique (un type de zone n'est pas un statut).
-            $libelles = is_array($colonne['libelles']  null) ? $colonne['libelles'] : [];
-            return htmlspecialchars((string) ($libelles[(string) $valeur]  humanize((string) $valeur)));
+            // Énumération métier : le vocabulaire du domaine prime sur la
+            // traduction générique (un type de zone n'est pas un statut).
+            $libelles = is_array($colonne['libelles'] ?? null) ? $colonne['libelles'] : [];
+            return htmlspecialchars((string) ($libelles[(string) $valeur] ?? humanize((string) $valeur)));
         case 'bool':
             $vrai = (bool) (int) $valeur;
-            // Un boolÃ©en peut ne pas Ãªtre un Ã©tat d'activitÃ© (principal, bloquÃ©,
-            // contrÃ´lÃ©) : dÃ¨s qu'un libellÃ© est fourni, il remplace Â« Actif Â».
+            // Un booléen peut ne pas être un état d'activité (principal, bloqué,
+            // contrôlé) : dès qu'un libellé est fourni, il remplace « Actif ».
             if (isset($colonne['vrai'])) {
                 if ($vrai) {
                     return '<span class="status-pill status-pill--ok"><span class="dot"></span>' . htmlspecialchars((string) $colonne['vrai']) . '</span>';
                 }
-                $faux = $colonne['faux']  null;
+                $faux = $colonne['faux'] ?? null;
 
                 return $faux  || $faux === ''
-                    ? '<span class="text-3">â€”</span>'
+                    ? '<span class="text-3">—</span>'
                     : '<span class="status-pill status-pill--info"><span class="dot"></span>' . htmlspecialchars((string) $faux) . '</span>';
             }
             return $vrai
                 ? '<span class="status-pill status-pill--ok"><span class="dot"></span>Actif</span>'
                 : '<span class="status-pill status-pill--info"><span class="dot"></span>Inactif</span>';
         case 'pill':
-            // Pastille colorÃ©e. Le vocabulaire du domaine prime sur la traduction
-            // gÃ©nÃ©rique : un type de zone n'est pas un statut de commande.
-            $libellesPill = is_array($colonne['libelles']  null) ? $colonne['libelles'] : [];
-            $libellePill  = (string) ($libellesPill[(string) $valeur]  humanize((string) $valeur));
+            // Pastille colorée. Le vocabulaire du domaine prime sur la traduction
+            // générique : un type de zone n'est pas un statut de commande.
+            $libellesPill = is_array($colonne['libelles'] ?? null) ? $colonne['libelles'] : [];
+            $libellePill  = (string) ($libellesPill[(string) $valeur] ?? humanize((string) $valeur));
 
             return '<span class="status-pill status-pill--' . htmlspecialchars($severite((string) $valeur)) . '"><span class="dot"></span>'
                 . htmlspecialchars($libellePill) . '</span>';
@@ -192,7 +192,7 @@ $cellule = static function (array $colonne, array $ligne) use ($severite): strin
     <?php include __DIR__ . '/../partials/theme.php'; ?>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title><?php echo htmlspecialchars($titre); ?> â€” StockMind AI</title>
+    <title><?php echo htmlspecialchars($titre); ?> — StockMind AI</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'><?php echo $icone; ?></text></svg>">
     <link rel="stylesheet" href="/assets/css/tokens.css">
     <link rel="stylesheet" href="/assets/css/base.css">
@@ -211,18 +211,18 @@ $cellule = static function (array $colonne, array $ligne) use ($severite): strin
             <div class="app-content__inner">
                 <div class="page-head">
                     <h1><?php echo htmlspecialchars($titre); ?></h1>
-                    <span class="page-head__hint"><?php echo (int) ($meta['total']  count($lignes)); ?> enregistrement(s)</span>
+                    <span class="page-head__hint"><?php echo (int) ($meta['total'] ?? count($lignes)); ?> enregistrement(s)</span>
                 </div>
 
                 <?php if ($state === 'loading'): ?>
-                    <div class="loading"><span class="spinner"></span>Chargementâ€¦</div>
+                    <div class="loading"><span class="spinner"></span>Chargement…</div>
                 <?php elseif ($state === 'unauthorized'): ?>
-                    <div class="alert alert--danger">Session expirÃ©e â€” redirection vers la connexion.</div>
+                    <div class="alert alert--danger">Session expirée — redirection vers la connexion.</div>
                     <script>window.location.href = '/login';</script>
                 <?php elseif ($state === 'forbidden'): ?>
                     <div class="alert alert--danger">Permission requise : <?php echo htmlspecialchars($permission); ?>.</div>
                 <?php elseif ($state === 'error'): ?>
-                    <div class="alert alert--danger"><?php echo htmlspecialchars((string) ($error['message']  'Erreur serveur.')); ?></div>
+                    <div class="alert alert--danger"><?php echo htmlspecialchars((string) ($error['message'] ?? 'Erreur serveur.')); ?></div>
                 <?php else: ?>
                     <?php if ($description !== ''): ?>
                         <div class="alert alert--neutral" style="margin-bottom: var(--sp-12);">
@@ -235,11 +235,11 @@ $cellule = static function (array $colonne, array $ligne) use ($severite): strin
                             <input class="input" type="search" name="search" placeholder="<?php echo htmlspecialchars($recherchePlaceholder); ?>" value="<?php echo htmlspecialchars($recherche); ?>" aria-label="Rechercher">
                             <button class="btn btn--secondary" type="submit">Rechercher</button>
                             <?php if ($recherche !== ''): ?>
-                                <a class="btn btn--ghost" href="<?php echo htmlspecialchars($chemin); ?>">RÃ©initialiser</a>
+                                <a class="btn btn--ghost" href="<?php echo htmlspecialchars($chemin); ?>">Réinitialiser</a>
                             <?php endif; ?>
                         </form>
                         <?php if ($ressource !== ''): ?>
-                            <a class="btn btn--ghost" href="/api/catalog/<?php echo htmlspecialchars($ressource); ?>" title="Voir la rÃ©ponse JSON de l'API">API</a>
+                            <a class="btn btn--ghost" href="/api/catalog/<?php echo htmlspecialchars($ressource); ?>" title="Voir la réponse JSON de l'API">API</a>
                         <?php endif; ?>
                         <?php if ($droits['creer']): ?>
                             <button class="btn btn--primary" type="button" id="ref-create">Ajouter</button>
@@ -248,13 +248,13 @@ $cellule = static function (array $colonne, array $ligne) use ($severite): strin
 
                     <?php if ($modifiable && !$droits['creer'] && !$aDesActions): ?>
                         <div class="alert alert--neutral" style="margin-bottom: var(--sp-12);">
-                            <div class="alert__content"><p class="alert__text">Consultation seule : votre rÃ´le ne dispose pas des droits d'Ã©criture sur ce rÃ©fÃ©rentiel.</p></div>
+                            <div class="alert__content"><p class="alert__text">Consultation seule : votre rôle ne dispose pas des droits d'écriture sur ce référentiel.</p></div>
                         </div>
                     <?php endif; ?>
 
                     <?php if (empty($lignes)): ?>
                         <div class="table-wrap">
-                            <p class="empty-state"><?php echo $recherche !== '' ? 'Aucun enregistrement ne correspond Ã  Â« ' . htmlspecialchars($recherche) . ' Â».' : 'Aucun enregistrement dans ce rÃ©fÃ©rentiel.'; ?></p>
+                            <p class="empty-state"><?php echo $recherche !== '' ? 'Aucun enregistrement ne correspond à « ' . htmlspecialchars($recherche) . ' ».' : 'Aucun enregistrement dans ce référentiel.'; ?></p>
                         </div>
                     <?php else: ?>
                         <div class="table-wrap">
@@ -262,7 +262,7 @@ $cellule = static function (array $colonne, array $ligne) use ($severite): strin
                                 <thead>
                                     <tr>
                                         <?php foreach ($colonnes as $colonne): ?>
-                                            <th scope="col"><?php echo htmlspecialchars((string) ($colonne['libelle']  $colonne['cle']  '')); ?></th>
+                                            <th scope="col"><?php echo htmlspecialchars((string) ($colonne['libelle'] ?? $colonne['cle'] ?? '')); ?></th>
                                         <?php endforeach; ?>
                                         <?php if ($aDesActions): ?><th scope="col" class="col-actions">Actions</th><?php endif; ?>
                                     </tr>
@@ -270,22 +270,22 @@ $cellule = static function (array $colonne, array $ligne) use ($severite): strin
                                 <tbody>
                                     <?php foreach ($lignes as $ligne): ?>
                                         <?php
-                                        // LibellÃ© de l'enregistrement : premiÃ¨re colonne affichÃ©e,
-                                        // utilisÃ©e par la confirmation de suppression.
-                                        $etiquette = (string) ($ligne[(string) ($colonnes[0]['cle']  'id')]  ('#' . ($ligne['id']  '')));
+                                        // Libellé de l'enregistrement : première colonne affichée,
+                                        // utilisée par la confirmation de suppression.
+                                        $etiquette = (string) ($ligne[(string) ($colonnes[0]['cle'] ?? 'id')] ?? ('#' . ($ligne['id'] ?? '')));
                                         ?>
                                         <tr>
                                             <?php foreach ($colonnes as $colonne): ?>
-                                                <td class="<?php echo htmlspecialchars((string) ($colonne['classe']  '')); ?>"><?php echo $cellule($colonne, $ligne); ?></td>
+                                                <td class="<?php echo htmlspecialchars((string) ($colonne['classe'] ?? '')); ?>"><?php echo $cellule($colonne, $ligne); ?></td>
                                             <?php endforeach; ?>
                                             <?php if ($aDesActions): ?>
                                                 <td class="col-actions">
                                                     <div class="row-actions">
                                                         <?php if ($droits['modifier']): ?>
-                                                            <button class="btn btn--sm btn--secondary" type="button" data-ref-edit="<?php echo (int) ($ligne['id']  0); ?>">Modifier</button>
+                                                            <button class="btn btn--sm btn--secondary" type="button" data-ref-edit="<?php echo (int) ($ligne['id'] ?? 0); ?>">Modifier</button>
                                                         <?php endif; ?>
                                                         <?php if ($droits['supprimer']): ?>
-                                                            <button class="btn btn--sm btn--danger" type="button" data-ref-delete="<?php echo (int) ($ligne['id']  0); ?>" data-ref-libelle="<?php echo htmlspecialchars($etiquette); ?>">Supprimer</button>
+                                                            <button class="btn btn--sm btn--danger" type="button" data-ref-delete="<?php echo (int) ($ligne['id'] ?? 0); ?>" data-ref-libelle="<?php echo htmlspecialchars($etiquette); ?>">Supprimer</button>
                                                         <?php endif; ?>
                                                     </div>
                                                 </td>
@@ -296,7 +296,7 @@ $cellule = static function (array $colonne, array $ligne) use ($severite): strin
                             </table>
                         </div>
 
-                        <?php if ((int) ($meta['total_pages']  1) > 1): ?>
+                        <?php if ((int) ($meta['total_pages'] ?? 1) > 1): ?>
                             <?php
                             $lien = static function (int $page) use ($chemin, $recherche): string {
                                 $requete = ['page' => $page];
@@ -307,12 +307,12 @@ $cellule = static function (array $colonne, array $ligne) use ($severite): strin
                             };
                             ?>
                             <div class="pagination">
-                                <span class="pagination__count">Page <?php echo (int) ($meta['page']  1); ?>/<?php echo (int) ($meta['total_pages']  1); ?> Â· <?php echo (int) ($meta['total']  0); ?> enregistrement(s)</span>
+                                <span class="pagination__count">Page <?php echo (int) ($meta['page'] ?? 1); ?>/<?php echo (int) ($meta['total_pages'] ?? 1); ?> · <?php echo (int) ($meta['total'] ?? 0); ?> enregistrement(s)</span>
                                 <div class="pagination__nav">
-                                    <?php if ((int) ($meta['page']  1) > 1): ?>
-                                        <a class="btn btn--sm btn--secondary" href="<?php echo htmlspecialchars($lien((int) $meta['page'] - 1)); ?>">PrÃ©cÃ©dent</a>
+                                    <?php if ((int) ($meta['page'] ?? 1) > 1): ?>
+                                        <a class="btn btn--sm btn--secondary" href="<?php echo htmlspecialchars($lien((int) $meta['page'] - 1)); ?>">Précédent</a>
                                     <?php endif; ?>
-                                    <?php if ((int) ($meta['page']  1) < (int) ($meta['total_pages']  1)): ?>
+                                    <?php if ((int) ($meta['page'] ?? 1) < (int) ($meta['total_pages'] ?? 1)): ?>
                                         <a class="btn btn--sm btn--primary" href="<?php echo htmlspecialchars($lien((int) $meta['page'] + 1)); ?>">Suivant</a>
                                     <?php endif; ?>
                                 </div>
@@ -329,9 +329,9 @@ $cellule = static function (array $colonne, array $ligne) use ($severite): strin
                 <div class="modal__header">
                     <div class="modal__heading">
                         <h2 class="modal__title" id="modal-reference-titre">Ajouter un enregistrement</h2>
-                        <p class="modal__subtitle"><?php echo htmlspecialchars($titre); ?> â€” les valeurs sont vÃ©rifiÃ©es par l'API avant enregistrement.</p>
+                        <p class="modal__subtitle"><?php echo htmlspecialchars($titre); ?> — les valeurs sont vérifiées par l'API avant enregistrement.</p>
                     </div>
-                    <button class="btn btn--ghost btn--sm" type="button" data-overlay-close aria-label="Fermer">âœ•</button>
+                    <button class="btn btn--ghost btn--sm" type="button" data-overlay-close aria-label="Fermer">✕</button>
                 </div>
 
                 <form class="modal__body" id="ref-form" novalidate>
@@ -361,7 +361,7 @@ $cellule = static function (array $colonne, array $ligne) use ($severite): strin
                     </div>
                 </div>
                 <div class="modal__body">
-                    <p class="text-13">L'opÃ©ration est dÃ©finitive. Les enregistrements dÃ©jÃ  rattachÃ©s empÃªchent la suppression : l'API renvoie alors un refus qu'aucune confirmation ne peut contourner.</p>
+                    <p class="text-13">L'opération est définitive. Les enregistrements déjà rattachés empêchent la suppression : l'API renvoie alors un refus qu'aucune confirmation ne peut contourner.</p>
                     <div class="error-summary" id="ref-suppression-erreur" hidden></div>
                 </div>
                 <div class="modal__footer modal__footer--between">
@@ -376,7 +376,7 @@ $cellule = static function (array $colonne, array $ligne) use ($severite): strin
         'ressource' => $ressource,
         'chemin'    => $chemin,
         'droits'    => $droits,
-        // Seuls le contrÃ´le, le caractÃ¨re obligatoire et le libellÃ© sont utiles
+        // Seuls le contrôle, le caractère obligatoire et le libellé sont utiles
         // au client : les listes de valeurs restent dans le HTML du formulaire.
         'champs'    => array_map(static fn (array $champ): array => [
             'cle'     => (string) $champ['cle'],

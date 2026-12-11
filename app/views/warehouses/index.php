@@ -1,14 +1,14 @@
-﻿<?php
+<?php
 /**
- * EntrepÃ´ts â€” liste des sites de stockage.
+ * Entrepôts — liste des sites de stockage.
  *
- * DonnÃ©es servies par la route /warehouses (catalogue unifiÃ©).
+ * Données servies par la route /warehouses (catalogue unifié).
  *   $entrepots  lignes {id, code, name, warehouse_type, city, is_active, ...}
  *   $meta       pagination {page, per_page, total, total_pages}
  */
 
-$entrepots = $entrepots  [];
-$meta      = $meta  [];
+$entrepots = $entrepots ?? [];
+$meta      = $meta ?? [];
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -16,8 +16,8 @@ $meta      = $meta  [];
     <?php include __DIR__ . '/../partials/theme.php'; ?>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>EntrepÃ´ts â€” StockMind AI</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>ðŸ¬</text></svg>">
+    <title>Entrepôts — StockMind AI</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏬</text></svg>">
     <link rel="stylesheet" href="/assets/css/tokens.css">
     <link rel="stylesheet" href="/assets/css/base.css">
     <link rel="stylesheet" href="/assets/css/layout.css">
@@ -35,8 +35,8 @@ $meta      = $meta  [];
             <div class="app-content__inner">
                 <div class="page-head">
                     <div>
-                        <h1>EntrepÃ´ts</h1>
-                        <span class="page-head__hint"><?php echo (int) ($meta['total']  count($entrepots)); ?> entrepÃ´t(s)</span>
+                        <h1>Entrepôts</h1>
+                        <span class="page-head__hint"><?php echo (int) ($meta['total'] ?? count($entrepots)); ?> entrepôt(s)</span>
                     </div>
                     <div class="btn-group">
                         <a class="btn btn--sm btn--secondary" href="/api/export/warehouses?format=csv" title="Exporter en CSV" download>
@@ -49,7 +49,7 @@ $meta      = $meta  [];
                 </div>
 
                 <?php if (empty($entrepots)): ?>
-                    <div class="table-wrap"><p class="empty-state">Aucun entrepÃ´t enregistrÃ©.</p></div>
+                    <div class="table-wrap"><p class="empty-state">Aucun entrepôt enregistré.</p></div>
                 <?php else: ?>
                     <div class="table-wrap">
                         <table class="table">
@@ -59,7 +59,7 @@ $meta      = $meta  [];
                                     <th scope="col">Nom</th>
                                     <th scope="col">Type</th>
                                     <th scope="col">Ville</th>
-                                    <th scope="col">Surface (mÂ²)</th>
+                                    <th scope="col">Surface (m²)</th>
                                     <th scope="col">Positions</th>
                                     <th scope="col">Statut</th>
                                 </tr>
@@ -67,15 +67,15 @@ $meta      = $meta  [];
                             <tbody>
                                 <?php foreach ($entrepots as $e): ?>
                                     <tr>
-                                        <td class="mono"><?php echo htmlspecialchars((string) ($e['code']  'â€”')); ?></td>
-                                        <td><?php echo htmlspecialchars((string) ($e['name']  'â€”')); ?></td>
-                                        <td><?php echo htmlspecialchars((string) ($e['warehouse_type']  'â€”')); ?></td>
-                                        <td><?php echo htmlspecialchars((string) ($e['city']  'â€”')); ?></td>
-                                        <td class="num"><?php echo isset($e['total_area_m2']) && $e['total_area_m2'] !== null ? number_format((float) $e['total_area_m2'], 0, ',', ' ') : 'â€”'; ?></td>
-                                        <td class="num"><?php echo isset($e['max_pallet_positions']) && $e['max_pallet_positions'] !== null ? number_format((int) $e['max_pallet_positions'], 0, ',', ' ') : 'â€”'; ?></td>
+                                        <td class="mono"><?php echo htmlspecialchars((string) ($e['code'] ?? '—')); ?></td>
+                                        <td><?php echo htmlspecialchars((string) ($e['name'] ?? '—')); ?></td>
+                                        <td><?php echo htmlspecialchars((string) ($e['warehouse_type'] ?? '—')); ?></td>
+                                        <td><?php echo htmlspecialchars((string) ($e['city'] ?? '—')); ?></td>
+                                        <td class="num"><?php echo isset($e['total_area_m2']) && $e['total_area_m2'] !== null ? number_format((float) $e['total_area_m2'], 0, ',', ' ') : '—'; ?></td>
+                                        <td class="num"><?php echo isset($e['max_pallet_positions']) && $e['max_pallet_positions'] !== null ? number_format((int) $e['max_pallet_positions'], 0, ',', ' ') : '—'; ?></td>
                                         <td>
-                                            <span class="status-pill <?php echo ((int) ($e['is_active']  0)) === 1 ? 'status-pill--ok' : 'status-pill--info'; ?>">
-                                                <span class="dot"></span><?php echo ((int) ($e['is_active']  0)) === 1 ? 'Actif' : 'Inactif'; ?>
+                                            <span class="status-pill <?php echo ((int) ($e['is_active'] ?? 0)) === 1 ? 'status-pill--ok' : 'status-pill--info'; ?>">
+                                                <span class="dot"></span><?php echo ((int) ($e['is_active'] ?? 0)) === 1 ? 'Actif' : 'Inactif'; ?>
                                             </span>
                                         </td>
                                     </tr>
@@ -83,12 +83,12 @@ $meta      = $meta  [];
                             </tbody>
                         </table>
                     </div>
-                    <?php if ((int) ($meta['total_pages']  1) > 1): ?>
+                    <?php if ((int) ($meta['total_pages'] ?? 1) > 1): ?>
                         <div class="pagination">
-                            <span class="pagination__count">Page <?php echo (int) ($meta['page']  1); ?>/<?php echo (int) ($meta['total_pages']  1); ?></span>
+                            <span class="pagination__count">Page <?php echo (int) ($meta['page'] ?? 1); ?>/<?php echo (int) ($meta['total_pages'] ?? 1); ?></span>
                             <div class="pagination__nav">
-                                <a class="btn btn--sm btn--secondary" href="/warehouses?page=<?php echo max(1, (int) ($meta['page']  1) - 1); ?>">PrÃ©cÃ©dent</a>
-                                <a class="btn btn--sm btn--primary" href="/warehouses?page=<?php echo (int) ($meta['page']  1) + 1; ?>">Suivant</a>
+                                <a class="btn btn--sm btn--secondary" href="/warehouses?page=<?php echo max(1, (int) ($meta['page'] ?? 1) - 1); ?>">Précédent</a>
+                                <a class="btn btn--sm btn--primary" href="/warehouses?page=<?php echo (int) ($meta['page'] ?? 1) + 1; ?>">Suivant</a>
                             </div>
                         </div>
                     <?php endif; ?>

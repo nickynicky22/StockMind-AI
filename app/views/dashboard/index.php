@@ -1,42 +1,42 @@
-﻿<?php
+<?php
 /**
- * Dashboard â€” vue mÃ©tier de synthÃ¨se opÃ©rationnelle.
+ * Dashboard — vue métier de synthèse opérationnelle.
  * Style : Deep Midnight Utilitarianism & Telemetry Precision
  *
- * 4 blocs ordonnÃ©s selon la consigne INTERFACE.md :
- *   1. OÃ¹ en sommes-nous ? â€” bandeau de KPIs opÃ©rationnels
- *   2. Qu'est-ce qui a changÃ© ? â€” tendances et tÃ©lÃ©mÃ©trie de valeur
- *   3. Quels sont les risques ? â€” alertes de rupture prioritaires
- *   4. Que faire ? â€” recommandations et arbitrages IA
+ * 4 blocs ordonnés selon la consigne INTERFACE.md :
+ *   1. Où en sommes-nous ? — bandeau de KPIs opérationnels
+ *   2. Qu'est-ce qui a changé ? — tendances et télémétrie de valeur
+ *   3. Quels sont les risques ? — alertes de rupture prioritaires
+ *   4. Que faire ? — recommandations et arbitrages IA
  *
  * Consomme l'API : GET /api/dashboard
  */
 
 /** @var array<string,mixed> $data */
-$data = $data  [];
+$data = $data ?? [];
 
-$kpis       = $data['kpis']        [];
-$tendances  = $data['tendances']   [];
-$alertes    = $data['alertes']     [];
-$risques    = $data['risques']     [];
-$entrepots  = $data['entrepots']   [];
-$ia         = $data['ia']          [];
+$kpis       = $data['kpis'] ?? [];
+$tendances  = $data['tendances'] ?? [];
+$alertes    = $data['alertes'] ?? [];
+$risques    = $data['risques'] ?? [];
+$entrepots  = $data['entrepots'] ?? [];
+$ia         = $data['ia'] ?? [];
 ?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Tableau de bord OpÃ©rationnel â€” StockMind AI</title>
+    <title>Tableau de bord Opérationnel — StockMind AI</title>
     <?php include __DIR__ . '/../partials/theme.php'; ?>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>ðŸ“¦</text></svg>">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📦</text></svg>">
     <link rel="stylesheet" href="/assets/css/tokens.css">
     <link rel="stylesheet" href="/assets/css/base.css">
     <link rel="stylesheet" href="/assets/css/layout.css">
     <link rel="stylesheet" href="/assets/css/components.css">
     <link rel="stylesheet" href="/assets/css/utilities.css">
     <style>
-        /* Styles spÃ©cifiques au tableau de bord â€” Deep Midnight Tuning */
+        /* Styles spécifiques au tableau de bord — Deep Midnight Tuning */
         .dash-header {
             display: flex;
             align-items: flex-start;
@@ -70,7 +70,7 @@ $ia         = $data['ia']          [];
             flex-wrap: wrap;
         }
 
-        /* Liste des alertes opÃ©rationnelles */
+        /* Liste des alertes opérationnelles */
         .alerts-list {
             list-style: none;
             margin: 0;
@@ -222,25 +222,25 @@ $ia         = $data['ia']          [];
 <a class="skip-link" href="#main">Aller au contenu</a>
 <div class="app" data-sidebar="compact">
     <?php
-    $badgeAlertes = (int) ($alertes['ouvertes']  0);
+    $badgeAlertes = (int) ($alertes['ouvertes'] ?? 0);
     include __DIR__ . '/../partials/sidebar.php';
     ?>
     <div class="app-main">
         <?php
-        $scope = 'Tableau de bord OpÃ©rationnel';
+        $scope = 'Tableau de bord Opérationnel';
         include __DIR__ . '/../partials/topbar.php';
         ?>
         <main class="app-content page-enter" id="main">
             <div class="app-content__inner">
-                <!-- En-tÃªte contextuel opÃ©rationnel avec tÃ©lÃ©mÃ©trie directe -->
+                <!-- En-tête contextuel opérationnel avec télémétrie directe -->
                 <div class="dash-header">
                     <div class="dash-header__info">
                         <div class="telemetry-pill">
                             <span class="telemetry-pill__dot telemetry-ping"></span>
-                            <span class="uppercase">TÃ©lÃ©mÃ©trie Flux Direct â€¢ FrÃ©quence 1s</span>
+                            <span class="uppercase">Télémétrie Flux Direct • Fréquence 1s</span>
                         </div>
-                        <h1 class="dash-header__title">Tableau de bord OpÃ©rationnel des Stocks</h1>
-                        <p class="dash-header__desc">Supervision en temps rÃ©el des flux, volumÃ©tries par hub et indicateurs de rotation d'entrepÃ´t.</p>
+                        <h1 class="dash-header__title">Tableau de bord Opérationnel des Stocks</h1>
+                        <p class="dash-header__desc">Supervision en temps réel des flux, volumétries par hub et indicateurs de rotation d'entrepôt.</p>
                     </div>
                     <div class="dash-header__actions">
                         <button class="btn btn--secondary" type="button" aria-label="Filtre par date">
@@ -259,7 +259,7 @@ $ia         = $data['ia']          [];
                             <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                 <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
                             </svg>
-                            <span>Recommandation RÃ©appro IA</span>
+                            <span>Recommandation Réappro IA</span>
                         </a>
                     </div>
                 </div>
@@ -267,18 +267,18 @@ $ia         = $data['ia']          [];
                 <?php if (empty($kpis)): ?>
                     <div class="loading-block">
                         <span class="spinner spinner--lg"></span>
-                        <span><?php echo htmlspecialchars($data['message']  'Chargement des flux tÃ©lÃ©mÃ©triquesâ€¦'); ?></span>
+                        <span><?php echo htmlspecialchars($data['message'] ?? 'Chargement des flux télémétriques…'); ?></span>
                     </div>
                 <?php else: ?>
-                    <!-- 1. Matrice des indicateurs clÃ©s (Rythme 4 colonnes) -->
-                    <section class="grid grid--kpi" aria-label="Indicateurs clÃ©s opÃ©rationnels">
+                    <!-- 1. Matrice des indicateurs clés (Rythme 4 colonnes) -->
+                    <section class="grid grid--kpi" aria-label="Indicateurs clés opérationnels">
                         <!-- KPI 1 : Valeur totale -->
                         <div class="kpi-card">
                             <div class="kpi-card__header">
                                 <div>
                                     <span class="kpi-card__label">Valeur Totale Physique</span>
                                     <div class="kpi-card__value">
-                                        <b><?php echo htmlspecialchars(money($kpis['stock_value']  0)); ?></b>
+                                        <b><?php echo htmlspecialchars(money($kpis['stock_value'] ?? 0)); ?></b>
                                     </div>
                                 </div>
                                 <div class="kpi-card__icon" style="color: var(--signal-cyan);">
@@ -290,21 +290,21 @@ $ia         = $data['ia']          [];
                             <div class="kpi-card__footer">
                                 <div class="kpi-card__delta kpi-card__delta--up">
                                     <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
-                                    <span>+<?php echo number_format($kpis['stock_value_evol']  0, 1, ',', ' '); ?> %</span>
+                                    <span>+<?php echo number_format($kpis['stock_value_evol'] ?? 0, 1, ',', ' '); ?> %</span>
                                     <span class="text-3 fw-regular">vs N-1</span>
                                 </div>
-                                <span class="text-11 text-3"><?php echo (int)($kpis['total_refs']  0); ?> rÃ©f. actives</span>
+                                <span class="text-11 text-3"><?php echo (int)($kpis['total_refs'] ?? 0); ?> réf. actives</span>
                             </div>
                         </div>
 
-                        <!-- KPI 2 : RÃ©fÃ©rences sous seuil -->
+                        <!-- KPI 2 : Références sous seuil -->
                         <div class="kpi-card">
                             <div class="kpi-card__header">
                                 <div>
-                                    <span class="kpi-card__label">RÃ©fÃ©rences sous seuil</span>
+                                    <span class="kpi-card__label">Références sous seuil</span>
                                     <div class="kpi-card__value">
-                                        <b><?php echo (int)($kpis['refs_sous_seuil']  0); ?></b>
-                                        <span>rÃ©fs</span>
+                                        <b><?php echo (int)($kpis['refs_sous_seuil'] ?? 0); ?></b>
+                                        <span>réfs</span>
                                     </div>
                                 </div>
                                 <div class="kpi-card__icon" style="color: var(--state-warning);">
@@ -317,7 +317,7 @@ $ia         = $data['ia']          [];
                                 <div class="kpi-card__delta kpi-card__delta--flat">
                                     <span class="badge badge--warning badge--sm">Seuil d'alerte</span>
                                 </div>
-                                <span class="text-11 text-3">sur <?php echo (int)($kpis['total_refs']  0); ?> rÃ©fs</span>
+                                <span class="text-11 text-3">sur <?php echo (int)($kpis['total_refs'] ?? 0); ?> réfs</span>
                             </div>
                         </div>
 
@@ -327,7 +327,7 @@ $ia         = $data['ia']          [];
                                 <div>
                                     <span class="kpi-card__label" style="color: var(--alert-coral);">Risques de Rupture Critiques</span>
                                     <div class="kpi-card__value">
-                                        <b style="color: var(--alert-coral);"><?php echo (int)($kpis['risques_rupture']  0); ?></b>
+                                        <b style="color: var(--alert-coral);"><?php echo (int)($kpis['risques_rupture'] ?? 0); ?></b>
                                         <span>alertes</span>
                                     </div>
                                 </div>
@@ -339,9 +339,9 @@ $ia         = $data['ia']          [];
                             </div>
                             <div class="kpi-card__footer">
                                 <div class="kpi-card__delta kpi-card__delta--down">
-                                    <span class="badge badge--coral badge--sm"><?php echo (int)($kpis['alerts_ouvertes']  0); ?> prioritaires</span>
+                                    <span class="badge badge--coral badge--sm"><?php echo (int)($kpis['alerts_ouvertes'] ?? 0); ?> prioritaires</span>
                                 </div>
-                                <span class="text-11 text-3">Action immÃ©diate</span>
+                                <span class="text-11 text-3">Action immédiate</span>
                             </div>
                         </div>
 
@@ -351,7 +351,7 @@ $ia         = $data['ia']          [];
                                 <div>
                                     <span class="kpi-card__label">Taux de Service Rayon</span>
                                     <div class="kpi-card__value">
-                                        <b><?php echo percent($kpis['service_level']  0); ?></b>
+                                        <b><?php echo percent($kpis['service_level'] ?? 0); ?></b>
                                     </div>
                                 </div>
                                 <div class="kpi-card__icon" style="color: var(--state-success);">
@@ -362,20 +362,20 @@ $ia         = $data['ia']          [];
                             </div>
                             <div class="kpi-card__footer">
                                 <div class="kpi-card__delta kpi-card__delta--up">
-                                    <span class="badge badge--success badge--sm">Cible SLA â‰¥ 99.0%</span>
+                                    <span class="badge badge--success badge--sm">Cible SLA ≥ 99.0%</span>
                                 </div>
-                                <span class="text-11 text-3">PÃ©riode courante</span>
+                                <span class="text-11 text-3">Période courante</span>
                             </div>
                         </div>
                     </section>
 
-                    <!-- 2. Qu'est-ce qui a changÃ© ? â€” Courbe d'Ã©volution & tÃ©lÃ©mÃ©trie -->
-                    <section class="section" aria-label="Ã‰volution de la valeur du stock">
+                    <!-- 2. Qu'est-ce qui a changé ? — Courbe d'évolution & télémétrie -->
+                    <section class="section" aria-label="Évolution de la valeur du stock">
                         <div class="trend-panel">
                             <div class="trend-panel__head">
                                 <div class="cluster">
-                                    <span class="trend-panel__title">Ã‰volution de la Valeur du Stock</span>
-                                    <span class="badge badge--neutral badge--sm"><?php echo (int)($tendances['intervalle']  7); ?> jours</span>
+                                    <span class="trend-panel__title">Évolution de la Valeur du Stock</span>
+                                    <span class="badge badge--neutral badge--sm"><?php echo (int)($tendances['intervalle'] ?? 7); ?> jours</span>
                                 </div>
                                 <div class="cluster">
                                     <span class="telemetry-pill">
@@ -387,18 +387,18 @@ $ia         = $data['ia']          [];
                             <div class="trend-panel__chart" id="trend-chart"></div>
                             <div class="trend-panel__stats">
                                 <div>
-                                    <span class="text-11 text-3 uppercase block">Valeur observÃ©e</span>
-                                    <span class="stat-number tnum text-1"><?php echo number_format($tendances['valeur_j1']  0, 0, ',', ' '); ?> <?php echo htmlspecialchars($tendances['devise']  'EUR'); ?></span>
+                                    <span class="text-11 text-3 uppercase block">Valeur observée</span>
+                                    <span class="stat-number tnum text-1"><?php echo number_format($tendances['valeur_j1'] ?? 0, 0, ',', ' '); ?> <?php echo htmlspecialchars($tendances['devise'] ?? 'EUR'); ?></span>
                                 </div>
                                 <div class="text-right">
-                                    <span class="text-11 text-3 uppercase block">Variation calculÃ©e</span>
-                                    <span class="stat-number tnum text-success"><?php echo percent($tendances['variation']  0); ?></span>
+                                    <span class="text-11 text-3 uppercase block">Variation calculée</span>
+                                    <span class="stat-number tnum text-success"><?php echo percent($tendances['variation'] ?? 0); ?></span>
                                 </div>
                             </div>
                         </div>
                     </section>
 
-                    <!-- Grille partagÃ©e : 3. Risques prioritaires | 4. Recommandations IA -->
+                    <!-- Grille partagée : 3. Risques prioritaires | 4. Recommandations IA -->
                     <div class="grid grid--halves">
                         <!-- 3. Quels sont les risques ? -->
                         <section class="section" aria-label="Alertes prioritaires">
@@ -419,38 +419,38 @@ $ia         = $data['ia']          [];
                             <?php else: ?>
                                 <ul class="alerts-list">
                                     <?php foreach (array_slice($alertes['donnees'], 0, 4) as $alert): ?>
-                                        <li class="alert-item <?php echo ($alert['severity']  '') === 'CRITICAL' ? 'alert-item--critical' : ''; ?>">
-                                            <svg class="alert-item__icon icon <?php echo ($alert['severity']  '') === 'CRITICAL' ? 'icon--danger' : 'icon--warning'; ?>" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <li class="alert-item <?php echo ($alert['severity'] ?? '') === 'CRITICAL' ? 'alert-item--critical' : ''; ?>">
+                                            <svg class="alert-item__icon icon <?php echo ($alert['severity'] ?? '') === 'CRITICAL' ? 'icon--danger' : 'icon--warning'; ?>" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                                 <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
                                             </svg>
                                             <div class="alert-item__body">
-                                                <div class="alert-item__title"><?php echo htmlspecialchars($alert['title']  'Alerte opÃ©rationnelle'); ?></div>
-                                                <div class="alert-item__message"><?php echo htmlspecialchars($alert['message']  ''); ?></div>
+                                                <div class="alert-item__title"><?php echo htmlspecialchars($alert['title'] ?? 'Alerte opérationnelle'); ?></div>
+                                                <div class="alert-item__message"><?php echo htmlspecialchars($alert['message'] ?? ''); ?></div>
                                                 <div class="alert-item__meta">
                                                     <?php if (!empty($alert['entity_reference'])): ?>
                                                         <span class="mono text-1"><?php echo htmlspecialchars($alert['entity_reference']); ?></span>
                                                     <?php endif; ?>
-                                                    <span class="badge <?php echo ($alert['severity']  '') === 'CRITICAL' ? 'badge--coral' : 'badge--warning'; ?> badge--sm">
-                                                        <?php echo htmlspecialchars($alert['severity']  'INFO'); ?>
+                                                    <span class="badge <?php echo ($alert['severity'] ?? '') === 'CRITICAL' ? 'badge--coral' : 'badge--warning'; ?> badge--sm">
+                                                        <?php echo htmlspecialchars($alert['severity'] ?? 'INFO'); ?>
                                                     </span>
-                                                    <span>il y a <?php echo htmlspecialchars($alert['anciennete']  '1h'); ?></span>
+                                                    <span>il y a <?php echo htmlspecialchars($alert['anciennete'] ?? '1h'); ?></span>
                                                 </div>
                                             </div>
-                                            <a class="btn btn--sm btn--ghost" href="/alerts/<?php echo (int)($alert['id']  0); ?>">Traiter</a>
+                                            <a class="btn btn--sm btn--ghost" href="/alerts/<?php echo (int)($alert['id'] ?? 0); ?>">Traiter</a>
                                         </li>
                                     <?php endforeach; ?>
                                 </ul>
                             <?php endif; ?>
                         </section>
 
-                        <!-- 4. Que faire ? â€” Recommandations IA -->
+                        <!-- 4. Que faire ? — Recommandations IA -->
                         <section class="section" aria-label="Recommandations IA">
                             <div class="section__header">
                                 <h2 class="section__title">
                                     <svg class="icon icon--ai" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                         <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
                                     </svg>
-                                    <span>Recommandations PrÃ©dictives IA</span>
+                                    <span>Recommandations Prédictives IA</span>
                                 </h2>
                                 <a class="btn btn--sm btn--ai" href="/ai/recommendations">Voir tout le plan</a>
                             </div>
@@ -462,23 +462,23 @@ $ia         = $data['ia']          [];
                                             <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
                                         </svg>
                                     </div>
-                                    <span class="font-headline font-semibold block text-1 text-14">Calculs prÃ©dictifs optimisÃ©s</span>
-                                    <p class="text-3 text-12" style="margin-top: 4px;">Tous les seuils de rÃ©approvisionnement sont sous contrÃ´le opÃ©rationnel.</p>
+                                    <span class="font-headline font-semibold block text-1 text-14">Calculs prédictifs optimisés</span>
+                                    <p class="text-3 text-12" style="margin-top: 4px;">Tous les seuils de réapprovisionnement sont sous contrôle opérationnel.</p>
                                 </div>
                             <?php else: ?>
                                 <ul class="rec-grid">
                                     <?php foreach (array_slice($ia['recommandations'], 0, 3) as $rec): ?>
                                         <li class="rec-card">
                                             <div class="rec-card__head">
-                                                <span class="badge badge--ai badge--sm"><?php echo htmlspecialchars($rec['type']  'RÃ‰APPRO'); ?></span>
+                                                <span class="badge badge--ai badge--sm"><?php echo htmlspecialchars($rec['type'] ?? 'RÉAPPRO'); ?></span>
                                                 <span class="text-11 text-3 mono">Score 98%</span>
                                             </div>
                                             <div class="rec-card__body">
-                                                <?php echo htmlspecialchars($rec['titre']  'Optimisation de commande fournisseur recommandÃ©e'); ?>
+                                                <?php echo htmlspecialchars($rec['titre'] ?? 'Optimisation de commande fournisseur recommandée'); ?>
                                             </div>
                                             <div class="rec-card__foot">
-                                                <span class="text-11 text-3 mono"><?php echo htmlspecialchars($rec['impact']  'Ã‰vite rupture J+5'); ?></span>
-                                                <a class="btn btn--sm btn--ai" href="/ai/decisions/<?php echo htmlspecialchars($rec['id']  '0'); ?>">
+                                                <span class="text-11 text-3 mono"><?php echo htmlspecialchars($rec['impact'] ?? 'Évite rupture J+5'); ?></span>
+                                                <a class="btn btn--sm btn--ai" href="/ai/decisions/<?php echo htmlspecialchars($rec['id'] ?? '0'); ?>">
                                                     <span>Arbitrer</span>
                                                     <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                                                 </a>
@@ -499,7 +499,7 @@ $ia         = $data['ia']          [];
 <script type="module" src="/assets/js/core/dom.js"></script>
 <script type="module" src="/assets/js/ui/menu.js"></script>
 <script type="module" src="/assets/js/core/format.js"></script>
-<script>window.__SM_TREND__ = <?php echo json_encode($data['trend']  [], JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP); ?>;</script>
+<script>window.__SM_TREND__ = <?php echo json_encode($data['trend'] ?? [], JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP); ?>;</script>
 <script src="/assets/js/vendor/chart.umd.js"></script>
 <script type="module">
     import { initTheme } from '/assets/js/ui/theme.js';
@@ -512,7 +512,7 @@ $ia         = $data['ia']          [];
     if (pane && Array.isArray(trend.labels) && trend.labels.length > 0) {
         renderDashboard(pane, trend.labels.map((jour, i) => ({
             jour,
-            valeur: Number((trend.values || [])[i]  0),
+            valeur: Number((trend.values || [])[i] ?? 0),
         })));
     }
 </script>

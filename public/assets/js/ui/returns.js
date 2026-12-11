@@ -31,17 +31,26 @@ const STATUTS = {
 };
 
 const MOTIFS = {
-    DEFECTIVE: 'Défectueux', WRONG_ITEM: 'Article erroné',
-    NOT_AS_DESCRIBED: 'Non conforme', DAMAGED_IN_TRANSIT: 'Endommagé en transit',
-    LATE_DELIVERY: 'Livraison tardive', CUSTOMER_ERROR: 'Erreur client',
-    OVERSTOCK: 'Surstock', WARRANTY: 'Sous garantie',
-    QUALITY_ISSUE: 'Problème de qualité', OTHER: 'Autre',
+    DEFECTIVE: 'Défectueux',
+    WRONG_ITEM: 'Article erroné',
+    NOT_AS_DESCRIBED: 'Non conforme',
+    DAMAGED_IN_TRANSIT: 'Endommagé en transit',
+    LATE_DELIVERY: 'Livraison tardive',
+    CUSTOMER_ERROR: 'Erreur client',
+    OVERSTOCK: 'Surstock',
+    WARRANTY: 'Sous garantie',
+    QUALITY_ISSUE: 'Problème de qualité',
+    OTHER: 'Autre',
 };
 
 const RESOLUTIONS = {
-    RESTOCK: 'Remise en stock', QUALITY_CONTROL: 'Contrôle qualité',
-    BLOCKED: 'Bloqué', SCRAP: 'Destruction', REPLACEMENT: 'Remplacement',
-    REPAIR: 'Réparation', CREDIT_NOTE: 'Avoir',
+    RESTOCK: 'Remise en stock',
+    QUALITY_CONTROL: 'Contrôle qualité',
+    BLOCKED: 'Bloqué',
+    SCRAP: 'Destruction',
+    REPLACEMENT: 'Remplacement',
+    REPAIR: 'Réparation',
+    CREDIT_NOTE: 'Avoir',
 };
 
 /** Statuts acceptant la réception physique. */
@@ -51,9 +60,13 @@ const PROCESSABLE = ['RECEIVED', 'INSPECTED'];
 
 const scrim = document.getElementById('modal-retour');
 
-const esc = (value) => String(value ?? '')
-    .replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;').replaceAll("'", '&#039;');
+const esc = (value) =>
+    String(value ?? '')
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;')
+        .replaceAll("'", '&#039;');
 
 const fmtQty = (value) => Number(value ?? 0).toLocaleString('fr-FR', { maximumFractionDigits: 2 });
 const fmtMoney = (value) => Number(value ?? 0).toLocaleString('fr-FR', { style: 'currency', currency: 'EUR' });
@@ -65,23 +78,32 @@ const fmtDate = (value) => {
 
 /** Construit la ligne factuelle (clé / valeur) de l'en-tête du détail. */
 function champ(libelle, valeur) {
-    return `<div><dt class="text-12 uppercase text-2">${esc(libelle)}</dt>`
-        + `<dd class="text-13">${valeur === null || valeur === '' || valeur === undefined ? '—' : esc(valeur)}</dd></div>`;
+    return (
+        `<div><dt class="text-12 uppercase text-2">${esc(libelle)}</dt>` +
+        `<dd class="text-13">${valeur === null || valeur === '' || valeur === undefined ? '—' : esc(valeur)}</dd></div>`
+    );
 }
 
 function renduLignes(lignes, { selection } = {}) {
-    const lignesHtml = lignes.map((ligne) => {
-        const quantite = Number(ligne.qty_received ?? 0) > 0 ? Number(ligne.qty_received) : Number(ligne.qty_requested ?? 0);
-        let cellule = `<span class="status-pill"><span class="dot"></span>${esc(ligne.resolution && ligne.resolution !== 'PENDING' ? (RESOLUTIONS[ligne.resolution] ?? ligne.resolution) : 'En attente')}</span>`;
-        if (selection) {
-            cellule = `
+    const lignesHtml = lignes
+        .map((ligne) => {
+            const quantite =
+                Number(ligne.qty_received ?? 0) > 0 ? Number(ligne.qty_received) : Number(ligne.qty_requested ?? 0);
+            let cellule = `<span class="status-pill"><span class="dot"></span>${esc(ligne.resolution && ligne.resolution !== 'PENDING' ? (RESOLUTIONS[ligne.resolution] ?? ligne.resolution) : 'En attente')}</span>`;
+            if (selection) {
+                cellule = `
                 <select class="input" data-line-resolution="${esc(ligne.id)}" aria-label="Décision pour la ligne ${esc(ligne.id)}">
-                    ${Object.entries(RESOLUTIONS).map(([code, libelle]) => `<option value="${code}"${ligne.resolution === code ? ' selected' : ''}>${esc(libelle)}</option>`).join('')}
+                    ${Object.entries(RESOLUTIONS)
+                        .map(
+                            ([code, libelle]) =>
+                                `<option value="${code}"${ligne.resolution === code ? ' selected' : ''}>${esc(libelle)}</option>`
+                        )
+                        .join('')}
                 </select>
                 <input class="input" style="max-width: 92px;" type="number" min="0" step="0.01" value="${quantite}"
                        data-line-qty="${esc(ligne.id)}" aria-label="Quantité acceptée pour la ligne ${esc(ligne.id)}">`;
-        }
-        return `
+            }
+            return `
             <tr>
                 <td class="mono">${esc(ligne.sku ?? '—')}</td>
                 <td>${esc(ligne.product_name ?? '—')}</td>
@@ -89,7 +111,8 @@ function renduLignes(lignes, { selection } = {}) {
                 <td class="num">${fmtQty(ligne.qty_received)}</td>
                 <td>${cellule}</td>
             </tr>`;
-    }).join('');
+        })
+        .join('');
 
     return `
         <div class="table-wrap">
@@ -135,7 +158,9 @@ function rendre(retour, lignes) {
     const peutTraiter = scrim.dataset.canProcess === '1' && traitable;
     const boutons = [];
     if (peutRecevoir) {
-        boutons.push('<button class="btn btn--primary" type="button" data-return-receive>Réceptionner le retour</button>');
+        boutons.push(
+            '<button class="btn btn--primary" type="button" data-return-receive>Réceptionner le retour</button>'
+        );
     }
     if (peutTraiter) {
         boutons.push('<button class="btn btn--primary" type="button" data-return-process>Traiter le retour</button>');
@@ -171,7 +196,11 @@ async function charger(id, trigger) {
 async function recevoir(id) {
     try {
         await post(`sales/returns/${id}/receive`, {});
-        toast({ title: 'Retour réceptionné', text: 'La quantité déclarée est considérée comme physiquement reçue.', variant: 'success' });
+        toast({
+            title: 'Retour réceptionné',
+            text: 'La quantité déclarée est considérée comme physiquement reçue.',
+            variant: 'success',
+        });
         setTimeout(() => window.location.reload(), 600);
     } catch (err) {
         toast({ title: 'Réception impossible', text: err?.message ?? 'Conflit métier.', variant: 'danger' });

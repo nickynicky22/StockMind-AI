@@ -47,24 +47,23 @@ const ERROR_CASES = {
     UNAUTHENTICATED: {
         code: 401,
         message: 'Session expirée. Vous allez être redirigé vers la page de connexion.',
-        action: () => { window.location.href = '/login'; },
+        action: () => {
+            window.location.href = '/login';
+        },
     },
     FORBIDDEN: {
         code: 403,
-        message: 'Vous n\'avez pas la permission d\'accéder à cette ressource.',
+        message: "Vous n'avez pas la permission d'accéder à cette ressource.",
         action: () => {
-            if (typeof notification !== 'undefined') {
-                notification.warn('Accès refusé', 'Vous n\'avez pas la permission d\'effectuer cette action.');
-            }
+            // Le refus est signalé par l'appelant : aucune fonction globale
+            // n'est supposée exister dans le socle.
         },
     },
     CONFLICT: {
         code: 409,
-        message: 'Conflit métier. L\'opération a été annulée.',
+        message: "Conflit métier. L'opération a été annulée.",
         action: () => {
-            if (typeof notification !== 'undefined') {
-                notification.warn('État incompatible', 'La règle métier a empêché l\'opération.');
-            }
+            // Le conflit est signalé par l'appelant.
         },
     },
     PASSWORD_CHANGE_REQUIRED: {
@@ -78,9 +77,7 @@ const ERROR_CASES = {
         code: 419,
         message: 'Votre session a expiré ou la requête a été rejetée. Rechargez la page.',
         action: () => {
-            if (typeof notification !== 'undefined') {
-                notification.error('Requête rejetée', 'Rechargez la page puis réessayez.');
-            }
+            // L'appelant signale le rejet CSRF et propose de recharger.
         },
     },
     VALIDATION_ERROR: {
@@ -90,22 +87,22 @@ const ERROR_CASES = {
             const fields = payload?.error?.details;
             if (!fields) return;
             Object.entries(fields).forEach(([field, messages]) => {
-                const els = document.querySelectorAll(`[name="${CSS.escape(field)}"]`);
-                els.forEach(el => el.classList.add('invalid'));
+                const texte = Array.isArray(messages) ? messages.join(' ') : String(messages);
+                document.querySelectorAll(`[name="${CSS.escape(field)}"]`).forEach((el) => {
+                    el.classList.add('invalid');
+                    el.setAttribute('aria-invalid', 'true');
+                    el.title = texte;
+                });
             });
-            if (typeof notification !== 'undefined') {
-                notification.error('Validation', messages[Object.keys(messages)[0]][0]);
-            }
         },
     },
     SERVER_ERROR: {
         code: 500,
-        message: 'Une erreur interne est survenue. L\'incident a été journalisé.',
+        message: "Une erreur interne est survenue. L'incident a été journalisé.",
         action: () => {
-            if (typeof notification !== 'undefined') {
-                notification.error('Erreur serveur', 'Le service est temporairement indisponible.');
-            }
-            setTimeout(() => { location.reload(); }, 3000);
+            setTimeout(() => {
+                location.reload();
+            }, 3000);
         },
     },
 };
@@ -152,10 +149,7 @@ async function request(method, path, options = {}) {
 
         // Timeout ou abort
         if (err.name === 'AbortError') {
-            if (typeof notification !== 'undefined') {
-                notification.error('Délai dépassé', 'La requête a dépassé le délai d\'attente.');
-            }
-            throw err;
+            throw { code: 'TIMEOUT', message: "La requête a dépassé le délai d'attente." };
         }
 
         // Réseau / serveur
@@ -165,7 +159,7 @@ async function request(method, path, options = {}) {
     clearTimeout(timer);
 
     const text = await res.text();
-    let data = null;
+    let data;
     try {
         data = text ? JSON.parse(text) : {};
     } catch {

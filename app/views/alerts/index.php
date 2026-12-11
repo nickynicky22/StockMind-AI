@@ -1,22 +1,22 @@
-﻿<?php
+<?php
 /**
- * Alertes â€” vue d'ensemble des alertes ouvertes (+ dÃ©tail optionnel).
+ * Alertes — vue d'ensemble des alertes ouvertes (+ détail optionnel).
  *
- * Consomme les donnÃ©es prÃ©parÃ©es par les routes /alerts et /alerts/{id} :
- *   $data['stats']    statistiques (ouvertes, critiques, rÃ©solues 30j)
+ * Consomme les données préparées par les routes /alerts et /alerts/{id} :
+ *   $data['stats'] ?? statistiques (ouvertes, critiques, résolues 30j)
  *   $data['alerts']   alertes ouvertes (urgency / anciennete enrichis)
- *   $data['alert']    alerte dÃ©taillÃ©e (route /alerts/{id}, sinon null)
- *   $data['message']  Ã©ventuel message (ex. alerte introuvable)
+ *   $data['alert']    alerte détaillée (route /alerts/{id}, sinon null)
+ *   $data['message']  éventuel message (ex. alerte introuvable)
  */
 
 /** @var array<string,mixed> $data */
-$data   = $data  [];
-$stats  = $data['stats']  [];
-$alerts = $data['alerts']  [];
-$alert  = $data['alert']  null;
+$data   = $data ?? [];
+$stats  = $data['stats'] ?? [];
+$alerts = $data['alerts'] ?? [];
+$alert  = $data['alert'] ?? null;
 
 $severityLabel = ['CRITICAL' => 'Critique', 'HIGH' => 'Haute', 'MEDIUM' => 'Moyenne', 'LOW' => 'Basse', 'INFO' => 'Info'];
-$statusLabel   = ['OPEN' => 'Ouverte', 'ACKNOWLEDGED' => 'AcquittÃ©e', 'IN_PROGRESS' => 'En cours', 'RESOLVED' => 'RÃ©solue', 'DISMISED' => 'Ã‰cartÃ©e', 'DISMISSED' => 'Ã‰cartÃ©e'];
+$statusLabel   = ['OPEN' => 'Ouverte', 'ACKNOWLEDGED' => 'Acquittée', 'IN_PROGRESS' => 'En cours', 'RESOLVED' => 'Résolue', 'DISMISED' => 'Écartée', 'DISMISSED' => 'Écartée'];
 
 $can = static fn (string $permission): bool => \App\Core\Rbac::can($permission);
 ?>
@@ -26,8 +26,8 @@ $can = static fn (string $permission): bool => \App\Core\Rbac::can($permission);
     <?php include __DIR__ . '/../partials/theme.php'; ?>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Alertes â€” StockMind AI</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>ðŸ””</text></svg>">
+    <title>Alertes — StockMind AI</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔔</text></svg>">
     <link rel="stylesheet" href="/assets/css/tokens.css">
     <link rel="stylesheet" href="/assets/css/base.css">
     <link rel="stylesheet" href="/assets/css/layout.css">
@@ -74,7 +74,7 @@ $can = static fn (string $permission): bool => \App\Core\Rbac::can($permission);
                 <div class="app-topbar__scope">Alertes</div>
             </div>
             <div class="app-topbar__right">
-                <button class="btn btn--icon btn--sm" id="theme-selector" type="button" title="Basculer clair / sombre" aria-label="Basculer le thÃ¨me clair ou sombre">â˜€ï¸</button>
+                <button class="btn btn--icon btn--sm" id="theme-selector" type="button" title="Basculer clair / sombre" aria-label="Basculer le thème clair ou sombre">☀️</button>
                 <div class="btn-group">
                     <a class="btn btn--sm btn--secondary" href="/api/export/alerts?format=csv" title="Exporter en CSV" download>
                         <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> CSV
@@ -98,42 +98,42 @@ $can = static fn (string $permission): bool => \App\Core\Rbac::can($permission);
                 <section class="section" aria-label="Statistiques d'alertes">
                     <div class="section__header"><h2 class="section__title">Situation actuelle</h2></div>
                     <div class="stat-chips">
-                        <span class="stat-chip"><b><?php echo (int) ($stats['ouvertes']  0); ?></b> ouverte(s)</span>
-                        <span class="stat-chip stat-chip--critical"><b><?php echo (int) ($stats['critiques']  0); ?></b> critique(s)</span>
-                        <span class="stat-chip stat-chip--success"><b><?php echo (int) ($stats['resolues_30j']  0); ?></b> rÃ©solue(s) sur 30 jours</span>
+                        <span class="stat-chip"><b><?php echo (int) ($stats['ouvertes'] ?? 0); ?></b> ouverte(s)</span>
+                        <span class="stat-chip stat-chip--critical"><b><?php echo (int) ($stats['critiques'] ?? 0); ?></b> critique(s)</span>
+                        <span class="stat-chip stat-chip--success"><b><?php echo (int) ($stats['resolues_30j'] ?? 0); ?></b> résolue(s) sur 30 jours</span>
                     </div>
                 </section>
 
                 <?php if (!empty($alert)): ?>
-                    <section class="section" aria-label="DÃ©tail de l'alerte">
-                        <div class="section__header"><h2 class="section__title">Alerte sÃ©lectionnÃ©e</h2><a class="btn btn--sm btn--ghost" href="/alerts">Fermer</a></div>
+                    <section class="section" aria-label="Détail de l'alerte">
+                        <div class="section__header"><h2 class="section__title">Alerte sélectionnée</h2><a class="btn btn--sm btn--ghost" href="/alerts">Fermer</a></div>
                         <div class="detail-card">
                             <div class="detail-card__title">
-                                <span class="sev sev--<?php echo htmlspecialchars((string) $alert['severity']); ?>"><?php echo htmlspecialchars($severityLabel[$alert['severity']  '']  (string) $alert['severity']); ?></span>
+                                <span class="sev sev--<?php echo htmlspecialchars((string) $alert['severity']); ?>"><?php echo htmlspecialchars($severityLabel[$alert['severity'] ?? ''] ?? (string) $alert['severity']); ?></span>
                                 <?php echo htmlspecialchars((string) $alert['title']); ?>
                             </div>
                             <?php if (!empty($alert['message'])): ?>
                                 <p class="text-2"><?php echo htmlspecialchars((string) $alert['message']); ?></p>
                             <?php endif; ?>
                             <dl class="detail-grid">
-                                <div><dt>Code</dt><dd class="mono"><?php echo htmlspecialchars((string) ($alert['alert_code']  'â€”')); ?></dd></div>
-                                <div><dt>RÃ©fÃ©rence</dt><dd class="mono"><?php echo htmlspecialchars((string) ($alert['entity_reference']  'â€”')); ?></dd></div>
-                                <div><dt>Type</dt><dd><?php echo htmlspecialchars((string) ($alert['alert_type']  'â€”')); ?></dd></div>
-                                <div><dt>Statut</dt><dd><?php echo htmlspecialchars($statusLabel[$alert['status']  '']  (string) ($alert['status']  'â€”')); ?></dd></div>
-                                <div><dt>DÃ©clenchÃ©e</dt><dd><?php echo htmlspecialchars((string) ($alert['triggered_at']  'â€”')) . ' (il y a ' . htmlspecialchars((string) ($alert['anciennete']  '?')) . ')'; ?></dd></div>
+                                <div><dt>Code</dt><dd class="mono"><?php echo htmlspecialchars((string) ($alert['alert_code'] ?? '—')); ?></dd></div>
+                                <div><dt>Référence</dt><dd class="mono"><?php echo htmlspecialchars((string) ($alert['entity_reference'] ?? '—')); ?></dd></div>
+                                <div><dt>Type</dt><dd><?php echo htmlspecialchars((string) ($alert['alert_type'] ?? '—')); ?></dd></div>
+                                <div><dt>Statut</dt><dd><?php echo htmlspecialchars($statusLabel[$alert['status'] ?? ''] ?? (string) ($alert['status'] ?? '—')); ?></dd></div>
+                                <div><dt>Déclenchée</dt><dd><?php echo htmlspecialchars((string) ($alert['triggered_at'] ?? '—')) . ' (il y a ' . htmlspecialchars((string) ($alert['anciennete'] ?? '?')) . ')'; ?></dd></div>
                                 <?php if (!empty($alert['recommended_action'])): ?>
-                                    <div><dt>Action recommandÃ©e</dt><dd><?php echo htmlspecialchars((string) $alert['recommended_action']); ?></dd></div>
+                                    <div><dt>Action recommandée</dt><dd><?php echo htmlspecialchars((string) $alert['recommended_action']); ?></dd></div>
                                 <?php endif; ?>
                             </dl>
                             <div class="detail-actions" data-alert-id="<?php echo (int) $alert['id']; ?>">
-                                <?php if (($alert['status']  '') === 'OPEN' && $can('alerts.acknowledge')): ?>
+                                <?php if (($alert['status'] ?? '') === 'OPEN' && $can('alerts.acknowledge')): ?>
                                     <button class="btn btn--sm btn--secondary" data-action="acknowledge" type="button">Acquitter</button>
                                 <?php endif; ?>
-                                <?php if (in_array($alert['status']  '', ['OPEN', 'ACKNOWLEDGED', 'IN_PROGRESS'], true) && $can('alerts.resolve')): ?>
-                                    <button class="btn btn--sm btn--primary" data-action="resolve" type="button">RÃ©soudre</button>
+                                <?php if (in_array($alert['status'] ?? '', ['OPEN', 'ACKNOWLEDGED', 'IN_PROGRESS'], true) && $can('alerts.resolve')): ?>
+                                    <button class="btn btn--sm btn--primary" data-action="resolve" type="button">Résoudre</button>
                                 <?php endif; ?>
-                                <?php if (($alert['status']  '') === 'OPEN' && $can('alerts.dismiss')): ?>
-                                    <button class="btn btn--sm btn--ghost" data-action="dismiss" type="button">Ã‰carter</button>
+                                <?php if (($alert['status'] ?? '') === 'OPEN' && $can('alerts.dismiss')): ?>
+                                    <button class="btn btn--sm btn--ghost" data-action="dismiss" type="button">Écarter</button>
                                 <?php endif; ?>
                             </div>
                         </div>
@@ -143,7 +143,7 @@ $can = static fn (string $permission): bool => \App\Core\Rbac::can($permission);
                 <section class="section" aria-label="Alertes ouvertes">
                     <div class="section__header">
                         <h2 class="section__title">Alertes ouvertes</h2>
-                        <span class="section__hint"><?php echo count($alerts); ?> affichÃ©e(s)</span>
+                        <span class="section__hint"><?php echo count($alerts); ?> affichée(s)</span>
                     </div>
                     <?php if (empty($alerts)): ?>
                         <p class="empty-state">Aucune alerte ouverte.</p>
@@ -152,26 +152,26 @@ $can = static fn (string $permission): bool => \App\Core\Rbac::can($permission);
                             <table class="alert-table">
                                 <thead>
                                     <tr>
-                                        <th scope="col">SÃ©vÃ©ritÃ©</th>
+                                        <th scope="col">Sévérité</th>
                                         <th scope="col">Alerte</th>
-                                        <th scope="col">RÃ©fÃ©rence</th>
+                                        <th scope="col">Référence</th>
                                         <th scope="col">Urgence</th>
-                                        <th scope="col">AnciennetÃ©</th>
+                                        <th scope="col">Ancienneté</th>
                                         <th scope="col"></th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     <?php foreach ($alerts as $ligne): ?>
                                         <tr>
-                                            <td><span class="sev sev--<?php echo htmlspecialchars((string) $ligne['severity']); ?>"><?php echo htmlspecialchars($severityLabel[$ligne['severity']  '']  (string) $ligne['severity']); ?></span></td>
+                                            <td><span class="sev sev--<?php echo htmlspecialchars((string) $ligne['severity']); ?>"><?php echo htmlspecialchars($severityLabel[$ligne['severity'] ?? ''] ?? (string) $ligne['severity']); ?></span></td>
                                             <td>
                                                 <div class="cell-title"><?php echo htmlspecialchars((string) $ligne['title']); ?></div>
-                                                <div class="cell-message"><?php echo htmlspecialchars((string) ($ligne['message']  '')); ?></div>
+                                                <div class="cell-message"><?php echo htmlspecialchars((string) ($ligne['message'] ?? '')); ?></div>
                                             </td>
-                                            <td class="mono cell-muted"><?php echo htmlspecialchars((string) ($ligne['entity_reference']  'â€”')); ?></td>
-                                            <td class="cell-muted"><?php echo htmlspecialchars((string) ($ligne['urgency']  '')); ?></td>
-                                            <td class="cell-muted">il y a <?php echo htmlspecialchars((string) ($ligne['anciennete']  '')); ?></td>
-                                            <td><a href="/alerts/<?php echo (int) $ligne['id']; ?>">AccÃ©der</a></td>
+                                            <td class="mono cell-muted"><?php echo htmlspecialchars((string) ($ligne['entity_reference'] ?? '—')); ?></td>
+                                            <td class="cell-muted"><?php echo htmlspecialchars((string) ($ligne['urgency'] ?? '')); ?></td>
+                                            <td class="cell-muted">il y a <?php echo htmlspecialchars((string) ($ligne['anciennete'] ?? '')); ?></td>
+                                            <td><a href="/alerts/<?php echo (int) $ligne['id']; ?>">Accéder</a></td>
                                         </tr>
                                     <?php endforeach; ?>
                                 </tbody>
@@ -193,7 +193,7 @@ $can = static fn (string $permission): bool => \App\Core\Rbac::can($permission);
     initTheme();
     
 
-    // Actions sur l'alerte dÃ©taillÃ©e : acquitter / rÃ©soudre / Ã©carter.
+    // Actions sur l'alerte détaillée : acquitter / résoudre / écarter.
     document.querySelector('[data-alert-id]')?.addEventListener('click', async (event) => {
         const button = event.target.closest('[data-action]');
         if (!button) return;
@@ -209,9 +209,9 @@ $can = static fn (string $permission): bool => \App\Core\Rbac::can($permission);
                 return;
             }
             const payload = await res.json().catch(() => null);
-            window.alert(payload?.error?.message || "L'action a Ã©chouÃ©.");
+            window.alert(payload?.error?.message || "L'action a échoué.");
         } catch {
-            window.alert("L'action a Ã©chouÃ©.");
+            window.alert("L'action a échoué.");
         } finally {
             button.disabled = false;
         }

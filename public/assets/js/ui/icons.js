@@ -24,41 +24,41 @@ const SPRITE_URL = new URL('../../icons/sprite.svg', import.meta.url).href;
  * `aria-label` explicite sur son élément porteur.
  */
 export function icon(name, options = {}) {
-  const { size = null, className = '', title = null } = options;
+    const { size = null, className = '', title = null } = options;
 
-  if (typeof name !== 'string' || !/^[a-z0-9-]+$/.test(name)) {
-    throw new Error(`Nom d'icône invalide : ${String(name)}`);
-  }
+    if (typeof name !== 'string' || !/^[a-z0-9-]+$/.test(name)) {
+        throw new Error(`Nom d'icône invalide : ${String(name)}`);
+    }
 
-  const svg = document.createElementNS(SVG_NAMESPACE, 'svg');
-  svg.setAttribute('class', ['icon', className].filter(Boolean).join(' '));
-  svg.setAttribute('viewBox', '0 0 24 24');
-  svg.setAttribute('fill', 'none');
-  svg.setAttribute('stroke', 'currentColor');
-  svg.setAttribute('stroke-width', '2');
-  svg.setAttribute('stroke-linecap', 'round');
-  svg.setAttribute('stroke-linejoin', 'round');
-  svg.setAttribute('focusable', 'false');
+    const svg = document.createElementNS(SVG_NAMESPACE, 'svg');
+    svg.setAttribute('class', ['icon', className].filter(Boolean).join(' '));
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('fill', 'none');
+    svg.setAttribute('stroke', 'currentColor');
+    svg.setAttribute('stroke-width', '2');
+    svg.setAttribute('stroke-linecap', 'round');
+    svg.setAttribute('stroke-linejoin', 'round');
+    svg.setAttribute('focusable', 'false');
 
-  if (size !== null) {
-    svg.setAttribute('width', String(size));
-    svg.setAttribute('height', String(size));
-  }
+    if (size !== null) {
+        svg.setAttribute('width', String(size));
+        svg.setAttribute('height', String(size));
+    }
 
-  if (title === null) {
-    svg.setAttribute('aria-hidden', 'true');
-  } else {
-    svg.setAttribute('role', 'img');
-    const titleNode = document.createElementNS(SVG_NAMESPACE, 'title');
-    titleNode.textContent = title;
-    svg.append(titleNode);
-  }
+    if (title === null) {
+        svg.setAttribute('aria-hidden', 'true');
+    } else {
+        svg.setAttribute('role', 'img');
+        const titleNode = document.createElementNS(SVG_NAMESPACE, 'title');
+        titleNode.textContent = title;
+        svg.append(titleNode);
+    }
 
-  const use = document.createElementNS(SVG_NAMESPACE, 'use');
-  use.setAttribute('href', `${SPRITE_URL}#i-${name}`);
-  svg.append(use);
+    const use = document.createElementNS(SVG_NAMESPACE, 'use');
+    use.setAttribute('href', `${SPRITE_URL}#i-${name}`);
+    svg.append(use);
 
-  return svg;
+    return svg;
 }
 
 /**
@@ -66,17 +66,17 @@ export function icon(name, options = {}) {
  * Utile pour les fragments construits côté serveur ou dans un gabarit.
  */
 export function hydrateIcons(root = document) {
-  root.querySelectorAll('[data-icon]').forEach((placeholder) => {
-    const name = placeholder.getAttribute('data-icon');
-    const replacement = icon(name, {
-      className: placeholder.getAttribute('data-icon-class') ?? '',
-      title: placeholder.getAttribute('data-icon-title'),
+    root.querySelectorAll('[data-icon]').forEach((placeholder) => {
+        const name = placeholder.getAttribute('data-icon');
+        const replacement = icon(name, {
+            className: placeholder.getAttribute('data-icon-class') ?? '',
+            title: placeholder.getAttribute('data-icon-title'),
+        });
+        if (placeholder.id) {
+            replacement.id = placeholder.id;
+        }
+        placeholder.replaceWith(replacement);
     });
-    if (placeholder.id) {
-      replacement.id = placeholder.id;
-    }
-    placeholder.replaceWith(replacement);
-  });
 }
 
 export { SPRITE_URL };

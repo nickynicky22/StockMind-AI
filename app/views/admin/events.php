@@ -1,6 +1,6 @@
-﻿<?php
+<?php
 /**
- * Journal des Ã©vÃ©nements systÃ¨me (Administration).
+ * Journal des événements système (Administration).
  *
  * Variables attendues :
  *   $events  lignes issues de IntelligenceController::events()
@@ -8,10 +8,10 @@
  *   $stats   statistiques issues de IntelligenceController::eventStatistics()
  */
 
-$events = $events  [];
-$meta   = $meta  [];
-$stats  = $stats  [];
-$scope  = 'Journal des Ã©vÃ©nements';
+$events = $events ?? [];
+$meta   = $meta ?? [];
+$stats  = $stats ?? [];
+$scope  = 'Journal des événements';
 
 $severites = ['DEBUG', 'INFO', 'NOTICE', 'WARNING', 'ERROR', 'CRITICAL'];
 ?>
@@ -20,8 +20,8 @@ $severites = ['DEBUG', 'INFO', 'NOTICE', 'WARNING', 'ERROR', 'CRITICAL'];
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Journal des Ã©vÃ©nements â€” StockMind AI</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>âš¡</text></svg>">
+    <title>Journal des événements — StockMind AI</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
     <link rel="stylesheet" href="/assets/css/tokens.css">
     <link rel="stylesheet" href="/assets/css/base.css">
     <link rel="stylesheet" href="/assets/css/layout.css">
@@ -29,7 +29,6 @@ $severites = ['DEBUG', 'INFO', 'NOTICE', 'WARNING', 'ERROR', 'CRITICAL'];
     <link rel="stylesheet" href="/assets/css/utilities.css">
     <link rel="stylesheet" href="/assets/css/page-table.css">
     <?php include __DIR__ . '/../partials/theme.php'; ?>
-    </script>
     <style>
         .filter-bar { display: flex; flex-wrap: wrap; gap: var(--sp-12); align-items: flex-end; margin-bottom: var(--sp-16); padding: var(--sp-16); background: var(--surface-1); border: 1px solid var(--border-subtle); border-radius: var(--r-lg); }
         .filter-group { display: flex; flex-direction: column; gap: var(--sp-4); font-size: var(--fs-12); }
@@ -57,45 +56,45 @@ $severites = ['DEBUG', 'INFO', 'NOTICE', 'WARNING', 'ERROR', 'CRITICAL'];
             <div class="app-content__inner">
                 <div class="page-head">
                     <div>
-                        <h1>Journal des Ã©vÃ©nements</h1>
-                        <span class="page-head__hint"><?php echo (int) ($meta['total']  count($events)); ?> Ã©vÃ©nement(s) archivÃ©(s) &bull; Flux Ã©vÃ©nementiel asynchrone et traÃ§abilitÃ© mÃ©tier (EventBus)</span>
+                        <h1>Journal des événements</h1>
+                        <span class="page-head__hint"><?php echo (int) ($meta['total'] ?? count($events)); ?> événement(s) archivé(s) &bull; Flux événementiel asynchrone et traçabilité métier (EventBus)</span>
                     </div>
                 </div>
 
                 <div class="kpi-row">
                     <div class="kpi-card">
-                        <span class="kpi-card__val"><?php echo (int) ($meta['total']  count($events)); ?></span>
-                        <span class="kpi-card__lbl">Total Ã©vÃ©nements</span>
+                        <span class="kpi-card__val"><?php echo (int) ($meta['total'] ?? count($events)); ?></span>
+                        <span class="kpi-card__lbl">Total événements</span>
                     </div>
                     <div class="kpi-card">
-                        <span class="kpi-card__val" style="color: var(--c-primary-600);"><?php echo (int) ($stats['total_24h']  $stats['24h']  count($events)); ?></span>
-                        <span class="kpi-card__lbl">ActivitÃ© rÃ©cente (24h)</span>
+                        <span class="kpi-card__val" style="color: var(--c-primary-600);"><?php echo (int) ($stats['total_24h'] ?? $stats['24h'] ?? count($events)); ?></span>
+                        <span class="kpi-card__lbl">Activité récente (24h)</span>
                     </div>
                     <div class="kpi-card">
                         <span class="kpi-card__val" style="color: <?php echo !empty($stats['critiques']) ? 'var(--state-danger)' : 'var(--state-success)'; ?>;">
-                            <?php echo (int) ($stats['critiques']  0); ?>
+                            <?php echo (int) ($stats['critiques'] ?? 0); ?>
                         </span>
-                        <span class="kpi-card__lbl">Ã‰vÃ©nements critiques</span>
+                        <span class="kpi-card__lbl">Événements critiques</span>
                     </div>
                 </div>
 
                 <form class="filter-bar" method="GET" action="/events">
                     <div class="filter-group" style="flex: 1; min-width: 180px;">
-                        <label for="f-search">Type ou rÃ©fÃ©rence</label>
-                        <input id="f-search" type="search" name="search" placeholder="Type d'Ã©vÃ©nement, agrÃ©gatâ€¦" value="<?php echo htmlspecialchars((string) ($_GET['search']  '')); ?>">
+                        <label for="f-search">Type ou référence</label>
+                        <input id="f-search" type="search" name="search" placeholder="Type d'événement, agrégat…" value="<?php echo htmlspecialchars((string) ($_GET['search'] ?? '')); ?>">
                     </div>
                     <div class="filter-group">
-                        <label for="f-severity">SÃ©vÃ©ritÃ©</label>
+                        <label for="f-severity">Sévérité</label>
                         <select id="f-severity" name="severity">
                             <option value="">Toutes</option>
                             <?php foreach ($severites as $s): ?>
-                                <option value="<?php echo $s; ?>" <?php echo (($_GET['severity']  '') === $s) ? 'selected' : ''; ?>><?php echo $s; ?></option>
+                                <option value="<?php echo $s; ?>" <?php echo (($_GET['severity'] ?? '') === $s) ? 'selected' : ''; ?>><?php echo $s; ?></option>
                             <?php endforeach; ?>
                         </select>
                     </div>
                     <div class="btn-group" style="margin-left: auto;">
                         <button class="btn btn--sm btn--primary" type="submit">Filtrer</button>
-                        <a class="btn btn--sm btn--ghost" href="/events">RÃ©initialiser</a>
+                        <a class="btn btn--sm btn--ghost" href="/events">Réinitialiser</a>
                     </div>
                 </form>
 
@@ -104,37 +103,37 @@ $severites = ['DEBUG', 'INFO', 'NOTICE', 'WARNING', 'ERROR', 'CRITICAL'];
                         <thead>
                             <tr>
                                 <th scope="col">ID</th>
-                                <th scope="col">Type d'Ã©vÃ©nement</th>
-                                <th scope="col">AgrÃ©gat</th>
-                                <th scope="col">GravitÃ©</th>
+                                <th scope="col">Type d'événement</th>
+                                <th scope="col">Agrégat</th>
+                                <th scope="col">Gravité</th>
                                 <th scope="col">Charge utile (Payload)</th>
                                 <th scope="col">Horodatage</th>
-                                <th scope="col">DÃ©tails</th>
+                                <th scope="col">Détails</th>
                             </tr>
                         </thead>
                         <tbody>
                             <?php if ($events === []): ?>
                                 <tr>
                                     <td colspan="7" style="text-align: center; padding: var(--sp-24); color: var(--text-3);">
-                                        Aucun Ã©vÃ©nement ne correspond aux filtres.
+                                        Aucun événement ne correspond aux filtres.
                                     </td>
                                 </tr>
                             <?php else: ?>
                                 <?php foreach ($events as $ev): ?>
                                     <?php
-                                    $sevClass = match ($ev['severity']  'INFO') {
+                                    $sevClass = match ($ev['severity'] ?? 'INFO') {
                                         'CRITICAL', 'ERROR' => 'status-pill--danger',
                                         'WARNING'           => 'status-pill--warning',
                                         'NOTICE'            => 'status-pill--info',
                                         default             => 'status-pill--ok',
                                     };
-                                    $payloadStr = is_array($ev['payload']  null)
+                                    $payloadStr = is_array($ev['payload'] ?? null)
                                         ? json_encode($ev['payload'], JSON_UNESCAPED_UNICODE)
-                                        : (string) ($ev['payload']  '{}');
+                                        : (string) ($ev['payload'] ?? '{}');
                                     ?>
                                     <tr>
                                         <td class="mono text-12">#<?php echo (int) $ev['id']; ?></td>
-                                        <td><span class="badge mono text-11 font-semibold"><?php echo htmlspecialchars((string) ($ev['event_type']  'â€”')); ?></span></td>
+                                        <td><span class="badge mono text-11 font-semibold"><?php echo htmlspecialchars((string) ($ev['event_type'] ?? '—')); ?></span></td>
                                         <td>
                                             <?php if (!empty($ev['aggregate_type'])): ?>
                                                 <span class="text-12"><?php echo htmlspecialchars((string) $ev['aggregate_type']); ?></span>
@@ -142,12 +141,12 @@ $severites = ['DEBUG', 'INFO', 'NOTICE', 'WARNING', 'ERROR', 'CRITICAL'];
                                                     <span class="mono text-11 text-3">#<?php echo htmlspecialchars((string) $ev['aggregate_id']); ?></span>
                                                 <?php endif; ?>
                                             <?php else: ?>
-                                                <span class="text-3">â€”</span>
+                                                <span class="text-3">—</span>
                                             <?php endif; ?>
                                         </td>
                                         <td>
                                             <span class="status-pill <?php echo $sevClass; ?>">
-                                                <span class="dot"></span><?php echo htmlspecialchars((string) ($ev['severity']  'INFO')); ?>
+                                                <span class="dot"></span><?php echo htmlspecialchars((string) ($ev['severity'] ?? 'INFO')); ?>
                                             </span>
                                         </td>
                                         <td>
@@ -155,12 +154,12 @@ $severites = ['DEBUG', 'INFO', 'NOTICE', 'WARNING', 'ERROR', 'CRITICAL'];
                                                 <?php echo htmlspecialchars($payloadStr); ?>
                                             </div>
                                         </td>
-                                        <td class="text-12" style="white-space: nowrap;"><?php echo htmlspecialchars((string) ($ev['occurred_at']  'â€”')); ?></td>
+                                        <td class="text-12" style="white-space: nowrap;"><?php echo htmlspecialchars((string) ($ev['occurred_at'] ?? '—')); ?></td>
                                         <td>
                                             <button class="btn btn--xs btn--secondary btn-payload-view"
                                                     type="button"
                                                     data-id="<?php echo (int) $ev['id']; ?>"
-                                                    data-type="<?php echo htmlspecialchars((string) ($ev['event_type']  '')); ?>"
+                                                    data-type="<?php echo htmlspecialchars((string) ($ev['event_type'] ?? '')); ?>"
                                                     data-payload="<?php echo htmlspecialchars($payloadStr); ?>">
                                                 Voir JSON
                                             </button>
@@ -172,18 +171,18 @@ $severites = ['DEBUG', 'INFO', 'NOTICE', 'WARNING', 'ERROR', 'CRITICAL'];
                     </table>
                 </div>
 
-                <?php if ((int) ($meta['total_pages']  1) > 1): ?>
+                <?php if ((int) ($meta['total_pages'] ?? 1) > 1): ?>
                     <div class="pagination" style="margin-top: var(--sp-16);">
-                        <span class="pagination__count">Page <?php echo (int) ($meta['page']  1); ?> / <?php echo (int) ($meta['total_pages']  1); ?></span>
+                        <span class="pagination__count">Page <?php echo (int) ($meta['page'] ?? 1); ?> / <?php echo (int) ($meta['total_pages'] ?? 1); ?></span>
                         <div class="pagination__nav">
                             <?php
                             $queryParams = $_GET;
-                            $queryParams['page'] = max(1, (int) ($meta['page']  1) - 1);
+                            $queryParams['page'] = max(1, (int) ($meta['page'] ?? 1) - 1);
                             $prevUrl = '/events?' . http_build_query($queryParams);
-                            $queryParams['page'] = (int) ($meta['page']  1) + 1;
+                            $queryParams['page'] = (int) ($meta['page'] ?? 1) + 1;
                             $nextUrl = '/events?' . http_build_query($queryParams);
                             ?>
-                            <a class="btn btn--sm btn--secondary" href="<?php echo htmlspecialchars($prevUrl); ?>">PrÃ©cÃ©dent</a>
+                            <a class="btn btn--sm btn--secondary" href="<?php echo htmlspecialchars($prevUrl); ?>">Précédent</a>
                             <a class="btn btn--sm btn--primary" href="<?php echo htmlspecialchars($nextUrl); ?>">Suivant</a>
                         </div>
                     </div>
@@ -198,7 +197,7 @@ $severites = ['DEBUG', 'INFO', 'NOTICE', 'WARNING', 'ERROR', 'CRITICAL'];
     <div class="payload-modal__content">
         <div class="payload-modal__header">
             <div>
-                <h3 id="payload-modal-title" style="margin: 0; font-size: var(--fs-16);">Charge utile de l'Ã©vÃ©nement</h3>
+                <h3 id="payload-modal-title" style="margin: 0; font-size: var(--fs-16);">Charge utile de l'événement</h3>
                 <span id="payload-modal-sub" class="mono text-12 text-3"></span>
             </div>
             <button class="btn btn--icon btn--sm" id="payload-modal-close" aria-label="Fermer"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
@@ -239,7 +238,7 @@ $severites = ['DEBUG', 'INFO', 'NOTICE', 'WARNING', 'ERROR', 'CRITICAL'];
             let payload = {};
             try { payload = JSON.parse(btn.dataset.payload); } catch (e) { payload = btn.dataset.payload; }
 
-            titleSub.textContent = `#${evId} â€” ${evType}`;
+            titleSub.textContent = `#${evId} — ${evType}`;
             codeBlock.textContent = typeof payload === 'object' ? JSON.stringify(payload, null, 2) : payload;
             modal.classList.add('is-open');
         });

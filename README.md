@@ -83,6 +83,21 @@ composer install            # outillage de test uniquement (PHPUnit)
 ./vendor/bin/phpunit        # tests unitaires et d'intégration              (87 tests, 220 assertions)
 ```
 
+### Qualité du code
+
+```bash
+composer install            # outils PHP de développement (PHPUnit, PHPStan)
+npm ci                      # outils frontend (ESLint, Prettier)
+composer analyse            # PHPStan niveau 5 (0 erreur, 15 écarts en baseline)
+npm run lint:js             # ESLint, 17 fichiers JavaScript
+npm run format:check        # formatage Prettier
+composer lint               # syntaxe des fichiers PHP du socle
+```
+
+La CI exécute ces contrôles dans le job « Qualité du code », avant les tests.
+Voir `docs/phase-3-developpement/01-environnement.md` pour les versions, les
+environnements local/test/staging et les conventions Git.
+
 ### Constituer le livrable
 
 ```bash

@@ -84,6 +84,7 @@ $docsAutorise = [
 $docsDossiersAutorises = [
     'docs/phase-1-validation',
     'docs/phase-2-conception',
+    'docs/phase-3-developpement',
 ];
 
 /** Fichiers obligatoires dans le livrable */
@@ -111,6 +112,17 @@ $racineAutorisee = [
     '.gitignore',
     '.env.example',
     '.env.production.example',
+    '.env.testing.example',
+    '.env.staging.example',
+    '.editorconfig',
+    '.gitattributes',
+    '.prettierrc.json',
+    '.prettierignore',
+    'eslint.config.js',
+    'package.json',
+    'package-lock.json',
+    'phpstan.neon',
+    'phpstan-baseline.neon',
 ];
 
 /** Motifs d'exclusion, appliqués au chemin relatif normalisé */

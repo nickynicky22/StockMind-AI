@@ -1,19 +1,19 @@
-﻿<?php
+<?php
 /**
- * SantÃ© applicative (Administration).
+ * Santé applicative (Administration).
  *
  * Variables attendues :
- *   $health  donnÃ©es issues de AdminController::health()
+ *   $health  données issues de AdminController::health()
  */
 
-$health     = $health  [];
-$etat       = $health['etat']  'OK';
-$controles  = $health['controles']  [];
-$tables     = $health['tables']  0;
-$tailleMo   = $health['taille_mo']  0;
-$evenements = $health['evenements']  0;
-$verifieLe  = $health['verifie_le']  now();
-$scope      = 'SantÃ© applicative';
+$health     = $health ?? [];
+$etat       = $health['etat'] ?? 'OK';
+$controles  = $health['controles'] ?? [];
+$tables     = $health['tables'] ?? 0;
+$tailleMo   = $health['taille_mo'] ?? 0;
+$evenements = $health['evenements'] ?? 0;
+$verifieLe  = $health['verifie_le'] ?? now();
+$scope      = 'Santé applicative';
 
 $estOk = $etat === 'OK';
 ?>
@@ -22,15 +22,14 @@ $estOk = $etat === 'OK';
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>SantÃ© applicative â€” StockMind AI</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>ðŸ©º</text></svg>">
+    <title>Santé applicative — StockMind AI</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🩺</text></svg>">
     <link rel="stylesheet" href="/assets/css/tokens.css">
     <link rel="stylesheet" href="/assets/css/base.css">
     <link rel="stylesheet" href="/assets/css/layout.css">
     <link rel="stylesheet" href="/assets/css/components.css">
     <link rel="stylesheet" href="/assets/css/utilities.css">
     <?php include __DIR__ . '/../partials/theme.php'; ?>
-    </script>
     <style>
         .health-banner { display: flex; align-items: center; justify-content: space-between; padding: var(--sp-20); border-radius: var(--r-lg); margin-bottom: var(--sp-24); }
         .health-banner--ok { background: rgba(22, 163, 74, 0.12); border: 1px solid var(--state-success, #16a34a); color: var(--state-success, #16a34a); }
@@ -56,12 +55,12 @@ $estOk = $etat === 'OK';
             <div class="app-content__inner">
                 <div class="page-head">
                     <div>
-                        <h1>SantÃ© applicative</h1>
-                        <span class="page-head__hint">Diagnostic des services, persistance, ressources systÃ¨me et moteur d'intelligence</span>
+                        <h1>Santé applicative</h1>
+                        <span class="page-head__hint">Diagnostic des services, persistance, ressources système et moteur d'intelligence</span>
                     </div>
                     <div class="btn-group">
                         <button class="btn btn--sm btn--primary" type="button" onclick="window.location.reload();">
-                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg> RafraÃ®chir
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg> Rafraîchir
                         </button>
                     </div>
                 </div>
@@ -69,34 +68,34 @@ $estOk = $etat === 'OK';
                 <div class="health-banner <?php echo $estOk ? 'health-banner--ok' : 'health-banner--warn'; ?>">
                     <div>
                         <div class="health-banner__title">
-                            <?php echo $estOk ? 'âœ” Plateforme opÃ©rationnelle (OK)' : 'âš  Ã‰tat de service dÃ©gradÃ©'; ?>
+                            <?php echo $estOk ? '✔ Plateforme opérationnelle (OK)' : '⚠ État de service dégradé'; ?>
                         </div>
                         <p class="text-13" style="margin: var(--sp-4) 0 0; opacity: 0.9;">
-                            Tous les composants essentiels rÃ©pondent. ContrÃ´le vÃ©rifiÃ© Ã  <?php echo htmlspecialchars((string) $verifieLe); ?>.
+                            Tous les composants essentiels répondent. Contrôle vérifié à <?php echo htmlspecialchars((string) $verifieLe); ?>.
                         </p>
                     </div>
                     <span class="badge" style="font-size: var(--fs-14); padding: var(--sp-6) var(--sp-12);">
-                        <?php echo $estOk ? 'SantÃ© nominale' : 'VÃ©rification requise'; ?>
+                        <?php echo $estOk ? 'Santé nominale' : 'Vérification requise'; ?>
                     </span>
                 </div>
 
                 <div class="health-grid">
                     <div class="health-card">
                         <div class="health-card__head">
-                            <span class="health-card__title">Base de donnÃ©es MySQL</span>
-                            <span class="status-pill status-pill--ok"><span class="dot"></span>ConnectÃ©</span>
+                            <span class="health-card__title">Base de données MySQL</span>
+                            <span class="status-pill status-pill--ok"><span class="dot"></span>Connecté</span>
                         </div>
                         <div class="health-row">
                             <span class="health-row__key">Tables actives</span>
                             <span class="health-row__val mono"><?php echo (int) $tables; ?> tables</span>
                         </div>
                         <div class="health-row">
-                            <span class="health-row__key">Taille des donnÃ©es et index</span>
+                            <span class="health-row__key">Taille des données et index</span>
                             <span class="health-row__val mono"><?php echo number_format($tailleMo, 2, ',', ' '); ?> Mo</span>
                         </div>
                         <div class="health-row">
-                            <span class="health-row__key">DÃ©tail du contrÃ´le</span>
-                            <span class="health-row__val"><?php echo htmlspecialchars((string) ($controles['base_de_donnees']['detail']  'OK')); ?></span>
+                            <span class="health-row__key">Détail du contrôle</span>
+                            <span class="health-row__val"><?php echo htmlspecialchars((string) ($controles['base_de_donnees']['detail'] ?? 'OK')); ?></span>
                         </div>
                     </div>
 
@@ -109,7 +108,7 @@ $estOk = $etat === 'OK';
                         </div>
                         <div class="health-row">
                             <span class="health-row__key">Volume applicatif</span>
-                            <span class="health-row__val"><?php echo htmlspecialchars((string) ($controles['espace_disque']['detail']  'OK')); ?></span>
+                            <span class="health-row__val"><?php echo htmlspecialchars((string) ($controles['espace_disque']['detail'] ?? 'OK')); ?></span>
                         </div>
                         <div class="health-row">
                             <span class="health-row__key">Dossier logs</span>
@@ -132,26 +131,26 @@ $estOk = $etat === 'OK';
                         </div>
                         <div class="health-row">
                             <span class="health-row__key">Driver PDO MySQL</span>
-                            <span class="health-row__val"><?php echo htmlspecialchars((string) ($controles['extensions']['detail']  'actif')); ?></span>
+                            <span class="health-row__val"><?php echo htmlspecialchars((string) ($controles['extensions']['detail'] ?? 'actif')); ?></span>
                         </div>
                     </div>
 
                     <div class="health-card">
                         <div class="health-card__head">
-                            <span class="health-card__title">Bus d'Ã©vÃ©nements &amp; Couche IA</span>
+                            <span class="health-card__title">Bus d'événements &amp; Couche IA</span>
                             <span class="status-pill status-pill--ok"><span class="dot"></span>Actif</span>
                         </div>
                         <div class="health-row">
-                            <span class="health-row__key">Ã‰vÃ©nements dispatchÃ©s (session)</span>
+                            <span class="health-row__key">Événements dispatchés (session)</span>
                             <span class="health-row__val mono"><?php echo (int) $evenements; ?></span>
                         </div>
                         <div class="health-row">
                             <span class="health-row__key">Moteur IA</span>
-                            <span class="health-row__val"><?php echo \App\Core\Config::isAiConfigured() ? 'Gemini 2.5 Flash' : 'Moteur dÃ©terministe local (repli)'; ?></span>
+                            <span class="health-row__val"><?php echo \App\Core\Config::isAiConfigured() ? 'Gemini 2.5 Flash' : 'Moteur déterministe local (repli)'; ?></span>
                         </div>
                         <div class="health-row">
-                            <span class="health-row__key">Mode de rÃ©silience</span>
-                            <span class="health-row__val text-12 text-3">OpÃ©rationnel Ã  100 % sans clÃ© API</span>
+                            <span class="health-row__key">Mode de résilience</span>
+                            <span class="health-row__val text-12 text-3">Opérationnel à 100 % sans clé API</span>
                         </div>
                     </div>
                 </div>

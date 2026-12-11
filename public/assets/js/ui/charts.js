@@ -19,10 +19,6 @@
 
 import { money, qty } from '../core/format.js';
 
-const DEFAULT_COLORS = [
-    '#12556A', '#613B99', '#1C8B58', '#B3231C', '#1A6099', '#C8871A',
-];
-
 /** Lit une variable CSS du thème courant, avec repli. */
 function cssVar(name, fallback) {
     try {
@@ -67,9 +63,9 @@ export function createChart(container, id, { labels, datasets, type = 'bar', opt
     container.textContent = '';
     container.appendChild(canvas);
 
-    const gridColor  = cssVar('--border-1', '#dfe4ea');
-    const surface    = cssVar('--surface-1', '#ffffff');
-    const textColor  = cssVar('--text-2', '#4b5563');
+    const gridColor = cssVar('--border-1', '#dfe4ea');
+    const surface = cssVar('--surface-1', '#ffffff');
+    const textColor = cssVar('--text-2', '#4b5563');
 
     const baseOptions = {
         responsive: true,
@@ -119,9 +115,9 @@ export function createChart(container, id, { labels, datasets, type = 'bar', opt
  */
 export function renderMovementChart(container, data) {
     if (!container || !data?.length) return;
-    const labels = data.map((d) => (d.jour ?? d.date ?? ''));
+    const labels = data.map((d) => d.jour ?? d.date ?? '');
     const entries = data.map((d) => Number(d.entrees ?? d.entree ?? 0));
-    const exits   = data.map((d) => Number(d.sorties ?? d.sortie ?? 0));
+    const exits = data.map((d) => Number(d.sorties ?? d.sortie ?? 0));
 
     createChart(container, container.id ?? 'movement-chart', {
         labels,
@@ -172,7 +168,16 @@ export function renderWarehouseChart(container, data) {
 
     createChart(container, container.id ?? 'warehouse-chart', {
         labels,
-        datasets: [{ label: 'Mouvements', data: values, tooltipFormat: 'qty', backgroundColor: '#12556A', borderRadius: 6, barPercentage: 0.6 }],
+        datasets: [
+            {
+                label: 'Mouvements',
+                data: values,
+                tooltipFormat: 'qty',
+                backgroundColor: '#12556A',
+                borderRadius: 6,
+                barPercentage: 0.6,
+            },
+        ],
         type: 'bar',
         options: {
             indexAxis: 'y',
@@ -190,16 +195,18 @@ export function renderDashboard(container, data) {
     if (!container || !data?.length) return;
     createChart(container, container.id ?? 'trend-chart', {
         labels: data.map((d) => d.jour ?? ''),
-        datasets: [{
-            label: 'Valeur du stock',
-            data: data.map((d) => Number(d.valeur ?? 0)),
-            tooltipFormat: 'money',
-            borderColor: '#3F7E90',
-            backgroundColor: 'rgba(63, 126, 144, 0.15)',
-            fill: true,
-            tension: 0.25,
-            pointRadius: 3,
-        }],
+        datasets: [
+            {
+                label: 'Valeur du stock',
+                data: data.map((d) => Number(d.valeur ?? 0)),
+                tooltipFormat: 'money',
+                borderColor: '#3F7E90',
+                backgroundColor: 'rgba(63, 126, 144, 0.15)',
+                fill: true,
+                tension: 0.25,
+                pointRadius: 3,
+            },
+        ],
         type: 'line',
         options: {
             plugins: { title: { display: true, text: 'Évolution de la valeur du stock' } },

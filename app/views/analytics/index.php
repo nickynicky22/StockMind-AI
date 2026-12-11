@@ -1,22 +1,22 @@
-﻿<?php
+<?php
 /**
- * Analytique â€” indicateurs, tendances et produits phares.
+ * Analytique — indicateurs, tendances et produits phares.
  *
- * DonnÃ©es servies par la route /analytics.
- *   $kpis      AnalyticsService::kpis() (valeur_stock, ca_30j, marge_30j, taux_serviceâ€¦)
+ * Données servies par la route /analytics.
+ *   $kpis      AnalyticsService::kpis() (valeur_stock, ca_30j, marge_30j, taux_service…)
  *   $tendances AnalyticsService::trends() ({ventes, achats, mouvements, valeur_stock})
- *   $tops      AnalyticsService::topProducts() â€” {name, ca ou marge ou quantiteâ€¦}
+ *   $tops      AnalyticsService::topProducts() — {name, ca ou marge ou quantite…}
  */
 
-$kpis      = $kpis  [];
-$tendances = $tendances  [];
-$tops      = $tops  [];
+$kpis      = $kpis ?? [];
+$tendances = $tendances ?? [];
+$tops      = $tops ?? [];
 
-// SÃ©rie CA par jour (14 derniers jours prÃ©sents dans les tendances).
-$ventes = array_slice((array) ($tendances['ventes']  []), -14);
+// Série CA par jour (14 derniers jours présents dans les tendances).
+$ventes = array_slice((array) ($tendances['ventes'] ?? []), -14);
 $serieCa = [
     'labels' => array_map(static fn (array $v): string => date('d/m', strtotime((string) $v['jour'])), $ventes),
-    'values' => array_map(static fn (array $v): float => (float) ($v['ca']  0), $ventes),
+    'values' => array_map(static fn (array $v): float => (float) ($v['ca'] ?? 0), $ventes),
 ];
 $topDix = array_slice((array) $tops, 0, 10);
 ?>
@@ -26,8 +26,8 @@ $topDix = array_slice((array) $tops, 0, 10);
     <?php include __DIR__ . '/../partials/theme.php'; ?>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Analytique â€” StockMind AI</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>ðŸ“ˆ</text></svg>">
+    <title>Analytique — StockMind AI</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📈</text></svg>">
     <link rel="stylesheet" href="/assets/css/tokens.css">
     <link rel="stylesheet" href="/assets/css/base.css">
     <link rel="stylesheet" href="/assets/css/layout.css">
@@ -52,18 +52,18 @@ $topDix = array_slice((array) $tops, 0, 10);
             <div class="app-content__inner">
                 <div class="page-head">
                     <h1>Analytique</h1>
-                    <span class="page-head__hint">Indicateurs consolidÃ©s â€” pÃ©riode courante</span>
+                    <span class="page-head__hint">Indicateurs consolidés — période courante</span>
                 </div>
 
                 <div class="kpi-grid">
-                    <div class="kpi"><span class="kpi__label">Valeur du stock</span><span class="kpi__value"><?php echo money((float) ($kpis['valeur_stock']  0)); ?></span></div>
-                    <div class="kpi"><span class="kpi__label">CA 30 jours</span><span class="kpi__value"><?php echo money((float) ($kpis['ca_30j']  0)); ?></span></div>
-                    <div class="kpi"><span class="kpi__label">Marge 30 jours</span><span class="kpi__value"><?php echo money((float) ($kpis['marge_30j']  0)); ?></span></div>
-                    <div class="kpi"><span class="kpi__label">Taux de service</span><span class="kpi__value"><?php echo (float) ($kpis['taux_service']  0); ?> %</span></div>
-                    <div class="kpi"><span class="kpi__label">Rotation du stock</span><span class="kpi__value"><?php echo number_format((float) ($kpis['rotation_stock']  0), 2, ',', ' '); ?></span></div>
-                    <div class="kpi"><span class="kpi__label">Couverture (jours)</span><span class="kpi__value"><?php echo number_format((float) ($kpis['couverture_jours']  0), 0, ',', ' '); ?></span></div>
-                    <div class="kpi"><span class="kpi__label">Sous seuil</span><span class="kpi__value"><?php echo (int) ($kpis['references_sous_seuil']  0); ?></span></div>
-                    <div class="kpi"><span class="kpi__label">Anomalies ouvertes</span><span class="kpi__value"><?php echo (int) ($kpis['anomalies_ouvertes']  0); ?></span></div>
+                    <div class="kpi"><span class="kpi__label">Valeur du stock</span><span class="kpi__value"><?php echo money((float) ($kpis['valeur_stock'] ?? 0)); ?></span></div>
+                    <div class="kpi"><span class="kpi__label">CA 30 jours</span><span class="kpi__value"><?php echo money((float) ($kpis['ca_30j'] ?? 0)); ?></span></div>
+                    <div class="kpi"><span class="kpi__label">Marge 30 jours</span><span class="kpi__value"><?php echo money((float) ($kpis['marge_30j'] ?? 0)); ?></span></div>
+                    <div class="kpi"><span class="kpi__label">Taux de service</span><span class="kpi__value"><?php echo (float) ($kpis['taux_service'] ?? 0); ?> %</span></div>
+                    <div class="kpi"><span class="kpi__label">Rotation du stock</span><span class="kpi__value"><?php echo number_format((float) ($kpis['rotation_stock'] ?? 0), 2, ',', ' '); ?></span></div>
+                    <div class="kpi"><span class="kpi__label">Couverture (jours)</span><span class="kpi__value"><?php echo number_format((float) ($kpis['couverture_jours'] ?? 0), 0, ',', ' '); ?></span></div>
+                    <div class="kpi"><span class="kpi__label">Sous seuil</span><span class="kpi__value"><?php echo (int) ($kpis['references_sous_seuil'] ?? 0); ?></span></div>
+                    <div class="kpi"><span class="kpi__label">Anomalies ouvertes</span><span class="kpi__value"><?php echo (int) ($kpis['anomalies_ouvertes'] ?? 0); ?></span></div>
                 </div>
 
                 <div class="charts-grid">
@@ -77,24 +77,24 @@ $topDix = array_slice((array) $tops, 0, 10);
                     </section>
                 </div>
 
-                <section class="section" aria-label="DÃ©tail des produits phares" style="margin-top: var(--sp-16);">
-                    <div class="section__header"><h2 class="section__title">DÃ©tail</h2></div>
+                <section class="section" aria-label="Détail des produits phares" style="margin-top: var(--sp-16);">
+                    <div class="section__header"><h2 class="section__title">Détail</h2></div>
                     <?php if (empty($topDix)): ?>
-                        <div class="table-wrap"><p class="empty-state">Aucune donnÃ©e de vente sur la pÃ©riode.</p></div>
+                        <div class="table-wrap"><p class="empty-state">Aucune donnée de vente sur la période.</p></div>
                     <?php else: ?>
                         <div class="table-wrap">
                             <table class="table">
                                 <thead>
-                                    <tr><th scope="col">#</th><th scope="col">Produit</th><th scope="col">CA</th><th scope="col">Marge</th><th scope="col">QuantitÃ©</th></tr>
+                                    <tr><th scope="col">#</th><th scope="col">Produit</th><th scope="col">CA</th><th scope="col">Marge</th><th scope="col">Quantité</th></tr>
                                 </thead>
                                 <tbody>
                                     <?php foreach ($topDix as $i => $t): ?>
                                         <tr>
                                             <td class="num"><?php echo $i + 1; ?></td>
-                                            <td><?php echo htmlspecialchars((string) ($t['name']  $t['product_name']  'â€”')); ?></td>
-                                            <td class="num"><?php echo money((float) ($t['ca']  0)); ?></td>
-                                            <td class="num"><?php echo money((float) ($t['marge']  0)); ?></td>
-                                            <td class="num"><?php echo number_format((float) ($t['quantite']  $t['qty']  0), 0, ',', ' '); ?></td>
+                                            <td><?php echo htmlspecialchars((string) ($t['name'] ?? $t['product_name'] ?? '—')); ?></td>
+                                            <td class="num"><?php echo money((float) ($t['ca'] ?? 0)); ?></td>
+                                            <td class="num"><?php echo money((float) ($t['marge'] ?? 0)); ?></td>
+                                            <td class="num"><?php echo number_format((float) ($t['quantite'] ?? $t['qty'] ?? 0), 0, ',', ' '); ?></td>
                                         </tr>
                                     <?php endforeach; ?>
                                 </tbody>
@@ -111,8 +111,8 @@ $topDix = array_slice((array) $tops, 0, 10);
 <script type="module" src="/assets/js/ui/menu.js"></script>
 <script type="module" src="/assets/js/core/format.js"></script>
 <script>window.__SM_CA__ = <?php echo json_encode($serieCa, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP); ?>; window.__SM_TOP__ = <?php echo json_encode(array_map(static fn (array $t): array => [
-    'nom' => (string) ($t['name']  $t['product_name']  ''),
-    'ca' => (float) ($t['ca']  0),
+    'nom' => (string) ($t['name'] ?? $t['product_name'] ?? ''),
+    'ca' => (float) ($t['ca'] ?? 0),
 ], $topDix), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP); ?>;</script>
 <script src="/assets/js/vendor/chart.umd.js"></script>
 <script type="module">

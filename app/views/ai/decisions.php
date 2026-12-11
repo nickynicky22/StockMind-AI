@@ -1,19 +1,19 @@
-﻿<?php
+<?php
 /**
- * DÃ©cisions IA â€” file de validation humaine.
+ * Décisions IA — file de validation humaine.
  *
- * DonnÃ©es servies par la route /ai/decisions (IntelligenceController::decisions).
+ * Données servies par la route /ai/decisions (IntelligenceController::decisions).
  *   $decisions  lignes d.* + decided_by_name
  *   $meta       pagination
- *   $peutDecider  bool â€” l'utilisateur peut approuver / rejeter
+ *   $peutDecider  bool — l'utilisateur peut approuver / rejeter
  */
 
-$decisions    = $decisions  [];
-$meta         = $meta  [];
-$peutDecider  = $peutDecider  false;
+$decisions    = $decisions ?? [];
+$meta         = $meta ?? [];
+$peutDecider  = $peutDecider ?? false;
 
-$statuts = ['PENDING' => ['warn', 'En attente'], 'APPROVED' => ['ok', 'ApprouvÃ©e'], 'REJECTED' => ['danger', 'RejetÃ©e'], 'AUTO_APPROVED' => ['ok', 'Auto-approuvÃ©e'], 'EXPIRED' => ['info', 'ExpirÃ©e']];
-$risques = ['LOW' => ['ok', 'Faible'], 'MEDIUM' => ['warn', 'Moyen'], 'HIGH' => ['danger', 'Ã‰levÃ©'], 'CRITICAL' => ['danger', 'Critique']];
+$statuts = ['PENDING' => ['warn', 'En attente'], 'APPROVED' => ['ok', 'Approuvée'], 'REJECTED' => ['danger', 'Rejetée'], 'AUTO_APPROVED' => ['ok', 'Auto-approuvée'], 'EXPIRED' => ['info', 'Expirée']];
+$risques = ['LOW' => ['ok', 'Faible'], 'MEDIUM' => ['warn', 'Moyen'], 'HIGH' => ['danger', 'Élevé'], 'CRITICAL' => ['danger', 'Critique']];
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -21,8 +21,8 @@ $risques = ['LOW' => ['ok', 'Faible'], 'MEDIUM' => ['warn', 'Moyen'], 'HIGH' => 
     <?php include __DIR__ . '/../partials/theme.php'; ?>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>DÃ©cisions IA â€” StockMind AI</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>âš–ï¸</text></svg>">
+    <title>Décisions IA — StockMind AI</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚖️</text></svg>">
     <link rel="stylesheet" href="/assets/css/tokens.css">
     <link rel="stylesheet" href="/assets/css/base.css">
     <link rel="stylesheet" href="/assets/css/layout.css">
@@ -39,12 +39,12 @@ $risques = ['LOW' => ['ok', 'Faible'], 'MEDIUM' => ['warn', 'Moyen'], 'HIGH' => 
         <main class="app-content" id="main">
             <div class="app-content__inner">
                 <div class="page-head">
-                    <h1>DÃ©cisions IA en attente</h1>
-                    <span class="page-head__hint"><?php echo (int) ($meta['total']  count($decisions)); ?> dÃ©cision(s)</span>
+                    <h1>Décisions IA en attente</h1>
+                    <span class="page-head__hint"><?php echo (int) ($meta['total'] ?? count($decisions)); ?> décision(s)</span>
                 </div>
 
                 <?php if (empty($decisions)): ?>
-                    <div class="table-wrap"><p class="empty-state">Aucune dÃ©cision en attente. Le moteur en crÃ©e lors de la gÃ©nÃ©ration de recommandations.</p></div>
+                    <div class="table-wrap"><p class="empty-state">Aucune décision en attente. Le moteur en crée lors de la génération de recommandations.</p></div>
                 <?php else: ?>
                     <div class="table-wrap">
                         <table class="table">
@@ -54,31 +54,31 @@ $risques = ['LOW' => ['ok', 'Faible'], 'MEDIUM' => ['warn', 'Moyen'], 'HIGH' => 
                                     <th scope="col">Statut</th>
                                     <th scope="col">Risque</th>
                                     <th scope="col">Recommandation</th>
-                                    <th scope="col">DÃ©cidÃ©e par</th>
-                                    <th scope="col">CrÃ©Ã©e le</th>
+                                    <th scope="col">Décidée par</th>
+                                    <th scope="col">Créée le</th>
                                     <?php if ($peutDecider): ?><th scope="col">Action</th><?php endif; ?>
                                 </tr>
                             </thead>
                             <tbody>
                                 <?php foreach ($decisions as $d): ?>
-                                    <?php [$sevS, $libS] = $statuts[$d['status']  '']  ['info', (string) ($d['status']  'â€”')]; ?>
-                                    <?php [$sevR, $libR] = $risques[$d['risk_level']  '']  ['info', (string) ($d['risk_level']  'â€”')]; ?>
+                                    <?php [$sevS, $libS] = $statuts[$d['status'] ?? ''] ?? ['info', (string) ($d['status'] ?? '—')]; ?>
+                                    <?php [$sevR, $libR] = $risques[$d['risk_level'] ?? ''] ?? ['info', (string) ($d['risk_level'] ?? '—')]; ?>
                                     <tr>
-                                        <td class="mono"><?php echo htmlspecialchars((string) ($d['decision_type']  'â€”')); ?></td>
+                                        <td class="mono"><?php echo htmlspecialchars((string) ($d['decision_type'] ?? '—')); ?></td>
                                         <td><span class="status-pill status-pill--<?php echo htmlspecialchars($sevS); ?>"><span class="dot"></span><?php echo htmlspecialchars($libS); ?></span></td>
                                         <td><span class="status-pill status-pill--<?php echo htmlspecialchars($sevR); ?>"><span class="dot"></span><?php echo htmlspecialchars($libR); ?></span></td>
-                                        <td><?php echo htmlspecialchars((string) ($d['title']  ('DÃ©cision #' . ($d['id']  'â€”')))); ?></td>
-                                        <td><?php echo htmlspecialchars((string) ($d['decided_by_name']  'â€”')); ?></td>
-                                        <td><?php echo htmlspecialchars((string) ($d['created_at']  'â€”')); ?></td>
+                                        <td><?php echo htmlspecialchars((string) ($d['title'] ?? ('Décision #' . ($d['id'] ?? '—')))); ?></td>
+                                        <td><?php echo htmlspecialchars((string) ($d['decided_by_name'] ?? '—')); ?></td>
+                                        <td><?php echo htmlspecialchars((string) ($d['created_at'] ?? '—')); ?></td>
                                         <?php if ($peutDecider): ?>
                                             <td>
-                                                <?php if (($d['status']  '') === 'PENDING'): ?>
+                                                <?php if (($d['status'] ?? '') === 'PENDING'): ?>
                                                     <div class="actions" style="display: flex; gap: var(--sp-6);">
                                                         <button class="btn btn--sm btn--primary" type="button" data-decide="<?php echo (int) $d['id']; ?>" data-approved="1">Approuver</button>
                                                         <button class="btn btn--sm btn--ghost" type="button" data-decide="<?php echo (int) $d['id']; ?>" data-approved="0">Rejeter</button>
                                                     </div>
                                                 <?php else: ?>
-                                                    <span class="text-3">â€”</span>
+                                                    <span class="text-3">—</span>
                                                 <?php endif; ?>
                                             </td>
                                         <?php endif; ?>
@@ -87,12 +87,12 @@ $risques = ['LOW' => ['ok', 'Faible'], 'MEDIUM' => ['warn', 'Moyen'], 'HIGH' => 
                             </tbody>
                         </table>
                     </div>
-                    <?php if ((int) ($meta['total_pages']  1) > 1): ?>
+                    <?php if ((int) ($meta['total_pages'] ?? 1) > 1): ?>
                         <div class="pagination">
-                            <span class="pagination__count">Page <?php echo (int) ($meta['page']  1); ?>/<?php echo (int) ($meta['total_pages']  1); ?></span>
+                            <span class="pagination__count">Page <?php echo (int) ($meta['page'] ?? 1); ?>/<?php echo (int) ($meta['total_pages'] ?? 1); ?></span>
                             <div class="pagination__nav">
-                                <a class="btn btn--sm btn--secondary" href="/ai/decisions?page=<?php echo max(1, (int) ($meta['page']  1) - 1); ?>">PrÃ©cÃ©dent</a>
-                                <a class="btn btn--sm btn--primary" href="/ai/decisions?page=<?php echo (int) ($meta['page']  1) + 1; ?>">Suivant</a>
+                                <a class="btn btn--sm btn--secondary" href="/ai/decisions?page=<?php echo max(1, (int) ($meta['page'] ?? 1) - 1); ?>">Précédent</a>
+                                <a class="btn btn--sm btn--primary" href="/ai/decisions?page=<?php echo (int) ($meta['page'] ?? 1) + 1; ?>">Suivant</a>
                             </div>
                         </div>
                     <?php endif; ?>
@@ -110,12 +110,12 @@ $risques = ['LOW' => ['ok', 'Faible'], 'MEDIUM' => ['warn', 'Moyen'], 'HIGH' => 
     initTheme();
     
 
-    // Approbation / rejet d'une dÃ©cision IA (validÃ©e par un humain).
+    // Approbation / rejet d'une décision IA (validée par un humain).
     document.querySelectorAll('[data-decide]').forEach((button) => {
         button.addEventListener('click', async () => {
             const id = button.dataset.decide;
             const approuve = button.dataset.approved === '1';
-            if (!window.confirm(approuve ? 'Approuver cette dÃ©cision ?' : 'Rejeter cette dÃ©cision ?')) return;
+            if (!window.confirm(approuve ? 'Approuver cette décision ?' : 'Rejeter cette décision ?')) return;
             button.disabled = true;
             try {
                 const res = await fetch('/api/ai/decisions/' + id + '/decide', {
@@ -127,11 +127,11 @@ $risques = ['LOW' => ['ok', 'Faible'], 'MEDIUM' => ['warn', 'Moyen'], 'HIGH' => 
                 if (res.ok) {
                     window.location.reload();
                 } else {
-                    window.alert(data?.error?.message || 'La dÃ©cision a Ã©chouÃ©.');
+                    window.alert(data?.error?.message || 'La décision a échoué.');
                     button.disabled = false;
                 }
             } catch {
-                window.alert('La dÃ©cision a Ã©chouÃ©.');
+                window.alert('La décision a échoué.');
                 button.disabled = false;
             }
         });

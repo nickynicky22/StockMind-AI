@@ -1,0 +1,71 @@
+parameters:
+	ignoreErrors:
+		-
+			message: "#^If condition is always false\\.$#"
+			count: 1
+			path: app/Core/Database.php
+
+		-
+			message: "#^Method App\\\\Core\\\\QueryBuilder\\:\\:qualifyApply\\(\\) is unused\\.$#"
+			count: 1
+			path: app/Core/QueryBuilder.php
+
+		-
+			message: "#^Constant STOCKMIND_BASE_PATH not found\\.$#"
+			count: 1
+			path: app/Modules/AdminController.php
+
+		-
+			message: "#^Anonymous function has an unused use \\$request\\.$#"
+			count: 1
+			path: app/Modules/InventoryController.php
+
+		-
+			message: "#^Parameter \\#2 \\$callback of function usort expects callable\\(string, string\\)\\: int, Closure\\(array, array\\)\\: int\\<\\-1, 1\\> given\\.$#"
+			count: 1
+			path: app/Seeders/OperationsSeeder.php
+
+		-
+			message: "#^Property App\\\\Seeders\\\\OperationsSeeder\\:\\:\\$locationsByZone is never read, only written\\.$#"
+			count: 1
+			path: app/Seeders/OperationsSeeder.php
+
+		-
+			message: "#^Call to an undefined method App\\\\Services\\\\Ai\\\\GeminiProvider\\:\\:generateText\\(\\)\\.$#"
+			count: 1
+			path: app/Services/Ai/AiReportService.php
+
+		-
+			message: "#^Method App\\\\Services\\\\Ai\\\\CopilotService\\:\\:ask\\(\\) should return array\\{answer\\: string, intent\\: string, sources\\: array, data\\: array, provider\\: string, model\\: string\\|null, tokens\\: int\\|null, latency_ms\\: int, \\.\\.\\.\\} but returns array\\{message_id\\: int, conversation_uuid\\: string, answer\\: string, intent\\: string, sources\\: array\\<array\\{title\\: mixed, category\\: mixed, extrait\\: non\\-falsy\\-string\\}\\>, donnees\\: mixed, provider\\: string, model\\: string\\|null, \\.\\.\\.\\}\\.$#"
+			count: 1
+			path: app/Services/Ai/CopilotService.php
+
+		-
+			message: "#^Comparison operation \"\\>\" between int\\<1, max\\> and 0 is always true\\.$#"
+			count: 1
+			path: app/Services/Ai/IntelligenceEngine.php
+
+		-
+			message: "#^Else branch is unreachable because ternary operator condition is always true\\.$#"
+			count: 1
+			path: app/Services/Ai/IntelligenceEngine.php
+
+		-
+			message: "#^Comparison operation \"\\>\\=\" between int\\<0, max\\> and 0 is always true\\.$#"
+			count: 1
+			path: app/Services/PurchasingService.php
+
+		-
+			message: "#^Anonymous function has an unused use \\$userId\\.$#"
+			count: 2
+			path: app/Services/SalesService.php
+
+		-
+			message: "#^Match arm is unreachable because previous comparison is always true\\.$#"
+			count: 1
+			path: app/Services/StockService.php
+
+		-
+			message: "#^Variable \\$router in isset\\(\\) always exists and is not nullable\\.$#"
+			count: 1
+			path: app/routes.php

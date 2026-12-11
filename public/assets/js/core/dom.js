@@ -16,8 +16,8 @@ export const qsa = (selector, root = document) => Array.from(root.querySelectorA
  * Évite les gestionnaires orphelins lors du démontage d'une vue.
  */
 export function on(target, type, handler, options = {}) {
-  target.addEventListener(type, handler, options);
-  return () => target.removeEventListener(type, handler, options);
+    target.addEventListener(type, handler, options);
+    return () => target.removeEventListener(type, handler, options);
 }
 
 /**
@@ -25,12 +25,12 @@ export function on(target, type, handler, options = {}) {
  * y compris les lignes ajoutées après coup.
  */
 export function delegate(root, type, selector, handler) {
-  return on(root, type, (event) => {
-    const target = event.target instanceof Element ? event.target.closest(selector) : null;
-    if (target && root.contains(target)) {
-      handler(event, target);
-    }
-  });
+    return on(root, type, (event) => {
+        const target = event.target instanceof Element ? event.target.closest(selector) : null;
+        if (target && root.contains(target)) {
+            handler(event, target);
+        }
+    });
 }
 
 /** Compteur interne pour produire des identifiants uniques. */
@@ -38,28 +38,28 @@ let uidCounter = 0;
 
 /** Identifiant unique utilisable dans le DOM (liaisons aria-*). */
 export function uid(prefix = 'sm') {
-  uidCounter += 1;
-  return `${prefix}-${uidCounter}`;
+    uidCounter += 1;
+    return `${prefix}-${uidCounter}`;
 }
 
 /** Éléments focalisables visibles d'un conteneur. */
 export const FOCUSABLE = [
-  'a[href]',
-  'button:not([disabled])',
-  'input:not([disabled]):not([type="hidden"])',
-  'select:not([disabled])',
-  'textarea:not([disabled])',
-  '[tabindex]:not([tabindex="-1"])',
+    'a[href]',
+    'button:not([disabled])',
+    'input:not([disabled]):not([type="hidden"])',
+    'select:not([disabled])',
+    'textarea:not([disabled])',
+    '[tabindex]:not([tabindex="-1"])',
 ].join(',');
 
 export function focusables(root) {
-  return qsa(FOCUSABLE, root).filter((el) => {
-    if (el.hasAttribute('hidden') || el.getAttribute('aria-hidden') === 'true') {
-      return false;
-    }
-    // Un élément sans boîte de rendu n'est pas atteignable au clavier.
-    return el.offsetWidth > 0 || el.offsetHeight > 0 || el === document.activeElement;
-  });
+    return qsa(FOCUSABLE, root).filter((el) => {
+        if (el.hasAttribute('hidden') || el.getAttribute('aria-hidden') === 'true') {
+            return false;
+        }
+        // Un élément sans boîte de rendu n'est pas atteignable au clavier.
+        return el.offsetWidth > 0 || el.offsetHeight > 0 || el === document.activeElement;
+    });
 }
 
 /**
@@ -67,54 +67,54 @@ export function focusables(root) {
  * Retourne la fonction de nettoyage.
  */
 export function trapFocus(container) {
-  const handleKeydown = (event) => {
-    if (event.key !== 'Tab') {
-      return;
-    }
+    const handleKeydown = (event) => {
+        if (event.key !== 'Tab') {
+            return;
+        }
 
-    const items = focusables(container);
-    if (items.length === 0) {
-      event.preventDefault();
-      return;
-    }
+        const items = focusables(container);
+        if (items.length === 0) {
+            event.preventDefault();
+            return;
+        }
 
-    const first = items[0];
-    const last = items[items.length - 1];
-    const active = document.activeElement;
+        const first = items[0];
+        const last = items[items.length - 1];
+        const active = document.activeElement;
 
-    if (event.shiftKey && (active === first || !container.contains(active))) {
-      event.preventDefault();
-      last.focus();
-      return;
-    }
+        if (event.shiftKey && (active === first || !container.contains(active))) {
+            event.preventDefault();
+            last.focus();
+            return;
+        }
 
-    if (!event.shiftKey && active === last) {
-      event.preventDefault();
-      first.focus();
-    }
-  };
+        if (!event.shiftKey && active === last) {
+            event.preventDefault();
+            first.focus();
+        }
+    };
 
-  container.addEventListener('keydown', handleKeydown);
-  return () => container.removeEventListener('keydown', handleKeydown);
+    container.addEventListener('keydown', handleKeydown);
+    return () => container.removeEventListener('keydown', handleKeydown);
 }
 
 /** Diffère l'exécution jusqu'à ce que l'activité soit retombée. */
 export function debounce(fn, wait = 250) {
-  let timer = null;
-  return (...args) => {
-    if (timer !== null) {
-      clearTimeout(timer);
-    }
-    timer = setTimeout(() => {
-      timer = null;
-      fn(...args);
-    }, wait);
-  };
+    let timer = null;
+    return (...args) => {
+        if (timer !== null) {
+            clearTimeout(timer);
+        }
+        timer = setTimeout(() => {
+            timer = null;
+            fn(...args);
+        }, wait);
+    };
 }
 
 /** Borne une valeur numérique. */
 export function clamp(value, min, max) {
-  return Math.min(Math.max(value, min), max);
+    return Math.min(Math.max(value, min), max);
 }
 
 /**
@@ -125,12 +125,12 @@ export function clamp(value, min, max) {
  * des désignations saisies par des utilisateurs.
  */
 export function escapeHtml(value) {
-  return String(value ?? '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;');
+    return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
 }
 
 /**
@@ -138,50 +138,50 @@ export function escapeHtml(value) {
  * Préférable à innerHTML pour toute donnée métier.
  */
 export function setText(el, value) {
-  if (el) {
-    el.textContent = String(value ?? '');
-  }
+    if (el) {
+        el.textContent = String(value ?? '');
+    }
 }
 
 /** Vide un élément de ses enfants. */
 export function clear(el) {
-  while (el && el.firstChild) {
-    el.removeChild(el.firstChild);
-  }
+    while (el && el.firstChild) {
+        el.removeChild(el.firstChild);
+    }
 }
 
 /** Raccourci de création d'élément. */
 export function el(tag, attributes = {}, children = []) {
-  const node = document.createElement(tag);
+    const node = document.createElement(tag);
 
-  for (const [key, value] of Object.entries(attributes)) {
-    if (value === null || value === undefined || value === false) {
-      continue;
+    for (const [key, value] of Object.entries(attributes)) {
+        if (value === null || value === undefined || value === false) {
+            continue;
+        }
+        if (key === 'class') {
+            node.className = value;
+        } else if (key === 'dataset') {
+            Object.assign(node.dataset, value);
+        } else if (key === 'text') {
+            node.textContent = String(value);
+        } else if (key.startsWith('on') && typeof value === 'function') {
+            node.addEventListener(key.slice(2).toLowerCase(), value);
+        } else {
+            node.setAttribute(key, String(value));
+        }
     }
-    if (key === 'class') {
-      node.className = value;
-    } else if (key === 'dataset') {
-      Object.assign(node.dataset, value);
-    } else if (key === 'text') {
-      node.textContent = String(value);
-    } else if (key.startsWith('on') && typeof value === 'function') {
-      node.addEventListener(key.slice(2).toLowerCase(), value);
-    } else {
-      node.setAttribute(key, String(value));
-    }
-  }
 
-  for (const child of [].concat(children)) {
-    if (child === null || child === undefined) {
-      continue;
+    for (const child of [].concat(children)) {
+        if (child === null || child === undefined) {
+            continue;
+        }
+        node.append(child instanceof Node ? child : document.createTextNode(String(child)));
     }
-    node.append(child instanceof Node ? child : document.createTextNode(String(child)));
-  }
 
-  return node;
+    return node;
 }
 
 /** Vrai si l'utilisateur préfère réduire les animations. */
 export function prefersReducedMotion() {
-  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }

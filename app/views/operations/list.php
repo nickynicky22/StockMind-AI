@@ -1,16 +1,16 @@
-﻿<?php
+<?php
 /**
- * OpÃ©rations â€” liste d'agrÃ©gation des opÃ©rations (mouvements, par exemple).
+ * Opérations — liste d'agrégation des opérations (mouvements, par exemple).
  *
  * Consomme l'API : GET /api/stock/movements
  *                   GET /api/wms/tasks
  */
 
-$state = $state  'loading';
-$movements = $movements  [];
-$movementMeta = $movementMeta  [];
-$tasks = $tasks  [];
-$wmsDashboard = $wmsDashboard  [];
+$state = $state ?? 'loading';
+$movements = $movements ?? [];
+$movementMeta = $movementMeta ?? [];
+$tasks = $tasks ?? [];
+$wmsDashboard = $wmsDashboard ?? [];
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -18,8 +18,8 @@ $wmsDashboard = $wmsDashboard  [];
     <?php include __DIR__ . '/../partials/theme.php'; ?>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>OpÃ©rations â€” StockMind AI</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>ðŸ“¦</text></svg>">
+    <title>Opérations — StockMind AI</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📦</text></svg>">
     <link rel="stylesheet" href="/assets/css/tokens.css">
     <link rel="stylesheet" href="/assets/css/base.css">
     <link rel="stylesheet" href="/assets/css/layout.css">
@@ -47,10 +47,10 @@ $wmsDashboard = $wmsDashboard  [];
         <header class="app-topbar">
             <div class="app-topbar__left">
                 <button class="btn btn--icon btn--sm" id="menu-toggle" aria-label="Ouvrir la navigation"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg></button>
-                <div class="app-topbar__scope">OpÃ©rations</div>
+                <div class="app-topbar__scope">Opérations</div>
             </div>
             <div class="app-topbar__right">
-                <button class="btn btn--icon btn--sm" id="theme-selector" type="button" title="Basculer clair / sombre" aria-label="Basculer le thÃ¨me clair ou sombre">â˜€ï¸</button>
+                <button class="btn btn--icon btn--sm" id="theme-selector" type="button" title="Basculer clair / sombre" aria-label="Basculer le thème clair ou sombre">☀️</button>
                 <div class="btn-group">
                     <a class="btn btn--sm btn--secondary" href="/api/export/movements?format=csv" title="Exporter en CSV" download>
                         <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> CSV
@@ -64,31 +64,31 @@ $wmsDashboard = $wmsDashboard  [];
         <main class="app-content" id="main">
             <div class="app-content__inner">
                 <?php if ($state === 'loading'): ?>
-                    <div class="loading"><span class="spinner"></span>Chargement des opÃ©rationsâ€¦</div>
+                    <div class="loading"><span class="spinner"></span>Chargement des opérations…</div>
                 <?php elseif ($state === 'unauthorized'): ?>
-                    <div class="error-banner">Session expirÃ©e â€” veuillez vous reconnecter.</div>
+                    <div class="error-banner">Session expirée — veuillez vous reconnecter.</div>
                     <script>window.location.href = '/login';</script>
                 <?php elseif ($state === 'forbidden'): ?>
                     <div class="error-banner">Permission requise : movements.view.</div>
                 <?php else: ?>
                     <?php if (empty($wmsDashboard)): ?>
-                        <div class="loading"><span class="spinner"></span>Chargementâ€¦</div>
+                        <div class="loading"><span class="spinner"></span>Chargement…</div>
                     <?php else: ?>
                         <div class="stat-strip">
                             <div class="stat-row">
-                                <div class="stat-num"><?php echo (int)($wmsDashboard['mouvements_fensis']  0); ?></div>
+                                <div class="stat-num"><?php echo (int)($wmsDashboard['mouvements_fensis'] ?? 0); ?></div>
                                 <div class="stat-lbl">Mouvements cette semaine</div>
                             </div>
                             <div class="stat-row">
-                                <div class="stat-num"><?php echo (int)($wmsDashboard['taches_en_cours']  0); ?></div>
-                                <div class="stat-lbl">TÃ¢ches en cours</div>
+                                <div class="stat-num"><?php echo (int)($wmsDashboard['taches_en_cours'] ?? 0); ?></div>
+                                <div class="stat-lbl">Tâches en cours</div>
                             </div>
                             <div class="stat-row">
-                                <div class="stat-num"><?php echo (int)($wmsDashboard['taches_terminees']  0); ?></div>
-                                <div class="stat-lbl">TÃ¢ches terminÃ©es</div>
+                                <div class="stat-num"><?php echo (int)($wmsDashboard['taches_terminees'] ?? 0); ?></div>
+                                <div class="stat-lbl">Tâches terminées</div>
                             </div>
                             <div class="stat-row">
-                                <div class="stat-num"><?php echo number_format($wmsDashboard['mouvement_value']  0, 0, ',', ' '); ?> <?php echo htmlspecialchars($wmsDashboard['devise']  'EUR'); ?></div>
+                                <div class="stat-num"><?php echo number_format($wmsDashboard['mouvement_value'] ?? 0, 0, ',', ' '); ?> <?php echo htmlspecialchars($wmsDashboard['devise'] ?? 'EUR'); ?></div>
                                 <div class="stat-lbl">Valeur des mouvements</div>
                             </div>
                         </div>
@@ -97,9 +97,9 @@ $wmsDashboard = $wmsDashboard  [];
                             <table class="table">
                                 <thead>
                                     <tr>
-                                        <th>RÃ©fÃ©rence</th>
+                                        <th>Référence</th>
                                         <th>Produit</th>
-                                        <th>QuantitÃ©</h1></th>
+                                        <th>Quantité</h1></th>
                                         <th>Unite</th>
                                         <th>Emplacement source</th>
                                         <th>Emplacement destination</th>
@@ -110,22 +110,22 @@ $wmsDashboard = $wmsDashboard  [];
                                 <tbody>
                                     <?php foreach (array_slice($movements, 0, 40) as $m): ?>
                                     <tr>
-                                        <td class="mono"><?php echo htmlspecialchars($m['reference']  'â€”'); ?></td>
-                                        <td><?php echo htmlspecialchars($m['product_name']  'â€”'); ?></td>
-                                        <td class="tnum"><?php echo number_format($m['qty']  0, 2, ',', ' '); ?></td>
-                                        <td class="mono"><?php echo htmlspecialchars($m['unit_code']  'â€”'); ?></td>
-                                        <td><?php echo htmlspecialchars($m['source_code']  'â€”'); ?></td>
-                                        <td><?php echo htmlspecialchars($m['dest_code']  'â€”'); ?></td>
-                                        <td><span class="status-pill" style="color: var(--state-info); border: 1px solid var(--state-info-bd);"><span class="dot"></span><?php echo htmlspecialchars($m['status']  'IN_TRANSIT'); ?></span></td>
-                                        <td class="text-13"><?php echo htmlspecialchars(dt($m['created_at']  null, false)); ?></td>
+                                        <td class="mono"><?php echo htmlspecialchars($m['reference'] ?? '—'); ?></td>
+                                        <td><?php echo htmlspecialchars($m['product_name'] ?? '—'); ?></td>
+                                        <td class="tnum"><?php echo number_format($m['qty'] ?? 0, 2, ',', ' '); ?></td>
+                                        <td class="mono"><?php echo htmlspecialchars($m['unit_code'] ?? '—'); ?></td>
+                                        <td><?php echo htmlspecialchars($m['source_code'] ?? '—'); ?></td>
+                                        <td><?php echo htmlspecialchars($m['dest_code'] ?? '—'); ?></td>
+                                        <td><span class="status-pill" style="color: var(--state-info); border: 1px solid var(--state-info-bd);"><span class="dot"></span><?php echo htmlspecialchars($m['status'] ?? 'IN_TRANSIT'); ?></span></td>
+                                        <td class="text-13"><?php echo htmlspecialchars(dt($m['created_at'] ?? null, false)); ?></td>
                                     </tr>
                                     <?php endforeach; ?>
                                 </tbody>
                             </table>
                         </div>
                         <div class="pagination">
-                            <span class="pagination__count"><?php echo (int)($movementMeta['page']  0); ?>/<?php echo (int)($movementMeta['total_pages']  0); ?> Â· <?php echo (int)($movementMeta['total']  0); ?></span>
-                            <div class="pagination__nav"><a class="btn btn--sm btn--secondary" href="/movements?page=<?php echo (int)($movementMeta['page']  1) - 1; ?>">PrÃ©cÃ©dent</a><a class="btn btn--sm btn--primary" href="/movements?page=<?php echo (int)($movementMeta['page']  1) + 1; ?>">Suivant</a></div>
+                            <span class="pagination__count"><?php echo (int)($movementMeta['page'] ?? 0); ?>/<?php echo (int)($movementMeta['total_pages'] ?? 0); ?> · <?php echo (int)($movementMeta['total'] ?? 0); ?></span>
+                            <div class="pagination__nav"><a class="btn btn--sm btn--secondary" href="/movements?page=<?php echo (int)($movementMeta['page'] ?? 1) - 1; ?>">Précédent</a><a class="btn btn--sm btn--primary" href="/movements?page=<?php echo (int)($movementMeta['page'] ?? 1) + 1; ?>">Suivant</a></div>
                         </div>
                     <?php endif; ?>
                 <?php endif; ?>

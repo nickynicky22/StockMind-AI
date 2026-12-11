@@ -1,28 +1,28 @@
-﻿<?php
+<?php
 /**
- * Anomalies â€” liste filtrable des dÃ©tections.
+ * Anomalies — liste filtrable des détections.
  *
- * DonnÃ©es servies par la route /anomalies (IntelligenceController::anomalies).
+ * Données servies par la route /anomalies (IntelligenceController::anomalies).
  *   $anomalies  lignes a.* + sku / product_name / warehouse_name / supplier_name
  *   $meta       pagination
  *   $filtres    filtres actifs (status, severity, anomaly_type)
  *
- * Chaque ligne mÃ¨ne Ã  /anomalies/{id}, seule page oÃ¹ le statut peut Ã©voluer :
- * la liste ne propose pas d'action directe, afin qu'aucune dÃ©cision
+ * Chaque ligne mène à /anomalies/{id}, seule page où le statut peut évoluer :
+ * la liste ne propose pas d'action directe, afin qu'aucune décision
  * d'investigation ne soit prise sans motif ni contexte produit.
  */
 
-$anomalies = $anomalies  [];
-$meta      = $meta  [];
-$filtres   = $filtres  [];
+$anomalies = $anomalies ?? [];
+$meta      = $meta ?? [];
+$filtres   = $filtres ?? [];
 
 $statuts = [
     'NEW'            => ['info', 'Nouvelle'],
-    'CONFIRMED'      => ['warn', 'AnalysÃ©e'],
+    'CONFIRMED'      => ['warn', 'Analysée'],
     'INVESTIGATING'  => ['warn', 'En investigation'],
-    'RESOLVED'       => ['ok', 'RÃ©solue'],
-    'FALSE_POSITIVE' => ['neutral', 'RejetÃ©e'],
-    'IGNORED'        => ['neutral', 'IgnorÃ©e'],
+    'RESOLVED'       => ['ok', 'Résolue'],
+    'FALSE_POSITIVE' => ['neutral', 'Rejetée'],
+    'IGNORED'        => ['neutral', 'Ignorée'],
 ];
 
 $severites = [
@@ -36,11 +36,11 @@ $severites = [
 $types = [
     'SALES_SPIKE' => 'Pic de ventes', 'SALES_DROP' => 'Chute de ventes',
     'MOVEMENT_SPIKE' => 'Pic de mouvements', 'UNUSUAL_CONSUMPTION' => 'Consommation inhabituelle',
-    'INVENTORY_VARIANCE' => "Ã‰cart d'inventaire", 'SUPPLIER_DELAY_PATTERN' => 'Retards fournisseur',
-    'COST_DEVIATION' => 'Ã‰cart de coÃ»t', 'NEGATIVE_STOCK' => 'Stock nÃ©gatif',
+    'INVENTORY_VARIANCE' => "Écart d'inventaire", 'SUPPLIER_DELAY_PATTERN' => 'Retards fournisseur',
+    'COST_DEVIATION' => 'Écart de coût', 'NEGATIVE_STOCK' => 'Stock négatif',
     'EXCESS_ADJUSTMENTS' => 'Ajustements excessifs', 'RETURN_SPIKE' => 'Pic de retours',
-    'UNUSUAL_RESERVATION' => 'RÃ©servation inhabituelle', 'DEAD_STOCK' => 'Stock dormant',
-    'PRICE_ANOMALY' => 'Anomalie de prix', 'LEAD_TIME_DRIFT' => 'DÃ©rive des dÃ©lais',
+    'UNUSUAL_RESERVATION' => 'Réservation inhabituelle', 'DEAD_STOCK' => 'Stock dormant',
+    'PRICE_ANOMALY' => 'Anomalie de prix', 'LEAD_TIME_DRIFT' => 'Dérive des délais',
 ];
 
 /** Lien de pagination conservant les filtres actifs. */
@@ -57,8 +57,8 @@ $lienPage = static function (int $page) use ($filtres): string {
     <?php include __DIR__ . '/../partials/theme.php'; ?>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Anomalies â€” StockMind AI</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>ðŸ”</text></svg>">
+    <title>Anomalies — StockMind AI</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔍</text></svg>">
     <link rel="stylesheet" href="/assets/css/tokens.css">
     <link rel="stylesheet" href="/assets/css/base.css">
     <link rel="stylesheet" href="/assets/css/layout.css">
@@ -81,8 +81,8 @@ $lienPage = static function (int $page) use ($filtres): string {
         <main class="app-content" id="main">
             <div class="app-content__inner">
                 <div class="page-head">
-                    <h1>Anomalies dÃ©tectÃ©es</h1>
-                    <span class="page-head__hint"><?php echo (int) ($meta['total']  count($anomalies)); ?> anomalie(s) â€” ouvrez une fiche pour l'investiguer</span>
+                    <h1>Anomalies détectées</h1>
+                    <span class="page-head__hint"><?php echo (int) ($meta['total'] ?? count($anomalies)); ?> anomalie(s) — ouvrez une fiche pour l'investiguer</span>
                 </div>
 
                 <form class="anomaly-toolbar" method="get" action="/anomalies">
@@ -91,16 +91,16 @@ $lienPage = static function (int $page) use ($filtres): string {
                         <select class="input" id="f-status" name="status">
                             <option value="">Tous les statuts</option>
                             <?php foreach ($statuts as $code => [$variante, $libelle]): ?>
-                                <option value="<?php echo htmlspecialchars($code); ?>"<?php echo ($filtres['status']  '') === $code ? ' selected' : ''; ?>><?php echo htmlspecialchars($libelle); ?></option>
+                                <option value="<?php echo htmlspecialchars($code); ?>"<?php echo ($filtres['status'] ?? '') === $code ? ' selected' : ''; ?>><?php echo htmlspecialchars($libelle); ?></option>
                             <?php endforeach; ?>
                         </select>
                     </div>
                     <div class="field">
-                        <label class="field__label" for="f-severity">SÃ©vÃ©ritÃ©</label>
+                        <label class="field__label" for="f-severity">Sévérité</label>
                         <select class="input" id="f-severity" name="severity">
-                            <option value="">Toutes les sÃ©vÃ©ritÃ©s</option>
+                            <option value="">Toutes les sévérités</option>
                             <?php foreach ($severites as $code => [$variante, $libelle]): ?>
-                                <option value="<?php echo htmlspecialchars($code); ?>"<?php echo ($filtres['severity']  '') === $code ? ' selected' : ''; ?>><?php echo htmlspecialchars($libelle); ?></option>
+                                <option value="<?php echo htmlspecialchars($code); ?>"<?php echo ($filtres['severity'] ?? '') === $code ? ' selected' : ''; ?>><?php echo htmlspecialchars($libelle); ?></option>
                             <?php endforeach; ?>
                         </select>
                     </div>
@@ -109,7 +109,7 @@ $lienPage = static function (int $page) use ($filtres): string {
                         <select class="input" id="f-type" name="anomaly_type">
                             <option value="">Tous les types</option>
                             <?php foreach ($types as $code => $libelle): ?>
-                                <option value="<?php echo htmlspecialchars($code); ?>"<?php echo ($filtres['anomaly_type']  '') === $code ? ' selected' : ''; ?>><?php echo htmlspecialchars($libelle); ?></option>
+                                <option value="<?php echo htmlspecialchars($code); ?>"<?php echo ($filtres['anomaly_type'] ?? '') === $code ? ' selected' : ''; ?>><?php echo htmlspecialchars($libelle); ?></option>
                             <?php endforeach; ?>
                         </select>
                     </div>
@@ -117,61 +117,61 @@ $lienPage = static function (int $page) use ($filtres): string {
                         <button class="btn btn--sm btn--primary" type="submit">Filtrer</button>
                     </div>
                     <?php if ($filtres !== []): ?>
-                        <a class="btn btn--sm btn--ghost" href="/anomalies">RÃ©initialiser</a>
+                        <a class="btn btn--sm btn--ghost" href="/anomalies">Réinitialiser</a>
                     <?php endif; ?>
                 </form>
 
                 <?php if (empty($anomalies)): ?>
-                    <div class="table-wrap"><p class="empty-state">Aucune anomalie ne correspond Ã  ces filtres.</p></div>
+                    <div class="table-wrap"><p class="empty-state">Aucune anomalie ne correspond à ces filtres.</p></div>
                 <?php else: ?>
                     <div class="table-wrap">
                         <table class="table">
                             <thead>
                                 <tr>
-                                    <th scope="col">RÃ©fÃ©rence</th>
+                                    <th scope="col">Référence</th>
                                     <th scope="col">Anomalie</th>
                                     <th scope="col">Produit</th>
-                                    <th scope="col">SÃ©vÃ©ritÃ©</th>
+                                    <th scope="col">Sévérité</th>
                                     <th scope="col">Statut</th>
-                                    <th scope="col">DÃ©tectÃ©e le</th>
+                                    <th scope="col">Détectée le</th>
                                     <th scope="col">Action</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 <?php foreach ($anomalies as $a): ?>
-                                    <?php [$sevS, $libS] = $statuts[$a['status']  '']  ['neutral', (string) ($a['status']  'â€”')]; ?>
-                                    <?php [$sevR, $libR] = $severites[$a['severity']  '']  ['neutral', (string) ($a['severity']  'â€”')]; ?>
+                                    <?php [$sevS, $libS] = $statuts[$a['status'] ?? ''] ?? ['neutral', (string) ($a['status'] ?? '—')]; ?>
+                                    <?php [$sevR, $libR] = $severites[$a['severity'] ?? ''] ?? ['neutral', (string) ($a['severity'] ?? '—')]; ?>
                                     <tr>
-                                        <td class="mono"><?php echo htmlspecialchars((string) ($a['reference']  'â€”')); ?></td>
+                                        <td class="mono"><?php echo htmlspecialchars((string) ($a['reference'] ?? '—')); ?></td>
                                         <td>
-                                            <div class="anomaly-title"><?php echo htmlspecialchars((string) ($a['title']  'â€”')); ?></div>
-                                            <div class="anomaly-desc"><?php echo htmlspecialchars(mb_substr((string) ($a['description']  ''), 0, 120)); ?></div>
+                                            <div class="anomaly-title"><?php echo htmlspecialchars((string) ($a['title'] ?? '—')); ?></div>
+                                            <div class="anomaly-desc"><?php echo htmlspecialchars(mb_substr((string) ($a['description'] ?? ''), 0, 120)); ?></div>
                                         </td>
                                         <td>
                                             <?php if (!empty($a['sku'])): ?>
                                                 <?php echo htmlspecialchars((string) $a['sku']); ?><br>
-                                                <span class="text-3" style="font-size: var(--fs-12);"><?php echo htmlspecialchars((string) ($a['product_name']  '')); ?></span>
+                                                <span class="text-3" style="font-size: var(--fs-12);"><?php echo htmlspecialchars((string) ($a['product_name'] ?? '')); ?></span>
                                             <?php else: ?>
-                                                <span class="text-3">â€”</span>
+                                                <span class="text-3">—</span>
                                             <?php endif; ?>
                                         </td>
                                         <td><span class="status-pill status-pill--<?php echo htmlspecialchars($sevR); ?>"><span class="dot"></span><?php echo htmlspecialchars($libR); ?></span></td>
                                         <td><span class="status-pill status-pill--<?php echo htmlspecialchars($sevS); ?>"><span class="dot"></span><?php echo htmlspecialchars($libS); ?></span></td>
-                                        <td><?php echo htmlspecialchars((string) ($a['detected_at']  'â€”')); ?></td>
+                                        <td><?php echo htmlspecialchars((string) ($a['detected_at'] ?? '—')); ?></td>
                                         <td><a class="btn btn--sm btn--secondary" href="/anomalies/<?php echo (int) $a['id']; ?>">Consulter</a></td>
                                     </tr>
                                 <?php endforeach; ?>
                             </tbody>
                         </table>
                     </div>
-                    <?php if ((int) ($meta['total_pages']  1) > 1): ?>
+                    <?php if ((int) ($meta['total_pages'] ?? 1) > 1): ?>
                         <div class="pagination">
-                            <span class="pagination__count">Page <?php echo (int) ($meta['page']  1); ?>/<?php echo (int) ($meta['total_pages']  1); ?></span>
+                            <span class="pagination__count">Page <?php echo (int) ($meta['page'] ?? 1); ?>/<?php echo (int) ($meta['total_pages'] ?? 1); ?></span>
                             <div class="pagination__nav">
-                                <?php if ((int) ($meta['page']  1) > 1): ?>
-                                    <a class="btn btn--sm btn--secondary" href="<?php echo htmlspecialchars($lienPage((int) $meta['page'] - 1)); ?>">PrÃ©cÃ©dent</a>
+                                <?php if ((int) ($meta['page'] ?? 1) > 1): ?>
+                                    <a class="btn btn--sm btn--secondary" href="<?php echo htmlspecialchars($lienPage((int) $meta['page'] - 1)); ?>">Précédent</a>
                                 <?php endif; ?>
-                                <?php if ((int) ($meta['page']  1) < (int) $meta['total_pages']): ?>
+                                <?php if ((int) ($meta['page'] ?? 1) < (int) $meta['total_pages']): ?>
                                     <a class="btn btn--sm btn--primary" href="<?php echo htmlspecialchars($lienPage((int) $meta['page'] + 1)); ?>">Suivant</a>
                                 <?php endif; ?>
                             </div>

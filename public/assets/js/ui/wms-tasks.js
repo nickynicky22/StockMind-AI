@@ -54,7 +54,7 @@ document.addEventListener('click', async (event) => {
         toast({ title: 'Action enregistrée', text: MESSAGES[action] ?? 'Mise à jour effectuée.', variant: 'success' });
         setTimeout(() => window.location.reload(), 500);
     } catch (err) {
-        toast({ title: 'Action refusée', text: err?.message ?? 'L\'opération a été annulée.', variant: 'danger' });
+        toast({ title: 'Action refusée', text: err?.message ?? "L'opération a été annulée.", variant: 'danger' });
         bouton.disabled = false;
     }
 });

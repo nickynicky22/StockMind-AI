@@ -1,11 +1,11 @@
-﻿<?php
+<?php
 /**
- * Barre supÃ©rieure partagÃ©e par les pages mÃ©tier â€” StockMind AI
+ * Barre supérieure partagée par les pages métier — StockMind AI
  * Style: Deep Midnight Utilitarianism & Telemetry Precision
  *
- * Variable attendue : $scope â€” libellÃ© de la page courante.
+ * Variable attendue : $scope — libellé de la page courante.
  */
-$scope = $scope  'StockMind AI';
+$scope = $scope ?? 'StockMind AI';
 ?>
         <header class="app-topbar">
             <div class="app-topbar__left">
@@ -21,7 +21,7 @@ $scope = $scope  'StockMind AI';
                     <span class="topbar-breadcrumb__current"><?php echo htmlspecialchars($scope); ?></span>
                 </div>
                 <!-- Indicateur Copilot IA -->
-                <div class="topbar-ai-badge" title="Moteur prÃ©dictif et copilote IA actifs">
+                <div class="topbar-ai-badge" title="Moteur prédictif et copilote IA actifs">
                     <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
                     </svg>
@@ -35,7 +35,7 @@ $scope = $scope  'StockMind AI';
                         <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
                     </svg>
                     <input type="search" class="topbar-search__input" placeholder="Rechercher SKU, lot, emplacement, commande..." aria-label="Recherche globale">
-                    <kbd class="topbar-search__kbd">âŒ˜K</kbd>
+                    <kbd class="topbar-search__kbd">⌘K</kbd>
                 </div>
             </div>
             <div class="app-topbar__right">
@@ -47,20 +47,20 @@ $scope = $scope  'StockMind AI';
                     </svg>
                     <span class="topbar-notif-dot" aria-hidden="true"></span>
                 </button>
-                <!-- Bascule de thÃ¨me -->
-                <button class="btn btn--icon btn--sm" id="theme-selector" type="button" title="Basculer clair / sombre" aria-label="Basculer le thÃ¨me">
+                <!-- Bascule de thème -->
+                <button class="btn btn--icon btn--sm" id="theme-selector" type="button" title="Basculer clair / sombre" aria-label="Basculer le thème">
                     <svg class="icon topbar-theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/>
                     </svg>
                 </button>
-                <!-- Profil utilisateur opÃ©rationnel -->
+                <!-- Profil utilisateur opérationnel -->
                 <div class="user-chip" role="button" tabindex="0" aria-label="Menu utilisateur">
                     <div class="user-chip__avatar">
                         <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/>
                         </svg>
                     </div>
-                    <span class="user-chip__text"><?php echo htmlspecialchars(\App\Core\Auth::user()['first_name']  'OpÃ©rateur'); ?></span>
+                    <span class="user-chip__text"><?php echo htmlspecialchars(\App\Core\Auth::user()['first_name'] ?? 'Opérateur'); ?></span>
                     <svg class="icon icon--sm user-chip__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <path d="M6 9l6 6 6-6"/>
                     </svg>
