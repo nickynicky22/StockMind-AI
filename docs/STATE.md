@@ -99,7 +99,7 @@ démonstration.
 - **Thème** : `app/views/partials/theme.php` est inclus par toutes les vues ;
   aucune copie inline du script ne subsiste.
 - **Suites** : smoke 12/12, services 36/36, e2e 141/141, sécurité 37, perf 12,
-  PHPUnit 87 tests / 220 assertions, OpenAPI cohérente, archive 259 fichiers
+  PHPUnit 95 tests / 233 assertions, OpenAPI cohérente, archive 259 fichiers
   (261 entrées) et `package.php --check` sans écart.
 
 ## Limites connues

@@ -20,11 +20,11 @@ sessions par inactivité.
 | Amorçage | `app/Core/Application.php` | Configuration, erreurs, session, routes, envoi |
 | Configuration | `app/Core/Config.php`, `.env` | Valeurs par défaut et surcharge par environnement |
 | Routeur | `app/Core/Router.php` | Routes REST, permissions, CSRF, paramètres |
-| Base de données | `app/Core/Database.php`, `database/schema.sql` | PDO, transactions, 64 tables |
+| Base de données | `app/Core/Database.php`, `database/schema.sql` | PDO, transactions, 65 tables |
 | Modules | `app/Modules/` | 7 contrôleurs : Auth, Admin, Catalogue, Stock, Flux, IA, Dashboard |
 | Services | `app/Services/` | 15 classes métier, dont 2 ajoutées ici |
 
-Le schéma contient 64 tables. Les scripts `cli/install.php --schema` et
+Le schéma contient 65 tables. Les scripts `cli/install.php --schema` et
 `--seed` installent la base de développement et le jeu de démonstration.
 
 ## 3.3.2 Développer la logique métier
@@ -47,7 +47,7 @@ contrôleurs ne contiennent pas les calculs de stock : ils délèguent aux servi
 
 ## 3.3.3 Développer les API
 
-- 234 routes `/api`, toutes en JSON.
+- 240 routes `/api`, toutes en JSON.
 - Méthodes REST : `GET`, `POST`, `PUT`, `PATCH`, `DELETE`.
 - Réponses normalisées : `{success, data, meta, message}` ou `{success:false, error}`.
 - Pagination par `page`, `per_page`, `meta.total_pages`.
@@ -107,7 +107,7 @@ jamais renvoyé au client.
 - Chaque refus est audité par `Audit::denied`.
 - Les boutons du frontend sont masqués, mais l'API revérifie toujours.
 
-Vérification : 234 routes API, 222 protégées par une permission métier, 8 routes
+Vérification : 240 routes API, 226 protégées par une permission métier, 14 routes
 personnelles authentifiées, 4 routes publiques (santé, connexion, mot de passe
 oublié, réinitialisation). La suite E2E vérifie la matrice des rôles.
 

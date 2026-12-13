@@ -29,6 +29,7 @@ use App\Modules\DashboardController;
 use App\Services\Ai\AiReportService;
 use App\Services\AnalyticsService;
 use App\Services\ExportService;
+use App\Services\FileService;
 use App\Services\PdfReportService;
 use App\Services\ProductImportService;
 
@@ -103,11 +104,15 @@ $router->publicRoute('GET', '/', static fn (): Response => new Response(
 //  CONNEXION ET PAGES PUBLIQUES
 // =====================================================================
 
+$router->publicRoute('GET', '/login', static fn (): Response => $render(__DIR__ . '/../app/views/login.php'), 'auth.login_page');
+
 $router->publicRoute(
     'GET',
-    '/login',
-    static fn (): Response => $render(__DIR__ . '/../app/views/login.php'),
-    'auth.login_page'
+    '/register',
+    static fn (): Response => $render(__DIR__ . '/../app/views/register.php', [
+        'enabled' => Config::bool('ALLOW_SELF_REGISTRATION', false),
+    ]),
+    'auth.register_page'
 );
 
 $router->publicRoute(
@@ -121,6 +126,7 @@ $router->publicRoute(
 // session. Déclarée protégée, elle renvoyait 401 avant même de lire les
 // identifiants, ce qui rendait toute connexion impossible.
 $router->publicRoute('POST', '/api/auth/login', [AuthController::class, 'login'], 'auth.login');
+$router->publicRoute('POST', '/api/auth/register', [AuthController::class, 'register'], 'auth.register');
 $router->publicRoute('POST', '/api/auth/forgot-password', [AuthController::class, 'forgotPassword'], 'auth.forgot_password');
 $router->publicRoute('POST', '/api/auth/reset-password', [AuthController::class, 'resetPassword'], 'auth.reset_password');
 
@@ -128,6 +134,7 @@ $router->group('/api/auth', null, static function (Router $router): void {
     $router->post('/logout', [AuthController::class, 'logout'], null, 'auth.logout');
     $router->get('/me', [AuthController::class, 'me'], null, 'auth.me');
     $router->post('/password', [AuthController::class, 'changePassword'], null, 'auth.password');
+    $router->put('/profile', [AuthController::class, 'updateProfile'], null, 'auth.profile');
     $router->get('/notifications', [AuthController::class, 'notifications'], null, 'auth.notifications');
     $router->post('/notifications/read', [AuthController::class, 'markNotificationsRead'], null, 'auth.notifications.read');
     $router->get('/sessions', [AuthController::class, 'sessions'], null, 'auth.sessions');
@@ -1183,9 +1190,13 @@ $router->get('/anomalies/{id}', static function (Request $request) use ($render)
 
 $router->get('/documents', static function (Request $request) use ($render, $ctrlIA, $deballer): Response {
     $lignes = $deballer($ctrlIA->documents($request));
+    $ids = array_map(static fn (array $doc): int => (int) ($doc['id'] ?? 0), $lignes['data']);
+
     return $render(__DIR__ . '/../app/views/documents/index.php', [
         'documents' => $lignes['data'],
         'meta'      => $lignes['meta'],
+        'fichiers'  => FileService::forDocuments($ids),
+        'peutGerer' => Rbac::can('documents.update'),
     ]);
 }, 'documents.view');
 
@@ -1340,6 +1351,12 @@ $router->post('/api/documents', [IntelligenceController::class, 'createDocument'
 $router->get('/api/documents/{id}', [IntelligenceController::class, 'documentDetail'], 'documents.view', 'documents.show');
 $router->put('/api/documents/{id}', [IntelligenceController::class, 'updateDocument'], 'documents.update', 'documents.update');
 $router->delete('/api/documents/{id}', [IntelligenceController::class, 'deleteDocument'], 'documents.delete', 'documents.destroy');
+
+// --- Fichiers joints à la documentation ---------------------------
+$router->get('/api/documents/{id}/files', [\App\Modules\FileController::class, 'listForDocument'], 'documents.view', 'documents.files.index');
+$router->post('/api/documents/{id}/files', [\App\Modules\FileController::class, 'upload'], 'documents.update', 'documents.files.store');
+$router->get('/api/files/{uuid}/download', [\App\Modules\FileController::class, 'download'], 'documents.view', 'files.download');
+$router->delete('/api/files/{uuid}', [\App\Modules\FileController::class, 'destroy'], 'documents.update', 'files.destroy');
 
 // --- Alertes --------------------------------------------------------
 $router->get('/api/alerts', [IntelligenceController::class, 'alerts'], 'alerts.view', 'alerts.index');

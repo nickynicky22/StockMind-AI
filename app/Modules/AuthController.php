@@ -3,9 +3,11 @@ declare(strict_types=1);
 
 namespace App\Modules;
 
+use App\Core\Audit;
 use App\Core\Auth;
 use App\Core\Controller;
 use App\Core\Database;
+use App\Core\EventBus;
 use App\Core\Notification;
 use App\Core\Config;
 use App\Core\Request;
@@ -51,6 +53,63 @@ final class AuthController extends Controller
             'permissions' => $user['permissions'] ?? [],
             'notifications_non_lues' => Notification::unreadCount((int) $user['id']),
         ], 'Connexion réussie. Bienvenue ' . ($user['full_name'] ?? ''));
+    }
+
+    /**
+     * POST /api/auth/register — inscription libre, désactivée par défaut.
+     *
+     * Le compte est créé inactif et sans rôle : il ne peut pas se connecter
+     * tant qu'un administrateur ne l'a pas activé et ne lui a pas attribué un
+     * rôle. Une instance de production reste donc fermée par défaut.
+     */
+    public function register(Request $request): Response
+    {
+        if (!Config::bool('ALLOW_SELF_REGISTRATION', false)) {
+            return Response::forbidden('L’inscription libre est désactivée. Contactez un administrateur.');
+        }
+
+        [$ok, $data] = $this->validate($request, [
+            'username'   => 'required|string|min:3|max:60|unique:users,username',
+            'email'      => 'required|email|max:190|unique:users,email',
+            'password'   => 'required|string|password_strength:username,email|max:200',
+            'first_name' => 'required|string|max:80',
+            'last_name'  => 'required|string|max:80',
+        ], [
+            'username' => 'identifiant', 'email' => 'adresse e-mail', 'password' => 'mot de passe',
+            'first_name' => 'prénom', 'last_name' => 'nom',
+        ]);
+        if (!$ok) {
+            return $data;
+        }
+
+        $userId = Database::transaction(function () use ($data): int {
+            $id = Database::insert('users', [
+                'uuid'            => uuid(),
+                'username'        => (string) $data['username'],
+                'email'           => (string) $data['email'],
+                'password_hash'   => password_hash((string) $data['password'], PASSWORD_DEFAULT),
+                'first_name'      => (string) $data['first_name'],
+                'last_name'       => (string) $data['last_name'],
+                'avatar_color'    => '#2563eb',
+                'locale'          => 'fr',
+                'is_active'       => 0,
+                'must_change_pwd' => 1,
+            ]);
+
+            Audit::log('REGISTER', 'user', (string) $id, (string) $data['username'], 'auth', 'INFO');
+            EventBus::emit('USER_CREATED', [
+                'username' => (string) $data['username'],
+                'roles'    => [],
+                'source'   => 'SELF_REGISTRATION',
+            ], 'user', $id);
+
+            return $id;
+        });
+
+        return Response::created(
+            ['id' => $userId, 'active' => false],
+            'Compte créé. Un administrateur doit l’activer et lui attribuer un rôle avant la première connexion.'
+        );
     }
 
     /** POST /api/auth/logout */
@@ -115,6 +174,89 @@ final class AuthController extends Controller
         }
 
         return Response::success(null, $outcome['message']);
+    }
+
+    /**
+     * PUT /api/auth/profile — mise à jour de son propre profil.
+     *
+     * L'identifiant, le rôle et l'état du compte ne sont jamais modifiables par
+     * cette route : seul un administrateur peut les changer.
+     */
+    public function updateProfile(Request $request): Response
+    {
+        $userId = (int) Auth::id();
+        $before = Database::selectOne(
+            'SELECT id, email, first_name, last_name, phone, job_title, department, locale, avatar_color
+               FROM users WHERE id = :id AND deleted_at IS NULL',
+            [':id' => $userId]
+        );
+
+        if ($before === null) {
+            return Response::notFound('Utilisateur introuvable.');
+        }
+
+        $fields = array_intersect_key($request->all(), array_flip([
+            'email', 'first_name', 'last_name', 'phone', 'job_title', 'department', 'locale', 'avatar_color',
+        ]));
+
+        if ($fields === []) {
+            return Response::error('EMPTY_PAYLOAD', 'Aucun champ de profil à mettre à jour.', 422);
+        }
+
+        $errors = [];
+        foreach (['first_name', 'last_name'] as $key) {
+            if (array_key_exists($key, $fields) && (trim((string) $fields[$key]) === '' || mb_strlen((string) $fields[$key]) > 80)) {
+                $errors[$key] = ['Ce champ est obligatoire et limité à 80 caractères.'];
+            }
+        }
+
+        if (array_key_exists('email', $fields)) {
+            $email = trim((string) $fields['email']);
+            if (filter_var($email, FILTER_VALIDATE_EMAIL) === false || mb_strlen($email) > 190) {
+                $errors['email'] = ['Adresse e-mail invalide.'];
+            } else {
+                $taken = (int) Database::scalar(
+                    'SELECT COUNT(*) FROM users WHERE email = :email AND id <> :id',
+                    [':email' => $email, ':id' => $userId]
+                );
+                if ($taken > 0) {
+                    $errors['email'] = ['Cette adresse e-mail est déjà utilisée.'];
+                }
+                $fields['email'] = $email;
+            }
+        }
+
+        if (array_key_exists('avatar_color', $fields)
+            && preg_match('/^#[0-9a-fA-F]{6}$/', (string) $fields['avatar_color']) !== 1) {
+            $errors['avatar_color'] = ['Couleur d’avatar invalide.'];
+        }
+
+        if (array_key_exists('locale', $fields)
+            && !in_array((string) $fields['locale'], ['fr', 'en'], true)) {
+            $errors['locale'] = ['Langue non prise en charge.'];
+        }
+
+        foreach (['phone', 'job_title', 'department'] as $key) {
+            if (array_key_exists($key, $fields)) {
+                $fields[$key] = trim((string) $fields[$key]);
+            }
+        }
+
+        if ($errors !== []) {
+            return Response::validation($errors);
+        }
+
+        Database::update('users', $fields, 'id = :id', [':id' => $userId]);
+
+        $after = Database::selectOne(
+            'SELECT id, username, email, first_name, last_name, phone, job_title, department, locale, avatar_color
+               FROM users WHERE id = :id',
+            [':id' => $userId]
+        ) ?? [];
+
+        Audit::updated('user', (string) $userId, (string) ($before['email'] ?? 'profil'), 'PROFILE', $before, $fields);
+
+        return Response::success($after, 'Profil mis à jour.');
     }
 
     /** POST /api/auth/forgot-password — envoie un lien de réinitialisation. */

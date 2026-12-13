@@ -97,6 +97,9 @@ $error = $error ?? null;
 
         <div class="links">
             <a href="/reset-password">Mot de passe oublié ?</a>
+            <?php if (\App\Core\Config::bool('ALLOW_SELF_REGISTRATION', false)): ?>
+                · <a href="/register">Créer un compte</a>
+            <?php endif; ?>
         </div>
     </div>
 </div>

@@ -79,6 +79,8 @@ final class Config
             'MAIL_FROM'         => 'no-reply@stockmind.local',
             'MAIL_FROM_NAME'    => 'StockMind AI',
             'PASSWORD_RESET_TTL' => 60,
+            'UPLOAD_MAX_MB'    => 10,
+            'ALLOW_SELF_REGISTRATION' => false,
             'AI_ENABLED'        => true,
             'AI_PROVIDER'       => 'gemini',
             'GEMINI_API_KEY'    => '',

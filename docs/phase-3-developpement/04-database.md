@@ -7,7 +7,7 @@ index et données de test.
 
 ## But
 
-La base existait déjà avec 64 tables et 3 vues. Cette sous-phase vérifie les
+La base existait déjà avec 64 tables métier et 3 vues ; la sous-phase 3.6 a ajouté `files`. Cette sous-phase vérifie les
 structures, ajoute le versionnement des évolutions, mesure les index et
 contrôle la création d'une base neuve.
 
@@ -30,9 +30,9 @@ restauration dans une base jetable.
 
 ## 3.4.2 Créer les tables
 
-La source de vérité est `database/schema.sql` : 64 tables métier et 3 vues
+La source de vérité est `database/schema.sql` : 65 tables métier et 3 vues
 analytiques. Le suivi des migrations ajoute la table `schema_migrations`, soit
-65 tables dans une base à jour. Les scripts `stockmind_ai_demo.sql` et
+66 tables dans une base à jour. Les scripts `stockmind_ai_demo.sql` et
 `stockmind_ai_production.sql` ont été régénérés depuis ce schéma.
 
 | Domaine | Tables |
@@ -48,14 +48,14 @@ analytiques. Le suivi des migrations ajoute la table `schema_migrations`, soit
 | Inventaire | `inventories`, `inventory_lines` |
 | Événements | `events`, `alerts`, `notifications` |
 | Intelligence | `ai_conversations`, `ai_messages`, `ai_recommendations`, `ai_decisions`, `demand_forecasts`, `anomaly_detections`, `simulations`, `kpi_snapshots` |
-| Documents | `documents` |
+| Documents | `documents`, `files` |
 
 Les vues sont `v_stock_availability`, `v_expiring_stock` et
 `v_supplier_performance`.
 
 ## 3.4.3 Créer les relations
 
-La base contient 134 clés étrangères. Les chaînes principales sont :
+La base contient 136 clés étrangères. Les chaînes principales sont :
 
 ```text
 sites → warehouses → zones → racks → locations
@@ -81,7 +81,7 @@ Les règles de suppression sont choisies selon la dépendance :
 | --- | --- |
 | Clé primaire | Toutes les tables en ont une (`BIGINT UNSIGNED` auto-incrémenté ou clé de liaison) |
 | Unicité | Références de documents, SKU, code rôle, code permission, numéro de série, jeton de reset |
-| Clés étrangères | 134 contraintes InnoDB vérifiées par le serveur |
+| Clés étrangères | 136 contraintes InnoDB vérifiées par le serveur |
 | Valeurs fermées | `ENUM` pour les statuts, types, priorités et sévérités |
 | Montants | `DECIMAL(15,2)` ou `DECIMAL(18,4)` |
 | Quantités | `DECIMAL(18,4)` |
@@ -100,6 +100,7 @@ suit `AAAAMMJJ_HHMMSS_description`.
 | --- | --- |
 | `20261211_000001_baseline.sql` | Baseline : inclut `schema.sql` sans le dupliquer |
 | `20261211_000002_index_commandes_statut_date.php` | Index composites des commandes, migration conditionnelle |
+| `20261213_000001_document_files.sql` | Table `files` des pièces jointes documentaires |
 
 Commandes :
 
@@ -114,7 +115,7 @@ Fonctionnement :
 - la table `schema_migrations` enregistre la version, l'empreinte SHA-256 et la date ;
 - une migration déjà appliquée ne peut plus être modifiée : l'empreinte est vérifiée ;
 - la baseline est marquée automatiquement sur une base déjà installée, sans rejouer le schéma ;
-- sur une base vide, la baseline crée les 64 tables et les 3 vues, puis les migrations suivantes s'appliquent ;
+- sur une base vide, la baseline crée les 64 tables initiales et les 3 vues, puis les migrations suivantes s'appliquent ;
 - `cli/install.php` applique les migrations après le schéma ; la CI lance `--check` après l'installation.
 
 Les migrations sont forward-only. Une correction passe par une nouvelle
@@ -136,7 +137,7 @@ simple et idempotente quand c'est possible.
 
 | Contrôle | Résultat |
 | --- | --- |
-| Index | 313 index, aucune table sans clé primaire |
+| Index | 317 index, aucune table sans clé primaire |
 | Index dupliqués | 0 |
 | Clés étrangères non indexées | 0 |
 | Pagination | `perPage` plafonné à 200 |
@@ -173,14 +174,14 @@ compte temporaire de test de réinitialisation a été créé puis supprimé.
 
 | Contrôle | Résultat |
 | --- | --- |
-| `php cli/migrate.php --status` | 2 migrations appliquées, 0 en attente |
+| `php cli/migrate.php --status` | 3 migrations appliquées, 0 en attente |
 | `php cli/migrate.php --check` | code 0 |
-| Base neuve `stockmind_migrate_test` | 65 tables, 3 vues, 2 migrations, seconde exécution : 0 |
+| Base neuve `stockmind_migrate_test` | 66 tables, 3 vues, 3 migrations, seconde exécution : 0 |
 | `EXPLAIN` commandes filtrées par statut | index composite utilisé, aucun `filesort` |
 | Index dupliqués | 0 |
 | `php cli/install.php --schema` | OK |
-| Import du dump de production | 65 tables, 3 vues, 1 compte admin |
-| Import du dump de démonstration | 65 tables, 3 vues, 7 comptes |
+| Import du dump de production | 66 tables, 3 vues, 1 compte admin |
+| Import du dump de démonstration | 66 tables, 3 vues, 7 comptes |
 | `vendor/bin/phpunit` | 95 tests, 233 assertions |
 
 ## Limites

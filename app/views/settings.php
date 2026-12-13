@@ -100,7 +100,7 @@ $motDePasseProvisoire = (int) ($user['must_change_pwd'] ?? 0) === 1;
                                 <div class="avatar-editor__controls">
                                     <div class="avatar-editor__swatch">
                                         <?php foreach (['#4f46e5', '#0e4356', '#12556A', '#613b99', '#1c8b58', '#b3231c', '#1a6099', '#3a4650'] as $color): ?>
-                                            <span style="background-color: <?php echo $color; ?>" class="<?php echo $user['avatar_color'] ?? '' === $color ? 'active' : ''; ?>" data-color="<?php echo $color; ?>"></span>
+                                            <span style="background-color: <?php echo $color; ?>" class="<?php echo ($user['avatar_color'] ?? '') === $color ? 'active' : ''; ?>" data-color="<?php echo $color; ?>"></span>
                                         <?php endforeach; ?>
                                     </div>
                                     <div class="card-row">
@@ -119,6 +119,41 @@ $motDePasseProvisoire = (int) ($user['must_change_pwd'] ?? 0) === 1;
                                         <span class="card-row__label">Rôles</span>
                                         <span class="card-row__value"><?php echo htmlspecialchars(implode(', ', $user['roles'] ?? [])); ?></span>
                                     </div>
+
+                                    <form id="profile-form" class="card-row" novalidate>
+                                        <input type="hidden" name="_csrf" value="<?php echo htmlspecialchars(\App\Core\Auth::csrfToken()); ?>">
+                                        <input type="hidden" name="avatar_color" id="avatar_color" value="<?php echo htmlspecialchars($user['avatar_color'] ?? '#4f46e5'); ?>">
+
+                                        <div class="field">
+                                            <label class="field__label" for="first_name">Prénom</label>
+                                            <input class="field__input" id="first_name" name="first_name" type="text" maxlength="80" value="<?php echo htmlspecialchars($user['first_name'] ?? ''); ?>" required>
+                                        </div>
+                                        <div class="field">
+                                            <label class="field__label" for="last_name">Nom</label>
+                                            <input class="field__input" id="last_name" name="last_name" type="text" maxlength="80" value="<?php echo htmlspecialchars($user['last_name'] ?? ''); ?>" required>
+                                        </div>
+                                        <div class="field">
+                                            <label class="field__label" for="profile_email">E-mail</label>
+                                            <input class="field__input" id="profile_email" name="email" type="email" maxlength="190" value="<?php echo htmlspecialchars($user['email'] ?? ''); ?>" required>
+                                        </div>
+                                        <div class="field">
+                                            <label class="field__label" for="profile_phone">Téléphone</label>
+                                            <input class="field__input" id="profile_phone" name="phone" type="tel" maxlength="40" value="<?php echo htmlspecialchars($user['phone'] ?? ''); ?>">
+                                        </div>
+                                        <div class="field">
+                                            <label class="field__label" for="profile_job">Fonction</label>
+                                            <input class="field__input" id="profile_job" name="job_title" type="text" maxlength="120" value="<?php echo htmlspecialchars($user['job_title'] ?? ''); ?>">
+                                        </div>
+                                        <div class="field">
+                                            <label class="field__label" for="profile_department">Service</label>
+                                            <input class="field__input" id="profile_department" name="department" type="text" maxlength="120" value="<?php echo htmlspecialchars($user['department'] ?? ''); ?>">
+                                        </div>
+
+                                        <div class="btn-group">
+                                            <button class="btn btn--primary" type="submit" id="profile-submit">Enregistrer le profil</button>
+                                        </div>
+                                        <p class="text-12" id="profile-feedback" role="status" aria-live="polite"></p>
+                                    </form>
                                 </div>
                             </div>
                         </div>
@@ -214,12 +249,14 @@ $motDePasseProvisoire = (int) ($user['must_change_pwd'] ?? 0) === 1;
 <script>
     (function () {
         const swatches = document.querySelectorAll('.avatar-editor__swatch span');
+        const avatarInput = document.getElementById('avatar_color');
         swatches.forEach(el => {
             el.addEventListener('click', () => {
                 swatches.forEach(s => s.classList.remove('active'));
                 el.classList.add('active');
                 const preview = document.querySelector('.avatar-editor__preview');
                 preview.style.backgroundColor = el.dataset.color;
+                if (avatarInput) avatarInput.value = el.dataset.color;
             });
         });
     })();
@@ -258,6 +295,43 @@ $motDePasseProvisoire = (int) ($user['must_change_pwd'] ?? 0) === 1;
             } finally {
                 bouton.disabled = false;
                 bouton.textContent = 'Mettre à jour le mot de passe';
+            }
+        });
+    }
+</script>
+<script type="module">
+    // Mise à jour du profil : l'identifiant et le rôle restent gérés par
+    // l'administration. Le serveur revalide l'adresse e-mail et les champs.
+    import { put } from '/assets/js/core/api.js';
+
+    const profileForm = document.getElementById('profile-form');
+    const profileFeedback = document.getElementById('profile-feedback');
+    const profileSubmit = document.getElementById('profile-submit');
+
+    if (profileForm) {
+        profileForm.addEventListener('submit', async (evenement) => {
+            evenement.preventDefault();
+            profileFeedback.textContent = '';
+            profileSubmit.disabled = true;
+            profileSubmit.textContent = 'Enregistrement…';
+
+            const donnees = Object.fromEntries(new FormData(profileForm).entries());
+            delete donnees._csrf;
+
+            try {
+                const reponse = await put('/auth/profile', donnees);
+                profileFeedback.style.color = 'var(--state-success, #1c8b58)';
+                profileFeedback.textContent = reponse.message ?? 'Profil mis à jour.';
+                setTimeout(() => { window.location.reload(); }, 700);
+            } catch (erreur) {
+                profileFeedback.style.color = 'var(--state-danger, #b3231c)';
+                const details = erreur && erreur.details ? Object.values(erreur.details)[0] : null;
+                profileFeedback.textContent = Array.isArray(details)
+                    ? details[0]
+                    : (erreur && erreur.message ? erreur.message : 'La mise à jour a échoué.');
+            } finally {
+                profileSubmit.disabled = false;
+                profileSubmit.textContent = 'Enregistrer le profil';
             }
         });
     }

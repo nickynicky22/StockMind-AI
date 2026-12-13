@@ -20,6 +20,8 @@ storage/cache/*
 storage/backups/*
 !storage/backups/.gitignore
 storage/tmp/
+storage/files/*
+!storage/files/.gitignore
 *.log
 
 # --- Fichiers temporaires de test ------------------------------------------

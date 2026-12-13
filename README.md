@@ -203,13 +203,14 @@ app/
 │       ├── CopilotService.php   Copilote : intention, RAG, réponse
 │       └── IntelligenceEngine.php Moteur local : recommandations, décisions
 ├── Seeders/              Jeu de démonstration (référentiels, réseau, opérations)
-└── routes.php            305 routes déclarées avec leur permission requise
+└── routes.php            312 routes déclarées avec leur permission requise
 
 bootstrap/    Autoloader PSR-4 maison + amorçage commun (web et CLI)
 cli/          install.php, smoke-test.php, test-services.php, e2e.php
-database/     schema.sql — 65 tables (dont le suivi des migrations), 3 vues
+database/     schema.sql — 66 tables (dont le suivi des migrations), 3 vues
               migrations/ — évolutions versionnées et baseline
 public/       index.php — point d'entrée unique
+storage/files/ Pièces jointes documentaires, hors du dossier public
 storage/logs/ Journaux applicatifs
 ```
 
