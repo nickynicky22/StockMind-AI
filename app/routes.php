@@ -1466,6 +1466,7 @@ $router->post('/api/admin/users', [AdminController::class, 'createUser'], 'users
 $router->put('/api/admin/users/{id}', [AdminController::class, 'updateUser'], 'users.update', 'admin.users.update');
 $router->post('/api/admin/users/{id}/reset-password', [AdminController::class, 'resetPassword'], 'users.reset_password', 'admin.users.reset_password');
 $router->post('/api/admin/users/{id}/toggle', [AdminController::class, 'toggleUser'], 'users.update', 'admin.users.toggle');
+$router->delete('/api/admin/users/{id}/sessions', [AdminController::class, 'revokeUserSessions'], 'users.update', 'admin.users.sessions');
 $router->delete('/api/admin/users/{id}', [AdminController::class, 'deleteUser'], 'users.delete', 'admin.users.delete');
 
 $router->get('/api/admin/roles', [AdminController::class, 'roles'], 'roles.view', 'admin.roles');

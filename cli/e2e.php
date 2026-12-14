@@ -562,6 +562,7 @@ if ($customerList === [] || $warehouseId === 0) {
 
     // Produit réellement disponible : sans stock allouable, la commande naît en reliquat
     $availableProduct = null;
+    $meilleureDisponibilite = 0.0;
     foreach ($productList as $candidate) {
         $availability = $suite->request(
             'GET',
@@ -581,13 +582,15 @@ if ($customerList === [] || $warehouseId === 0) {
                 break;
             }
         }
-        if ($available >= 2) {
+        // Prendre le produit le mieux approvisionné évite qu'une suite répétée
+        // épuise le premier produit et fasse échouer le prélèvement.
+        if ($available > $meilleureDisponibilite) {
+            $meilleureDisponibilite = $available;
             $availableProduct = $candidate;
-            break;
         }
     }
 
-    if ($availableProduct === null) {
+    if ($availableProduct === null || $meilleureDisponibilite < 2) {
         $suite->fail('Produit disponible pour la vente', 'Aucun produit avec au moins 2 unités prélevables dans l\'entrepôt.');
     } else {
         // La disponibilité affichée doit être réservable : c'est la promesse

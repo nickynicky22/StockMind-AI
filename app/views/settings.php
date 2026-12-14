@@ -72,7 +72,7 @@ $motDePasseProvisoire = (int) ($user['must_change_pwd'] ?? 0) === 1;
                 <button class="btn btn--icon btn--sm" id="theme-selector" type="button" title="Basculer clair / sombre" aria-label="Basculer le thème clair ou sombre">☀️</button>
             </div>
         </header>
-        <main class="app-content" id="main">
+        <main class="app-content" id="main" tabindex="0">
             <div class="app-content__inner">
                 <?php if ($state === 'unauthorized'): ?>
                     <div class="error-banner">Session expirée — veuillez vous reconnecter.</div>

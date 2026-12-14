@@ -35,7 +35,7 @@ final class SecurityHeadersTest extends TestCase
 
     protected function tearDown(): void
     {
-        unset($_SERVER['HTTPS'], $_SERVER['HTTP_X_FORWARDED_PROTO']);
+        unset($_SERVER['HTTPS'], $_SERVER['HTTP_X_FORWARDED_PROTO'], $_SERVER['REMOTE_ADDR']);
     }
 
     public function testLesEnTetesAttendusSontTousPresents(): void
@@ -94,11 +94,12 @@ final class SecurityHeadersTest extends TestCase
         self::assertArrayHasKey('Strict-Transport-Security', self::entetes('x'));
     }
 
-    public function testHstsEstEmisDerriereUnProxyTerminateurTls(): void
+    public function testHstsNestPasEmisDerriereUnProxyNonDeclare(): void
     {
+        $_SERVER['REMOTE_ADDR'] = '203.0.113.10';
         $_SERVER['HTTP_X_FORWARDED_PROTO'] = 'https';
 
-        self::assertArrayHasKey('Strict-Transport-Security', self::entetes('x'));
+        self::assertArrayNotHasKey('Strict-Transport-Security', self::entetes('x'));
     }
 
     public function testLeNonceEstAjouteAuxScriptsEtStyles(): void

@@ -252,6 +252,28 @@ final class AdminController extends Controller
         return Response::success(['is_active' => $newState], $newState === 1 ? 'Compte réactivé.' : 'Compte désactivé.');
     }
 
+    /** DELETE /api/admin/users/{id}/sessions — ferme toutes les sessions du compte. */
+    public function revokeUserSessions(Request $request, string $id): Response
+    {
+        $user = Database::selectOne(
+            'SELECT username FROM users WHERE id = :id AND deleted_at IS NULL',
+            [':id' => $id]
+        );
+        if ($user === null) {
+            return Response::notFound('Utilisateur introuvable.');
+        }
+        if ((int) $id === (int) Auth::id()) {
+            return Response::conflict('Utilisez la déconnexion pour fermer votre propre session.');
+        }
+
+        $closed = Database::delete('user_sessions', 'user_id = :id', [':id' => (int) $id]);
+        Audit::log('SESSIONS_REVOKE', 'user', (string) $id, (string) $user['username'], 'ADMIN', 'WARNING', null, [
+            'sessions_fermees' => $closed,
+        ]);
+
+        return Response::success(['sessions_fermees' => $closed], 'Sessions du compte fermées.');
+    }
+
     /** DELETE /api/admin/users/{id} */
     public function deleteUser(Request $request, string $id): Response
     {

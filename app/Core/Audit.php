@@ -205,13 +205,7 @@ final class Audit
 
     private static function ip(): string
     {
-        foreach (['HTTP_X_FORWARDED_FOR', 'HTTP_X_REAL_IP', 'REMOTE_ADDR'] as $header) {
-            $value = $_SERVER[$header] ?? null;
-            if (is_string($value) && $value !== '') {
-                return substr(trim(explode(',', $value)[0]), 0, 45);
-            }
-        }
-        return '0.0.0.0';
+        return substr(ClientIp::fromServer($_SERVER), 0, 45);
     }
 
     /** Référence courte et unique pour retrouver une entrée dans les journaux. */

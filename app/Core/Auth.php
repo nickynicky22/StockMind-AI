@@ -44,8 +44,13 @@ final class Auth
             return;
         }
 
-        $secure = (($_SERVER['HTTPS'] ?? '') === 'on')
-            || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https');
+        ini_set('session.use_strict_mode', '1');
+        ini_set('session.use_only_cookies', '1');
+        ini_set('session.cookie_httponly', '1');
+
+        $secure = ClientIp::isSecure($_SERVER)
+            || Config::bool('SESSION_SECURE', false)
+            || Config::string('APP_ENV', 'production') === 'production';
 
         session_name(Config::string('SESSION_NAME', 'stockmind_session'));
         $host = $_SERVER['HTTP_HOST'] ?? 'localhost';
@@ -75,6 +80,23 @@ final class Auth
         $identifier = trim($identifier);
         if ($identifier === '' || $password === '') {
             return ['ok' => false, 'message' => 'Identifiant et mot de passe requis.'];
+        }
+
+        // Limite globale par adresse IP : le verrouillage par compte ne protège
+        // pas contre la tentative de milliers d'identifiants différents.
+        $maxIp = max(0, Config::int('SECURITY_MAX_IP_ATTEMPTS', 60));
+        if ($maxIp > 0 && $ip !== '' && $ip !== '0.0.0.0') {
+            $window = max(1, Config::int('SECURITY_IP_WINDOW_MINUTES', 15));
+            $since  = gmdate('Y-m-d H:i:s', time() - $window * 60);
+            $recents = (int) Database::scalar(
+                'SELECT COUNT(*) FROM login_attempts
+                  WHERE ip_address = :ip AND successful = 0 AND created_at >= :since',
+                [':ip' => $ip, ':since' => $since]
+            );
+            if ($recents >= $maxIp) {
+                self::recordAttempt($identifier, $ip, false, 'ip_rate_limited');
+                return ['ok' => false, 'message' => 'Trop de tentatives depuis cette adresse. Réessayez plus tard.'];
+            }
         }
 
         $user = Database::selectOne(
@@ -145,6 +167,18 @@ final class Auth
     }
 
     /** Ouvre la session pour un utilisateur donné. */
+    /**
+     * Empreinte de la session stockée en base.
+     *
+     * L'identifiant de cookie n'est jamais écrit tel quel : une copie de la
+     * table user_sessions ne permet donc pas de rejouer une session.
+     */
+    public static function sessionFingerprint(): string
+    {
+        $id = session_id();
+        return is_string($id) && $id !== '' ? hash('sha256', $id) : '';
+    }
+
     public static function login(int $userId, string $ip = '', string $userAgent = ''): void
     {
         self::startSession();
@@ -171,7 +205,7 @@ final class Auth
         // Historique des sessions (visibilité administrateur)
         try {
             Database::insert('user_sessions', [
-                'id'            => session_id(),
+                'id'            => self::sessionFingerprint(),
                 'user_id'       => $userId,
                 'ip_address'    => $ip !== '' ? $ip : null,
                 'user_agent'    => $userAgent !== '' ? $userAgent : null,
@@ -197,7 +231,7 @@ final class Auth
         $userId = $_SESSION['user_id'] ?? null;
         if ($userId !== null) {
             try {
-                Database::delete('user_sessions', 'id = :id', [':id' => session_id()]);
+                Database::delete('user_sessions', 'id = :id', [':id' => self::sessionFingerprint()]);
             } catch (\Throwable $e) {
                 Logger::warning('Session non supprimée', ['error' => $e->getMessage()]);
             }
@@ -207,7 +241,14 @@ final class Auth
         $_SESSION = [];
         if (ini_get('session.use_cookies')) {
             $params = session_get_cookie_params();
-            setcookie(session_name(), '', time() - 42000, $params['path'], $params['domain'], (bool) $params['secure'], (bool) $params['httponly']);
+            setcookie(session_name(), '', [
+                'expires'  => time() - 42000,
+                'path'     => $params['path'],
+                'domain'   => $params['domain'],
+                'secure'   => (bool) $params['secure'],
+                'httponly' => true,
+                'samesite' => 'Lax',
+            ]);
         }
         session_destroy();
 
@@ -239,6 +280,23 @@ final class Auth
 
         $userId = self::isCli() ? null : ($_SESSION['user_id'] ?? null);
         if ($userId === null) {
+            return self::$user = null;
+        }
+
+        // Une session doit exister en base et ne pas être expirée. Cela rend
+        // effective la révocation administrative d'une session ou d'un compte.
+        $sessionKey = self::sessionFingerprint();
+        if ($sessionKey === '') {
+            self::logout();
+            return self::$user = null;
+        }
+        $sessionRow = Database::selectOne(
+            'SELECT id FROM user_sessions
+              WHERE id = :sid AND user_id = :uid AND expires_at > NOW() LIMIT 1',
+            [':sid' => $sessionKey, ':uid' => $userId]
+        );
+        if ($sessionRow === null) {
+            self::logout();
             return self::$user = null;
         }
 
@@ -402,12 +460,38 @@ final class Auth
             return ['ok' => false, 'message' => $erreur, 'field' => 'new_password'];
         }
 
-        Database::update(
-            'users',
-            ['password_hash' => password_hash($new, PASSWORD_DEFAULT), 'must_change_pwd' => 0],
-            'id = :id',
-            [':id' => $userId]
-        );
+        Database::transaction(static function () use ($userId, $new): void {
+            Database::update(
+                'users',
+                [
+                    'password_hash'   => password_hash($new, PASSWORD_DEFAULT),
+                    'must_change_pwd' => 0,
+                    'failed_attempts' => 0,
+                    'locked_until'    => null,
+                ],
+                'id = :id',
+                [':id' => $userId]
+            );
+
+            // Les autres sessions et les anciens liens de réinitialisation ne
+            // doivent plus être utilisables après un changement de mot de passe.
+            $sid = self::sessionFingerprint();
+            if ($sid !== '') {
+                Database::delete(
+                    'user_sessions',
+                    'user_id = :id AND id <> :sid',
+                    [':id' => $userId, ':sid' => $sid]
+                );
+            } else {
+                Database::delete('user_sessions', 'user_id = :id', [':id' => $userId]);
+            }
+            Database::update(
+                'password_resets',
+                ['used_at' => gmdate('Y-m-d H:i:s')],
+                'user_id = :id AND used_at IS NULL',
+                [':id' => $userId]
+            );
+        });
 
         Audit::log('PASSWORD_CHANGE', 'users', (string) $userId, 'Mot de passe modifié', 'auth', 'NOTICE');
         return ['ok' => true, 'message' => 'Mot de passe modifié avec succès.'];

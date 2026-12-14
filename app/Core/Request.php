@@ -154,14 +154,13 @@ final class Request
 
     public function ip(): string
     {
-        foreach (['HTTP_X_FORWARDED_FOR', 'HTTP_X_REAL_IP', 'REMOTE_ADDR'] as $header) {
-            $value = $this->server[$header] ?? null;
-            if (is_string($value) && $value !== '') {
-                $parts = explode(',', $value);
-                return trim($parts[0]);
-            }
-        }
-        return '0.0.0.0';
+        return ClientIp::fromServer($this->server);
+    }
+
+    /** Vrai si la requête arrive réellement en HTTPS (proxy de confiance inclus). */
+    public function isSecure(): bool
+    {
+        return ClientIp::isSecure($this->server);
     }
 
     public function userAgent(): string
@@ -176,9 +175,26 @@ final class Request
         if ($origin === null) {
             return true; // requêtes same-origin sans en-tête Origin
         }
-        $host = $this->server['HTTP_HOST'] ?? '';
-        $originHost = parse_url((string) $origin, PHP_URL_HOST);
-        return $originHost !== null && strcasecmp((string) $originHost, explode(':', $host)[0]) === 0;
+
+        $parts = parse_url((string) $origin);
+        if (!is_array($parts) || !isset($parts['host'], $parts['scheme'])) {
+            return false;
+        }
+
+        $hostHeader = (string) ($this->server['HTTP_HOST'] ?? '');
+        $hostParts  = parse_url('http://' . $hostHeader);
+        if (!is_array($hostParts) || !isset($hostParts['host'])) {
+            return false;
+        }
+
+        $originScheme = strtolower((string) $parts['scheme']);
+        $requestScheme = $this->isSecure() ? 'https' : 'http';
+        $originPort = (int) ($parts['port'] ?? ($originScheme === 'https' ? 443 : 80));
+        $requestPort = (int) ($hostParts['port'] ?? ($requestScheme === 'https' ? 443 : 80));
+
+        return $originScheme === $requestScheme
+            && strcasecmp((string) $parts['host'], (string) $hostParts['host']) === 0
+            && $originPort === $requestPort;
     }
 
     /**

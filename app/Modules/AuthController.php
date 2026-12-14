@@ -341,20 +341,23 @@ final class AuthController extends Controller
         return Response::success(['non_lues' => Notification::unreadCount($userId)], 'Notifications marquées comme lues.');
     }
 
-    /** GET /api/auth/sessions — sessions actives (visibilité de sécurité) */
+    /** GET /api/auth/sessions — sessions actives du compte courant uniquement. */
     public function sessions(Request $request): Response
     {
+        $userId = (int) Auth::id();
+        $current = Auth::sessionFingerprint();
+
         $sessions = Database::select(
-            'SELECT s.id, s.ip_address, s.user_agent, s.created_at, s.last_activity,
-                    u.username, u.first_name, u.last_name
+            'SELECT s.id, s.ip_address, s.user_agent, s.created_at, s.last_activity, s.expires_at
              FROM user_sessions s
-             JOIN users u ON u.id = s.user_id
-             WHERE s.expires_at > NOW()
-             ORDER BY s.last_activity DESC LIMIT 50'
+             WHERE s.user_id = :uid AND s.expires_at > NOW()
+             ORDER BY s.last_activity DESC LIMIT 50',
+            [':uid' => $userId]
         );
 
-        // Les identifiants de session ne sont jamais exposés en clair
+        // Les identifiants de session ne sont jamais exposés en clair.
         foreach ($sessions as &$session) {
+            $session['courante'] = is_string($current) && $session['id'] === $current;
             $session['id'] = substr((string) $session['id'], 0, 8) . '…';
         }
         unset($session);

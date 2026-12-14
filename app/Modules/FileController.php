@@ -82,6 +82,7 @@ final class FileController extends Controller
             'Content-Length' => (string) strlen($content),
             'Content-Disposition' => 'attachment; filename="' . $ascii . '"; filename*=UTF-8\'\'' . rawurlencode($name),
             'X-Content-Type-Options' => 'nosniff',
+            'X-Download-Options' => 'noopen',
             'Cache-Control' => 'private, no-store',
         ]);
     }

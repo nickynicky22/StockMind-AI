@@ -75,6 +75,9 @@ final class Config
             'DB_CHARSET'        => 'utf8mb4',
             'SESSION_NAME'      => 'stockmind_session',
             'SESSION_LIFETIME'  => 7200,
+            'SESSION_SECURE'    => false,
+            'TRUST_PROXY_HEADERS' => false,
+            'TRUSTED_PROXIES'     => '',
             'MAIL_DRIVER'       => 'log',
             'MAIL_FROM'         => 'no-reply@stockmind.local',
             'MAIL_FROM_NAME'    => 'StockMind AI',
@@ -90,6 +93,8 @@ final class Config
             'AI_TIMEOUT'        => 45,
             'SECURITY_MAX_LOGIN_ATTEMPTS' => 5,
             'SECURITY_LOCK_MINUTES'       => 15,
+            'SECURITY_MAX_IP_ATTEMPTS'    => 60,
+            'SECURITY_IP_WINDOW_MINUTES'  => 15,
             // Force le renouvellement du mot de passe des comptes créés par
             // l'installateur : les identifiants de démonstration ne peuvent pas
             // rester en service.

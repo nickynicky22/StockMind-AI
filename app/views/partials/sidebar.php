@@ -98,10 +98,10 @@ $liens = [
 <style>
   .sidebar-status { display: flex; align-items: center; margin-left: auto; flex: none; }
   .sidebar-status__dot { width: 7px; height: 7px; border-radius: 50%; background-color: #10B981; box-shadow: 0 0 6px rgba(16,185,129,0.6); }
-  .sidebar-telemetry { display: flex; align-items: center; gap: 6px; padding: 6px 8px; border-radius: 6px; background: rgba(11,18,36,0.5); border: 1px solid #1E293B; font-size: 11px; }
+  .sidebar-telemetry { display: flex; align-items: center; gap: 6px; padding: 6px 8px; border-radius: 6px; background: #0B1730; border: 1px solid #1E293B; font-size: 11px; }
   .sidebar-telemetry__dot { width: 6px; height: 6px; border-radius: 50%; background-color: #48E0E8; box-shadow: 0 0 6px rgba(72,224,232,0.5); flex: none; }
-  .sidebar-telemetry__label { color: #64748B; flex: 1; }
-  .sidebar-telemetry__value { color: #10B981; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .sidebar-telemetry__label { color: #94A3B8; flex: 1; }
+  .sidebar-telemetry__value { color: #10B981; background-color: #0B1730; font-weight: 600; font-variant-numeric: tabular-nums; }
 </style>
     <aside class="app-sidebar" id="app-sidebar">
         <div class="app-sidebar__brand">

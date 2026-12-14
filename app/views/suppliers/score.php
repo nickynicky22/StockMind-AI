@@ -65,7 +65,7 @@ $derniere = $historique[0] ?? [];
     <?php include __DIR__ . '/../partials/sidebar.php'; ?>
     <div class="app-main">
         <?php $scope = 'Score fournisseur'; include __DIR__ . '/../partials/topbar.php'; ?>
-        <main class="app-content" id="main">
+        <main class="app-content" id="main" tabindex="0">
             <div class="app-content__inner">
                 <div class="page-head">
                     <h1><?php echo htmlspecialchars((string) ($fournisseur['name'] ?? 'Fournisseur')); ?> — score</h1>

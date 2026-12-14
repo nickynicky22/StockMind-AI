@@ -77,7 +77,7 @@ $scope = $scope ?? 'StockMind AI';
           .topbar-search { position: relative; display: flex; align-items: center; width: 340px; margin: 0; }
           .user-chip { text-decoration: none; color: inherit; }
           .topbar-search__icon { position: absolute; left: 10px; color: var(--text-3); pointer-events: none; }
-          .topbar-search__input { width: 100%; height: 34px; padding: 0 38px 0 32px; background: var(--bg-app); border: 1px solid var(--border-1); border-radius: 8px; color: var(--text-1); font-size: 13px; font-family: var(--font-body); transition: border-color var(--dur-1), box-shadow var(--dur-1); }
+          .topbar-search__input { width: 100%; height: 34px; padding: 0 38px 0 32px; background: var(--surface-2); border: 1px solid var(--border-1); border-radius: 8px; color: var(--text-1); font-size: 13px; font-family: var(--font-body); transition: border-color var(--dur-1), box-shadow var(--dur-1); }
           .topbar-search__input::placeholder { color: var(--text-3); }
           .topbar-search__input:focus { outline: none; border-color: var(--accent-electric); box-shadow: 0 0 0 1px var(--accent-electric); }
           .topbar-search__kbd { position: absolute; right: 8px; padding: 2px 5px; border-radius: 4px; background: var(--surface-2); border: 1px solid var(--border-1); color: var(--text-3); font-size: 10px; font-family: var(--font-mono); pointer-events: none; }

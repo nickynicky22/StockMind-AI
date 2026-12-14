@@ -189,8 +189,9 @@ final class Application
                 header("{$name}: {$value}");
             }
 
-            // Les réponses personnalisées ne doivent jamais être mises en cache
-            if ($response->status >= 400 || $this->request->isApi()) {
+            // Les réponses personnalisées ne doivent jamais être mises en cache.
+            // Les pages HTML contiennent des données de compte : elles non plus.
+            if ($response->status >= 400 || $this->request->isApi() || str_contains(strtolower($contentType), 'text/html')) {
                 header('Cache-Control: no-store, no-cache, must-revalidate, private');
             }
         }
@@ -215,7 +216,7 @@ final class Application
         $headers = [
             'X-Content-Type-Options'  => 'nosniff',
             'X-Frame-Options'         => 'SAMEORIGIN',
-            'X-XSS-Protection'        => '1; mode=block',
+            'X-XSS-Protection'        => '0',
             'Referrer-Policy'         => 'strict-origin-when-cross-origin',
             'Permissions-Policy'      => 'accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()',
             // Les styles en ligne (attributs style="…") ne peuvent pas porter
@@ -235,10 +236,8 @@ final class Application
             ]),
         ];
 
-        // HSTS uniquement lorsque la requête arrive réellement en HTTPS
-        $secure = (($_SERVER['HTTPS'] ?? '') === 'on')
-            || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https');
-        if ($secure) {
+        // HSTS uniquement lorsque la requête arrive réellement en HTTPS.
+        if (ClientIp::isSecure($_SERVER)) {
             $headers['Strict-Transport-Security'] = 'max-age=31536000; includeSubDomains';
         }
 

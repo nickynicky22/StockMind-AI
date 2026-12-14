@@ -36,7 +36,7 @@ $statuts = [
     <?php include __DIR__ . '/../partials/sidebar.php'; ?>
     <div class="app-main">
         <?php include __DIR__ . '/../partials/topbar.php'; ?>
-        <main class="app-content" id="main">
+        <main class="app-content" id="main" tabindex="0">
             <div class="app-content__inner">
                 <div class="page-head">
                     <div>

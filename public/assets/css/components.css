@@ -155,15 +155,15 @@
 /* --- Variante principale ------------------------------------------------ */
 
 .btn--primary {
-  background-color: var(--accent-electric);
-  border-color: var(--accent-electric);
+  background-color: var(--action-primary);
+  border-color: var(--action-primary);
   color: #ffffff;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
 }
 
 .btn--primary:hover {
-  background-color: var(--accent-electric-hover);
-  border-color: var(--accent-electric-hover);
+  background-color: var(--action-primary-hover);
+  border-color: var(--action-primary-hover);
   box-shadow: var(--glow-electric);
 }
 .btn--primary:active {

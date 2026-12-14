@@ -49,6 +49,21 @@
   border-right: 1px solid var(--border-1);
   background-color: #0B1224;
   color: var(--text-1);
+  /* Chrome toujours sombre : les jetons de texte restent lisibles sur
+     #0B1224 même quand le thème clair est actif. */
+  --text-1: #F8FAFC;
+  --text-2: #C6C6CE;
+  --text-3: #94A3B8;
+  --border-1: #1E293B;
+  --border-2: #334155;
+  --border-subtle: #1E293B;
+  --surface-1: #0B1730;
+  --surface-2: #0d1c2d;
+  --surface-3: #122131;
+  --surface-4: #14233F;
+  --surface-hover: #1c2b3c;
+  --surface-active: #273647;
+  --surface-selected: #14233F;
 }
 
 .app-sidebar__brand {
@@ -255,6 +270,21 @@
 /* --- Barre supérieure --------------------------------------------------- */
 
 .app-topbar {
+  /* Chrome toujours sombre : voir .app-sidebar. */
+  --text-1: #F8FAFC;
+  --text-2: #C6C6CE;
+  --text-3: #94A3B8;
+  --border-1: #1E293B;
+  --border-2: #334155;
+  --surface-1: #0B1730;
+  --surface-2: #0d1c2d;
+  --surface-3: #122131;
+  --surface-4: #14233F;
+  --surface-hover: #1c2b3c;
+  --surface-active: #273647;
+  --surface-selected: #14233F;
+  --signal-cyan: #48E0E8;
+  color: var(--text-1);
   position: relative;
   z-index: var(--z-header);
   display: flex;

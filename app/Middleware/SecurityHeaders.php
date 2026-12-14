@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace App\Middleware;
 
 use Closure;
+use App\Core\ClientIp;
 use App\Core\Request;
 use App\Core\Response;
 
@@ -32,19 +33,20 @@ class SecurityHeaders
         $response = $next($request);
 
         // Ajouter les en‑têtes de sécurité
-        $csp = "default-src 'self'; script-src 'self' 'nonce-{$nonce}'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self';";
+        $csp = "default-src 'self'; script-src 'self' 'nonce-{$nonce}'; style-src 'self' 'unsafe-inline'; "
+            . "img-src 'self' data:; font-src 'self' data:; connect-src 'self'; media-src 'self'; "
+            . "object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self';";
         $response->headers['Content-Security-Policy'] = $csp;
         $response->headers['X-Frame-Options'] = 'SAMEORIGIN';
         $response->headers['X-Content-Type-Options'] = 'nosniff';
         $response->headers['Referrer-Policy'] = 'strict-origin-when-cross-origin';
-        $response->headers['Permissions-Policy'] = 'camera=(), microphone=(), geolocation=()';
+        $response->headers['Permissions-Policy'] = 'camera=(), microphone=(), geolocation=(), payment=(), usb=()';
 
-        // En production, activer HSTS (préserve les sous‑domaines, pré‑chargement possible)
-        if (function_exists('app') && app()->environment('production')) {
-            $response->headers['Strict-Transport-Security'] = 'max-age=31536000; includeSubDomains; preload';
+        // HSTS uniquement sur une connexion HTTPS réelle ou un proxy déclaré.
+        if (ClientIp::isSecure($_SERVER)) {
+            $response->headers['Strict-Transport-Security'] = 'max-age=31536000; includeSubDomains';
         }
 
         return $response;
     }
 }
-?>

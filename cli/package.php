@@ -86,6 +86,7 @@ $docsDossiersAutorises = [
     'docs/phase-1-validation',
     'docs/phase-2-conception',
     'docs/phase-3-developpement',
+    'docs/phase-4-securite-tests',
 ];
 
 /** Fichiers obligatoires dans le livrable */

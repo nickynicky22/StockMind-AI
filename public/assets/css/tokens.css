@@ -130,17 +130,17 @@
 
   --text-1:            #F8FAFC;      /* texte primaire */
   --text-2:            #c6c6ce;      /* texte secondaire / atténué */
-  --text-3:            #64748B;      /* placeholder, désactivé */
+  --text-3:            #94A3B8;      /* placeholder, désactivé (contraste AA sur les surfaces sombres) */
   --text-inv:          #051424;      /* texte sur fond clair (badges inversés) */
   --text-on-primary:   #FFFFFF;      /* texte sur bouton primaire */
-  --text-link:         #3678FF;      /* liens hypertexte */
+  --text-link:         #7AA9FF;      /* liens hypertexte (contraste AA sur fond sombre) */
 
   /* ---------------------------------------------------------------------------
      4. JETONS SÉMANTIQUES — Accents & signaux
      ------------------------------------------------------------------------- */
 
-  --accent-electric:       #3678FF;  /* accentuation principale, actions primaires */
-  --accent-electric-hover: #2563EB;  /* survol de l'accent électrique */
+  --accent-electric:       #5B93FF;  /* accentuation principale, actions primaires */
+  --accent-electric-hover: #7AA9FF;  /* survol de l'accent électrique */
 
   --signal-cyan:           #48E0E8;              /* IA & télémétrie */
   --signal-cyan-dim:       rgba(72, 224, 232, 0.12);
@@ -163,11 +163,11 @@
   --state-warning-bg:      rgba(245, 158, 11, 0.12);
   --state-warning-bd:      rgba(245, 158, 11, 0.30);
 
-  --state-danger:          #EF4444;
+  --state-danger:          #F87171;
   --state-danger-bg:       rgba(239, 68, 68, 0.14);
   --state-danger-bd:       rgba(239, 68, 68, 0.30);
 
-  --state-info:            #3678FF;
+  --state-info:            #7AA9FF;
   --state-info-bg:         rgba(54, 120, 255, 0.12);
   --state-info-bd:         rgba(54, 120, 255, 0.30);
 
@@ -184,9 +184,9 @@
      6. JETONS SÉMANTIQUES — Actions primaires
      ------------------------------------------------------------------------- */
 
-  --action-primary:        #3678FF;
-  --action-primary-hover:  #2563EB;
-  --action-primary-active: #1d4ed8;
+  --action-primary:        #2563EB;
+  --action-primary-hover:  #1D4ED8;
+  --action-primary-active: #1E40AF;
   --action-primary-subtle: rgba(54, 120, 255, 0.12);
 
   /* ---------------------------------------------------------------------------
@@ -353,9 +353,9 @@
   /* Accents & signaux (réduits au thème clair) */
   --accent-electric:       var(--c-primary-600);
   --accent-electric-hover: var(--c-primary-700);
-  --signal-cyan:           #0EA5E9;
+  --signal-cyan:           #0E7490;
   --signal-cyan-dim:       rgba(14, 165, 233, 0.10);
-  --alert-coral:           #F97316;
+  --alert-coral:           #B03A0E;
   --alert-coral-dim:       rgba(249, 115, 22, 0.10);
 
   /* Actions primaires */

@@ -467,10 +467,15 @@ $secu->ok(
     'aucun \'unsafe-inline\' sur script-src'
 );
 
+$connexionCookie = $secu->http('POST', '/api/auth/login', [
+    'username' => 'admin', 'password' => MDP_DEMO,
+], true);
 $secu->ok(
     'Cookie de session HttpOnly et SameSite=Lax',
-    str_contains($repApi['headers'], 'stockmind_session=') === false || str_contains($repApi['headers'], 'HttpOnly'),
-    'vérifié à la connexion'
+    $connexionCookie['status'] === 200
+        && str_contains($connexionCookie['headers'], 'HttpOnly')
+        && preg_match('/SameSite=Lax/i', $connexionCookie['headers']) === 1,
+    'vérifié sur Set-Cookie à la connexion'
 );
 
 $repConnexion = $secu->http('GET', '/login');
@@ -487,6 +492,22 @@ $secu->ok(
 $secu->section("CSRF sur les mutations d'API");
 
 $secu->loginAdmin();
+
+// La liste des sessions est personnelle : un utilisateur ne doit pas voir les
+// identités, IP ou agents des autres comptes.
+$sessions = $secu->http('GET', '/api/auth/sessions', null, true);
+$fuiteSession = false;
+foreach ((array) ($sessions['body']['data'] ?? []) as $session) {
+    if (isset($session['username']) || isset($session['first_name']) || isset($session['last_name'])) {
+        $fuiteSession = true;
+        break;
+    }
+}
+$secu->ok(
+    'Sessions limitées au compte courant',
+    $sessions['status'] === 200 && !$fuiteSession,
+    count((array) ($sessions['body']['data'] ?? [])) . ' session(s), aucun champ d\'identité'
+);
 
 // Sans jeton de session et sans en-tête personnalisé, une mutation d'API doit
 // être refusée : c'est le seul rempart contre un formulaire émis par un autre
@@ -519,6 +540,43 @@ $secu->ok(
     $mutationAvecEnTete['status'] !== 419 && $mutationAvecEnTete['status'] < 500,
     'HTTP ' . $mutationAvecEnTete['status']
 );
+
+// La révocation administrative doit fermer réellement la session du compte.
+$suffixeRevoke = substr(md5((string) getmypid() . 'revoke' . (string) microtime(true)), 0, 6);
+$compteRevoke = 'secu_revoke_' . $suffixeRevoke;
+$creationRevoke = $secu->http('POST', '/api/admin/users', [
+    'username'   => $compteRevoke,
+    'email'      => $compteRevoke . '@test.local',
+    'password'   => 'Revoke2026!Solide',
+    'first_name' => 'Revoke',
+    'last_name'  => 'Test',
+    'role_codes' => ['ANALYST'],
+], true);
+$idRevoke = (int) ($creationRevoke['body']['data']['id'] ?? 0);
+if ($idRevoke > 0) {
+    $potRevoke = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'stockmind-revoke-' . getmypid() . '.txt';
+    @unlink($potRevoke);
+    $connexionRevoke = $secu->http('POST', '/api/auth/login', [
+        'username' => $compteRevoke, 'password' => 'Revoke2026!Solide',
+    ], true, [], true, $potRevoke);
+    $avantRevoke = $secu->http('GET', '/api/auth/me', null, true, [], true, $potRevoke);
+    $revocation = $secu->http('DELETE', '/api/admin/users/' . $idRevoke . '/sessions', null, true);
+    $apresRevoke = $secu->http('GET', '/api/auth/me', null, true, [], true, $potRevoke);
+
+    $secu->ok(
+        'Révocation administrative : session active puis fermée',
+        $connexionRevoke['status'] === 200
+            && $avantRevoke['status'] === 200
+            && $revocation['status'] === 200
+            && $apresRevoke['status'] === 401,
+        'avant=' . $avantRevoke['status'] . ', révocation=' . $revocation['status'] . ', après=' . $apresRevoke['status']
+    );
+
+    $secu->http('DELETE', '/api/admin/users/' . $idRevoke, null, true);
+    @unlink($potRevoke);
+} else {
+    $secu->ok('Révocation administrative des sessions', false, '', 'création HTTP ' . $creationRevoke['status']);
+}
 
 // =====================================================================
 //  10. POLITIQUE DE MOT DE PASSE

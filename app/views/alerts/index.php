@@ -89,7 +89,7 @@ $can = static fn (string $permission): bool => \App\Core\Rbac::can($permission);
                 </div>
             </div>
         </header>
-        <main class="app-content" id="main">
+        <main class="app-content" id="main" tabindex="0">
             <div class="app-content__inner">
                 <?php if (!empty($data['message'])): ?>
                     <div class="banner-warning"><?php echo htmlspecialchars((string) $data['message']); ?></div>

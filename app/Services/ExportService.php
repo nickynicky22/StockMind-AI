@@ -71,7 +71,7 @@ final class ExportService
                 if ($val === null) return '';
                 if (is_bool($val)) return $val ? 'Oui' : 'Non';
                 if (is_array($val)) return json_encode($val, JSON_UNESCAPED_UNICODE);
-                return (string) $val;
+                return self::formulaSafe((string) $val);
             }, array_values($row));
             fputcsv($handle, $formatted, ';');
         }
@@ -131,7 +131,7 @@ final class ExportService
                 } elseif (is_numeric($val) && !str_starts_with((string) $val, '0') || $val === '0' || $val === 0) {
                     $xml .= "    <Cell ss:StyleID=\"CellNum\"><Data ss:Type=\"Number\">" . (float) $val . "</Data></Cell>\n";
                 } else {
-                    $text = is_bool($val) ? ($val ? 'Oui' : 'Non') : (string) $val;
+                    $text = is_bool($val) ? ($val ? 'Oui' : 'Non') : self::formulaSafe((string) $val);
                     $xml .= "    <Cell ss:StyleID=\"CellText\"><Data ss:Type=\"String\">" . $escape($text) . "</Data></Cell>\n";
                 }
             }
@@ -147,6 +147,21 @@ final class ExportService
             'Content-Disposition' => "attachment; filename=\"{$filename}.xls\"",
             'Cache-Control'       => 'no-store, no-cache, must-revalidate',
         ]);
+    }
+
+    /**
+     * Neutralise une formule dans une cellule texte.
+     *
+     * Excel exécute une cellule CSV qui commence par =, +, -, @, tabulation
+     * ou retour chariot. Un guillemet simple force le texte ; les nombres
+     * négatifs restent des nombres.
+     */
+    private static function formulaSafe(string $value): string
+    {
+        $danger = preg_match('/^[=+@\t\r]/', $value) === 1
+            || (str_starts_with($value, '-') && !is_numeric($value));
+
+        return $danger ? "'" . $value : $value;
     }
 
     /** Récupère les données SQL brutes pour chaque ressource */

@@ -24,7 +24,7 @@ $lienPagination = static function (int $page) use ($meta, $search): string {
     <?php include __DIR__.'/../partials/sidebar.php'; ?>
     <div class="app-main">
         <?php $scope='Marques'; include __DIR__.'/../partials/topbar.php'; ?>
-        <main class="app-content" id="main"><div class="app-content__inner">
+        <main class="app-content" id="main" tabindex="0"><div class="app-content__inner">
             <?php if($state==='loading'): ?><div class="loading"><span class="spinner"></span>Chargement…</div>
             <?php elseif($state==='unauthorized'): ?><div class="error-banner">Session expirée.</div><script>window.location.href='/login';</script>
             <?php elseif($state==='forbidden'): ?><div class="error-banner">Permission requise : brands.view.</div>

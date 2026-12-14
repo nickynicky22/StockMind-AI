@@ -69,7 +69,7 @@ $forecasts = $forecasts ?? [];
                 <a class="btn btn--sm btn--primary" href="/tasks">Nouvelle tâche</a>
             </div>
         </header>
-        <main class="app-content" id="main">
+        <main class="app-content" id="main" tabindex="0">
             <div class="app-content__inner">
                 <?php if ($state === 'loading'): ?>
                     <div class="loading"><span class="spinner"></span>Chargement du calendrier…</div>

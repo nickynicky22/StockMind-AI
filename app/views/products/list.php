@@ -80,7 +80,7 @@ $filters = $filters ?? [];
                 <?php endif; ?>
             </div>
         </header>
-        <main class="app-content" id="main">
+        <main class="app-content" id="main" tabindex="0">
             <div class="app-content__inner">
                 <?php if ($state === 'loading'): ?>
                     <div class="loading"><span class="spinner"></span>Chargement des produits…</div>
