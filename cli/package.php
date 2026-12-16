@@ -108,6 +108,7 @@ $fichiersObligatoires = [
 /** Fichiers autorisés à la racine du livrable */
 $racineAutorisee = [
     'README.md',
+    'LICENSE',
     'composer.json',
     'composer.lock',
     'phpunit.xml',
