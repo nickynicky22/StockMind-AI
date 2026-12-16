@@ -2,7 +2,7 @@
     "name": "stockmind/stockmind-ai",
     "description": "Plateforme intelligente de gestion des stocks et de la Supply Chain (ERP/WMS) : référentiels, entrepôts, mouvements, achats, ventes, analytique et intelligence artificielle.",
     "type": "project",
-    "license": "proprietary",
+    "license": "MIT",
     "require": {
         "php": ">=8.1",
         "ext-pdo": "*",

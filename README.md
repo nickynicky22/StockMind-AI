@@ -1,5 +1,11 @@
 # StockMind AI — Plateforme intelligente de gestion des stocks et Supply Chain
 
+![CI](https://github.com/nickynicky22/StockMind-AI/actions/workflows/ci.yml/badge.svg)
+![Version](https://img.shields.io/github/v/tag/nickynicky22/StockMind-AI)
+![Licence](https://img.shields.io/github/license/nickynicky22/StockMind-AI)
+![PHP](https://img.shields.io/badge/PHP-8.1%2B-777BB4)
+![MySQL](https://img.shields.io/badge/MySQL-8.4-4479A1)
+
 Plateforme intégrée couvrant le cycle complet des stocks et de la chaîne
 logistique : référentiels, entrepôts, mouvements, achats, ventes, traçabilité,
 analytique et intelligence artificielle.
