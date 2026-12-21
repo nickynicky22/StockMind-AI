@@ -24,7 +24,7 @@ use App\Core\Database;
 require_once __DIR__ . '/../bootstrap/autoload.php';
 
 Config::load(__DIR__ . '/../.env');
-date_default_timezone_set(Config::string('APP_TIMEZONE', 'Europe/Paris'));
+date_default_timezone_set(Config::string('APP_TIMEZONE', 'Africa/Abidjan'));
 
 if (in_array('--check', $argv, true)) {
     foreach (['stockmind_ai_demo.sql', 'stockmind_ai_production.sql'] as $f) {

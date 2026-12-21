@@ -36,10 +36,10 @@ final class NetworkSeeder
     public static function siteDefinitions(): array
     {
         return [
-            ['SITE-LYON', 'Site principal de Lyon', 'WAREHOUSE', 'Lyon', '69000', 'France', 45.7640, 4.8357],
-            ['SITE-PARIS', 'Site logistique Île-de-France', 'WAREHOUSE', 'Gennevilliers', '92230', 'France', 48.9330, 2.2950],
-            ['SITE-MARSEILLE', 'Plateforme Sud', 'WAREHOUSE', 'Marseille', '13000', 'France', 43.2965, 5.3698],
-            ['SITE-SIEGE', 'Siège administratif', 'HEADQUARTERS', 'Lyon', '69002', 'France', 45.7578, 4.8320],
+            ['SITE-ABIDJAN', 'Site principal d\'Abidjan', 'WAREHOUSE', 'Abidjan', '00225', 'Côte d\'Ivoire', 5.3599, -4.0083],
+            ['SITE-SANPEDRO', 'Site logistique de San Pedro', 'WAREHOUSE', 'San Pedro', '00225', 'Côte d\'Ivoire', 4.7485, -6.6363],
+            ['SITE-BOUAKE', 'Plateforme régionale de Bouaké', 'WAREHOUSE', 'Bouaké', '00225', 'Côte d\'Ivoire', 7.6906, -5.0198],
+            ['SITE-SIEGE', 'Siège administratif d\'Abidjan', 'HEADQUARTERS', 'Abidjan', '00225', 'Côte d\'Ivoire', 5.3240, -4.0180],
         ];
     }
 
@@ -55,7 +55,7 @@ final class NetworkSeeder
                 'code' => $code, 'name' => $name, 'site_type' => $type,
                 'city' => $city, 'postal_code' => $postal, 'country' => $country,
                 'latitude' => $lat, 'longitude' => $lng,
-                'timezone' => 'Europe/Paris', 'is_active' => 1,
+                'timezone' => 'Africa/Abidjan', 'is_active' => 1,
             ]);
             $count++;
         }
@@ -65,11 +65,11 @@ final class NetworkSeeder
     public static function warehouseDefinitions(): array
     {
         return [
-            ['WH-LYON-CENTRAL', 'SITE-LYON', 'Entrepôt central de Lyon', 'CENTRAL', 'Lyon', 'France', 24000, 20000, 12000, null, null],
-            ['WH-PARIS-NORD', 'SITE-PARIS', 'Entrepôt Île-de-France Nord', 'REGIONAL', 'Gennevilliers', 'France', 15000, 12500, 8000, null, null],
-            ['WH-MARSEILLE-SUD', 'SITE-MARSEILLE', 'Plateforme logistique Sud', 'REGIONAL', 'Marseille', 'France', 11000, 9000, 6000, null, null],
-            ['WH-LYON-FROID', 'SITE-LYON', 'Chambre froide Lyon', 'COLD', 'Lyon', 'France', 2500, 1800, 900, 2.0, 6.0],
-            ['WH-LYON-TRANSIT', 'SITE-LYON', 'Zone de transit et cross-docking', 'TRANSIT', 'Lyon', 'France', 3000, 2600, 1500, null, null],
+            ['WH-ABIDJAN-CENTRAL', 'SITE-ABIDJAN', 'Entrepôt central d\'Abidjan', 'CENTRAL', 'Abidjan', 'Côte d\'Ivoire', 24000, 20000, 12000, null, null],
+            ['WH-SANPEDRO-PORT', 'SITE-SANPEDRO', 'Entrepôt portuaire de San Pedro', 'REGIONAL', 'San Pedro', 'Côte d\'Ivoire', 15000, 12500, 8000, null, null],
+            ['WH-BOUAKE-NORD', 'SITE-BOUAKE', 'Entrepôt régional de Bouaké', 'REGIONAL', 'Bouaké', 'Côte d\'Ivoire', 11000, 9000, 6000, null, null],
+            ['WH-ABIDJAN-FROID', 'SITE-ABIDJAN', 'Chambre froide d\'Abidjan', 'COLD', 'Abidjan', 'Côte d\'Ivoire', 2500, 1800, 900, 2.0, 6.0],
+            ['WH-ABIDJAN-TRANSIT', 'SITE-ABIDJAN', 'Zone de transit et cross-docking', 'TRANSIT', 'Abidjan', 'Côte d\'Ivoire', 3000, 2600, 1500, null, null],
         ];
     }
 
@@ -288,18 +288,18 @@ final class NetworkSeeder
     public static function supplierDefinitions(): array
     {
         return [
-            ['F-001', 'TechnoVision Distribution', 'TechnoVision SAS', 'Paris', 'France', 7, 30, 'EUR', 0.88, 'LOW'],
-            ['F-002', 'PowerX Industrie GmbH', 'PowerX Industrie GmbH', 'Stuttgart', 'Allemagne', 14, 45, 'EUR', 0.72, 'MEDIUM'],
-            ['F-003', 'AquaPure S.p.A.', 'AquaPure Italia S.p.A.', 'Milan', 'Italie', 12, 30, 'EUR', 0.81, 'LOW'],
-            ['F-004', 'Nordik Furniture AB', 'Nordik Furniture AB', 'Göteborg', 'Suède', 21, 60, 'EUR', 0.65, 'HIGH'],
-            ['F-005', 'SafeGuard Protection', 'SafeGuard SAS', 'Lyon', 'France', 5, 15, 'EUR', 0.93, 'LOW'],
-            ['F-006', 'PackPro Solutions BV', 'PackPro Solutions B.V.', 'Rotterdam', 'Pays-Bas', 9, 30, 'EUR', 0.86, 'LOW'],
-            ['F-007', 'NutriFarm Alimentación', 'NutriFarm S.L.', 'Valence', 'Espagne', 16, 45, 'EUR', 0.74, 'MEDIUM'],
-            ['F-008', 'RobustTools Sp. z o.o.', 'RobustTools Sp. z o.o.', 'Pozna?', 'Pologne', 18, 60, 'EUR', 0.58, 'HIGH'],
-            ['F-009', 'OmniTech Components', 'OmniTech Electronics Ltd', 'Shenzhen', 'Chine', 45, 30, 'USD', 0.61, 'HIGH'],
-            ['F-010', 'CleanLab Professional', 'CleanLab NV', 'Anvers', 'Belgique', 8, 30, 'EUR', 0.89, 'LOW'],
-            ['F-011', 'Mediterra Fresh', 'Mediterra Fresh SARL', 'Marseille', 'France', 4, 15, 'EUR', 0.91, 'LOW'],
-            ['F-012', 'EuroCable Systems', 'EuroCable Systems GmbH', 'Munich', 'Allemagne', 11, 45, 'EUR', 0.78, 'MEDIUM'],
+            ['F-001', 'IvoireTech Distribution', 'IvoireTech SARL', 'Abidjan', 'Côte d\'Ivoire', 7, 30, 'XOF', 0.88, 'LOW'],
+            ['F-002', 'AfriTools Industrie', 'AfriTools SARL', 'Bouaké', 'Côte d\'Ivoire', 14, 45, 'XOF', 0.72, 'MEDIUM'],
+            ['F-003', 'FroidIvoire Électroménager', 'FroidIvoire SARL', 'Abidjan', 'Côte d\'Ivoire', 12, 30, 'XOF', 0.81, 'LOW'],
+            ['F-004', 'Mobilier Baoulé', 'Mobilier Baoulé SARL', 'Yamoussoukro', 'Côte d\'Ivoire', 21, 60, 'XOF', 0.65, 'HIGH'],
+            ['F-005', 'Sécurité Plus CI', 'Sécurité Plus CI SARL', 'Abidjan', 'Côte d\'Ivoire', 5, 15, 'XOF', 0.93, 'LOW'],
+            ['F-006', 'Emballage Ivoire', 'Emballage Ivoire SARL', 'San Pedro', 'Côte d\'Ivoire', 9, 30, 'XOF', 0.86, 'LOW'],
+            ['F-007', 'Terroir CI Alimentation', 'Terroir CI SA', 'Korhogo', 'Côte d\'Ivoire', 16, 45, 'XOF', 0.74, 'MEDIUM'],
+            ['F-008', 'Outils Robustes CI', 'Outils Robustes CI SARL', 'Bouaké', 'Côte d\'Ivoire', 18, 60, 'XOF', 0.58, 'HIGH'],
+            ['F-009', 'Abidjan Composants', 'Abidjan Composants SARL', 'Abidjan', 'Côte d\'Ivoire', 45, 30, 'XOF', 0.61, 'HIGH'],
+            ['F-010', 'Propreté Ivoire', 'Propreté Ivoire SARL', 'Abidjan', 'Côte d\'Ivoire', 8, 30, 'XOF', 0.89, 'LOW'],
+            ['F-011', 'Frais du Littoral', 'Frais du Littoral SARL', 'San Pedro', 'Côte d\'Ivoire', 4, 15, 'XOF', 0.91, 'LOW'],
+            ['F-012', 'Câble Ivoire', 'Câble Ivoire SA', 'Yamoussoukro', 'Côte d\'Ivoire', 11, 45, 'XOF', 0.78, 'MEDIUM'],
         ];
     }
 
@@ -316,15 +316,15 @@ final class NetworkSeeder
                 'code'              => $code,
                 'name'              => $name,
                 'legal_name'        => $legal,
-                'email'             => strtolower(str_replace([' ', '.'], ['', ''], $code)) . '@fournisseur-demo.fr',
-                'phone'             => '+33 4 ' . str_pad((string) random_int(10000000, 99999999), 8, '0'),
+                'email'             => strtolower(str_replace([' ', '.'], ['', ''], $code)) . '@fournisseur-demo.ci',
+                'phone'             => self::phoneNumber(random_int(0, 99999999)),
                 'city'              => $city,
                 'country'           => $country,
                 'currency'          => $currency,
                 'payment_terms_days' => $payment,
-                'incoterm'          => $country === 'France' ? 'DAP' : 'CIF',
+                'incoterm'          => $country === 'Côte d\'Ivoire' ? 'DAP' : 'CIF',
                 'default_lead_time' => $leadTime,
-                'min_order_amount'  => 250,
+                'min_order_amount'  => 150000,
                 'rating'            => $rating,
                 'risk_level'        => $risk,
                 'status'            => 'ACTIVE',
@@ -343,21 +343,21 @@ final class NetworkSeeder
     public static function customerDefinitions(): array
     {
         return [
-            ['C-001', 'Groupe RetailMax', 'COMPANY', 'Paris', 'France', 'Grande distribution', 250000],
-            ['C-002', 'Bureautique Pro SARL', 'COMPANY', 'Lyon', 'France', 'Revendeur B2B', 120000],
-            ['C-003', 'Hôtel Le Panorama', 'COMPANY', 'Nice', 'France', 'Hôtellerie', 60000],
-            ['C-004', 'Industries Martin & Fils', 'COMPANY', 'Grenoble', 'France', 'Industrie', 180000],
-            ['C-005', 'Clinique Saint-Michel', 'COMPANY', 'Toulouse', 'France', 'Santé', 95000],
-            ['C-006', 'Résidences Les Cèdres', 'COMPANY', 'Bordeaux', 'France', 'Immobilier', 45000],
-            ['C-007', 'TechHub Coworking', 'COMPANY', 'Lille', 'France', 'Espaces de travail', 35000],
-            ['C-008', 'Distri Sud SAS', 'RESELLER', 'Marseille', 'France', 'Distributeur', 200000],
-            ['C-009', 'Restaurant Le Gourmet', 'COMPANY', 'Lyon', 'France', 'Restauration', 25000],
-            ['C-010', 'Municipalité de Villeurbanne', 'PUBLIC', 'Villeurbanne', 'France', 'Secteur public', 150000],
-            ['C-011', 'Atelier Créatif Dubois', 'COMPANY', 'Nantes', 'France', 'Artisanat', 30000],
-            ['C-012', 'Logistique Atlantique', 'COMPANY', 'Rennes', 'France', 'Transport', 110000],
-            ['C-013', 'Coopérative Agricole Sud', 'COMPANY', 'Avignon', 'France', 'Agriculture', 85000],
-            ['C-014', 'Centre Commercial Part-Dieu', 'COMPANY', 'Lyon', 'France', 'Commerce', 160000],
-            ['C-015', 'École Supérieure Technique', 'PUBLIC', 'Grenoble', 'France', 'Éducation', 40000],
+            ['C-001', 'Groupe RetailMax CI', 'COMPANY', 'Abidjan', 'Côte d\'Ivoire', 'Grande distribution', 164000000],
+            ['C-002', 'Bureautique Pro Abidjan', 'COMPANY', 'Abidjan', 'Côte d\'Ivoire', 'Revendeur B2B', 79000000],
+            ['C-003', 'Hôtel Le Panorama', 'COMPANY', 'Assinie', 'Côte d\'Ivoire', 'Hôtellerie', 40000000],
+            ['C-004', 'Industries Kouassi & Fils', 'COMPANY', 'Bouaké', 'Côte d\'Ivoire', 'Industrie', 118000000],
+            ['C-005', 'Clinique Saint-Michel d\'Abidjan', 'COMPANY', 'Abidjan', 'Côte d\'Ivoire', 'Santé', 62000000],
+            ['C-006', 'Résidences Les Palmiers', 'COMPANY', 'Abidjan', 'Côte d\'Ivoire', 'Immobilier', 30000000],
+            ['C-007', 'TechHub Cocody', 'COMPANY', 'Abidjan', 'Côte d\'Ivoire', 'Espaces de travail', 23000000],
+            ['C-008', 'Distri Sud San Pedro', 'RESELLER', 'San Pedro', 'Côte d\'Ivoire', 'Distributeur', 131000000],
+            ['C-009', 'Restaurant Le Maquis d\'Or', 'COMPANY', 'Yamoussoukro', 'Côte d\'Ivoire', 'Restauration', 16000000],
+            ['C-010', 'Mairie de Yopougon', 'PUBLIC', 'Abidjan', 'Côte d\'Ivoire', 'Secteur public', 98000000],
+            ['C-011', 'Atelier Créatif Akissi', 'COMPANY', 'Abidjan', 'Côte d\'Ivoire', 'Artisanat', 20000000],
+            ['C-012', 'Logistique Littoral CI', 'COMPANY', 'San Pedro', 'Côte d\'Ivoire', 'Transport', 72000000],
+            ['C-013', 'Coopérative Agricole de Daloa', 'COMPANY', 'Daloa', 'Côte d\'Ivoire', 'Agriculture', 56000000],
+            ['C-014', 'Centre Commercial Cap Nord', 'COMPANY', 'Korhogo', 'Côte d\'Ivoire', 'Commerce', 105000000],
+            ['C-015', 'École Supérieure Technique de Bouaké', 'PUBLIC', 'Bouaké', 'Côte d\'Ivoire', 'Éducation', 26000000],
         ];
     }
 
@@ -374,11 +374,11 @@ final class NetworkSeeder
                 'code'               => $code,
                 'name'               => $name,
                 'customer_type'      => $type,
-                'email'              => 'contact@' . strtolower(preg_replace('/[^a-z0-9]/i', '', $code)) . '-client.fr',
-                'phone'              => '+33 ' . random_int(1, 9) . ' ' . str_pad((string) random_int(10000000, 99999999), 8, '0'),
+                'email'              => 'contact@' . strtolower(preg_replace('/[^a-z0-9]/i', '', $code)) . '-client.ci',
+                'phone'              => self::phoneNumber(random_int(0, 99999999)),
                 'city'               => $city,
                 'country'            => $country,
-                'currency'           => 'EUR',
+                'currency'           => 'XOF',
                 'payment_terms_days' => $type === 'PUBLIC' ? 45 : 30,
                 'credit_limit'       => $creditLimit,
                 'outstanding_balance' => random_int(0, (int) ($creditLimit * 0.35)),
@@ -408,14 +408,14 @@ final class NetworkSeeder
         }
 
         $firstNames = [
-            'Camille', 'Julien', 'Sofia', 'Marc', 'Inès', 'Thomas', 'Laura', 'Nicolas', 'Élodie', 'Karim',
-            'Chloé', 'Vincent', 'Amandine', 'Pierre', 'Nadia', 'Hugo', 'Sarah', 'Antoine', 'Manon', 'Rachid',
-            'Claire', 'David', 'Julie', 'Olivier', 'Sophie', 'Mehdi', 'Céline', 'Bruno', 'Émilie', 'Laurent',
+            'Kouassi', 'Aya', 'Yao', 'Aminata', 'Konan', 'Fatoumata', 'Koffi', 'Aïcha', 'Serge', 'Mariam',
+            'Adjoua', 'Ibrahim', 'Affoué', 'Jean-Marc', 'Bintou', 'Aristide', 'Nadège', 'Moussa', 'Estelle', 'Franck',
+            'Salimata', 'Hervé', 'Kadidja', 'Patrick', 'Solange', 'Mamadou', 'Clarisse', 'Souleymane', 'Prisca', 'Éric',
         ];
         $lastNames = [
-            'Bernard', 'Moreau', 'Rossi', 'Lefèvre', 'Nguyen', 'Petit', 'Girard', 'Dubois', 'Faure', 'Benali',
-            'Rousseau', 'Mercier', 'Blanc', 'Guérin', 'Haddad', 'Leroy', 'Fontaine', 'Chevalier', 'Marchand', 'Silva',
-            'Perrin', 'Bonnet', 'Dupont', 'Renaud', 'Colin', 'Barbier', 'Lucas', 'Aubert', 'Gérard', 'Muller',
+            'Yao', 'Konan', 'Koffi', 'Traoré', 'Diabaté', 'Ouattara', 'Coulibaly', 'Bamba', 'Kouamé', 'N\'Guessan',
+            'Assi', 'Aka', 'Koné', 'Touré', 'Soro', 'Gbogbo', 'Zadi', 'Dadié', 'N\'Dri', 'Ehouman',
+            'Bony', 'Gnahoré', 'Amani', 'Tia', 'Kacou', 'Guei', 'Doumbia', 'Sanogo', 'Sylla', 'Kouassi',
         ];
 
         $roles = [
@@ -444,7 +444,7 @@ final class NetworkSeeder
 
             foreach ($list as $index => $owner) {
                 // Domaine de messagerie cohérent avec le code du tiers
-                $domain = strtolower(str_replace(['_', ' '], ['-', ''], (string) $owner['code'])) . '-demo.fr';
+                $domain = strtolower(str_replace(['_', ' '], ['-', ''], (string) $owner['code'])) . '-demo.ci';
                 $count  = 2 + ($index % 2);
 
                 for ($position = 0; $position < $count; $position++) {
@@ -458,14 +458,7 @@ final class NetworkSeeder
                         'full_name'  => $first . ' ' . $last,
                         'role'       => $roles[$type][($index + $position) % count($roles[$type])],
                         'email'      => self::slug($first . ' ' . $last) . '@' . $domain,
-                        'phone'      => sprintf(
-                            '+33 %d %02d %02d %02d %02d',
-                            1 + ($cursor % 9),
-                            $cursor % 100,
-                            ($cursor * 3) % 100,
-                            ($cursor * 7) % 100,
-                            ($cursor * 11) % 100
-                        ),
+                        'phone'      => self::phoneNumber($cursor * 7919),
                         'is_primary' => $position === 0 ? 1 : 0,
                     ];
                 }
@@ -490,96 +483,96 @@ final class NetworkSeeder
     {
         return [
             // Informatique & périphériques
-            ['ELEC-INFO-001', 'Ordinateur portable ProBook 15"', 'ELEC-INFO', 'TCHNO', 'GOODS', 'PCE', 620.00, 899.00, 0, 0, 1, 14],
-            ['ELEC-INFO-002', 'Écran 27" QHD ErgoStand', 'ELEC-INFO', 'TCHNO', 'GOODS', 'PCE', 195.00, 289.00, 0, 0, 1, 14],
-            ['ELEC-INFO-003', 'Station d\'accueil USB-C 12-en-1', 'ELEC-INFO', 'OMNITECH', 'GOODS', 'PCE', 68.00, 119.00, 0, 0, 0, 21],
-            ['ELEC-INFO-004', 'Clavier mécanique AZERTY rétroéclairé', 'ELEC-INFO', 'TCHNO', 'GOODS', 'PCE', 42.00, 79.00, 0, 0, 0, 14],
-            ['ELEC-INFO-005', 'Souris ergonomique sans fil', 'ELEC-INFO', 'TCHNO', 'GOODS', 'PCE', 21.00, 39.90, 0, 0, 0, 14],
-            ['ELEC-INFO-006', 'Disque SSD NVMe 1 To', 'ELEC-INFO', 'OMNITECH', 'GOODS', 'PCE', 78.00, 129.00, 0, 0, 1, 21],
-            ['ELEC-INFO-007', 'Imprimante laser multifonction A4', 'ELEC-INFO', 'TCHNO', 'GOODS', 'PCE', 245.00, 379.00, 0, 0, 1, 18],
-            ['ELEC-INFO-008', 'Toner laser noir haute capacité', 'ELEC-INFO', 'OMNITECH', 'CONSUMABLE', 'PCE', 48.00, 89.00, 0, 1, 0, 12],
+            ['ELEC-INFO-001', 'Ordinateur portable ProBook 15"', 'ELEC-INFO', 'TCHNO', 'GOODS', 'PCE', 620000.00, 899000.00, 0, 0, 1, 14],
+            ['ELEC-INFO-002', 'Écran 27" QHD ErgoStand', 'ELEC-INFO', 'TCHNO', 'GOODS', 'PCE', 195000.00, 289000.00, 0, 0, 1, 14],
+            ['ELEC-INFO-003', 'Station d\'accueil USB-C 12-en-1', 'ELEC-INFO', 'OMNITECH', 'GOODS', 'PCE', 68000.00, 119000.00, 0, 0, 0, 21],
+            ['ELEC-INFO-004', 'Clavier mécanique AZERTY rétroéclairé', 'ELEC-INFO', 'TCHNO', 'GOODS', 'PCE', 42000.00, 79000.00, 0, 0, 0, 14],
+            ['ELEC-INFO-005', 'Souris ergonomique sans fil', 'ELEC-INFO', 'TCHNO', 'GOODS', 'PCE', 21000.00, 39900.00, 0, 0, 0, 14],
+            ['ELEC-INFO-006', 'Disque SSD NVMe 1 To', 'ELEC-INFO', 'OMNITECH', 'GOODS', 'PCE', 78000.00, 129000.00, 0, 0, 1, 21],
+            ['ELEC-INFO-007', 'Imprimante laser multifonction A4', 'ELEC-INFO', 'TCHNO', 'GOODS', 'PCE', 245000.00, 379000.00, 0, 0, 1, 18],
+            ['ELEC-INFO-008', 'Toner laser noir haute capacité', 'ELEC-INFO', 'OMNITECH', 'CONSUMABLE', 'PCE', 48000.00, 89000.00, 0, 1, 0, 12],
 
             // Mobilité & téléphonie
-            ['ELEC-MOB-001', 'Smartphone professionnel 5G 128 Go', 'ELEC-MOB', 'TCHNO', 'GOODS', 'PCE', 385.00, 549.00, 0, 0, 1, 16],
-            ['ELEC-MOB-002', 'Tablette tactile 11" 128 Go', 'ELEC-MOB', 'TCHNO', 'GOODS', 'PCE', 310.00, 459.00, 0, 0, 1, 16],
-            ['ELEC-MOB-003', 'Batterie externe 20 000 mAh', 'ELEC-MOB', 'OMNITECH', 'GOODS', 'PCE', 26.00, 49.90, 0, 0, 0, 21],
-            ['ELEC-MOB-004', 'Casque Bluetooth réduction de bruit', 'ELEC-AUD', 'TCHNO', 'GOODS', 'PCE', 118.00, 199.00, 0, 0, 0, 16],
+            ['ELEC-MOB-001', 'Smartphone professionnel 5G 128 Go', 'ELEC-MOB', 'TCHNO', 'GOODS', 'PCE', 385000.00, 549000.00, 0, 0, 1, 16],
+            ['ELEC-MOB-002', 'Tablette tactile 11" 128 Go', 'ELEC-MOB', 'TCHNO', 'GOODS', 'PCE', 310000.00, 459000.00, 0, 0, 1, 16],
+            ['ELEC-MOB-003', 'Batterie externe 20 000 mAh', 'ELEC-MOB', 'OMNITECH', 'GOODS', 'PCE', 26000.00, 49900.00, 0, 0, 0, 21],
+            ['ELEC-MOB-004', 'Casque Bluetooth réduction de bruit', 'ELEC-AUD', 'TCHNO', 'GOODS', 'PCE', 118000.00, 199000.00, 0, 0, 0, 16],
 
             // Audio & vidéo
-            ['ELEC-AUD-001', 'Vidéoprojecteur Full HD 4000 lumens', 'ELEC-AUD', 'TCHNO', 'GOODS', 'PCE', 420.00, 649.00, 0, 0, 1, 21],
-            ['ELEC-AUD-002', 'Barre de son professionnelle 120 W', 'ELEC-AUD', 'TCHNO', 'GOODS', 'PCE', 165.00, 259.00, 0, 0, 0, 18],
-            ['ELEC-AUD-003', 'Microphone conférence USB', 'ELEC-AUD', 'OMNITECH', 'GOODS', 'PCE', 72.00, 129.00, 0, 0, 0, 18],
+            ['ELEC-AUD-001', 'Vidéoprojecteur Full HD 4000 lumens', 'ELEC-AUD', 'TCHNO', 'GOODS', 'PCE', 420000.00, 649000.00, 0, 0, 1, 21],
+            ['ELEC-AUD-002', 'Barre de son professionnelle 120 W', 'ELEC-AUD', 'TCHNO', 'GOODS', 'PCE', 165000.00, 259000.00, 0, 0, 0, 18],
+            ['ELEC-AUD-003', 'Microphone conférence USB', 'ELEC-AUD', 'OMNITECH', 'GOODS', 'PCE', 72000.00, 129000.00, 0, 0, 0, 18],
 
             // Réseau & connectique
-            ['ELEC-NET-001', 'Switch Gigabit 24 ports', 'ELEC-NET', 'OMNITECH', 'GOODS', 'PCE', 138.00, 219.00, 0, 0, 1, 21],
-            ['ELEC-NET-002', 'Point d\'accès Wi-Fi 6 dual band', 'ELEC-NET', 'OMNITECH', 'GOODS', 'PCE', 112.00, 179.00, 0, 0, 1, 21],
-            ['ELEC-NET-003', 'Câble réseau Cat6A blindé — 305 m', 'ELEC-NET', 'EUROCABLE', 'GOODS', 'BOX', 145.00, 229.00, 0, 0, 0, 11],
-            ['ELEC-NET-004', 'Baie de brassage 42U', 'ELEC-NET', 'EUROCABLE', 'GOODS', 'PCE', 385.00, 579.00, 0, 0, 1, 11],
-            ['ELEC-NET-005', 'Connecteur RJ45 Cat6 (sachet de 100)', 'ELEC-NET', 'EUROCABLE', 'CONSUMABLE', 'BOX', 32.00, 59.90, 0, 1, 0, 11],
+            ['ELEC-NET-001', 'Switch Gigabit 24 ports', 'ELEC-NET', 'OMNITECH', 'GOODS', 'PCE', 138000.00, 219000.00, 0, 0, 1, 21],
+            ['ELEC-NET-002', 'Point d\'accès Wi-Fi 6 dual band', 'ELEC-NET', 'OMNITECH', 'GOODS', 'PCE', 112000.00, 179000.00, 0, 0, 1, 21],
+            ['ELEC-NET-003', 'Câble réseau Cat6A blindé — 305 m', 'ELEC-NET', 'EUROCABLE', 'GOODS', 'BOX', 145000.00, 229000.00, 0, 0, 0, 11],
+            ['ELEC-NET-004', 'Baie de brassage 42U', 'ELEC-NET', 'EUROCABLE', 'GOODS', 'PCE', 385000.00, 579000.00, 0, 0, 1, 11],
+            ['ELEC-NET-005', 'Connecteur RJ45 Cat6 (sachet de 100)', 'ELEC-NET', 'EUROCABLE', 'CONSUMABLE', 'BOX', 32000.00, 59900.00, 0, 1, 0, 11],
 
             // Électroménager de cuisine
-            ['HOME-KIT-001', 'Machine à café professionnelle 2 groupes', 'HOME-KIT', 'AQUA', 'GOODS', 'PCE', 1250.00, 1890.00, 0, 0, 1, 12],
-            ['HOME-KIT-002', 'Four à convection 10 niveaux', 'HOME-KIT', 'AQUA', 'GOODS', 'PCE', 2100.00, 3150.00, 0, 0, 1, 12],
-            ['HOME-KIT-003', 'Lave-vaisselle professionnel 500 couverts/h', 'HOME-KIT', 'AQUA', 'GOODS', 'PCE', 1780.00, 2690.00, 0, 0, 1, 12],
-            ['HOME-KIT-004', 'Réfrigérateur 2 portes 1400 L', 'HOME-KIT', 'AQUA', 'GOODS', 'PCE', 1590.00, 2390.00, 0, 0, 1, 14],
-            ['HOME-KIT-005', 'Micro-ondes professionnel 1800 W', 'HOME-KIT', 'AQUA', 'GOODS', 'PCE', 420.00, 649.00, 0, 0, 1, 14],
+            ['HOME-KIT-001', 'Machine à café professionnelle 2 groupes', 'HOME-KIT', 'AQUA', 'GOODS', 'PCE', 1250000.00, 1890000.00, 0, 0, 1, 12],
+            ['HOME-KIT-002', 'Four à convection 10 niveaux', 'HOME-KIT', 'AQUA', 'GOODS', 'PCE', 2100000.00, 3150000.00, 0, 0, 1, 12],
+            ['HOME-KIT-003', 'Lave-vaisselle professionnel 500 couverts/h', 'HOME-KIT', 'AQUA', 'GOODS', 'PCE', 1780000.00, 2690000.00, 0, 0, 1, 12],
+            ['HOME-KIT-004', 'Réfrigérateur 2 portes 1400 L', 'HOME-KIT', 'AQUA', 'GOODS', 'PCE', 1590000.00, 2390000.00, 0, 0, 1, 14],
+            ['HOME-KIT-005', 'Micro-ondes professionnel 1800 W', 'HOME-KIT', 'AQUA', 'GOODS', 'PCE', 420000.00, 649000.00, 0, 0, 1, 14],
 
             // Entretien & propreté
-            ['HOME-CLEAN-001', 'Aspirateur eau et poussière 30 L', 'HOME-CLEAN', 'AQUA', 'GOODS', 'PCE', 285.00, 439.00, 0, 0, 1, 12],
-            ['HOME-CLEAN-002', 'Nettoyeur vapeur professionnel', 'HOME-CLEAN', 'AQUA', 'GOODS', 'PCE', 340.00, 519.00, 0, 0, 1, 12],
-            ['CONSO-MAINT-001', 'Détergent multi-surfaces concentré 5 L', 'CONSO-MAINT', 'CLEANLAB', 'CONSUMABLE', 'L', 8.50, 18.90, 1, 1, 0, 8],
-            ['CONSO-MAINT-002', 'Désinfectant surfaces alimentaires 5 L', 'CONSO-MAINT', 'CLEANLAB', 'CONSUMABLE', 'L', 11.20, 24.50, 1, 1, 0, 8],
-            ['CONSO-MAINT-003', 'Savon liquide professionnel 5 L', 'CONSO-MAINT', 'CLEANLAB', 'CONSUMABLE', 'L', 6.80, 15.90, 1, 1, 0, 8],
+            ['HOME-CLEAN-001', 'Aspirateur eau et poussière 30 L', 'HOME-CLEAN', 'AQUA', 'GOODS', 'PCE', 285000.00, 439000.00, 0, 0, 1, 12],
+            ['HOME-CLEAN-002', 'Nettoyeur vapeur professionnel', 'HOME-CLEAN', 'AQUA', 'GOODS', 'PCE', 340000.00, 519000.00, 0, 0, 1, 12],
+            ['CONSO-MAINT-001', 'Détergent multi-surfaces concentré 5 L', 'CONSO-MAINT', 'CLEANLAB', 'CONSUMABLE', 'L', 5500.00, 10900.00, 1, 1, 0, 8],
+            ['CONSO-MAINT-002', 'Désinfectant surfaces alimentaires 5 L', 'CONSO-MAINT', 'CLEANLAB', 'CONSUMABLE', 'L', 7200.00, 13500.00, 1, 1, 0, 8],
+            ['CONSO-MAINT-003', 'Savon liquide professionnel 5 L', 'CONSO-MAINT', 'CLEANLAB', 'CONSUMABLE', 'L', 4800.00, 9500.00, 1, 1, 0, 8],
 
             // Mobilier & rangement
-            ['HOME-FUR-001', 'Bureau ajustable en hauteur 160 cm', 'HOME-FUR', 'NORDIK', 'GOODS', 'PCE', 420.00, 689.00, 0, 0, 0, 21],
-            ['HOME-FUR-002', 'Chaise ergonomique lombaire', 'HOME-FUR', 'NORDIK', 'GOODS', 'PCE', 195.00, 329.00, 0, 0, 0, 21],
-            ['HOME-FUR-003', 'Caisson mobile 3 tiroirs', 'HOME-FUR', 'NORDIK', 'GOODS', 'PCE', 115.00, 199.00, 0, 0, 0, 21],
-            ['HOME-FUR-004', 'Étagère métallique 5 niveaux', 'HOME-FUR', 'NORDIK', 'GOODS', 'PCE', 88.00, 149.00, 0, 0, 0, 21],
-            ['HOME-FUR-005', 'Vestiaire métallique 2 portes', 'HOME-FUR', 'NORDIK', 'GOODS', 'PCE', 245.00, 399.00, 0, 0, 1, 21],
+            ['HOME-FUR-001', 'Bureau ajustable en hauteur 160 cm', 'HOME-FUR', 'NORDIK', 'GOODS', 'PCE', 420000.00, 689000.00, 0, 0, 0, 21],
+            ['HOME-FUR-002', 'Chaise ergonomique lombaire', 'HOME-FUR', 'NORDIK', 'GOODS', 'PCE', 195000.00, 329000.00, 0, 0, 0, 21],
+            ['HOME-FUR-003', 'Caisson mobile 3 tiroirs', 'HOME-FUR', 'NORDIK', 'GOODS', 'PCE', 115000.00, 199000.00, 0, 0, 0, 21],
+            ['HOME-FUR-004', 'Étagère métallique 5 niveaux', 'HOME-FUR', 'NORDIK', 'GOODS', 'PCE', 88000.00, 149000.00, 0, 0, 0, 21],
+            ['HOME-FUR-005', 'Vestiaire métallique 2 portes', 'HOME-FUR', 'NORDIK', 'GOODS', 'PCE', 245000.00, 399000.00, 0, 0, 1, 21],
 
             // Outillage professionnel
-            ['INDUS-TOOL-001', 'Perceuse à percussion sans fil 18 V', 'INDUS-TOOL', 'POWERX', 'GOODS', 'PCE', 148.00, 239.00, 0, 0, 1, 14],
-            ['INDUS-TOOL-002', 'Meuleuse d\'angle 125 mm', 'INDUS-TOOL', 'POWERX', 'GOODS', 'PCE', 89.00, 149.00, 0, 0, 1, 14],
-            ['INDUS-TOOL-003', 'Coffret d\'outils 1/2" 94 pièces', 'INDUS-TOOL', 'ROBUST', 'GOODS', 'PCE', 178.00, 289.00, 0, 0, 0, 18],
-            ['INDUS-TOOL-004', 'Chariot de service 3 plateaux', 'INDUS-TOOL', 'ROBUST', 'GOODS', 'PCE', 132.00, 219.00, 0, 0, 0, 18],
-            ['INDUS-TOOL-005', 'Échelle télescopique aluminium 4,4 m', 'INDUS-TOOL', 'ROBUST', 'GOODS', 'PCE', 165.00, 279.00, 0, 0, 1, 18],
-            ['INDUS-TOOL-006', 'Compresseur d\'air 100 L 3 CV', 'INDUS-TOOL', 'POWERX', 'GOODS', 'PCE', 465.00, 719.00, 0, 0, 1, 18],
+            ['INDUS-TOOL-001', 'Perceuse à percussion sans fil 18 V', 'INDUS-TOOL', 'POWERX', 'GOODS', 'PCE', 148000.00, 239000.00, 0, 0, 1, 14],
+            ['INDUS-TOOL-002', 'Meuleuse d\'angle 125 mm', 'INDUS-TOOL', 'POWERX', 'GOODS', 'PCE', 89000.00, 149000.00, 0, 0, 1, 14],
+            ['INDUS-TOOL-003', 'Coffret d\'outils 1/2" 94 pièces', 'INDUS-TOOL', 'ROBUST', 'GOODS', 'PCE', 178000.00, 289000.00, 0, 0, 0, 18],
+            ['INDUS-TOOL-004', 'Chariot de service 3 plateaux', 'INDUS-TOOL', 'ROBUST', 'GOODS', 'PCE', 132000.00, 219000.00, 0, 0, 0, 18],
+            ['INDUS-TOOL-005', 'Échelle télescopique aluminium 4,4 m', 'INDUS-TOOL', 'ROBUST', 'GOODS', 'PCE', 165000.00, 279000.00, 0, 0, 1, 18],
+            ['INDUS-TOOL-006', 'Compresseur d\'air 100 L 3 CV', 'INDUS-TOOL', 'POWERX', 'GOODS', 'PCE', 465000.00, 719000.00, 0, 0, 1, 18],
 
             // Sécurité & protection
-            ['INDUS-SAFE-001', 'Casque de chantier ventilé', 'INDUS-SAFE', 'SAFEGU', 'GOODS', 'PCE', 12.50, 24.90, 0, 0, 0, 5],
-            ['INDUS-SAFE-002', 'Lunettes de protection anti-buée', 'INDUS-SAFE', 'SAFEGU', 'GOODS', 'PCE', 8.90, 18.50, 0, 0, 0, 5],
-            ['INDUS-SAFE-003', 'Gants de manutention nitrile (paire)', 'INDUS-SAFE', 'SAFEGU', 'CONSUMABLE', 'PCE', 4.20, 9.90, 0, 0, 0, 5],
-            ['INDUS-SAFE-004', 'Chaussures de sécurité S3', 'INDUS-SAFE', 'SAFEGU', 'GOODS', 'PCE', 58.00, 99.00, 0, 0, 0, 5],
-            ['INDUS-SAFE-005', 'Gilet haute visibilité classe 2', 'INDUS-SAFE', 'SAFEGU', 'GOODS', 'PCE', 9.80, 19.90, 0, 0, 0, 5],
-            ['INDUS-SAFE-006', 'Harnais antichute complet', 'INDUS-SAFE', 'SAFEGU', 'GOODS', 'PCE', 148.00, 245.00, 0, 0, 1, 8],
+            ['INDUS-SAFE-001', 'Casque de chantier ventilé', 'INDUS-SAFE', 'SAFEGU', 'GOODS', 'PCE', 12500.00, 24900.00, 0, 0, 0, 5],
+            ['INDUS-SAFE-002', 'Lunettes de protection anti-buée', 'INDUS-SAFE', 'SAFEGU', 'GOODS', 'PCE', 8900.00, 18500.00, 0, 0, 0, 5],
+            ['INDUS-SAFE-003', 'Gants de manutention nitrile (paire)', 'INDUS-SAFE', 'SAFEGU', 'CONSUMABLE', 'PCE', 4200.00, 9900.00, 0, 0, 0, 5],
+            ['INDUS-SAFE-004', 'Chaussures de sécurité S3', 'INDUS-SAFE', 'SAFEGU', 'GOODS', 'PCE', 58000.00, 99000.00, 0, 0, 0, 5],
+            ['INDUS-SAFE-005', 'Gilet haute visibilité classe 2', 'INDUS-SAFE', 'SAFEGU', 'GOODS', 'PCE', 9800.00, 19900.00, 0, 0, 0, 5],
+            ['INDUS-SAFE-006', 'Harnais antichute complet', 'INDUS-SAFE', 'SAFEGU', 'GOODS', 'PCE', 148000.00, 245000.00, 0, 0, 1, 8],
 
             // Composants électriques
-            ['INDUS-ELEC-001', 'Disjoncteur différentiel 30 mA 20 A', 'INDUS-ELEC', 'EUROCABLE', 'GOODS', 'PCE', 28.00, 52.00, 0, 0, 0, 11],
-            ['INDUS-ELEC-002', 'Coffret électrique étanche IP65 24 modules', 'INDUS-ELEC', 'EUROCABLE', 'GOODS', 'PCE', 68.00, 119.00, 0, 0, 0, 11],
-            ['INDUS-ELEC-003', 'Rallonge électrique 25 m IP44', 'INDUS-ELEC', 'EUROCABLE', 'GOODS', 'PCE', 42.00, 79.00, 0, 0, 0, 11],
-            ['INDUS-ELEC-004', 'Projecteur LED 150 W IP66', 'INDUS-ELEC', 'EUROCABLE', 'GOODS', 'PCE', 85.00, 149.00, 0, 0, 0, 11],
+            ['INDUS-ELEC-001', 'Disjoncteur différentiel 30 mA 20 A', 'INDUS-ELEC', 'EUROCABLE', 'GOODS', 'PCE', 28000.00, 52000.00, 0, 0, 0, 11],
+            ['INDUS-ELEC-002', 'Coffret électrique étanche IP65 24 modules', 'INDUS-ELEC', 'EUROCABLE', 'GOODS', 'PCE', 68000.00, 119000.00, 0, 0, 0, 11],
+            ['INDUS-ELEC-003', 'Rallonge électrique 25 m IP44', 'INDUS-ELEC', 'EUROCABLE', 'GOODS', 'PCE', 42000.00, 79000.00, 0, 0, 0, 11],
+            ['INDUS-ELEC-004', 'Projecteur LED 150 W IP66', 'INDUS-ELEC', 'EUROCABLE', 'GOODS', 'PCE', 85000.00, 149000.00, 0, 0, 0, 11],
 
             // Emballages & palettes
-            ['CONSO-PACK-001', 'Carton double cannelure 600x400x400', 'CONSO-PACK', 'PACKPRO', 'PACKAGING', 'BOX', 2.40, 4.90, 0, 0, 0, 9],
-            ['CONSO-PACK-002', 'Palette Europe bois 1200x800', 'CONSO-PACK', 'PACKPRO', 'PACKAGING', 'PLT', 14.50, 27.00, 0, 0, 0, 9],
-            ['CONSO-PACK-003', 'Film étirable 500 mm 23 µm', 'CONSO-PACK', 'PACKPRO', 'CONSUMABLE', 'PCE', 6.80, 14.50, 0, 1, 0, 9],
-            ['CONSO-PACK-004', 'Ruban adhésif PP 48 mm (lot de 6)', 'CONSO-PACK', 'PACKPRO', 'CONSUMABLE', 'BOX', 7.20, 15.90, 0, 1, 0, 9],
-            ['CONSO-PACK-005', 'Étiquette logistique adhésive (rouleau 500)', 'CONSO-PACK', 'PACKPRO', 'CONSUMABLE', 'PCE', 9.80, 19.90, 0, 1, 0, 9],
+            ['CONSO-PACK-001', 'Carton double cannelure 600x400x400', 'CONSO-PACK', 'PACKPRO', 'PACKAGING', 'BOX', 2400.00, 4900.00, 0, 0, 0, 9],
+            ['CONSO-PACK-002', 'Palette Europe bois 1200x800', 'CONSO-PACK', 'PACKPRO', 'PACKAGING', 'PLT', 14500.00, 27000.00, 0, 0, 0, 9],
+            ['CONSO-PACK-003', 'Film étirable 500 mm 23 µm', 'CONSO-PACK', 'PACKPRO', 'CONSUMABLE', 'PCE', 6800.00, 14500.00, 0, 1, 0, 9],
+            ['CONSO-PACK-004', 'Ruban adhésif PP 48 mm (lot de 6)', 'CONSO-PACK', 'PACKPRO', 'CONSUMABLE', 'BOX', 7200.00, 15900.00, 0, 1, 0, 9],
+            ['CONSO-PACK-005', 'Étiquette logistique adhésive (rouleau 500)', 'CONSO-PACK', 'PACKPRO', 'CONSUMABLE', 'PCE', 9800.00, 19900.00, 0, 1, 0, 9],
 
             // Épicerie sèche
-            ['FOOD-DRY-001', 'Riz long grain 10 kg', 'FOOD-DRY', 'NUTFARM', 'GOODS', 'KG', 12.80, 24.90, 1, 1, 0, 16],
-            ['FOOD-DRY-002', 'Farine T55 professionnelle 25 kg', 'FOOD-DRY', 'NUTFARM', 'GOODS', 'KG', 14.20, 28.50, 1, 1, 0, 16],
-            ['FOOD-DRY-003', 'Huile d\'olive vierge extra 5 L', 'FOOD-DRY', 'NUTFARM', 'GOODS', 'L', 28.50, 52.00, 1, 1, 0, 16],
-            ['FOOD-DRY-004', 'Sucre semoule 25 kg', 'FOOD-DRY', 'NUTFARM', 'GOODS', 'KG', 16.80, 32.00, 1, 1, 0, 16],
-            ['FOOD-DRY-005', 'Café en grains 1 kg (lot de 6)', 'FOOD-DRY', 'NUTFARM', 'GOODS', 'BOX', 42.00, 78.00, 1, 1, 0, 16],
+            ['FOOD-DRY-001', 'Riz local parfumé 10 kg', 'FOOD-DRY', 'NUTFARM', 'GOODS', 'KG', 8500.00, 12900.00, 1, 1, 0, 16],
+            ['FOOD-DRY-002', 'Farine de blé T55 25 kg', 'FOOD-DRY', 'NUTFARM', 'GOODS', 'KG', 14500.00, 22000.00, 1, 1, 0, 16],
+            ['FOOD-DRY-003', 'Huile de palme rouge 5 L', 'FOOD-DRY', 'NUTFARM', 'GOODS', 'L', 6500.00, 11500.00, 1, 1, 0, 16],
+            ['FOOD-DRY-004', 'Sucre roux local 25 kg', 'FOOD-DRY', 'NUTFARM', 'GOODS', 'KG', 16000.00, 24000.00, 1, 1, 0, 16],
+            ['FOOD-DRY-005', 'Café ivoirien en grains 1 kg (lot de 6)', 'FOOD-DRY', 'NUTFARM', 'GOODS', 'BOX', 30000.00, 54000.00, 1, 1, 0, 16],
 
             // Produits frais
-            ['FOOD-FRESH-001', 'Beurre doux plaquette 1 kg', 'FOOD-FRESH', 'MEDITERRA', 'GOODS', 'KG', 7.20, 13.90, 1, 1, 0, 4],
-            ['FOOD-FRESH-002', 'Crème fraîche épaisse 5 L', 'FOOD-FRESH', 'MEDITERRA', 'GOODS', 'L', 9.40, 17.50, 1, 1, 0, 4],
-            ['FOOD-FRESH-003', 'Fromage râpé 2 kg', 'FOOD-FRESH', 'MEDITERRA', 'GOODS', 'KG', 13.80, 26.50, 1, 1, 0, 4],
-            ['FOOD-FRESH-004', 'Saumon frais filet (kg)', 'FOOD-FRESH', 'MEDITERRA', 'GOODS', 'KG', 18.90, 34.50, 1, 1, 0, 4],
-            ['FOOD-FRESH-005', 'Yaourt nature 125 g (pack de 16)', 'FOOD-FRESH', 'MEDITERRA', 'GOODS', 'BOX', 8.60, 16.90, 1, 1, 0, 4],
+            ['FOOD-FRESH-001', 'Attiéké frais (kg)', 'FOOD-FRESH', 'MEDITERRA', 'GOODS', 'KG', 900.00, 1800.00, 1, 1, 0, 4],
+            ['FOOD-FRESH-002', 'Banane plantain mûre (kg)', 'FOOD-FRESH', 'MEDITERRA', 'GOODS', 'KG', 600.00, 1200.00, 1, 1, 0, 4],
+            ['FOOD-FRESH-003', 'Poisson fumé (kg)', 'FOOD-FRESH', 'MEDITERRA', 'GOODS', 'KG', 4500.00, 8500.00, 1, 1, 0, 4],
+            ['FOOD-FRESH-004', 'Ignames fraîches (kg)', 'FOOD-FRESH', 'MEDITERRA', 'GOODS', 'KG', 500.00, 1100.00, 1, 1, 0, 4],
+            ['FOOD-FRESH-005', 'Gari de manioc (kg)', 'FOOD-FRESH', 'MEDITERRA', 'GOODS', 'KG', 800.00, 1600.00, 1, 1, 0, 4],
         ];
     }
 
@@ -600,8 +593,8 @@ final class NetworkSeeder
             $brandId      = $brands[$brandCode] ?? null;
             $unitId       = $units[$unitCode] ?? null;
 
-            // Politique de stock dérivée de la valeur et de la criticité
-            $valueTier    = $cost > 500 ? 'high' : ($cost > 50 ? 'mid' : 'low');
+            // Politique de stock dérivée de la valeur (seuils exprimés en FCFA) et de la criticité
+            $valueTier    = $cost > 300000 ? 'high' : ($cost > 30000 ? 'mid' : 'low');
             $safetyStock  = match ($valueTier) { 'high' => 3.0, 'mid' => 12.0, 'low' => 40.0 };
             $reorderPoint = $safetyStock + ($valueTier === 'high' ? 2 : ($valueTier === 'mid' ? 10 : 30));
             $maxStock     = $reorderPoint * ($valueTier === 'high' ? 2.5 : 3.5);
@@ -634,8 +627,8 @@ final class NetworkSeeder
                 'cost_price'        => $cost,
                 'last_cost_price'   => $cost,
                 'selling_price'     => $price,
-                'tax_rate'          => $perishable ? 5.5 : 20.0,
-                'currency'          => 'EUR',
+                'tax_rate'          => $perishable ? 9.0 : 18.0,
+                'currency'          => 'XOF',
                 'valuation_method'  => 'AVERAGE',
                 'is_active'         => 1,
                 'is_sellable'       => 1,
@@ -785,7 +778,7 @@ final class NetworkSeeder
                     'supplier_id'    => $primaryId,
                     'supplier_sku'   => $product['sku'] . '-S',
                     'unit_price'     => $product['cost_price'],
-                    'currency'       => 'EUR',
+                    'currency'       => 'XOF',
                     'min_order_qty'  => max(1, (int) ($product['reorder_quantity'] * 0.5)),
                     'pack_size'      => 1,
                     'lead_time_days' => (int) $product['lead_time_days'],
@@ -813,7 +806,7 @@ final class NetworkSeeder
                         'supplier_id'    => $altId,
                         'supplier_sku'   => $product['sku'] . '-ALT',
                         'unit_price'     => round((float) $product['cost_price'] * 1.07, 4),
-                        'currency'       => 'EUR',
+                        'currency'       => 'XOF',
                         'min_order_qty'  => max(1, (int) ($product['reorder_quantity'] * 0.8)),
                         'pack_size'      => 1,
                         'lead_time_days' => (int) $product['lead_time_days'] + random_int(-2, 6),
@@ -845,10 +838,10 @@ final class NetworkSeeder
                 'title'       => 'Accord-cadre annuel — ' . $supplier['name'],
                 'start_date'  => date('Y-01-01'),
                 'end_date'    => date('Y-12-31'),
-                'value'       => random_int(50000, 400000),
-                'currency'    => 'EUR',
+                'value'       => random_int(5000000, 40000000),
+                'currency'    => 'XOF',
                 'status'      => 'ACTIVE',
-                'terms'       => 'Conditions négociées : remise sur volume à partir de 10 000 € de commande cumulée, '
+                'terms'       => 'Conditions négociées : remise sur volume à partir de 5 000 000 FCFA de commande cumulée, '
                                . 'délai de paiement 30 jours fin de mois, pénalités de retard de 0,5 % par semaine entamée.',
             ]);
             $count++;
@@ -859,6 +852,14 @@ final class NetworkSeeder
     // ==================================================================
     // UTILITAIRES
     // ==================================================================
+
+    /** Numéro mobile ivoirien au format +225 07 XX XX XX XX, déterministe. */
+    private static function phoneNumber(int $sequence): string
+    {
+        $num = str_pad((string) abs($sequence % 100000000), 8, '0', STR_PAD_LEFT);
+
+        return '+225 07 ' . substr($num, 0, 2) . ' ' . substr($num, 2, 2) . ' ' . substr($num, 4, 2) . ' ' . substr($num, 6, 2);
+    }
 
     /** Construit une table de correspondance code => id. */
     private static function lookup(string $table, string $keyColumn = 'code'): array

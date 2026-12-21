@@ -116,7 +116,7 @@ const ERROR_CASES = {
  * @returns {Promise<object>}  Réponse JSON normalisée { success, data, error? }
  */
 async function request(method, path, options = {}) {
-    const url = API_BASE + path;
+    const url = API_BASE + String(path).replace(/^\/+/, '');
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), TIMEOUT);
 
@@ -168,14 +168,16 @@ async function request(method, path, options = {}) {
 
     // 5 cas d'erreur gérés par la couche d'application
     if (!res.ok) {
-        const error = ERROR_CASES[data.error?.code] ?? ERROR_CASES.SERVER_ERROR;
-        const handled = error.action(data);
-        if (handled === false) return data.error;
+        const known = ERROR_CASES[data.error?.code];
+        if (known) {
+            const handled = known.action(data);
+            if (handled === false) return data.error;
+        }
 
         throw {
-            code: data.error?.code ?? error.code,
+            code: data.error?.code ?? known?.code ?? 'HTTP_ERROR',
             status: res.status,
-            message: data.error?.message ?? error.message,
+            message: data.error?.message ?? known?.message ?? 'La requête a échoué.',
             details: data.error?.details,
         };
     }

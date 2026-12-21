@@ -1,22 +1,18 @@
 /**
  * StockMind AI — amorçage d'interface partagé.
  *
- * Chargé par le partial de navigation latérale : chaque écran authentifié
- * bénéficie ainsi du même comportement, sans dupliquer le code dans les vues.
- *
  * Rôles :
  *   - tiroir de navigation mobile (#menu-toggle + voile .app-scrim) ;
- *   - initialisation des menus contextuels (initMenus) ;
- *   - thème clair / sombre (initTheme) : préférence mémorisée, sinon
- *     prefers-color-scheme ; le bouton #theme-selector de la barre
- *     supérieure est câblé ici, une seule fois par page (le garde de theme.js
- *     protège contre les appels multiples).
+ *   - réduction / extension du menu latéral sur poste de travail (#sidebar-toggle),
+ *     préférence conservée dans localStorage ;
+ *   - menus contextuels (initMenus) ;
+ *   - thème clair / sombre (initTheme) ;
+ *   - déconnexion réelle (POST /api/auth/logout) pour tout [data-logout].
  */
 
 import { initMenus } from './menu.js';
 import { initTheme } from './theme.js';
 
-/** Ouvre ou referme le tiroir de navigation en mode mobile. */
 let scrimTimer = null;
 
 function setDrawer(open) {
@@ -32,18 +28,15 @@ function setDrawer(open) {
 
         if (open) {
             scrim.hidden = false;
-            // Transition d'opacité : on affiche d'abord, puis on marque visible.
             requestAnimationFrame(() => {
                 scrim.dataset.visible = 'true';
             });
         } else {
             scrim.dataset.visible = 'false';
-            // Le voile reste affiché le temps de la transition d'opacité
-            // (le voile [hidden] ne peut pas s'estomper), puis il disparaît.
             scrimTimer = setTimeout(() => {
                 scrim.hidden = true;
                 scrimTimer = null;
-            }, 350);
+            }, 300);
         }
     }
 
@@ -78,13 +71,48 @@ function initSidebarDrawer() {
         }
     });
 
-    // Au passage en mode large, le tiroir redevient une colonne permanente :
-    // il ne doit pas rester dans un état « ouvert » périméme.
     window.matchMedia('(min-width: 1024px)').addEventListener('change', (event) => {
         if (event.matches && isOpen()) {
             setDrawer(false);
         }
     });
+}
+
+/** Réduction / extension du menu latéral (poste de travail). */
+function initSidebarCollapse() {
+    const app = document.querySelector('.app');
+    const toggle = document.getElementById('sidebar-toggle');
+    if (!app) {
+        return;
+    }
+
+    const apply = (compact) => {
+        app.dataset.sidebar = compact ? 'compact' : 'expanded';
+        if (toggle) {
+            toggle.setAttribute('aria-expanded', compact ? 'false' : 'true');
+            toggle.setAttribute('title', compact ? 'Agrandir le menu' : 'Réduire le menu');
+        }
+    };
+
+    let compact = false;
+    try {
+        compact = localStorage.getItem('sidebar') === 'compact';
+    } catch (e) {
+        compact = false;
+    }
+    apply(compact);
+
+    if (toggle) {
+        toggle.addEventListener('click', () => {
+            compact = app.dataset.sidebar !== 'compact';
+            apply(compact);
+            try {
+                localStorage.setItem('sidebar', compact ? 'compact' : 'expanded');
+            } catch (e) {
+                // préférence non mémorisée : l'état reste valable pour la page
+            }
+        });
+    }
 }
 
 /** Raccourci clavier de la recherche globale (Ctrl+K ou Cmd+K). */
@@ -103,11 +131,38 @@ function initGlobalSearch() {
     });
 }
 
+/** Déconnexion réelle : invalide la session serveur puis revient à /login. */
+function initLogout() {
+    document.addEventListener('click', async (event) => {
+        const btn = event.target instanceof Element ? event.target.closest('[data-logout]') : null;
+        if (!btn) {
+            return;
+        }
+        event.preventDefault();
+        if (btn.dataset.busy === '1') {
+            return;
+        }
+        btn.dataset.busy = '1';
+        try {
+            await fetch('/api/auth/logout', {
+                method: 'POST',
+                headers: { 'X-Requested-With': 'XMLHttpRequest' },
+                credentials: 'include',
+            });
+        } catch (e) {
+            // même si l'appel échoue, on repart vers la page de connexion
+        }
+        window.location.href = '/login';
+    });
+}
+
 function initApp() {
     initSidebarDrawer();
+    initSidebarCollapse();
     initMenus(document);
     initTheme();
     initGlobalSearch();
+    initLogout();
 }
 
 if (document.readyState === 'loading') {

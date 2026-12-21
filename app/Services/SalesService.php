@@ -97,7 +97,7 @@ final class SalesService
                 ];
             }
 
-            $tax         = round($subtotal * 0.20, 2);
+            $tax         = round($subtotal * 0.18, 2);
             $shipping    = (float) ($data['shipping_amount'] ?? 0);
             $total       = round($subtotal + $tax + $shipping, 2);
             $hasBackorder = array_sum(array_column($prepared, 'qty_backorder')) > 0;
@@ -113,7 +113,7 @@ final class SalesService
                 'order_date'       => now(),
                 'requested_date'   => $data['requested_date'] ?? null,
                 'promised_date'    => $data['promised_date'] ?? date('Y-m-d', strtotime('+' . ($customer['payment_terms_days'] > 0 ? 5 : 5) . ' days')),
-                'currency'         => 'EUR',
+                'currency'         => \App\Core\Config::string('DEFAULT_CURRENCY', 'XOF'),
                 'subtotal'         => $subtotal,
                 'tax_amount'       => $tax,
                 'shipping_amount'  => $shipping,

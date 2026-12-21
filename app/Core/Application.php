@@ -31,7 +31,7 @@ final class Application
         $envFile = getenv('STOCKMIND_ENV_FILE');
         Config::load(is_string($envFile) && $envFile !== '' ? $envFile : $basePath . '/.env');
 
-        date_default_timezone_set(Config::string('APP_TIMEZONE', 'Europe/Paris'));
+        date_default_timezone_set(Config::string('APP_TIMEZONE', 'Africa/Abidjan'));
         mb_internal_encoding('UTF-8');
 
         $app = new self($basePath);

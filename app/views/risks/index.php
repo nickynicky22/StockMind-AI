@@ -48,12 +48,13 @@ $niveauLabel = static function (string $niveau): string {
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Prédiction de rupture et de surstock — StockMind AI</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📈</text></svg>">
+    <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
     <link rel="stylesheet" href="/assets/css/tokens.css">
     <link rel="stylesheet" href="/assets/css/base.css">
     <link rel="stylesheet" href="/assets/css/layout.css">
     <link rel="stylesheet" href="/assets/css/components.css">
     <link rel="stylesheet" href="/assets/css/utilities.css">
+    <link rel="stylesheet" href="/assets/css/redesign.css">
     <link rel="stylesheet" href="/assets/css/page-table.css">
     <style>
         .sev { display: inline-flex; align-items: center; gap: var(--sp-4); padding: 0 var(--sp-8); border-radius: var(--r-full); font-size: var(--fs-11); font-weight: var(--fw-semibold); text-transform: uppercase; letter-spacing: var(--ls-wide); }
@@ -72,7 +73,7 @@ $niveauLabel = static function (string $niveau): string {
 </head>
 <body>
 <a class="skip-link" href="#main">Aller au contenu</a>
-<div class="app" data-sidebar="compact">
+<div class="app" data-sidebar="expanded">
     <?php include __DIR__ . '/../partials/sidebar.php'; ?>
     <div class="app-main">
         <?php include __DIR__ . '/../partials/topbar.php'; ?>

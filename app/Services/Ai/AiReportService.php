@@ -61,17 +61,30 @@ final class AiReportService
         $reportMarkdown = '';
 
         if (!$forceLocal && Config::isAiConfigured()) {
-            try {
-                $provider = new GeminiProvider();
+            $provider = new GeminiProvider();
                 $prompt = self::buildGeminiPrompt($metrics, $stocksImmobilises, $fournisseursRetard, $topRuptures);
-                $aiResponse = $provider->generateText($prompt);
-                if ($aiResponse !== '' && strlen($aiResponse) > 200) {
-                    $reportMarkdown = $aiResponse;
-                    $source = 'GEMINI';
+            // Deux tentatives : Gemini renvoie parfois un 503 « haute demande » passager.
+            for ($tentative = 1; $tentative <= 2; $tentative++) {
+                try {
+                    $aiResponse = $provider->chat([
+                        ['role' => 'user', 'content' => $prompt],
+                    ], null, ['temperature' => 0.3, 'maxTokens' => 4096]);
+                    $text = trim((string) ($aiResponse['text'] ?? ''));
+                    if ($text !== '' && strlen($text) > 200) {
+                        $reportMarkdown = $text;
+                        $source = 'GEMINI';
+                    }
+                    break;
+                } catch (\Throwable $e) {
+                    // Repli garanti sur le moteur local, mais l'incident est tracé.
+                    error_log('AiReportService : repli local après échec Gemini — ' . $e->getMessage());
+                    $source = 'LOCAL';
+                    if ($tentative === 1 && self::isTransient($e)) {
+                        usleep(1500000);
+                        continue;
+                    }
+                    break;
                 }
-            } catch (\Throwable $e) {
-                // Repli silencieux et garanti sur le moteur local
-                $source = 'LOCAL';
             }
         }
 
@@ -96,6 +109,19 @@ final class AiReportService
             'ruptures_probables'  => $topRuptures,
             'report_markdown'     => $reportMarkdown,
         ];
+    }
+
+    /** Panne passagère du fournisseur (surcharge, quota momentané) ? */
+    private static function isTransient(\Throwable $e): bool
+    {
+        $message = mb_strtolower($e->getMessage());
+
+        return str_contains($message, 'high demand')
+            || str_contains($message, 'temporar')
+            || str_contains($message, 'unavailable')
+            || str_contains($message, 'rate limit')
+            || str_contains($message, '429')
+            || str_contains($message, '503');
     }
 
     /** Calcul d'un score de santé synthétique de la Supply Chain sur 100 */
@@ -151,7 +177,7 @@ Structure impérative attendue :
 # Rapport Exécutif Supply Chain — Diagnostic & Plan d'Action
 ## 1. Synthèse Exécutive et Score de Santé Opérationnelle
 - Analyse du score de santé ({$metrics['score_sante_supply']}/100)
-- Enjeux financiers majeurs (capital gelé de {$metrics['capital_immobilise']} € vs risques de rupture)
+- Enjeux financiers majeurs (capital gelé de {$metrics['capital_immobilise']} FCFA vs risques de rupture)
 
 ## 2. Optimisation du BFR : Traitement des Stocks Immobilisés
 - Analyse des références les plus exposées et causes racines
@@ -175,8 +201,8 @@ PROMPT;
     /** Moteur de génération déterministe local sans clé API */
     public static function generateLocalReport(array $metrics, array $surstock, array $retards, array $ruptures): string
     {
-        $capFormatted = number_format($metrics['capital_immobilise'], 2, ',', ' ') . ' €';
-        $retFormatted = number_format($metrics['montant_commandes_retard'], 2, ',', ' ') . ' €';
+        $capFormatted = number_format($metrics['capital_immobilise'], 0, ',', ' ') . ' FCFA';
+        $retFormatted = number_format($metrics['montant_commandes_retard'], 0, ',', ' ') . ' FCFA';
         $score = $metrics['score_sante_supply'];
         $appreciation = $score >= 75 ? 'Robuste' : ($score >= 50 ? 'Vigilance requise' : 'Critique');
 
@@ -201,7 +227,7 @@ PROMPT;
             foreach (array_slice($surstock, 0, 6) as $s) {
                 $sku = $s['sku'] ?? '—';
                 $nom = mb_substr($s['name'] ?? '', 0, 30);
-                $val = number_format((float) ($s['valeur_immobilisee'] ?? 0), 2, ',', ' ') . ' €';
+                $val = number_format((float) ($s['valeur_immobilisee'] ?? 0), 0, ',', ' ') . ' FCFA';
                 $couv = round((float) ($s['couverture_jours'] ?? 0)) . ' j';
                 $inact = ($s['jours_sans_mouvement'] ?? 0) . ' j';
                 $out .= "| `{$sku}` | {$nom} | {$val} | {$couv} | {$inact} |\n";
@@ -223,7 +249,7 @@ PROMPT;
                 $po = $r['po_number'];
                 $fourn = mb_substr($r['supplier_name'], 0, 28);
                 $j = $r['jours_retard'] . ' j';
-                $mt = number_format((float) $r['total_amount'], 2, ',', ' ') . ' €';
+                $mt = number_format((float) $r['total_amount'], 0, ',', ' ') . ' FCFA';
                 $out .= "| `{$po}` | {$fourn} | **+{$j}** | {$mt} |\n";
             }
             $out .= "\n*Recommandations achats :*\n";

@@ -58,12 +58,13 @@ $lienPage = static function (int $page) use ($filtres): string {
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Anomalies — StockMind AI</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔍</text></svg>">
+    <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
     <link rel="stylesheet" href="/assets/css/tokens.css">
     <link rel="stylesheet" href="/assets/css/base.css">
     <link rel="stylesheet" href="/assets/css/layout.css">
     <link rel="stylesheet" href="/assets/css/components.css">
     <link rel="stylesheet" href="/assets/css/utilities.css">
+    <link rel="stylesheet" href="/assets/css/redesign.css">
     <link rel="stylesheet" href="/assets/css/page-table.css">
     <style>
         .anomaly-toolbar { display: flex; flex-wrap: wrap; gap: var(--sp-8); align-items: end; margin-bottom: var(--sp-16); }
@@ -74,7 +75,7 @@ $lienPage = static function (int $page) use ($filtres): string {
 </head>
 <body>
 <a class="skip-link" href="#main">Aller au contenu</a>
-<div class="app" data-sidebar="compact">
+<div class="app" data-sidebar="expanded">
     <?php include __DIR__ . '/../partials/sidebar.php'; ?>
     <div class="app-main">
         <?php $scope = 'Anomalies'; include __DIR__ . '/../partials/topbar.php'; ?>

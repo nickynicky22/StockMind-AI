@@ -1,494 +1,300 @@
 <?php
 /**
- * Dashboard — vue métier de synthèse opérationnelle.
- * Style : Deep Midnight Utilitarianism & Telemetry Precision
+ * Tableau de bord — synthèse opérationnelle.
  *
- * 4 blocs ordonnés selon la consigne INTERFACE.md :
- *   1. Où en sommes-nous ? — bandeau de KPIs opérationnels
- *   2. Qu'est-ce qui a changé ? — tendances et télémétrie de valeur
- *   3. Quels sont les risques ? — alertes de rupture prioritaires
- *   4. Que faire ? — recommandations et arbitrages IA
+ * 4 blocs : où en sommes-nous (KPI), évolution, risques (alertes),
+ * et que faire (recommandations IA + actions rapides).
  *
- * Consomme l'API : GET /api/dashboard
+ * @var array<string,mixed> $data
  */
-
-/** @var array<string,mixed> $data */
 $data = $data ?? [];
-
 $kpis       = $data['kpis'] ?? [];
 $tendances  = $data['tendances'] ?? [];
 $alertes    = $data['alertes'] ?? [];
-$risques    = $data['risques'] ?? [];
-$entrepots  = $data['entrepots'] ?? [];
 $ia         = $data['ia'] ?? [];
+$periode    = (int) ($data['periode'] ?? 7);
+
+$user       = \App\Core\Auth::user() ?? [];
+$prenom     = trim((string) ($user['first_name'] ?? '')) ?: (string) ($user['username'] ?? '');
+$can        = static fn (string $perm): bool => \App\Core\Rbac::can($perm);
+
+$variation  = (float) ($kpis['stock_value_evol'] ?? 0.0);
+$nbAlertes  = (int) ($alertes['ouvertes'] ?? $kpis['alerts_ouvertes'] ?? 0);
+$nbRuptures = (int) ($kpis['risques_rupture'] ?? 0);
+$nbSeuil    = (int) ($kpis['refs_sous_seuil'] ?? 0);
+$totalRefs  = (int) ($kpis['total_refs'] ?? 0);
+$service    = (float) ($kpis['service_level'] ?? 0.0);
+
+$periodes = [7 => '7 jours', 14 => '14 jours', 30 => '30 jours', 90 => '90 jours'];
+$dateJour = date('d/m/Y');
 ?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Tableau de bord Opérationnel — StockMind AI</title>
+    <title>Tableau de bord — StockMind AI</title>
     <?php include __DIR__ . '/../partials/theme.php'; ?>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📦</text></svg>">
+    <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
     <link rel="stylesheet" href="/assets/css/tokens.css">
     <link rel="stylesheet" href="/assets/css/base.css">
     <link rel="stylesheet" href="/assets/css/layout.css">
     <link rel="stylesheet" href="/assets/css/components.css">
     <link rel="stylesheet" href="/assets/css/utilities.css">
-    <style>
-        /* Styles spécifiques au tableau de bord — Deep Midnight Tuning */
-        .dash-header {
-            display: flex;
-            align-items: flex-start;
-            justify-content: space-between;
-            gap: var(--sp-16);
-            flex-wrap: wrap;
-            margin-bottom: var(--sp-24);
-        }
-        .dash-header__info {
-            display: flex;
-            flex-direction: column;
-            gap: var(--sp-4);
-        }
-        .dash-header__title {
-            font-family: var(--font-headline);
-            font-size: var(--fs-24);
-            font-weight: var(--fw-bold);
-            color: var(--text-1);
-            letter-spacing: -0.015em;
-            line-height: var(--lh-tight);
-        }
-        .dash-header__desc {
-            color: var(--text-3);
-            font-size: var(--fs-13);
-            margin: 0;
-        }
-        .dash-header__actions {
-            display: flex;
-            align-items: center;
-            gap: var(--sp-8);
-            flex-wrap: wrap;
-        }
-
-        /* Liste des alertes opérationnelles */
-        .alerts-list {
-            list-style: none;
-            margin: 0;
-            padding: 0;
-            display: flex;
-            flex-direction: column;
-            gap: var(--sp-8);
-        }
-        .alert-item {
-            display: flex;
-            align-items: center;
-            gap: var(--sp-12);
-            padding: var(--sp-12) var(--sp-16);
-            border: 1px solid var(--border-1);
-            border-left: 3px solid var(--state-warning);
-            border-radius: var(--r-md);
-            background-color: var(--surface-1);
-            transition: border-color var(--dur-1) var(--ease-precision),
-                        transform var(--dur-1) var(--ease-precision),
-                        background-color var(--dur-1) var(--ease-precision);
-        }
-        .alert-item:hover {
-            border-color: var(--border-2);
-            background-color: var(--surface-hover);
-            transform: translateX(2px);
-        }
-        .alert-item--critical {
-            border-left-color: var(--alert-coral);
-        }
-        .alert-item__icon {
-            width: 20px;
-            height: 20px;
-            flex: none;
-        }
-        .alert-item__body {
-            flex: 1;
-            min-width: 0;
-        }
-        .alert-item__title {
-            font-size: var(--fs-13);
-            font-weight: var(--fw-semibold);
-            color: var(--text-1);
-        }
-        .alert-item__message {
-            font-size: var(--fs-12);
-            color: var(--text-2);
-            margin-top: 2px;
-            line-height: var(--lh-snug);
-        }
-        .alert-item__meta {
-            display: flex;
-            align-items: center;
-            gap: var(--sp-8);
-            font-size: var(--fs-11);
-            color: var(--text-3);
-            margin-top: 4px;
-        }
-
-        /* Cartes de recommandation IA */
-        .rec-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
-            gap: var(--sp-12);
-            list-style: none;
-            margin: 0;
-            padding: 0;
-        }
-        .rec-card {
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            gap: var(--sp-12);
-            padding: var(--sp-16);
-            border: 1px solid rgba(72, 224, 232, 0.25);
-            border-radius: var(--r-xl);
-            background-color: var(--surface-1);
-            box-shadow: 0 0 10px rgba(72, 224, 232, 0.05);
-            transition: border-color var(--dur-1) var(--ease-precision),
-                        box-shadow var(--dur-1) var(--ease-precision),
-                        transform var(--dur-1) var(--ease-precision);
-        }
-        .rec-card:hover {
-            border-color: var(--signal-cyan);
-            box-shadow: var(--glow-cyan);
-            transform: translateY(-1px);
-        }
-        .rec-card__head {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: var(--sp-8);
-        }
-        .rec-card__body {
-            font-size: var(--fs-13);
-            color: var(--text-1);
-            line-height: var(--lh-snug);
-            font-weight: var(--fw-medium);
-        }
-        .rec-card__foot {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: var(--sp-8);
-            padding-top: var(--sp-8);
-            border-top: 1px solid var(--border-subtle);
-        }
-
-        /* Zone graphique de tendance */
-        .trend-panel {
-            border: 1px solid var(--border-1);
-            border-radius: var(--r-xl);
-            background-color: var(--surface-1);
-            box-shadow: var(--sh-sm);
-            overflow: hidden;
-            margin-bottom: var(--sp-24);
-        }
-        .trend-panel__head {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: var(--sp-12) var(--sp-16);
-            border-bottom: 1px solid var(--border-subtle);
-            background-color: var(--surface-2);
-        }
-        .trend-panel__title {
-            font-family: var(--font-headline);
-            font-size: var(--fs-14);
-            font-weight: var(--fw-semibold);
-            color: var(--text-1);
-        }
-        .trend-panel__chart {
-            height: 180px;
-            padding: var(--sp-16);
-            display: flex;
-            align-items: flex-end;
-            gap: var(--sp-8);
-        }
-        .trend-panel__stats {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: var(--sp-12) var(--sp-16);
-            border-top: 1px solid var(--border-subtle);
-            background-color: var(--surface-2);
-        }
-    </style>
+    <link rel="stylesheet" href="/assets/css/redesign.css">
 </head>
 <body>
 <a class="skip-link" href="#main">Aller au contenu</a>
-<div class="app" data-sidebar="compact">
+<div class="app" data-sidebar="expanded">
     <?php
-    $badgeAlertes = (int) ($alertes['ouvertes'] ?? 0);
+    $badgeAlertes = $nbAlertes;
     include __DIR__ . '/../partials/sidebar.php';
     ?>
     <div class="app-main">
         <?php
-        $scope = 'Tableau de bord Opérationnel';
+        $scope = 'Tableau de bord';
         include __DIR__ . '/../partials/topbar.php';
         ?>
-        <main class="app-content page-enter" id="main">
+        <main class="app-content page-enter" id="main" tabindex="0">
             <div class="app-content__inner">
-                <!-- En-tête contextuel opérationnel avec télémétrie directe -->
-                <div class="dash-header">
-                    <div class="dash-header__info">
-                        <div class="telemetry-pill">
-                            <span class="telemetry-pill__dot telemetry-ping"></span>
-                            <span class="uppercase">Télémétrie Flux Direct • Fréquence 1s</span>
-                        </div>
-                        <h1 class="dash-header__title">Tableau de bord Opérationnel des Stocks</h1>
-                        <p class="dash-header__desc">Supervision en temps réel des flux, volumétries par hub et indicateurs de rotation d'entrepôt.</p>
+
+                <div class="page-head">
+                    <div class="page-head__main">
+                        <span class="page-head__eyebrow">Synthèse du <?php echo e($dateJour); ?></span>
+                        <h1 class="page-head__title">Bonjour<?php echo $prenom !== '' ? ', ' . e($prenom) : ''; ?></h1>
+                        <p class="page-head__desc">L’essentiel de votre stock en un coup d’œil : valeur, ruptures, alertes et actions à mener.</p>
                     </div>
-                    <div class="dash-header__actions">
-                        <button class="btn btn--secondary" type="button" aria-label="Filtre par date">
-                            <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
-                            </svg>
-                            <span>30 Derniers Jours</span>
-                        </button>
-                        <a class="btn btn--secondary" href="/api/export/stock?format=csv" download>
-                            <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
-                            </svg>
-                            <span>Export WMS / ERP</span>
+                    <div class="page-head__actions">
+                        <div class="segmented" role="group" aria-label="Période d’analyse">
+                            <?php foreach ($periodes as $j => $libelle): ?>
+                                <a class="segmented__item<?php echo $periode === $j ? ' is-active' : ''; ?>"
+                                   href="/dashboard?days=<?php echo (int) $j; ?>"
+                                   <?php echo $periode === $j ? 'aria-current="true"' : ''; ?>><?php echo e($libelle); ?></a>
+                            <?php endforeach; ?>
+                        </div>
+                        <a class="btn btn--secondary btn--sm" href="/api/export/stock?format=csv" download>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                            Exporter
                         </a>
-                        <a class="btn btn--primary" href="/ai/recommendations">
-                            <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
-                            </svg>
-                            <span>Recommandation Réappro IA</span>
-                        </a>
+                        <?php if ($can('sales.create')): ?>
+                            <a class="btn btn--primary btn--sm" href="/sales?new=1">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                                Nouvelle vente
+                            </a>
+                        <?php endif; ?>
                     </div>
                 </div>
 
                 <?php if (empty($kpis)): ?>
-                    <div class="loading-block">
+                    <div class="empty">
                         <span class="spinner spinner--lg"></span>
-                        <span><?php echo htmlspecialchars($data['message'] ?? 'Chargement des flux télémétriques…'); ?></span>
+                        <span>Chargement des indicateurs…</span>
                     </div>
                 <?php else: ?>
-                    <!-- 1. Matrice des indicateurs clés (Rythme 4 colonnes) -->
-                    <section class="grid grid--kpi" aria-label="Indicateurs clés opérationnels">
-                        <!-- KPI 1 : Valeur totale -->
-                        <div class="kpi-card">
-                            <div class="kpi-card__header">
-                                <div>
-                                    <span class="kpi-card__label">Valeur Totale Physique</span>
-                                    <div class="kpi-card__value">
-                                        <b><?php echo htmlspecialchars(money($kpis['stock_value'] ?? 0)); ?></b>
-                                    </div>
-                                </div>
-                                <div class="kpi-card__icon" style="color: var(--signal-cyan);">
-                                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                        <rect x="2" y="4" width="20" height="16" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/>
-                                    </svg>
-                                </div>
+
+                <div class="grid grid--kpi mb-24" aria-label="Indicateurs clés">
+                    <article class="kpi-card kpi-card--indigo">
+                        <div class="kpi-card__header">
+                            <div>
+                                <span class="kpi-card__label">Valeur du stock</span>
+                                <div class="kpi-card__value"><b title="<?php echo e(money((float) ($kpis['stock_value'] ?? 0))); ?>"><?php echo e(money_compact((float) ($kpis['stock_value'] ?? 0), null, false)); ?></b><span><?php echo e(currency_label()); ?></span></div>
                             </div>
-                            <div class="kpi-card__footer">
-                                <div class="kpi-card__delta kpi-card__delta--up">
-                                    <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
-                                    <span>+<?php echo number_format($kpis['stock_value_evol'] ?? 0, 1, ',', ' '); ?> %</span>
-                                    <span class="text-3 fw-regular">vs N-1</span>
-                                </div>
-                                <span class="text-11 text-3"><?php echo (int)($kpis['total_refs'] ?? 0); ?> réf. actives</span>
+                            <div class="kpi-card__icon" aria-hidden="true">
+                                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></svg>
                             </div>
                         </div>
+                        <div class="kpi-card__footer">
+                            <span class="kpi-card__delta <?php echo $variation >= 0 ? 'text-success' : 'text-danger'; ?>" style="color: <?php echo $variation >= 0 ? 'var(--state-success)' : 'var(--state-danger)'; ?>;">
+                                <?php echo $variation >= 0 ? '+' : ''; ?><?php echo number_format($variation, 1, ',', ' '); ?> % sur <?php echo (int) $periode; ?> j
+                            </span>
+                            <span class="text-3"><?php echo $totalRefs; ?> réf. actives</span>
+                        </div>
+                    </article>
 
-                        <!-- KPI 2 : Références sous seuil -->
-                        <div class="kpi-card">
-                            <div class="kpi-card__header">
-                                <div>
-                                    <span class="kpi-card__label">Références sous seuil</span>
-                                    <div class="kpi-card__value">
-                                        <b><?php echo (int)($kpis['refs_sous_seuil'] ?? 0); ?></b>
-                                        <span>réfs</span>
-                                    </div>
-                                </div>
-                                <div class="kpi-card__icon" style="color: var(--state-warning);">
-                                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
-                                    </svg>
-                                </div>
+                    <article class="kpi-card kpi-card--rose">
+                        <div class="kpi-card__header">
+                            <div>
+                                <span class="kpi-card__label">Ruptures de stock</span>
+                                <div class="kpi-card__value"><b><?php echo $nbRuptures; ?></b><span>références</span></div>
                             </div>
-                            <div class="kpi-card__footer">
-                                <div class="kpi-card__delta kpi-card__delta--flat">
-                                    <span class="badge badge--warning badge--sm">Seuil d'alerte</span>
-                                </div>
-                                <span class="text-11 text-3">sur <?php echo (int)($kpis['total_refs'] ?? 0); ?> réfs</span>
+                            <div class="kpi-card__icon" aria-hidden="true">
+                                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
                             </div>
                         </div>
+                        <div class="kpi-card__footer">
+                            <a class="text-link" style="color: var(--text-link); font-weight: 600;" href="/stock">Voir le stock</a>
+                            <span class="text-3"><?php echo (int) ($data['alertes_critiques'] ?? 0); ?> alerte(s) critique(s)</span>
+                        </div>
+                    </article>
 
-                        <!-- KPI 3 : Risques de rupture -->
-                        <div class="kpi-card">
-                            <div class="kpi-card__header">
-                                <div>
-                                    <span class="kpi-card__label" style="color: var(--alert-coral);">Risques de Rupture Critiques</span>
-                                    <div class="kpi-card__value">
-                                        <b style="color: var(--alert-coral);"><?php echo (int)($kpis['risques_rupture'] ?? 0); ?></b>
-                                        <span>alertes</span>
-                                    </div>
-                                </div>
-                                <div class="kpi-card__icon" style="color: var(--alert-coral); border-color: rgba(255,133,94,0.3); box-shadow: var(--glow-coral);">
-                                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                        <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
-                                    </svg>
-                                </div>
+                    <article class="kpi-card kpi-card--amber">
+                        <div class="kpi-card__header">
+                            <div>
+                                <span class="kpi-card__label">Sous le seuil minimum</span>
+                                <div class="kpi-card__value"><b><?php echo $nbSeuil; ?></b><span>références</span></div>
                             </div>
-                            <div class="kpi-card__footer">
-                                <div class="kpi-card__delta kpi-card__delta--down">
-                                    <span class="badge badge--coral badge--sm"><?php echo (int)($kpis['alerts_ouvertes'] ?? 0); ?> prioritaires</span>
-                                </div>
-                                <span class="text-11 text-3">Action immédiate</span>
+                            <div class="kpi-card__icon" aria-hidden="true">
+                                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg>
                             </div>
                         </div>
+                        <div class="kpi-card__footer">
+                            <a href="/products" style="color: var(--text-link); font-weight: 600;">À réapprovisionner</a>
+                            <a href="/purchases" style="color: var(--text-link); font-weight: 600;">Créer un achat</a>
+                        </div>
+                    </article>
 
-                        <!-- KPI 4 : Taux de service -->
-                        <div class="kpi-card">
-                            <div class="kpi-card__header">
-                                <div>
-                                    <span class="kpi-card__label">Taux de Service Rayon</span>
-                                    <div class="kpi-card__value">
-                                        <b><?php echo percent($kpis['service_level'] ?? 0); ?></b>
-                                    </div>
-                                </div>
-                                <div class="kpi-card__icon" style="color: var(--state-success);">
-                                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
-                                    </svg>
-                                </div>
+                    <article class="kpi-card kpi-card--emerald">
+                        <div class="kpi-card__header">
+                            <div>
+                                <span class="kpi-card__label">Taux de service</span>
+                                <div class="kpi-card__value"><b><?php echo e(percent($service)); ?></b></div>
                             </div>
-                            <div class="kpi-card__footer">
-                                <div class="kpi-card__delta kpi-card__delta--up">
-                                    <span class="badge badge--success badge--sm">Cible SLA ≥ 99.0%</span>
-                                </div>
-                                <span class="text-11 text-3">Période courante</span>
+                            <div class="kpi-card__icon" aria-hidden="true">
+                                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                            </div>
+                        </div>
+                        <div class="kpi-card__footer">
+                            <span class="text-3">Commandes servies</span>
+                            <a href="/analytics" style="color: var(--text-link); font-weight: 600;">Analyser</a>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="grid" style="grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 16px; align-items: start; margin-bottom: 24px;">
+                    <section class="panel" aria-labelledby="trend-title">
+                        <div class="panel__header">
+                            <h2 class="panel__title" id="trend-title">
+                                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 16l4-4 4 4 5-6"/></svg>
+                                Évolution de la valeur du stock
+                            </h2>
+                            <span class="badge badge--neutral"><?php echo (int) $periode; ?> derniers jours</span>
+                        </div>
+                        <div class="chart-panel__canvas" id="trend-chart"></div>
+                        <div class="panel__footer flex items-center justify-between" style="flex-wrap: wrap; gap: 12px;">
+                            <div>
+                                <span class="text-3" style="display: block; font-size: 11.5px;">Valeur actuelle</span>
+                                <strong style="font-size: 15px;"><?php echo e(money((float) ($tendances['valeur_j1'] ?? ($kpis['stock_value'] ?? 0)))); ?></strong>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-3" style="display: block; font-size: 11.5px;">Variation sur la période</span>
+                                <strong style="font-size: 15px; color: <?php echo $variation >= 0 ? 'var(--state-success)' : 'var(--state-danger)'; ?>;"><?php echo $variation >= 0 ? '+' : ''; ?><?php echo percent($variation); ?></strong>
                             </div>
                         </div>
                     </section>
 
-                    <!-- 2. Qu'est-ce qui a changé ? — Courbe d'évolution & télémétrie -->
-                    <section class="section" aria-label="Évolution de la valeur du stock">
-                        <div class="trend-panel">
-                            <div class="trend-panel__head">
-                                <div class="cluster">
-                                    <span class="trend-panel__title">Évolution de la Valeur du Stock</span>
-                                    <span class="badge badge--neutral badge--sm"><?php echo (int)($tendances['intervalle'] ?? 7); ?> jours</span>
-                                </div>
-                                <div class="cluster">
-                                    <span class="telemetry-pill">
-                                        <span class="telemetry-pill__dot telemetry-pill__dot--success"></span>
-                                        <span class="tnum font-medium">Rotation nominale</span>
-                                    </span>
-                                </div>
-                            </div>
-                            <div class="trend-panel__chart" id="trend-chart"></div>
-                            <div class="trend-panel__stats">
-                                <div>
-                                    <span class="text-11 text-3 uppercase block">Valeur observée</span>
-                                    <span class="stat-number tnum text-1"><?php echo number_format($tendances['valeur_j1'] ?? 0, 0, ',', ' '); ?> <?php echo htmlspecialchars($tendances['devise'] ?? 'EUR'); ?></span>
-                                </div>
-                                <div class="text-right">
-                                    <span class="text-11 text-3 uppercase block">Variation calculée</span>
-                                    <span class="stat-number tnum text-success"><?php echo percent($tendances['variation'] ?? 0); ?></span>
-                                </div>
-                            </div>
+                    <section class="panel" aria-labelledby="quick-title">
+                        <div class="panel__header">
+                            <h2 class="panel__title" id="quick-title">Actions rapides</h2>
+                        </div>
+                        <div class="panel__body" style="display: flex; flex-direction: column; gap: 8px;">
+                            <?php if ($can('stock.adjust')): ?>
+                                <a class="quick-action" href="/stock?adjust=1">
+                                    <span class="quick-action__icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
+                                    <span><b>Ajuster le stock</b><small>Entrée ou sortie manuelle motivée</small></span>
+                                </a>
+                            <?php endif; ?>
+                            <?php if ($can('sales.create')): ?>
+                                <a class="quick-action" href="/sales?new=1">
+                                    <span class="quick-action__icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5h16v14H4z"/><path d="M8 12h8"/></svg></span>
+                                    <span><b>Nouvelle commande client</b><small>Réserve le stock disponible</small></span>
+                                </a>
+                            <?php endif; ?>
+                            <?php if ($can('purchases.create')): ?>
+                                <a class="quick-action" href="/purchases?new=1">
+                                    <span class="quick-action__icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h12v4H6z"/><path d="M4 6h16v12H4z"/><path d="M12 18v-6"/></svg></span>
+                                    <span><b>Nouvelle commande fournisseur</b><small>Prépare un réapprovisionnement</small></span>
+                                </a>
+                            <?php endif; ?>
+                            <?php if ($can('inventory.create')): ?>
+                                <a class="quick-action" href="/inventories?new=1">
+                                    <span class="quick-action__icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
+                                    <span><b>Ouvrir un inventaire</b><small>Comptage physique et écarts</small></span>
+                                </a>
+                            <?php endif; ?>
                         </div>
                     </section>
+                </div>
 
-                    <!-- Grille partagée : 3. Risques prioritaires | 4. Recommandations IA -->
-                    <div class="grid grid--halves">
-                        <!-- 3. Quels sont les risques ? -->
-                        <section class="section" aria-label="Alertes prioritaires">
-                            <div class="section__header">
-                                <h2 class="section__title">
-                                    <svg class="icon icon--danger" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                        <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
-                                    </svg>
-                                    <span>Alertes de Rupture & Seuils</span>
-                                </h2>
-                                <a class="btn btn--sm btn--secondary" href="/alerts">Toutes les alertes (<?php echo (int)($badgeAlertes); ?>)</a>
-                            </div>
-
-                            <?php if (empty($alertes['donnees'])): ?>
-                                <div class="empty-state">
-                                    <p class="text-3">Aucune alerte active dans les 30 prochains jours. Situation nominale.</p>
+                <div class="grid grid--halves" style="align-items: start;">
+                    <section class="panel" aria-labelledby="alerts-title">
+                        <div class="panel__header">
+                            <h2 class="panel__title" id="alerts-title">
+                                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+                                Alertes prioritaires
+                            </h2>
+                            <a class="btn btn--sm btn--secondary" href="/alerts">Toutes les alertes<?php echo $nbAlertes > 0 ? ' (' . $nbAlertes . ')' : ''; ?></a>
+                        </div>
+                        <?php if (empty($alertes['donnees'])): ?>
+                            <div class="panel__body">
+                                <div class="empty">
+                                    <span class="empty__icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>
+                                    <span class="empty__title">Aucune alerte active</span>
+                                    <span class="empty__text">Tous les seuils de stock sont sous contrôle.</span>
                                 </div>
-                            <?php else: ?>
-                                <ul class="alerts-list">
-                                    <?php foreach (array_slice($alertes['donnees'], 0, 4) as $alert): ?>
-                                        <li class="alert-item <?php echo ($alert['severity'] ?? '') === 'CRITICAL' ? 'alert-item--critical' : ''; ?>">
-                                            <svg class="alert-item__icon icon <?php echo ($alert['severity'] ?? '') === 'CRITICAL' ? 'icon--danger' : 'icon--warning'; ?>" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
-                                            </svg>
-                                            <div class="alert-item__body">
-                                                <div class="alert-item__title"><?php echo htmlspecialchars($alert['title'] ?? 'Alerte opérationnelle'); ?></div>
-                                                <div class="alert-item__message"><?php echo htmlspecialchars($alert['message'] ?? ''); ?></div>
-                                                <div class="alert-item__meta">
+                            </div>
+                        <?php else: ?>
+                            <div class="panel__body" style="padding-top: 8px; padding-bottom: 8px;">
+                                <ul class="alert-feed">
+                                    <?php foreach (array_slice($alertes['donnees'], 0, 5) as $alert): ?>
+                                        <?php $crit = ($alert['severity'] ?? '') === 'CRITICAL'; ?>
+                                        <li class="alert-feed__item">
+                                            <span class="alert-feed__dot <?php echo $crit ? 'alert-feed__dot--critical' : ''; ?>" aria-hidden="true"></span>
+                                            <div class="alert-feed__body">
+                                                <a class="alert-feed__title" href="/alerts/<?php echo (int) ($alert['id'] ?? 0); ?>"><?php echo e((string) ($alert['title'] ?? 'Alerte')); ?></a>
+                                                <span class="alert-feed__meta">
                                                     <?php if (!empty($alert['entity_reference'])): ?>
-                                                        <span class="mono text-1"><?php echo htmlspecialchars($alert['entity_reference']); ?></span>
+                                                        <span class="mono"><?php echo e((string) $alert['entity_reference']); ?></span>
                                                     <?php endif; ?>
-                                                    <span class="badge <?php echo ($alert['severity'] ?? '') === 'CRITICAL' ? 'badge--coral' : 'badge--warning'; ?> badge--sm">
-                                                        <?php echo htmlspecialchars($alert['severity'] ?? 'INFO'); ?>
-                                                    </span>
-                                                    <span>il y a <?php echo htmlspecialchars($alert['anciennete'] ?? '1h'); ?></span>
-                                                </div>
+                                                    <span>il y a <?php echo e((string) ($alert['anciennete'] ?? '—')); ?></span>
+                                                </span>
                                             </div>
-                                            <a class="btn btn--sm btn--ghost" href="/alerts/<?php echo (int)($alert['id'] ?? 0); ?>">Traiter</a>
+                                            <a class="btn btn--sm btn--ghost" href="/alerts/<?php echo (int) ($alert['id'] ?? 0); ?>">Traiter</a>
                                         </li>
                                     <?php endforeach; ?>
                                 </ul>
-                            <?php endif; ?>
-                        </section>
-
-                        <!-- 4. Que faire ? — Recommandations IA -->
-                        <section class="section" aria-label="Recommandations IA">
-                            <div class="section__header">
-                                <h2 class="section__title">
-                                    <svg class="icon icon--ai" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
-                                    </svg>
-                                    <span>Recommandations Prédictives IA</span>
-                                </h2>
-                                <a class="btn btn--sm btn--ai" href="/ai/recommendations">Voir tout le plan</a>
                             </div>
+                        <?php endif; ?>
+                    </section>
 
-                            <?php if (empty($ia['recommandations'])): ?>
-                                <div class="card" style="border: 1px dashed rgba(72, 224, 232, 0.35); padding: var(--sp-20); text-align: center;">
-                                    <div class="ai-copilot-node ai-copilot-node--processing" style="margin: 0 auto var(--sp-12);">
-                                        <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
-                                        </svg>
-                                    </div>
-                                    <span class="font-headline font-semibold block text-1 text-14">Calculs prédictifs optimisés</span>
-                                    <p class="text-3 text-12" style="margin-top: 4px;">Tous les seuils de réapprovisionnement sont sous contrôle opérationnel.</p>
+                    <section class="panel" aria-labelledby="recs-title">
+                        <div class="panel__header">
+                            <h2 class="panel__title" id="recs-title">
+                                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4L4.2 7.7l5.4-.8z"/></svg>
+                                Recommandations IA
+                            </h2>
+                            <a class="btn btn--sm btn--ai" href="/ai/recommendations">Voir tout</a>
+                        </div>
+                        <?php if (empty($ia['recommandations'])): ?>
+                            <div class="panel__body">
+                                <div class="empty">
+                                    <span class="empty__title">Aucune recommandation en attente</span>
+                                    <span class="empty__text">Le moteur n’a pas de nouvelle action à proposer.</span>
                                 </div>
-                            <?php else: ?>
-                                <ul class="rec-grid">
+                            </div>
+                        <?php else: ?>
+                            <div class="panel__body" style="padding-top: 10px;">
+                                <ul class="rec-list">
                                     <?php foreach (array_slice($ia['recommandations'], 0, 3) as $rec): ?>
-                                        <li class="rec-card">
-                                            <div class="rec-card__head">
-                                                <span class="badge badge--ai badge--sm"><?php echo htmlspecialchars($rec['type'] ?? 'RÉAPPRO'); ?></span>
-                                                <span class="text-11 text-3 mono">Score 98%</span>
+                                        <li class="rec-item">
+                                            <div class="rec-item__head">
+                                                <span class="badge badge--ai"><?php echo e((string) ($rec['type'] ?? 'IA')); ?></span>
+                                                <?php if (!empty($rec['confidence'])): ?>
+                                                    <span class="text-3" style="font-size: 11.5px;">Confiance <?php echo (int) $rec['confidence']; ?> %</span>
+                                                <?php endif; ?>
                                             </div>
-                                            <div class="rec-card__body">
-                                                <?php echo htmlspecialchars($rec['titre'] ?? 'Optimisation de commande fournisseur recommandée'); ?>
-                                            </div>
-                                            <div class="rec-card__foot">
-                                                <span class="text-11 text-3 mono"><?php echo htmlspecialchars($rec['impact'] ?? 'Évite rupture J+5'); ?></span>
-                                                <a class="btn btn--sm btn--ai" href="/ai/decisions/<?php echo htmlspecialchars($rec['id'] ?? '0'); ?>">
-                                                    <span>Arbitrer</span>
-                                                    <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                                                </a>
+                                            <div class="rec-item__title"><?php echo e((string) ($rec['titre'] ?? '')); ?></div>
+                                            <div class="rec-item__foot">
+                                                <span class="text-3" style="font-size: 12px;"><?php echo e((string) ($rec['impact'] ?? '')); ?></span>
+                                                <a class="btn btn--sm btn--secondary" href="/ai/recommendations">Décider</a>
                                             </div>
                                         </li>
                                     <?php endforeach; ?>
                                 </ul>
-                            <?php endif; ?>
-                        </section>
-                    </div>
+                            </div>
+                        <?php endif; ?>
+                    </section>
+                </div>
+
                 <?php endif; ?>
             </div>
         </main>
@@ -496,16 +302,10 @@ $ia         = $data['ia'] ?? [];
     <div class="app-scrim" data-sidebar-close hidden></div>
 </div>
 
-<script type="module" src="/assets/js/core/dom.js"></script>
-<script type="module" src="/assets/js/ui/menu.js"></script>
-<script type="module" src="/assets/js/core/format.js"></script>
 <script>window.__SM_TREND__ = <?php echo json_encode($data['trend'] ?? [], JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP); ?>;</script>
 <script src="/assets/js/vendor/chart.umd.js"></script>
 <script type="module">
-    import { initTheme } from '/assets/js/ui/theme.js';
     import { renderDashboard } from '/assets/js/ui/charts.js';
-
-    initTheme();
 
     const pane = document.getElementById('trend-chart');
     const trend = window.__SM_TREND__ || {};
@@ -518,4 +318,3 @@ $ia         = $data['ia'] ?? [];
 </script>
 </body>
 </html>
-

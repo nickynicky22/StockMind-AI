@@ -1,147 +1,226 @@
 <?php
 /**
- * Opérations — liste d'agrégation des opérations (mouvements, par exemple).
- *
- * Consomme l'API : GET /api/stock/movements
- *                   GET /api/wms/tasks
+ * Mouvements — journal des mouvements de stock.
  */
+$state         = $state ?? 'loading';
+$movements     = $movements ?? [];
+$movementMeta  = $movementMeta ?? [];
+$wmsDashboard  = $wmsDashboard ?? [];
 
-$state = $state ?? 'loading';
-$movements = $movements ?? [];
-$movementMeta = $movementMeta ?? [];
-$tasks = $tasks ?? [];
-$wmsDashboard = $wmsDashboard ?? [];
+$recherche = trim((string) ($_GET['search'] ?? ''));
+$direction = strtoupper(trim((string) ($_GET['direction'] ?? '')));
+$page      = max(1, (int) ($movementMeta['page'] ?? 1));
+$pages     = max(1, (int) ($movementMeta['total_pages'] ?? 1));
+$total     = (int) ($movementMeta['total'] ?? count($movements));
+$can       = static fn (string $perm): bool => \App\Core\Rbac::can($perm);
+
+$types = [
+    'ADJUSTMENT_IN' => 'Ajustement entrée', 'ADJUSTMENT_OUT' => 'Ajustement sortie',
+    'PURCHASE_RECEIPT' => 'Réception achat', 'SALES_SHIPMENT' => 'Expédition vente',
+    'TRANSFER_IN' => 'Transfert entrée', 'TRANSFER_OUT' => 'Transfert sortie',
+    'PUTAWAY' => 'Rangement', 'RETURN_IN' => 'Retour', 'RESERVATION' => 'Réservation',
+    'RELEASE' => 'Libération', 'BLOCK' => 'Blocage', 'UNBLOCK' => 'Déblocage',
+];
+
+$qs = static function (array $extra = []) use ($recherche, $direction): string {
+    $params = array_filter(array_merge([
+        'search' => $recherche,
+        'direction' => $direction,
+    ], $extra), static fn ($v) => $v !== null && $v !== '');
+    return $params ? '?' . http_build_query($params) : '';
+};
 ?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <?php include __DIR__ . '/../partials/theme.php'; ?>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Opérations — StockMind AI</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📦</text></svg>">
+    <title>Mouvements — StockMind AI</title>
+    <?php include __DIR__ . '/../partials/theme.php'; ?>
+    <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
     <link rel="stylesheet" href="/assets/css/tokens.css">
     <link rel="stylesheet" href="/assets/css/base.css">
     <link rel="stylesheet" href="/assets/css/layout.css">
     <link rel="stylesheet" href="/assets/css/components.css">
     <link rel="stylesheet" href="/assets/css/utilities.css">
-    <style>
-        .stat-strip { display: flex; flex-direction: column; gap: var(--sp-12); margin-bottom: var(--sp-16); }
-        .stat-row { display: flex; gap: var(--sp-12); align-items: center; }
-        .stat-num { font-size: var(--fs-20); font-weight: var(--fw-semibold); font-variant-numeric: var(--num-tabular); }
-        .stat-lbl { font-size: var(--fs-12); color: var(--text-3); text-transform: uppercase; letter-spacing: var(--ls-wide); }
-        .table-wrap { overflow-x: auto; border: 1px solid var(--border-1); border-radius: var(--r-md); background-color: var(--surface-1); }
-        .table { width: 100%; border-collapse: collapse; font-size: var(--fs-13); }
-        .table th { text-align: left; padding: var(--sp-12) var(--sp-16); background-color: var(--surface-2); border-bottom: 1px solid var(--border-1); white-space: nowrap; }
-        .table td { padding: var(--sp-12) var(--sp-16); border-bottom: 1px solid var(--border-subtle); white-space: nowrap; }
-        .table tbody tr:hover { background-color: var(--surface-hover); }
-        .status-pill { display: inline-flex; align-items: center; gap: 6px; padding: 2px var(--sp-8); border-radius: var(--r-full); font-size: var(--fs-12); font-weight: var(--fw-medium); text-transform: uppercase; letter-spacing: var(--ls-wide); }
-        .status-pill .dot { width: 6px; height: 6px; border-radius: var(--r-full); background-color: currentColor; flex: none; }
-    </style>
+    <link rel="stylesheet" href="/assets/css/redesign.css">
 </head>
 <body>
 <a class="skip-link" href="#main">Aller au contenu</a>
-<div class="app" data-sidebar="compact">
+<div class="app" data-sidebar="expanded">
     <?php include __DIR__ . '/../partials/sidebar.php'; ?>
     <div class="app-main">
-        <header class="app-topbar">
-            <div class="app-topbar__left">
-                <button class="btn btn--icon btn--sm" id="menu-toggle" aria-label="Ouvrir la navigation"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg></button>
-                <div class="app-topbar__scope">Opérations</div>
-            </div>
-            <div class="app-topbar__right">
-                <button class="btn btn--icon btn--sm" id="theme-selector" type="button" title="Basculer clair / sombre" aria-label="Basculer le thème clair ou sombre">☀️</button>
-                <div class="btn-group">
-                    <a class="btn btn--sm btn--secondary" href="/api/export/movements?format=csv" title="Exporter en CSV" download>
-                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> CSV
-                    </a>
-                    <a class="btn btn--sm btn--secondary" href="/api/export/movements?format=excel" title="Exporter en Excel" download>
-                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Excel
-                    </a>
-                </div>
-            </div>
-        </header>
-        <main class="app-content" id="main" tabindex="0">
+        <?php $scope = 'Mouvements'; include __DIR__ . '/../partials/topbar.php'; ?>
+        <main class="app-content page-enter" id="main" tabindex="0">
             <div class="app-content__inner">
-                <?php if ($state === 'loading'): ?>
-                    <div class="loading"><span class="spinner"></span>Chargement des opérations…</div>
-                <?php elseif ($state === 'unauthorized'): ?>
-                    <div class="error-banner">Session expirée — veuillez vous reconnecter.</div>
+
+                <div class="page-head">
+                    <div class="page-head__main">
+                        <span class="page-head__eyebrow">Traçabilité</span>
+                        <h1 class="page-head__title">Mouvements de stock</h1>
+                        <p class="page-head__desc">Toutes les entrées, sorties, transferts et réservations, avec leur motif et leur auteur.</p>
+                    </div>
+                    <div class="page-head__actions">
+                        <a class="btn btn--secondary btn--sm" href="/api/export/movements?format=csv" download>Exporter CSV</a>
+                        <?php if ($can('wms.view')): ?>
+                            <a class="btn btn--secondary btn--sm" href="/tasks">Tâches WMS</a>
+                        <?php endif; ?>
+                        <?php if ($can('stock.adjust')): ?>
+                            <button class="btn btn--primary btn--sm" type="button" data-modal-open="modal-quick-adjust">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                                Ajuster le stock
+                            </button>
+                        <?php endif; ?>
+                    </div>
+                </div>
+
+                <?php if ($state === 'unauthorized'): ?>
+                    <div class="error-banner">Session expirée — redirection…</div>
                     <script>window.location.href = '/login';</script>
                 <?php elseif ($state === 'forbidden'): ?>
                     <div class="error-banner">Permission requise : movements.view.</div>
                 <?php else: ?>
-                    <?php if (empty($wmsDashboard)): ?>
-                        <div class="loading"><span class="spinner"></span>Chargement…</div>
-                    <?php else: ?>
-                        <div class="stat-strip">
-                            <div class="stat-row">
-                                <div class="stat-num"><?php echo (int)($wmsDashboard['mouvements_fensis'] ?? 0); ?></div>
-                                <div class="stat-lbl">Mouvements cette semaine</div>
-                            </div>
-                            <div class="stat-row">
-                                <div class="stat-num"><?php echo (int)($wmsDashboard['taches_en_cours'] ?? 0); ?></div>
-                                <div class="stat-lbl">Tâches en cours</div>
-                            </div>
-                            <div class="stat-row">
-                                <div class="stat-num"><?php echo (int)($wmsDashboard['taches_terminees'] ?? 0); ?></div>
-                                <div class="stat-lbl">Tâches terminées</div>
-                            </div>
-                            <div class="stat-row">
-                                <div class="stat-num"><?php echo number_format($wmsDashboard['mouvement_value'] ?? 0, 0, ',', ' '); ?> <?php echo htmlspecialchars($wmsDashboard['devise'] ?? 'EUR'); ?></div>
-                                <div class="stat-lbl">Valeur des mouvements</div>
-                            </div>
-                        </div>
 
+                    <div class="grid grid--kpi mb-24">
+                        <article class="kpi-card kpi-card--indigo">
+                            <div class="kpi-card__header">
+                                <div><span class="kpi-card__label">Mouvements enregistrés</span><div class="kpi-card__value"><b><?php echo $total; ?></b></div></div>
+                                <div class="kpi-card__icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18"/><path d="M15 6l6 6-6 6"/><path d="M9 6l-6 6 6 6"/></svg></div>
+                            </div>
+                            <div class="kpi-card__footer"><span class="text-3">Journal complet</span></div>
+                        </article>
+                        <article class="kpi-card kpi-card--amber">
+                            <div class="kpi-card__header">
+                                <div><span class="kpi-card__label">Tâches en attente</span><div class="kpi-card__value"><b><?php echo (int) ($wmsDashboard['en_attente'] ?? 0); ?></b></div></div>
+                                <div class="kpi-card__icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+                            </div>
+                            <div class="kpi-card__footer"><a href="/tasks" style="color: var(--text-link); font-weight: 600;">Ouvrir les tâches</a></div>
+                        </article>
+                        <article class="kpi-card kpi-card--sky">
+                            <div class="kpi-card__header">
+                                <div><span class="kpi-card__label">Tâches en cours</span><div class="kpi-card__value"><b><?php echo (int) ($wmsDashboard['en_cours'] ?? 0); ?></b></div></div>
+                                <div class="kpi-card__icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
+                            </div>
+                            <div class="kpi-card__footer"><span class="text-3">Préparation et prélèvement</span></div>
+                        </article>
+                        <article class="kpi-card kpi-card--rose">
+                            <div class="kpi-card__header">
+                                <div><span class="kpi-card__label">Tâches urgentes</span><div class="kpi-card__value"><b><?php echo (int) ($wmsDashboard['urgentes'] ?? 0); ?></b></div></div>
+                                <div class="kpi-card__icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg></div>
+                            </div>
+                            <div class="kpi-card__footer"><span class="text-3">Priorité haute</span></div>
+                        </article>
+                    </div>
+
+                    <form class="filters" method="get" action="/movements" role="search">
+                        <div class="filters__search">
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                            <input type="search" name="search" placeholder="Référence, motif…" value="<?php echo e($recherche); ?>" aria-label="Rechercher un mouvement">
+                        </div>
+                        <select name="direction" aria-label="Filtrer par sens">
+                            <option value="">Tous les sens</option>
+                            <option value="IN"<?php echo $direction === 'IN' ? ' selected' : ''; ?>>Entrées</option>
+                            <option value="OUT"<?php echo $direction === 'OUT' ? ' selected' : ''; ?>>Sorties</option>
+                        </select>
+                        <button class="btn btn--secondary btn--sm" type="submit">Filtrer</button>
+                        <?php if ($recherche !== '' || $direction !== ''): ?>
+                            <a class="btn btn--ghost btn--sm" href="/movements">Réinitialiser</a>
+                        <?php endif; ?>
+                        <span class="filters__spacer"></span>
+                        <span class="filters__count"><?php echo $total; ?> mouvement(s)</span>
+                    </form>
+
+                    <section class="panel">
                         <div class="table-wrap">
                             <table class="table">
                                 <thead>
                                     <tr>
-                                        <th>Référence</th>
-                                        <th>Produit</th>
-                                        <th>Quantité</h1></th>
-                                        <th>Unite</th>
-                                        <th>Emplacement source</th>
-                                        <th>Emplacement destination</th>
-                                        <th>Statut</th>
-                                        <th>Date</th>
+                                        <th scope="col">Référence</th>
+                                        <th scope="col">Produit</th>
+                                        <th scope="col">Type</th>
+                                        <th scope="col">Trajet</th>
+                                        <th scope="col" class="num">Quantité</th>
+                                        <th scope="col">Motif</th>
+                                        <th scope="col">Par</th>
+                                        <th scope="col">Date</th>
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <?php foreach (array_slice($movements, 0, 40) as $m): ?>
-                                    <tr>
-                                        <td class="mono"><?php echo htmlspecialchars($m['reference'] ?? '—'); ?></td>
-                                        <td><?php echo htmlspecialchars($m['product_name'] ?? '—'); ?></td>
-                                        <td class="tnum"><?php echo number_format($m['qty'] ?? 0, 2, ',', ' '); ?></td>
-                                        <td class="mono"><?php echo htmlspecialchars($m['unit_code'] ?? '—'); ?></td>
-                                        <td><?php echo htmlspecialchars($m['source_code'] ?? '—'); ?></td>
-                                        <td><?php echo htmlspecialchars($m['dest_code'] ?? '—'); ?></td>
-                                        <td><span class="status-pill" style="color: var(--state-info); border: 1px solid var(--state-info-bd);"><span class="dot"></span><?php echo htmlspecialchars($m['status'] ?? 'IN_TRANSIT'); ?></span></td>
-                                        <td class="text-13"><?php echo htmlspecialchars(dt($m['created_at'] ?? null, false)); ?></td>
-                                    </tr>
-                                    <?php endforeach; ?>
+                                    <?php if (empty($movements)): ?>
+                                        <tr><td colspan="8">
+                                            <div class="empty">
+                                                <span class="empty__title">Aucun mouvement trouvé</span>
+                                                <span class="empty__text">Modifiez les filtres pour élargir la recherche.</span>
+                                            </div>
+                                        </td></tr>
+                                    <?php else: ?>
+                                        <?php foreach ($movements as $m): ?>
+                                            <?php
+                                            $estEntree = ($m['direction'] ?? '') === 'IN';
+                                            $trajet = $m['from_location_code'] ?? null;
+                                            $vers   = $m['to_location_code'] ?? null;
+                                            ?>
+                                            <tr>
+                                                <td class="mono"><?php echo e((string) ($m['reference'] ?? '—')); ?></td>
+                                                <td>
+                                                    <span class="cell-main"><?php echo e((string) ($m['product_name'] ?? '—')); ?></span>
+                                                    <span class="cell-sub mono"><?php echo e((string) ($m['sku'] ?? '')); ?></span>
+                                                </td>
+                                                <td>
+                                                    <span class="badge <?php echo $estEntree ? 'badge--success' : 'badge--warning'; ?>"><?php echo $estEntree ? 'Entrée' : 'Sortie'; ?></span>
+                                                    <span class="cell-sub"><?php echo e($types[$m['movement_type'] ?? ''] ?? (string) ($m['movement_type'] ?? '')); ?></span>
+                                                </td>
+                                                <td class="mono" style="font-size: 11.5px;"><?php echo e(($trajet ?? '—') . ' → ' . ($vers ?? '—')); ?></td>
+                                                <td class="num"><strong style="color: var(--text-1);"><?php echo e(qty($m['quantity'] ?? 0)); ?></strong></td>
+                                                <td><?php echo e((string) ($m['reason_label'] ?? '—')); ?></td>
+                                                <td><?php echo e((string) ($m['username'] ?? '—')); ?></td>
+                                                <td class="nowrap" style="font-size: 12px;"><?php echo e(dt($m['performed_at'] ?? null)); ?></td>
+                                            </tr>
+                                        <?php endforeach; ?>
+                                    <?php endif; ?>
                                 </tbody>
                             </table>
                         </div>
-                        <div class="pagination">
-                            <span class="pagination__count"><?php echo (int)($movementMeta['page'] ?? 0); ?>/<?php echo (int)($movementMeta['total_pages'] ?? 0); ?> · <?php echo (int)($movementMeta['total'] ?? 0); ?></span>
-                            <div class="pagination__nav"><a class="btn btn--sm btn--secondary" href="/movements?page=<?php echo (int)($movementMeta['page'] ?? 1) - 1; ?>">Précédent</a><a class="btn btn--sm btn--primary" href="/movements?page=<?php echo (int)($movementMeta['page'] ?? 1) + 1; ?>">Suivant</a></div>
-                        </div>
-                    <?php endif; ?>
+                        <?php if ($pages > 1): ?>
+                            <div class="pagination">
+                                <span class="pagination__count">Page <?php echo $page; ?> / <?php echo $pages; ?> · <?php echo $total; ?> mouvement(s)</span>
+                                <div class="pagination__nav">
+                                    <a class="pagination__btn" href="/movements<?php echo e($qs(['page' => max(1, $page - 1)])); ?>" <?php echo $page <= 1 ? 'aria-disabled="true"' : ''; ?>>Précédent</a>
+                                    <a class="pagination__btn" href="/movements<?php echo e($qs(['page' => min($pages, $page + 1)])); ?>" <?php echo $page >= $pages ? 'aria-disabled="true"' : ''; ?>>Suivant</a>
+                                </div>
+                            </div>
+                        <?php endif; ?>
+                    </section>
                 <?php endif; ?>
             </div>
         </main>
     </div>
+
+    <?php if ($can('stock.adjust')): ?>
+    <div class="modal-scrim" id="modal-quick-adjust" hidden>
+        <div class="modal modal--md" role="dialog" aria-modal="true" aria-labelledby="qa-title">
+            <div class="modal__header">
+                <div>
+                    <h2 class="modal__title" id="qa-title">Ajuster le stock</h2>
+                    <p class="modal__subtitle">Choisissez le produit et l’emplacement dans la page Stock.</p>
+                </div>
+                <button class="modal__close" type="button" data-modal-close aria-label="Fermer">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <div class="modal__body">
+                <p class="field__hint" style="line-height: 1.6;">L’ajustement se fait depuis la page Stock, où chaque ligne affiche déjà le produit et l’emplacement exacts. Le formulaire s’ouvre prérempli.</p>
+            </div>
+            <div class="modal__footer">
+                <button class="btn btn--secondary" type="button" data-modal-close>Fermer</button>
+                <a class="btn btn--primary" href="/stock?adjust=1">Ouvrir la page Stock</a>
+            </div>
+        </div>
+    </div>
+    <?php endif; ?>
+
     <div class="app-scrim" data-sidebar-close hidden></div>
 </div>
-<script type="module" src="/assets/js/core/dom.js"></script>
-<script type="module" src="/assets/js/ui/menu.js"></script>
-<script type="module" src="/assets/js/core/format.js"></script>
-<script type="module">
-    import { initTheme } from '/assets/js/ui/theme.js';
-    initTheme();
-    
-</script>
+<script type="module" src="/assets/js/ui/actions.js"></script>
 </body>
 </html>
-

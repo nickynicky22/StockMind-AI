@@ -448,7 +448,7 @@ final class AnalyticsService
                         ':sid'   => (int) $item['product_id'],
                         ':code'  => 'abc_xyz_value',
                         ':value' => (float) $item['valeur_consommee'],
-                        ':unit'  => 'EUR',
+                        ':unit'  => 'XOF',
                         ':dim'   => json_encode([
                             'abc'    => $item['abc'],
                             'xyz'    => $item['xyz'],
@@ -941,12 +941,12 @@ final class AnalyticsService
     {
         $kpis = self::kpis();
         $metrics = [
-            'stock_value'        => [$kpis['valeur_stock'], 'EUR'],
+            'stock_value'        => [$kpis['valeur_stock'], 'XOF'],
             'stock_ruptures'     => [$kpis['references_en_rupture'], 'count'],
             'stock_low'          => [$kpis['references_sous_seuil'], 'count'],
             'stock_overstock'    => [$kpis['references_surstock'], 'count'],
-            'sales_30d'          => [$kpis['ca_30j'], 'EUR'],
-            'margin_30d'         => [$kpis['marge_30j'], 'EUR'],
+            'sales_30d'          => [$kpis['ca_30j'], 'XOF'],
+            'margin_30d'         => [$kpis['marge_30j'], 'XOF'],
             'turnover_90d'       => [$kpis['rotation_stock'], 'ratio'],
             'coverage_days'      => [$kpis['couverture_jours'] ?? 0, 'days'],
             'service_level'      => [$kpis['taux_service'], '%'],

@@ -22,12 +22,13 @@ $modulesDisponibles = ['products', 'stock', 'purchases', 'sales', 'users', 'role
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Journal d'audit — StockMind AI</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📜</text></svg>">
+    <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
     <link rel="stylesheet" href="/assets/css/tokens.css">
     <link rel="stylesheet" href="/assets/css/base.css">
     <link rel="stylesheet" href="/assets/css/layout.css">
     <link rel="stylesheet" href="/assets/css/components.css">
     <link rel="stylesheet" href="/assets/css/utilities.css">
+    <link rel="stylesheet" href="/assets/css/redesign.css">
     <link rel="stylesheet" href="/assets/css/page-table.css">
     <?php include __DIR__ . '/../partials/theme.php'; ?>
     <style>
@@ -53,7 +54,7 @@ $modulesDisponibles = ['products', 'stock', 'purchases', 'sales', 'users', 'role
 </head>
 <body>
 <a class="skip-link" href="#main">Aller au contenu</a>
-<div class="app" data-sidebar="compact">
+<div class="app" data-sidebar="expanded">
     <?php include __DIR__ . '/../partials/sidebar.php'; ?>
     <div class="app-main">
         <?php include __DIR__ . '/../partials/topbar.php'; ?>

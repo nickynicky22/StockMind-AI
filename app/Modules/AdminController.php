@@ -426,10 +426,10 @@ final class AdminController extends Controller
             }
 
             $stored = match ($setting['value_type']) {
-                'INT'   => (string) (int) $value,
-                'FLOAT' => (string) (float) $value,
-                'BOOL'  => ((bool) $value) ? '1' : '0',
-                'JSON'  => is_string($value) ? $value : json_encode($value, JSON_UNESCAPED_UNICODE),
+                'INT', 'INTEGER'         => (string) (int) $value,
+                'FLOAT', 'DECIMAL'       => (string) (float) $value,
+                'BOOL', 'BOOLEAN'        => filter_var($value, FILTER_VALIDATE_BOOLEAN) ? 'true' : 'false',
+                'JSON'                   => is_string($value) ? $value : json_encode($value, JSON_UNESCAPED_UNICODE),
                 default => is_scalar($value) ? (string) $value : json_encode($value),
             };
 

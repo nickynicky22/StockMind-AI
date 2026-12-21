@@ -29,12 +29,13 @@ $titre      = $estEdition ? 'Modifier le produit' : 'Nouveau produit';
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="<?php echo htmlspecialchars($csrf); ?>">
     <title><?php echo htmlspecialchars($titre); ?> — StockMind AI</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📦</text></svg>">
+    <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
     <link rel="stylesheet" href="/assets/css/tokens.css">
     <link rel="stylesheet" href="/assets/css/base.css">
     <link rel="stylesheet" href="/assets/css/layout.css">
     <link rel="stylesheet" href="/assets/css/components.css">
     <link rel="stylesheet" href="/assets/css/utilities.css">
+    <link rel="stylesheet" href="/assets/css/redesign.css">
     <style>
         .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: var(--sp-16) var(--sp-24); }
         .field { display: flex; flex-direction: column; gap: var(--sp-4); }
@@ -55,7 +56,7 @@ $titre      = $estEdition ? 'Modifier le produit' : 'Nouveau produit';
 </head>
 <body>
 <a class="skip-link" href="#main">Aller au contenu</a>
-<div class="app" data-sidebar="compact">
+<div class="app" data-sidebar="expanded">
     <?php include __DIR__ . '/../partials/sidebar.php'; ?>
     <div class="app-main">
         <?php $scope = 'Produit'; include __DIR__ . '/../partials/topbar.php'; ?>
@@ -121,12 +122,12 @@ $titre      = $estEdition ? 'Modifier le produit' : 'Nouveau produit';
 
                         <div class="field-group">
                             <div class="field" data-field="cost_price">
-                                <label class="field__label" for="product-cost">Prix de revient (€)</label>
+                                <label class="field__label" for="product-cost">Prix de revient (<?php echo e(currency_label()); ?>)</label>
                                 <input class="field__input" id="product-cost" type="number" name="cost_price" min="0" step="0.01" inputmode="decimal" value="<?php echo htmlspecialchars((string) ($product['cost_price'] ?? '0.00')); ?>">
                                 <p class="field__error" data-error-for="cost_price" hidden></p>
                             </div>
                             <div class="field" data-field="selling_price">
-                                <label class="field__label" for="product-price">Prix de vente (€)</label>
+                                <label class="field__label" for="product-price">Prix de vente (<?php echo e(currency_label()); ?>)</label>
                                 <input class="field__input" id="product-price" type="number" name="selling_price" min="0" step="0.01" inputmode="decimal" value="<?php echo htmlspecialchars((string) ($product['selling_price'] ?? '0.00')); ?>">
                                 <p class="field__error" data-error-for="selling_price" hidden></p>
                             </div>

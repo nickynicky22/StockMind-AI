@@ -41,6 +41,7 @@ $state        = $state ?? 'data';
 $error        = $error ?? null;
 $champs       = $champs ?? [];
 $droits       = $droits ?? ['creer' => false, 'modifier' => false, 'supprimer' => false];
+$actions      = $actions ?? [];
 
 // Un référentiel n'est un formulaire que si des champs sont décrits : une
 // ressource sans champ éditable reste en consultation pure.
@@ -193,17 +194,18 @@ $cellule = static function (array $colonne, array $ligne) use ($severite): strin
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?php echo htmlspecialchars($titre); ?> — StockMind AI</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'><?php echo $icone; ?></text></svg>">
+    <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
     <link rel="stylesheet" href="/assets/css/tokens.css">
     <link rel="stylesheet" href="/assets/css/base.css">
     <link rel="stylesheet" href="/assets/css/layout.css">
     <link rel="stylesheet" href="/assets/css/components.css">
     <link rel="stylesheet" href="/assets/css/utilities.css">
+    <link rel="stylesheet" href="/assets/css/redesign.css">
     <link rel="stylesheet" href="/assets/css/page-table.css">
 </head>
 <body>
 <a class="skip-link" href="#main">Aller au contenu</a>
-<div class="app" data-sidebar="compact">
+<div class="app" data-sidebar="expanded">
     <?php include __DIR__ . '/../partials/sidebar.php'; ?>
     <div class="app-main">
         <?php $scope = $titre; include __DIR__ . '/../partials/topbar.php'; ?>
@@ -241,6 +243,9 @@ $cellule = static function (array $colonne, array $ligne) use ($severite): strin
                         <?php if ($ressource !== ''): ?>
                             <a class="btn btn--ghost" href="/api/catalog/<?php echo htmlspecialchars($ressource); ?>" title="Voir la réponse JSON de l'API">API</a>
                         <?php endif; ?>
+                        <?php foreach ($actions as $lien): ?>
+                            <a class="btn btn--secondary btn--sm" href="<?php echo htmlspecialchars((string) ($lien['href'] ?? '#')); ?>"<?php echo !empty($lien['download']) ? ' download' : ''; ?>><?php echo htmlspecialchars((string) ($lien['libelle'] ?? '')); ?></a>
+                        <?php endforeach; ?>
                         <?php if ($droits['creer']): ?>
                             <button class="btn btn--primary" type="button" id="ref-create">Ajouter</button>
                         <?php endif; ?>

@@ -31,14 +31,17 @@ export function qty(value) {
     return Number.isFinite(numeric) ? numberFormat.format(numeric) : EMPTY;
 }
 
-/** Montant en euros. */
-export function money(value, currency = 'EUR') {
+/** Montant en FCFA (ou dans la devise demandée). */
+export function money(value, currency = 'XOF') {
     if (value === null || value === undefined || value === '') {
         return EMPTY;
     }
     const numeric = Number(value);
     if (!Number.isFinite(numeric)) {
         return EMPTY;
+    }
+    if (String(currency).toUpperCase() === 'XOF') {
+        return new Intl.NumberFormat(LOCALE, { maximumFractionDigits: 0 }).format(numeric) + ' FCFA';
     }
     return new Intl.NumberFormat(LOCALE, {
         style: 'currency',
@@ -47,14 +50,19 @@ export function money(value, currency = 'EUR') {
     }).format(numeric);
 }
 
-/** Montant compact pour une carte d'indicateur (1,2 M€). */
-export function moneyCompact(value, currency = 'EUR') {
+/** Montant compact pour une carte d'indicateur (1,2 M FCFA). */
+export function moneyCompact(value, currency = 'XOF') {
     if (value === null || value === undefined || value === '') {
         return EMPTY;
     }
     const numeric = Number(value);
     if (!Number.isFinite(numeric)) {
         return EMPTY;
+    }
+    if (String(currency).toUpperCase() === 'XOF') {
+        return (
+            new Intl.NumberFormat(LOCALE, { notation: 'compact', maximumFractionDigits: 1 }).format(numeric) + ' FCFA'
+        );
     }
     return new Intl.NumberFormat(LOCALE, {
         style: 'currency',

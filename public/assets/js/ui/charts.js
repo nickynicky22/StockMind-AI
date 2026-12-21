@@ -209,7 +209,7 @@ export function renderDashboard(container, data) {
         ],
         type: 'line',
         options: {
-            plugins: { title: { display: true, text: 'Évolution de la valeur du stock' } },
+            plugins: { legend: { display: false }, title: { display: false } },
             scales: { y: { beginAtZero: true } },
         },
     });

@@ -28,6 +28,21 @@ final class WmsService
     public static function createTask(array $data, array $lines, ?int $userId): int
     {
         return Database::transaction(function () use ($data, $lines, $userId): int {
+            // Cross-docking : à défaut d'emplacement fourni, la marchandise est
+            // réorientée vers la zone de cross-docking, d'expédition ou de
+            // colisage de l'entrepôt.
+            if (strtoupper((string) $data['task_type']) === 'CROSSDOCK' && empty($data['to_location_id'])) {
+                $defaut = Database::scalar(
+                    "SELECT l.id FROM locations l JOIN zones z ON z.id = l.zone_id
+                     WHERE l.warehouse_id = :wid AND l.is_active = 1 AND z.zone_type IN ('CROSSDOCK','SHIPPING','PACKING')
+                     ORDER BY FIELD(z.zone_type, 'CROSSDOCK', 'SHIPPING', 'PACKING'), l.id LIMIT 1",
+                    [':wid' => (int) $data['warehouse_id']]
+                );
+                if ($defaut !== null) {
+                    $data['to_location_id'] = (int) $defaut;
+                }
+            }
+
             $reference = sprintf(
                 '%s-%s-%05d',
                 match (strtoupper((string) $data['task_type'])) {
@@ -92,8 +107,13 @@ final class WmsService
         });
     }
 
-    /** Crée la tâche de rangement (put-away) consécutive à une réception. */
-    public static function createPutawayTask(int $receiptId, string $receiptReference, int $warehouseId, int $fromLocationId, ?int $userId): int
+    /**
+     * Crée la tâche de rangement (put-away) consécutive à une réception.
+     *
+     * @param array<int,float> $crossdockedByProduct quantités déjà réorientées en
+     *        cross-docking, à retirer du rangement pour ne pas les manutentionner deux fois
+     */
+    public static function createPutawayTask(int $receiptId, string $receiptReference, int $warehouseId, int $fromLocationId, ?int $userId, array $crossdockedByProduct = []): int
     {
         $lines = Database::select(
             'SELECT grl.product_id, grl.lot_id, grl.qty_accepted, grl.suggested_location_id, grl.id
@@ -114,12 +134,23 @@ final class WmsService
                 continue;
             }
 
+            $qty = (float) $line['qty_accepted'];
+            $productId = (int) $line['product_id'];
+            if (!empty($crossdockedByProduct[$productId])) {
+                $taken = min($qty, (float) $crossdockedByProduct[$productId]);
+                $qty -= $taken;
+                $crossdockedByProduct[$productId] -= $taken;
+            }
+            if ($qty <= 0.0001) {
+                continue;
+            }
+
             $payload[] = [
-                'product_id'      => (int) $line['product_id'],
+                'product_id'      => $productId,
                 'lot_id'          => $line['lot_id'],
                 'from_location_id' => $fromLocationId,
                 'to_location_id'  => (int) $target,
-                'qty_expected'    => (float) $line['qty_accepted'],
+                'qty_expected'    => $qty,
             ];
         }
 
@@ -350,16 +381,58 @@ final class WmsService
                     break;
 
                 case 'CROSSDOCK':
+                    // Transfert réel : sortie de l'emplacement d'origine (zone de
+                    // réception ou stock), puis entrée dans la zone d'expédition.
+                    // Sans la sortie, la marchandise serait comptée deux fois.
+                    $destination = $targetLocation > 0
+                        ? $targetLocation
+                        : (self::locationByZoneType((int) $line['warehouse_id'], 'CROSSDOCK')
+                            ?? self::locationByZoneType((int) $line['warehouse_id'], 'SHIPPING')
+                            ?? self::locationByZoneType((int) $line['warehouse_id'], 'PACKING'));
+                    if ($destination === null || $destination <= 0) {
+                        throw BusinessException::conflict('Aucune zone d’expédition pour le cross-docking dans cet entrepôt.');
+                    }
+                    $movementLotId = $line['lot_id'] !== null ? (int) $line['lot_id'] : null;
+                    if ($sourceLocation <= 0) {
+                        // Tâche créée sans origine : on prend la ligne de stock
+                        // disponible (emplacement et lot réels) de l'entrepôt.
+                        $source = self::crossdockSource(
+                            (int) $line['product_id'],
+                            (int) $line['warehouse_id'],
+                            $movementLotId,
+                            $qtyDone
+                        );
+                        if ($source === null) {
+                            throw BusinessException::conflict('Aucun stock disponible pour le cross-docking de ce produit.');
+                        }
+                        $sourceLocation = $source['location_id'];
+                        $movementLotId = $source['lot_id'];
+                    }
+                    if ($sourceLocation !== $destination) {
+                        StockService::applyMovement([
+                            'movement_type'    => 'TRANSFER_OUT',
+                            'product_id'       => (int) $line['product_id'],
+                            'from_location_id' => $sourceLocation,
+                            'quantity'         => $qtyDone,
+                            'lot_id'           => $movementLotId,
+                            'source_type'      => 'TRANSFER',
+                            'source_id'        => $line['source_id'],
+                            'source_reference' => $line['source_reference'],
+                            'reason_label'     => 'Cross-docking : sortie vers expédition',
+                        ]);
+                    }
                     StockService::applyMovement([
                         'movement_type'    => 'CROSSDOCK',
                         'product_id'       => (int) $line['product_id'],
-                        'to_location_id'   => $targetLocation > 0 ? $targetLocation : $sourceLocation,
+                        'to_location_id'   => $destination,
                         'quantity'         => $qtyDone,
+                        'lot_id'           => $movementLotId,
                         'source_type'      => 'TRANSFER',
                         'source_id'        => $line['source_id'],
                         'source_reference' => $line['source_reference'],
                         'reason_label'     => 'Cross-docking : réorientation directe vers expédition',
                     ]);
+                    $targetLocation = $destination;
                     break;
 
                 case 'COUNT':
@@ -656,8 +729,12 @@ final class WmsService
     }
 
     /**
-     * Identifie les opportunités de cross-docking : une réception en attente
-     * peut satisfaire directement une commande en retard, sans stockage.
+     * Identifie les opportunités de cross-docking encore ouvertes : une
+     * réception récente (30 jours) contient une quantité acceptée d'un produit
+     * attendu par une commande client, et aucune tâche de cross-docking n'a
+     * encore été créée pour ce couple réception/produit. Le cross-docking
+     * automatique crée la tâche dès la réception lorsque le réglage
+     * wms.crossdock_enabled est actif.
      */
     public static function crossdockOpportunities(int $warehouseId): array
     {
@@ -672,9 +749,18 @@ final class WmsService
              JOIN sales_orders so ON so.id = sol.sales_order_id
              LEFT JOIN customers c ON c.id = so.customer_id
              WHERE gr.warehouse_id = :wid
-               AND gr.status IN ('IN_PROGRESS','PENDING_CONTROL')
+               AND gr.status IN ('IN_PROGRESS','PENDING_CONTROL','COMPLETED')
                AND grl.qty_accepted > 0
+               AND gr.receipt_date >= DATE_SUB(CURDATE(), INTERVAL 30 DAY)
                AND so.status NOT IN ('CANCELLED','DELIVERED')
+               AND NOT EXISTS (
+                   SELECT 1 FROM warehouse_tasks wt
+                   JOIN warehouse_task_lines wl ON wl.task_id = wt.id
+                   WHERE wt.task_type = 'CROSSDOCK'
+                     AND wt.source_type = 'GOODS_RECEIPT'
+                     AND wt.source_id = gr.id
+                     AND wl.product_id = grl.product_id
+               )
              ORDER BY so.priority DESC, so.order_date ASC
              LIMIT 30",
             [':wid' => $warehouseId]
@@ -831,6 +917,39 @@ final class WmsService
                  GROUP BY DATE(t.created_at) ORDER BY jour",
                 $params
             ),
+        ];
+    }
+
+    /**
+     * Ligne de stock source d'un cross-docking sans origine explicite :
+     * emplacement et lot réels à déplacer, avec disponible suffisant.
+     *
+     * @return array{location_id:int,lot_id:?int}|null
+     */
+    private static function crossdockSource(int $productId, int $warehouseId, ?int $lotId, float $qtyDone): ?array
+    {
+        $sql = "SELECT si.location_id, si.lot_id,
+                       (si.qty_on_hand - si.qty_reserved - si.qty_blocked) AS dispo
+                FROM stock_items si
+                JOIN locations l ON l.id = si.location_id
+                WHERE si.product_id = :pid AND si.warehouse_id = :wid
+                  AND si.variant_id IS NULL AND l.is_blocked = 0
+                  AND (si.qty_on_hand - si.qty_reserved - si.qty_blocked) > 0";
+        $params = [':pid' => $productId, ':wid' => $warehouseId];
+        if ($lotId !== null) {
+            $sql .= ' AND si.lot_id = :lid';
+            $params[':lid'] = $lotId;
+        }
+        $sql .= ' ORDER BY ((si.qty_on_hand - si.qty_reserved - si.qty_blocked) >= :q1) DESC,
+                           (si.qty_on_hand - si.qty_reserved - si.qty_blocked) DESC, si.location_id ASC
+                  LIMIT 1';
+        $params[':q1'] = $qtyDone;
+
+        $row = Database::selectOne($sql, $params);
+
+        return $row === null ? null : [
+            'location_id' => (int) $row['location_id'],
+            'lot_id'      => $row['lot_id'] !== null ? (int) $row['lot_id'] : null,
         ];
     }
 

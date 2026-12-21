@@ -219,7 +219,7 @@ final class AlertEngine
                     number_format((float) $row['qty_available'], 2, ',', ' '),
                     number_format((float) $row['max_stock'], 2, ',', ' '),
                     number_format($excedent, 2, ',', ' '),
-                    number_format((float) $row['stock_value'], 2, ',', ' ') . ' ' . Config::string('DEFAULT_CURRENCY', 'EUR')
+                    money((float) $row['stock_value'])
                 ),
                 'entity_type'        => 'products',
                 'entity_id'          => (int) $row['product_id'],
@@ -270,7 +270,7 @@ final class AlertEngine
                     $d < 0 ? 'a expiré' : 'expire',
                     date('d/m/Y', strtotime((string) $row['expiry_date'])),
                     number_format((float) $row['qty_on_hand'], 2, ',', ' '),
-                    number_format((float) $row['value_at_risk'], 2, ',', ' ') . ' ' . Config::string('DEFAULT_CURRENCY', 'EUR')
+                    money((float) $row['value_at_risk'])
                 ),
                 'entity_type'        => 'lots',
                 'entity_id'          => (int) $row['lot_id'],
@@ -321,7 +321,7 @@ final class AlertEngine
                     $row['supplier_name'],
                     date('d/m/Y', strtotime((string) $row['expected_date'])),
                     $retard,
-                    number_format((float) $row['total_amount'], 2, ',', ' ') . ' ' . Config::string('DEFAULT_CURRENCY', 'EUR')
+                    money((float) $row['total_amount'])
                 ),
                 'entity_type'        => 'purchase_orders',
                 'entity_id'          => (int) $row['id'],
@@ -401,7 +401,7 @@ final class AlertEngine
                     "Demande de %s en attente depuis %d jour(s). Montant estimé : %s.",
                     $row['username'] ?? 'utilisateur inconnu',
                     (int) $row['attente'],
-                    number_format((float) $row['estimated_total'], 2, ',', ' ') . ' ' . Config::string('DEFAULT_CURRENCY', 'EUR')
+                    money((float) $row['estimated_total'])
                 ),
                 'entity_type'        => 'purchase_requests',
                 'entity_id'          => (int) $row['id'],
@@ -431,7 +431,7 @@ final class AlertEngine
                     'Recommandation générée automatiquement en attente de validation humaine depuis %d jour(s). Impact estimé : %s.',
                     (int) $row['attente'],
                     $row['estimated_value'] !== null
-                        ? number_format((float) $row['estimated_value'], 2, ',', ' ') . ' ' . Config::string('DEFAULT_CURRENCY', 'EUR')
+                        ? money((float) $row['estimated_value'])
                         : 'non chiffré'
                 ),
                 'entity_type'        => 'ai_decisions',
@@ -526,7 +526,7 @@ final class AlertEngine
                     'Le produit « %s » immobilise %s unités (%s) %s. Rotation insuffisante détectée.',
                     $row['name'],
                     number_format((float) $row['qty'], 2, ',', ' '),
-                    number_format((float) $row['valeur'], 2, ',', ' ') . ' ' . Config::string('DEFAULT_CURRENCY', 'EUR'),
+                    money((float) $row['valeur']),
                     $jours === null ? 'sans aucun mouvement enregistré' : "sans mouvement depuis {$jours} jours"
                 ),
                 'entity_type'        => 'products',

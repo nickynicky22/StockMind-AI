@@ -106,7 +106,7 @@ jobs:
           APP_ENV=testing
           APP_DEBUG=false
           APP_URL=http://127.0.0.1:8080
-          APP_TIMEZONE=Europe/Paris
+          APP_TIMEZONE=Africa/Abidjan
           APP_LOCALE=fr
           DB_HOST=127.0.0.1
           DB_PORT=3306
@@ -122,13 +122,14 @@ jobs:
           AI_ENABLED=false
           AI_PROVIDER=gemini
           GEMINI_API_KEY=
-          GEMINI_MODEL=gemini-2.5-flash
+          GEMINI_MODEL=gemini-3.5-flash-lite
+          AI_CA_BUNDLE=storage/certs/cacert.pem
           GEMINI_ENDPOINT=https://generativelanguage.googleapis.com/v1beta/models
           AI_MAX_TOKENS=2048
           AI_TIMEOUT=45
           ALERT_EXPIRY_DAYS=30
           ALERT_OVERSTOCK_DAYS=90
-          DEFAULT_CURRENCY=EUR
+          DEFAULT_CURRENCY=XOF
           PAGINATION_SIZE=25
           ENV
 

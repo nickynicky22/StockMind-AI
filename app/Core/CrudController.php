@@ -18,6 +18,9 @@ abstract class CrudController extends Controller
     /** @var array<string,array<int,string>> Colonnes obligatoires déduites du schéma */
     private static array $schemaRequiredCache = [];
 
+    /** @var array<string,array<int,string>> Colonnes NOT NULL (avec ou sans défaut) */
+    private static array $notNullCache = [];
+
     /** @return array<string,array<string,mixed>> */
     abstract protected function resources(): array;
 
@@ -45,6 +48,31 @@ abstract class CrudController extends Controller
         }
 
         return array_values(array_intersect($fillable, self::$schemaRequiredCache[$table]));
+    }
+
+    /**
+     * Colonnes NOT NULL d'une table, quelle que soit leur valeur par défaut.
+     *
+     * Un champ facultatif laissé vide par le formulaire arrive en `null`.
+     * Écrire ce `null` dans une colonne NOT NULL (même avec défaut) échoue
+     * en SQL : la valeur est donc ignorée. À la création, le défaut de la
+     * base s'applique ; en mise à jour, la valeur existante est conservée.
+     *
+     * @return array<int,string>
+     */
+    private function notNullColumns(string $table): array
+    {
+        if (!isset(self::$notNullCache[$table])) {
+            $rows = Database::select(
+                "SELECT COLUMN_NAME FROM information_schema.COLUMNS
+                 WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = :t
+                   AND IS_NULLABLE = 'NO'",
+                [':t' => $table]
+            );
+            self::$notNullCache[$table] = array_column($rows, 'COLUMN_NAME');
+        }
+
+        return self::$notNullCache[$table];
     }
 
     /**
@@ -421,12 +449,16 @@ abstract class CrudController extends Controller
         }
 
         $data = [];
+        $notNull = $this->notNullColumns($cfg['table']);
         foreach ($validator->validated() as $field => $value) {
             if (is_array($value)) {
                 continue; // les structures imbriquées ne sont jamais écrites en masse
             }
             if ($value === '') {
                 $value = null;
+            }
+            if ($value === null && in_array($field, $notNull, true)) {
+                continue; // laisse jouer le défaut SQL ou conserve la valeur existante
             }
             if (in_array($field, $cfg['boolean'], true) && $value !== null) {
                 $value = (int) (bool) $value;

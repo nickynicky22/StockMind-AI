@@ -467,9 +467,77 @@ final class CatalogController extends CrudController
                 'start_date'  => ['libelle' => 'Début de validité', 'type' => 'date'],
                 'end_date'    => ['libelle' => 'Fin de validité', 'type' => 'date'],
                 'value'       => ['libelle' => 'Montant négocié', 'type' => 'number', 'pas' => '0.01'],
-                'currency'    => ['libelle' => 'Devise', 'type' => 'text', 'aide' => 'Code ISO à trois lettres, ex. EUR.'],
+                'currency'    => ['libelle' => 'Devise', 'type' => 'text', 'aide' => 'Code ISO à trois lettres, ex. XOF.'],
                 'status'      => ['libelle' => 'Statut', 'type' => 'select', 'options' => $statutContrat],
                 'terms'       => ['libelle' => 'Conditions', 'type' => 'textarea'],
+            ],
+
+            'categories' => [
+                'code'        => ['libelle' => 'Code', 'type' => 'text', 'aide' => 'Ex. CAT-BOISSONS.'],
+                'name'        => ['libelle' => 'Nom', 'type' => 'text'],
+                'parent_id'   => ['libelle' => 'Catégorie parente', 'type' => 'select', 'source' => 'categories', 'aide' => 'Vide : catégorie racine.'],
+                'description' => ['libelle' => 'Description', 'type' => 'textarea'],
+                'is_active'   => ['libelle' => 'Catégorie active', 'type' => 'checkbox'],
+            ],
+
+            'brands' => [
+                'code'        => ['libelle' => 'Code', 'type' => 'text', 'aide' => 'Ex. MARQUE-01.'],
+                'name'        => ['libelle' => 'Nom', 'type' => 'text'],
+                'country'     => ['libelle' => 'Pays', 'type' => 'text'],
+                'website'     => ['libelle' => 'Site web', 'type' => 'text', 'aide' => 'Adresse complète, ex. https://exemple.com.'],
+                'description' => ['libelle' => 'Description', 'type' => 'textarea'],
+                'is_active'   => ['libelle' => 'Marque active', 'type' => 'checkbox'],
+            ],
+
+            'units' => [
+                'code'           => ['libelle' => 'Code', 'type' => 'text', 'aide' => 'Ex. PCS, KG, L.'],
+                'name'           => ['libelle' => 'Nom', 'type' => 'text'],
+                'symbol'         => ['libelle' => 'Symbole', 'type' => 'text', 'aide' => 'Symbole affiché dans les tableaux (ex. kg).'],
+                'category'       => ['libelle' => 'Catégorie d’unité', 'type' => 'select', 'options' => ['QUANTITY' => 'Quantité', 'WEIGHT' => 'Poids', 'VOLUME' => 'Volume', 'LENGTH' => 'Longueur', 'TIME' => 'Temps', 'SURFACE' => 'Surface']],
+                'is_base'        => ['libelle' => 'Unité de base', 'type' => 'checkbox'],
+                'decimal_places' => ['libelle' => 'Décimales', 'type' => 'number', 'pas' => '1'],
+                'is_active'      => ['libelle' => 'Unité active', 'type' => 'checkbox'],
+            ],
+
+            'suppliers' => [
+                'code'               => ['libelle' => 'Code', 'type' => 'text', 'aide' => 'Ex. FRN-0001.'],
+                'name'               => ['libelle' => 'Nom commercial', 'type' => 'text'],
+                'legal_name'         => ['libelle' => 'Raison sociale', 'type' => 'text'],
+                'email'              => ['libelle' => 'E-mail', 'type' => 'email'],
+                'phone'              => ['libelle' => 'Téléphone', 'type' => 'tel'],
+                'website'            => ['libelle' => 'Site web', 'type' => 'text'],
+                'address_line1'      => ['libelle' => 'Adresse', 'type' => 'text'],
+                'city'               => ['libelle' => 'Ville', 'type' => 'text'],
+                'postal_code'        => ['libelle' => 'Code postal', 'type' => 'text'],
+                'country'            => ['libelle' => 'Pays', 'type' => 'text'],
+                'currency'           => ['libelle' => 'Devise', 'type' => 'text', 'aide' => 'Code ISO à trois lettres, ex. XOF.'],
+                'payment_terms_days' => ['libelle' => 'Délai de paiement (jours)', 'type' => 'number', 'pas' => '1'],
+                'default_lead_time'  => ['libelle' => 'Délai de livraison (jours)', 'type' => 'number', 'pas' => '1'],
+                'incoterm'           => ['libelle' => 'Incoterm', 'type' => 'text', 'aide' => 'Ex. FOB, CIF, EXW.'],
+                'min_order_amount'   => ['libelle' => 'Montant minimum de commande', 'type' => 'number', 'pas' => '0.01'],
+                'risk_level'         => ['libelle' => 'Niveau de risque', 'type' => 'select', 'options' => ['LOW' => 'Faible', 'MEDIUM' => 'Moyen', 'HIGH' => 'Élevé', 'CRITICAL' => 'Critique']],
+                'status'             => ['libelle' => 'Statut', 'type' => 'select', 'options' => ['ACTIVE' => 'Actif', 'ON_HOLD' => 'En attente', 'SUSPENDED' => 'Suspendu', 'BLACKLISTED' => 'Liste noire', 'ARCHIVED' => 'Archivé']],
+                'is_preferred'       => ['libelle' => 'Fournisseur préféré', 'type' => 'checkbox'],
+                'notes'              => ['libelle' => 'Notes', 'type' => 'textarea'],
+            ],
+
+            'customers' => [
+                'code'               => ['libelle' => 'Code', 'type' => 'text', 'aide' => 'Ex. CLI-0001.'],
+                'name'               => ['libelle' => 'Nom', 'type' => 'text'],
+                'customer_type'      => ['libelle' => 'Type de client', 'type' => 'select', 'options' => ['COMPANY' => 'Entreprise', 'INDIVIDUAL' => 'Particulier', 'RESELLER' => 'Revendeur', 'PUBLIC' => 'Secteur public']],
+                'email'              => ['libelle' => 'E-mail', 'type' => 'email'],
+                'phone'              => ['libelle' => 'Téléphone', 'type' => 'tel'],
+                'tax_id'             => ['libelle' => 'N° fiscal', 'type' => 'text'],
+                'address_line1'      => ['libelle' => 'Adresse', 'type' => 'text'],
+                'city'               => ['libelle' => 'Ville', 'type' => 'text'],
+                'postal_code'        => ['libelle' => 'Code postal', 'type' => 'text'],
+                'country'            => ['libelle' => 'Pays', 'type' => 'text'],
+                'currency'           => ['libelle' => 'Devise', 'type' => 'text', 'aide' => 'Code ISO à trois lettres, ex. XOF.'],
+                'payment_terms_days' => ['libelle' => 'Délai de paiement (jours)', 'type' => 'number', 'pas' => '1'],
+                'credit_limit'       => ['libelle' => 'Plafond de crédit', 'type' => 'number', 'pas' => '0.01'],
+                'segment'            => ['libelle' => 'Segment', 'type' => 'text', 'aide' => 'Ex. Industrie, Santé, Restauration.'],
+                'status'             => ['libelle' => 'Statut', 'type' => 'select', 'options' => ['ACTIVE' => 'Actif', 'ON_HOLD' => 'En attente', 'BLOCKED' => 'Bloqué', 'ARCHIVED' => 'Archivé']],
+                'notes'              => ['libelle' => 'Notes', 'type' => 'textarea'],
             ],
         ];
     }
@@ -500,6 +568,7 @@ final class CatalogController extends CrudController
             'lots'       => "SELECT lt.id, CONCAT(lt.lot_number, ' — ', p.name) AS label
                              FROM lots lt LEFT JOIN products p ON p.id = lt.product_id
                              ORDER BY lt.expiry_date DESC LIMIT 300",
+            'categories' => "SELECT id, CONCAT(COALESCE(code, ''), ' — ', name) AS label FROM categories ORDER BY name",
         ];
     }
 

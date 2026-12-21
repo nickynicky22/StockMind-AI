@@ -402,7 +402,7 @@ final class OperationsSeeder
                     ];
                 }
 
-                $tax   = round($subtotal * 0.20, 2);
+                $tax   = round($subtotal * 0.18, 2);
                 $total = round($subtotal + $tax, 2);
 
                 // Les commandes récentes restent en cours
@@ -420,7 +420,7 @@ final class OperationsSeeder
                     'order_date'       => $orderDate,
                     'expected_date'    => $expected,
                     'confirmed_date'   => $isLate ? date('Y-m-d', strtotime($orderDate . ' +' . random_int(1, 5) . ' days')) : $orderDate,
-                    'currency'         => 'EUR',
+                    'currency'         => 'XOF',
                     'subtotal'         => $subtotal,
                     'tax_amount'       => $tax,
                     'shipping_amount'  => 0,
@@ -442,7 +442,7 @@ final class OperationsSeeder
                         'qty_ordered'       => $line['qty_ordered'],
                         'qty_received'      => in_array($status, ['RECEIVED', 'CLOSED', 'PARTIALLY_RECEIVED'], true) ? $line['qty_ordered'] : 0,
                         'unit_price'        => $line['unit_price'],
-                        'tax_rate'          => 20.0,
+                        'tax_rate'          => 18.0,
                         'line_total'        => $line['line_total'],
                         'line_status'       => in_array($status, ['RECEIVED', 'CLOSED'], true) ? 'RECEIVED' : 'OPEN',
                     ]);
@@ -547,7 +547,7 @@ final class OperationsSeeder
             'receipt_date'    => $actualDate,
             'received_at'     => $actualDate . ' 10:30:00',
             'delivery_note_ref' => 'BL-' . random_int(100000, 999999),
-            'carrier'         => ['DHL Supply Chain', 'Geodis', 'DB Schenker', 'Kuehne+Nagel', 'Transports Martin'][random_int(0, 4)],
+            'carrier'         => ['Ivoire Cargo', 'Transports Kouassi', 'Abidjan Express', 'SOTRA Logistique', 'Bolloré Logistics CI'][random_int(0, 4)],
             'supplier_expected_date' => $expectedDate,
             'is_late'         => $isLate ? 1 : 0,
             'delay_days'      => $delayDays,
@@ -661,7 +661,7 @@ final class OperationsSeeder
             return 0;
         }
 
-        $customers = Database::select('SELECT id, name, segment FROM customers WHERE status = :s', [':s' => 'ACTIVE']);
+        $customers = Database::select('SELECT id, name, city, segment FROM customers WHERE status = :s', [':s' => 'ACTIVE']);
         if ($customers === [] || $this->warehouses === []) {
             return 0;
         }
@@ -728,8 +728,8 @@ final class OperationsSeeder
                     ];
                 }
 
-                $tax      = round($subtotal * 0.20, 2);
-                $shipping = random_int(0, 100) < 45 ? random_int(15, 85) : 0;
+                $tax      = round($subtotal * 0.18, 2);
+                $shipping = random_int(0, 100) < 45 ? random_int(1500, 15000) : 0;
                 $total    = round($subtotal + $tax + $shipping, 2);
 
                 // État cohérent avec l'ancienneté de la commande
@@ -752,7 +752,7 @@ final class OperationsSeeder
                     'promised_date'  => date('Y-m-d', $ts + 86400 * random_int(2, 10)),
                     'shipped_at'     => in_array($status, ['SHIPPED', 'DELIVERED'], true) ? date('Y-m-d H:i:s', $ts + 86400 * random_int(1, 3)) : null,
                     'delivered_at'   => $status === 'DELIVERED' ? date('Y-m-d H:i:s', $ts + 86400 * random_int(2, 6)) : null,
-                    'currency'       => 'EUR',
+                    'currency'       => 'XOF',
                     'subtotal'       => $subtotal,
                     'tax_amount'     => $tax,
                     'shipping_amount' => $shipping,
@@ -762,8 +762,8 @@ final class OperationsSeeder
                     'stock_checked'  => 1,
                     'fully_reserved' => !$backorder ? 1 : 0,
                     'has_backorder'  => $backorder ? 1 : 0,
-                    'shipping_city'  => $customer['name'],
-                    'carrier'        => ['DHL Supply Chain', 'Geodis', 'Chronopost', 'GLS', 'Colissimo'][random_int(0, 4)],
+                    'shipping_city'  => $customer['city'] ?? null,
+                    'carrier'        => ['Ivoire Cargo', 'Transports Kouassi', 'Abidjan Express', 'SOTRA Logistique', 'Bolloré Logistics CI'][random_int(0, 4)],
                     'tracking_number' => in_array($status, ['SHIPPED', 'DELIVERED'], true) ? 'TRK' . random_int(100000000, 999999999) : null,
                     'created_by'     => $seller ?: null,
                     'created_at'     => $date . ' 09:00:00',
@@ -837,7 +837,7 @@ final class OperationsSeeder
                         'customer_id'    => (int) $customer['id'],
                         'status'         => $status === 'DELIVERED' ? 'DELIVERED' : 'SHIPPED',
                         'delivery_type'  => ['STANDARD', 'EXPRESS', 'PALLET'][random_int(0, 2)],
-                        'carrier'        => ['DHL Supply Chain', 'Geodis', 'Chronopost', 'GLS'][random_int(0, 3)],
+                        'carrier'        => ['Ivoire Cargo', 'Transports Kouassi', 'Abidjan Express', 'SOTRA Logistique'][random_int(0, 3)],
                         'tracking_number' => 'TRK' . random_int(100000000, 999999999),
                         'shipped_at'     => date('Y-m-d H:i:s', $ts + 86400 * random_int(1, 3)),
                         'delivered_at'   => $status === 'DELIVERED' ? date('Y-m-d H:i:s', $ts + 86400 * random_int(2, 6)) : null,

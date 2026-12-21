@@ -135,7 +135,7 @@ final class AuthController extends Controller
             'application' => [
                 'nom'             => \App\Core\Config::string('APP_NAME'),
                 'societe'         => \App\Core\Config::string('APP_COMPANY'),
-                'devise'          => \App\Core\Config::string('DEFAULT_CURRENCY', 'EUR'),
+                'devise'          => \App\Core\Config::string('DEFAULT_CURRENCY', 'XOF'),
                 'ia_active'       => \App\Core\Config::isAiConfigured(),
                 'password_policy' => \App\Core\PasswordPolicy::describe(),
                 'version'         => '1.0.0',

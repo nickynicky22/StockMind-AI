@@ -30,7 +30,7 @@ final class GeminiProvider implements AiProvider
 
     public function model(): string
     {
-        return Config::string('GEMINI_MODEL', 'gemini-2.5-flash');
+        return Config::string('GEMINI_MODEL', 'gemini-3.5-flash-lite');
     }
 
     public function isConfigured(): bool
@@ -190,6 +190,8 @@ final class GeminiProvider implements AiProvider
             throw new \RuntimeException('Sérialisation de la requête impossible.');
         }
 
+        $caBundle = $this->caBundlePath();
+
         $handle = curl_init($url);
         curl_setopt_array($handle, [
             CURLOPT_POST           => true,
@@ -205,6 +207,12 @@ final class GeminiProvider implements AiProvider
             CURLOPT_SSL_VERIFYHOST => 2,
             CURLOPT_USERAGENT      => 'StockMind-AI/1.0',
         ]);
+
+        // Bundle CA explicite : PHP n'a souvent aucun magasin CA configuré
+        // (curl.cainfo / openssl.cafile vides sous Windows).
+        if ($caBundle !== null) {
+            curl_setopt($handle, CURLOPT_CAINFO, $caBundle);
+        }
 
         $body     = curl_exec($handle);
         $status   = (int) curl_getinfo($handle, CURLINFO_HTTP_CODE);
@@ -235,6 +243,24 @@ final class GeminiProvider implements AiProvider
         }
 
         return $decoded;
+    }
+
+    /**
+     * Chemin absolu du bundle CA, ou null s'il n'est pas disponible.
+     * Un chemin relatif est résolu depuis la racine du projet.
+     */
+    private function caBundlePath(): ?string
+    {
+        $path = trim(Config::string('AI_CA_BUNDLE', 'storage/certs/cacert.pem'));
+        if ($path === '') {
+            return null;
+        }
+
+        if (!preg_match('/^([A-Za-z]:[\\\\\/]|[\\\\\/])/', $path)) {
+            $path = dirname(__DIR__, 3) . DIRECTORY_SEPARATOR . str_replace(['/', '\\'], DIRECTORY_SEPARATOR, ltrim($path, '/\\'));
+        }
+
+        return is_file($path) && is_readable($path) ? $path : null;
     }
 
     /** Traduit les erreurs du fournisseur en messages actionnables. */

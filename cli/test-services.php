@@ -22,7 +22,7 @@ use App\Services\WmsService;
 
 require_once __DIR__ . '/../bootstrap/autoload.php';
 App\Core\Config::load(__DIR__ . '/../.env');
-date_default_timezone_set(App\Core\Config::string('APP_TIMEZONE', 'Europe/Paris'));
+date_default_timezone_set(App\Core\Config::string('APP_TIMEZONE', 'Africa/Abidjan'));
 
 $passed = 0;
 $failed = 0;

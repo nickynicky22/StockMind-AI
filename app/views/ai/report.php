@@ -23,12 +23,13 @@ $scope               = 'Rapport IA Supply Chain';
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Rapport Stratégique IA — StockMind AI</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>">
+    <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
     <link rel="stylesheet" href="/assets/css/tokens.css">
     <link rel="stylesheet" href="/assets/css/base.css">
     <link rel="stylesheet" href="/assets/css/layout.css">
     <link rel="stylesheet" href="/assets/css/components.css">
     <link rel="stylesheet" href="/assets/css/utilities.css">
+    <link rel="stylesheet" href="/assets/css/redesign.css">
     <link rel="stylesheet" href="/assets/css/page-table.css">
     <style>
         .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--sp-16); margin-bottom: var(--sp-24); }
@@ -56,7 +57,7 @@ $scope               = 'Rapport IA Supply Chain';
 </head>
 <body>
 <a class="skip-link" href="#main">Aller au contenu</a>
-<div class="app" data-sidebar="compact">
+<div class="app" data-sidebar="expanded">
     <?php include __DIR__ . '/../partials/sidebar.php'; ?>
     <div class="app-main">
         <?php include __DIR__ . '/../partials/topbar.php'; ?>
@@ -66,14 +67,14 @@ $scope               = 'Rapport IA Supply Chain';
                     <div>
                         <h1>Rapport Stratégique Supply Chain IA</h1>
                         <span class="page-head__hint">
-                            Moteur actif : <strong><?php echo $source === 'GEMINI' ? 'Gemini 2.5 Flash' : 'Moteur analytique local (mode déterministe)'; ?></strong> &bull; Généré le <?php echo htmlspecialchars((string) $generatedAt); ?>
+                            Moteur actif : <strong><?php echo $source === 'GEMINI' ? 'Gemini (' . htmlspecialchars(\App\Core\Config::string('GEMINI_MODEL', 'gemini-3.5-flash-lite')) . ')' : 'Moteur analytique local (mode déterministe)'; ?></strong> &bull; Généré le <?php echo htmlspecialchars((string) $generatedAt); ?>
                         </span>
                     </div>
                     <div class="btn-group">
                         <button class="btn btn--sm btn--primary" id="btn-regen" type="button">
                             <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg> Régénérer le rapport
                         </button>
-                        <button class="btn btn--sm btn--secondary" type="button" onclick="window.print();">
+                        <button class="btn btn--sm btn--secondary" type="button" id="btn-print-report">
                             <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg> Imprimer / PDF
                         </button>
                     </div>
@@ -82,14 +83,14 @@ $scope               = 'Rapport IA Supply Chain';
                 <div class="kpi-grid">
                     <div class="kpi-card">
                         <span class="kpi-card__val" style="color: var(--state-warning, #d97706);">
-                            <?php echo number_format((float) ($metrics['capital_immobilise'] ?? 0), 2, ',', ' '); ?> €
+                            <?php echo money((float) ($metrics['capital_immobilise'] ?? 0)); ?>
                         </span>
                         <span class="kpi-card__lbl">Capital immobilisé (Surstock)</span>
                     </div>
                     <div class="kpi-card">
                         <span class="kpi-card__val" style="color: var(--state-danger, #dc2626);">
                             <?php echo (int) ($metrics['commandes_retard'] ?? 0); ?>
-                            <span class="text-13" style="font-weight: normal; color: var(--text-3);">(<?php echo number_format((float) ($metrics['montant_commandes_retard'] ?? 0), 0, ',', ' '); ?> €)</span>
+                            <span class="text-13" style="font-weight: normal; color: var(--text-3);">(<?php echo money((float) ($metrics['montant_commandes_retard'] ?? 0)); ?>)</span>
                         </span>
                         <span class="kpi-card__lbl">Commandes fournisseurs en retard</span>
                     </div>
@@ -131,7 +132,7 @@ $scope               = 'Rapport IA Supply Chain';
                                     <th scope="col">Stock dispo</th>
                                     <th scope="col">Couverture</th>
                                     <th scope="col">Jours sans mouvement</th>
-                                    <th scope="col">Capital immobilisé (€)</th>
+                                    <th scope="col">Capital immobilisé (<?php echo e(currency_label()); ?>)</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -145,7 +146,7 @@ $scope               = 'Rapport IA Supply Chain';
                                             <td class="mono"><?php echo round((float) ($s['qty_disponible'] ?? $s['stock_disponible'] ?? 0)); ?></td>
                                             <td class="mono"><?php echo round((float) ($s['couverture_jours'] ?? 0)); ?> j</td>
                                             <td class="mono"><?php echo htmlspecialchars((string) ($s['jours_sans_mouvement'] ?? '0')); ?> j</td>
-                                            <td class="mono font-semibold" style="color: var(--state-warning);"><?php echo number_format((float) ($s['valeur_immobilisee'] ?? 0), 2, ',', ' '); ?> €</td>
+                                            <td class="mono font-semibold" style="color: var(--state-warning);"><?php echo money((float) ($s['valeur_immobilisee'] ?? 0)); ?></td>
                                         </tr>
                                     <?php endforeach; ?>
                                 <?php endif; ?>
@@ -178,7 +179,7 @@ $scope               = 'Rapport IA Supply Chain';
                                             <td><?php echo htmlspecialchars((string) ($fr['expected_date'] ?? '—')); ?></td>
                                             <td><span class="badge badge--danger">+<?php echo (int) ($fr['jours_retard'] ?? 0); ?> jours</span></td>
                                             <td><span class="badge"><?php echo htmlspecialchars((string) ($fr['status'] ?? '—')); ?></span></td>
-                                            <td class="mono font-semibold"><?php echo number_format((float) ($fr['total_amount'] ?? 0), 2, ',', ' '); ?> €</td>
+                                            <td class="mono font-semibold"><?php echo money((float) ($fr['total_amount'] ?? 0)); ?></td>
                                         </tr>
                                     <?php endforeach; ?>
                                 <?php endif; ?>
@@ -235,6 +236,8 @@ $scope               = 'Rapport IA Supply Chain';
 <script type="module">
     import { initTheme } from '/assets/js/ui/theme.js';
     initTheme();
+
+    document.getElementById('btn-print-report')?.addEventListener('click', () => window.print());
 
     // Onglets
     const tabBtns = document.querySelectorAll('.tab-btn');

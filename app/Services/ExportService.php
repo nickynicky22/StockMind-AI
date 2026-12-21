@@ -170,11 +170,11 @@ final class ExportService
         $date = date('Y-m-d_His');
         return match ($resource) {
             'products' => [
-                ['ID', 'SKU', 'Nom du produit', 'Catégorie', 'Marque', 'Unité', 'Prix d\'achat (€)', 'Prix de vente (€)', 'Stock min', 'Stock max', 'Statut', 'Date de création'],
+                ['ID', 'SKU', 'Nom du produit', 'Catégorie', 'Marque', 'Unité', "Prix d'achat (FCFA)", 'Prix de vente (FCFA)', 'Stock min', 'Stock max', 'Statut', 'Date de création'],
                 Database::select(
                     'SELECT p.id, p.sku, p.name, COALESCE(c.name, "—") AS category, COALESCE(b.name, "—") AS brand,
-                            COALESCE(u.code, "—") AS unit, p.purchase_price, p.selling_price, p.min_stock, p.max_stock,
-                            p.status, p.created_at
+                            COALESCE(u.code, "—") AS unit, p.cost_price AS purchase_price, p.selling_price, p.min_stock, p.max_stock,
+                            CASE WHEN p.is_active = 1 THEN "ACTIF" ELSE "INACTIF" END AS status, p.created_at
                      FROM products p
                      LEFT JOIN categories c ON c.id = p.category_id
                      LEFT JOIN brands b ON b.id = p.brand_id
@@ -186,13 +186,13 @@ final class ExportService
             'suppliers' => [
                 ['ID', 'Code', 'Raison sociale', 'Email', 'Téléphone', 'N° TVA', 'Ville', 'Pays', 'Devise', 'Statut', 'Date création'],
                 Database::select(
-                    'SELECT s.id, s.code, s.name, s.email, s.phone, s.tax_number, s.city, s.country, s.currency, s.status, s.created_at
+                    'SELECT s.id, s.code, s.name, s.email, s.phone, s.tax_id AS tax_number, s.city, s.country, s.currency, s.status, s.created_at
                      FROM suppliers s WHERE s.deleted_at IS NULL ORDER BY s.id ASC'
                 ),
                 "fournisseurs_{$date}",
             ],
             'customers' => [
-                ['ID', 'Code', 'Nom / Raison sociale', 'Email', 'Téléphone', 'Type de client', 'Ville', 'Pays', 'Limite de crédit (€)', 'Statut', 'Date création'],
+                ['ID', 'Code', 'Nom / Raison sociale', 'Email', 'Téléphone', 'Type de client', 'Ville', 'Pays', 'Limite de crédit (FCFA)', 'Statut', 'Date création'],
                 Database::select(
                     'SELECT c.id, c.code, c.name, c.email, c.phone, c.customer_type, c.city, c.country, c.credit_limit, c.status, c.created_at
                      FROM customers c WHERE c.deleted_at IS NULL ORDER BY c.id ASC'
@@ -200,11 +200,12 @@ final class ExportService
                 "clients_{$date}",
             ],
             'stock' => [
-                ['ID', 'SKU', 'Produit', 'Entrepôt', 'Emplacement', 'Quantité totale', 'Réservée', 'Disponible', 'Coût unitaire (€)', 'Valeur totale (€)', 'Dernière mise à jour'],
+                ['ID', 'SKU', 'Produit', 'Entrepôt', 'Emplacement', 'Quantité totale', 'Réservée', 'Disponible', 'Coût unitaire (FCFA)', 'Valeur totale (FCFA)', 'Dernière mise à jour'],
                 Database::select(
                     'SELECT s.id, p.sku, p.name AS product_name, w.name AS warehouse_name, COALESCE(l.code, "—") AS location_code,
-                            s.quantity, s.reserved_qty, (s.quantity - s.reserved_qty) AS available_qty,
-                            s.unit_cost, ROUND(s.quantity * s.unit_cost, 2) AS total_value, s.updated_at
+                            s.qty_on_hand AS quantity, s.qty_reserved AS reserved_qty,
+                            (s.qty_on_hand - s.qty_reserved - s.qty_blocked) AS available_qty,
+                            s.unit_cost, ROUND(s.qty_on_hand * s.unit_cost, 2) AS total_value, s.updated_at
                      FROM stock_items s
                      JOIN products p ON p.id = s.product_id
                      JOIN warehouses w ON w.id = s.warehouse_id
@@ -214,14 +215,13 @@ final class ExportService
                 "stocks_{$date}",
             ],
             'movements' => [
-                ['ID', 'Référence', 'Type mouvement', 'SKU', 'Produit', 'Entrepôt', 'Quantité', 'Coût unitaire (€)', 'Motif', 'Opérateur', 'Date & Heure'],
+                ['ID', 'Référence', 'Type mouvement', 'SKU', 'Produit', 'Entrepôt', 'Quantité', 'Coût unitaire (FCFA)', 'Motif', 'Opérateur', 'Date & Heure'],
                 Database::select(
                     'SELECT m.id, m.reference, m.movement_type, p.sku, p.name AS product_name, w.name AS warehouse_name,
-                            m.quantity, m.unit_cost, COALESCE(m.reason, "—") AS reason, COALESCE(u.username, "système") AS username, m.created_at
+                            m.quantity, m.unit_cost, COALESCE(m.reason_label, "—") AS reason, COALESCE(m.username, "système") AS username, m.performed_at AS created_at
                      FROM stock_movements m
                      JOIN products p ON p.id = m.product_id
-                     JOIN warehouses w ON w.id = m.warehouse_id
-                     LEFT JOIN users u ON u.id = m.created_by
+                     LEFT JOIN warehouses w ON w.id = COALESCE(m.to_warehouse_id, m.from_warehouse_id)
                      ORDER BY m.id DESC LIMIT 2000'
                 ),
                 "mouvements_{$date}",
@@ -229,7 +229,7 @@ final class ExportService
             'purchases' => [
                 ['ID', 'N° Commande', 'Fournisseur', 'Date commande', 'Date prévue', 'Statut', 'Montant total', 'Devise', 'Créée par', 'Date création'],
                 Database::select(
-                    'SELECT po.id, po.po_number, s.name AS supplier_name, po.order_date, po.expected_date,
+                    'SELECT po.id, po.reference AS po_number, s.name AS supplier_name, po.order_date, po.expected_date,
                             po.status, po.total_amount, po.currency, COALESCE(u.username, "—") AS created_by, po.created_at
                      FROM purchase_orders po
                      JOIN suppliers s ON s.id = po.supplier_id
@@ -241,7 +241,7 @@ final class ExportService
             'sales' => [
                 ['ID', 'N° Commande', 'Client', 'Date commande', 'Statut', 'Montant total', 'Devise', 'Créée par', 'Date création'],
                 Database::select(
-                    'SELECT so.id, so.so_number, c.name AS customer_name, so.order_date, so.status,
+                    'SELECT so.id, so.reference AS so_number, c.name AS customer_name, so.order_date, so.status,
                             so.total_amount, so.currency, COALESCE(u.username, "—") AS created_by, so.created_at
                      FROM sales_orders so
                      JOIN customers c ON c.id = so.customer_id
@@ -253,8 +253,9 @@ final class ExportService
             'deliveries' => [
                 ['ID', 'N° Livraison', 'N° Commande', 'Client', 'Transporteur', 'N° Suivi', 'Statut', 'Expédié le', 'Livré le'],
                 Database::select(
-                    'SELECT d.id, d.delivery_number, so.so_number, c.name AS customer_name, COALESCE(d.carrier, "—") AS carrier,
-                            COALESCE(d.tracking_number, "—") AS tracking_number, d.status, d.shipped_at, d.delivered_at
+                    'SELECT d.id, d.reference AS delivery_number, so.reference AS so_number, c.name AS customer_name,
+                            COALESCE(d.carrier, "—") AS carrier, COALESCE(d.tracking_number, "—") AS tracking_number,
+                            d.status, d.shipped_at, d.delivered_at
                      FROM deliveries d
                      JOIN sales_orders so ON so.id = d.sales_order_id
                      JOIN customers c ON c.id = so.customer_id
@@ -263,13 +264,13 @@ final class ExportService
                 "livraisons_{$date}",
             ],
             'returns' => [
-                ['ID', 'N° Retour', 'N° Commande', 'Client', 'Statut', 'Motif', 'Valeur (€)', 'Demandé le', 'Reçu le', 'Traité le'],
+                ['ID', 'N° Retour', 'N° Commande', 'Client', 'Statut', 'Motif', 'Valeur (FCFA)', 'Demandé le', 'Reçu le', 'Traité le'],
                 Database::select(
-                    'SELECT cr.id, cr.return_number, so.so_number, c.name AS customer_name, cr.status,
-                            cr.reason, cr.total_value, cr.requested_at, cr.received_at, cr.processed_at
+                    'SELECT cr.id, cr.reference AS return_number, COALESCE(so.reference, "—") AS so_number, c.name AS customer_name, cr.status,
+                            cr.return_reason AS reason, cr.total_value, cr.requested_at, cr.received_at, cr.processed_at
                      FROM customer_returns cr
-                     JOIN sales_orders so ON so.id = cr.sales_order_id
-                     JOIN customers c ON c.id = so.customer_id
+                     LEFT JOIN sales_orders so ON so.id = cr.sales_order_id
+                     JOIN customers c ON c.id = cr.customer_id
                      ORDER BY cr.id DESC'
                 ),
                 "retours_{$date}",
@@ -295,11 +296,12 @@ final class ExportService
                 "entrepots_{$date}",
             ],
             'inventories' => [
-                ['ID', 'Référence', 'Entrepôt', 'Statut', 'Date prévue', 'Date validation', 'Créé par', 'Articles comptés', 'Écart total (€)'],
+                ['ID', 'Référence', 'Entrepôt', 'Statut', 'Date prévue', 'Date validation', 'Créé par', 'Articles comptés', 'Écart total (FCFA)'],
                 Database::select(
                     'SELECT s.id, s.reference, w.name AS warehouse_name, s.status, s.planned_date,
-                            s.validation_date, COALESCE(u.username, "—") AS created_by, s.total_items_counted, s.total_variance_value
-                     FROM inventory_sessions s
+                            s.validated_at AS validation_date, COALESCE(u.username, "—") AS created_by,
+                            s.counted_lines AS total_items_counted, s.total_gap_value AS total_variance_value
+                     FROM inventories s
                      JOIN warehouses w ON w.id = s.warehouse_id
                      LEFT JOIN users u ON u.id = s.created_by
                      ORDER BY s.id DESC'
@@ -307,10 +309,10 @@ final class ExportService
                 "inventaires_{$date}",
             ],
             'alerts' => [
-                ['ID', 'Règle', 'Titre de l\'alerte', 'Sévérité', 'Statut', 'Type entité', 'ID entité', 'Déclenchée le', 'Résolue le'],
+                ['ID', 'Règle', "Titre de l'alerte", 'Sévérité', 'Statut', 'Type entité', 'ID entité', 'Déclenchée le', 'Résolue le'],
                 Database::select(
-                    'SELECT a.id, a.rule_code, a.title, a.severity, a.status, a.entity_type, a.entity_id, a.triggered_at, a.resolved_at
-                     FROM alert_instances a ORDER BY a.triggered_at DESC LIMIT 2000'
+                    'SELECT a.id, a.alert_type AS rule_code, a.title, a.severity, a.status, a.entity_type, a.entity_id, a.triggered_at, a.resolved_at
+                     FROM alerts a ORDER BY a.triggered_at DESC LIMIT 2000'
                 ),
                 "alertes_{$date}",
             ],

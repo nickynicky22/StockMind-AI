@@ -65,7 +65,7 @@ final class Config
             'APP_ENV'           => 'production',
             'APP_DEBUG'         => false,
             'APP_URL'           => 'http://localhost/StockMind-AI/public',
-            'APP_TIMEZONE'      => 'Europe/Paris',
+            'APP_TIMEZONE'      => 'Africa/Abidjan',
             'APP_LOCALE'        => 'fr',
             'DB_HOST'           => '127.0.0.1',
             'DB_PORT'           => 3306,
@@ -87,8 +87,10 @@ final class Config
             'AI_ENABLED'        => true,
             'AI_PROVIDER'       => 'gemini',
             'GEMINI_API_KEY'    => '',
-            'GEMINI_MODEL'      => 'gemini-2.5-flash',
+            'GEMINI_MODEL'      => 'gemini-3.5-flash-lite',
             'GEMINI_ENDPOINT'   => 'https://generativelanguage.googleapis.com/v1beta/models',
+            // Bundle de certificats CA utilisé pour valider le TLS de l'API Gemini.
+            'AI_CA_BUNDLE'      => 'storage/certs/cacert.pem',
             'AI_MAX_TOKENS'     => 2048,
             'AI_TIMEOUT'        => 45,
             'SECURITY_MAX_LOGIN_ATTEMPTS' => 5,
@@ -101,7 +103,7 @@ final class Config
             'SECURITY_FORCE_PASSWORD_CHANGE' => true,
             'ALERT_EXPIRY_DAYS'           => 30,
             'ALERT_OVERSTOCK_DAYS'        => 90,
-            'DEFAULT_CURRENCY'  => 'EUR',
+            'DEFAULT_CURRENCY'  => 'XOF',
             'PAGINATION_SIZE'   => 25,
         ];
     }

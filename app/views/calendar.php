@@ -1,193 +1,313 @@
 <?php
 /**
- * Calendrier — vue de planification et de consultation.
- *
- * Consomme l'API :
- *   GET /api/events (flux d'événements)
- *   GET /api/events/statistics
- *   GET /api/ai/forecasts (prévisions pour la planification)
+ * Calendrier des événements réels (journal events).
+ * Navigation mensuelle, sélection d’un jour et détail des événements en JS.
  */
-
-$state = $state ?? 'loading';
+$state  = $state ?? 'data';
 $events = $events ?? [];
-$stats = $stats ?? [];
-$forecasts = $forecasts ?? [];
+$stats  = $stats ?? [];
+
+$eventsPourJs = array_map(static function (array $e): array {
+    return [
+        'id' => (int) ($e['id'] ?? 0),
+        'type' => (string) ($e['event_type'] ?? ''),
+        'title' => (string) ($e['title'] ?? 'Événement'),
+        'severity' => strtoupper((string) ($e['severity'] ?? 'INFO')),
+        'at' => (string) ($e['occurred_at'] ?? ''),
+    ];
+}, $events);
 ?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <?php include __DIR__ . '/partials/theme.php'; ?>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Calendrier — StockMind AI</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📅</text></svg>">
+    <?php include __DIR__ . '/partials/theme.php'; ?>
+    <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
     <link rel="stylesheet" href="/assets/css/tokens.css">
     <link rel="stylesheet" href="/assets/css/base.css">
     <link rel="stylesheet" href="/assets/css/layout.css">
     <link rel="stylesheet" href="/assets/css/components.css">
     <link rel="stylesheet" href="/assets/css/utilities.css">
-    <style>
-        .cal-nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--sp-16); }
-        .cal-nav__btn { padding: var(--sp-8) var(--sp-12); border: 1px solid var(--border-2); border-radius: var(--r-md); background-color: var(--surface-1); color: var(--text-1); font-size: var(--fs-13); font-weight: var(--fw-medium); cursor: pointer; transition: background-color var(--dur-1) var(--ease-out); }
-        .cal-nav__btn:hover { background-color: var(--surface-hover); }
-        .cal-nav__today { padding: var(--sp-8) var(--sp-12); border-radius: var(--r-md); background-color: var(--action-primary); color: var(--text-on-primary); font-size: var(--fs-13); font-weight: var(--fw-medium); }
-        .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: var(--sp-2); margin-bottom: var(--sp-16); }
-        .cal-grid__day { min-height: 140px; border: 1px solid var(--border-1); border-radius: var(--r-md); padding: var(--sp-8); background-color: var(--surface-1); cursor: pointer; transition: border-color var(--dur-1) var(--ease-out), background-color var(--dur-1) var(--ease-out); }
-        .cal-grid__day:hover { border-color: var(--c-primary-300); }
-        .cal-grid__day--today { border-color: var(--c-primary-500); background-color: var(--surface-selected); }
-        .cal-grid__day--out { opacity: 0.4; }
-        .cal-grid__day--out-range { opacity: 0.25; }
-        .cal-grid__day-num { font-size: var(--fs-13); font-weight: var(--fw-medium); color: var(--text-1); margin-bottom: var(--sp-4); }
-        .cal-grid__day-events { display: flex; flex-direction: column; gap: var(--sp-2); }
-        .cal-grid__event { display: flex; align-items: center; gap: var(--sp-6); padding: var(--sp-4); border-radius: var(--r-sm); font-size: var(--fs-12); }
-        .cal-grid__event--ai { background-color: var(--state-ai-bg); border: 1px solid var(--state-ai-bd); }
-        .cal-grid__event--alert { background-color: var(--state-danger-bg); border: 1px solid var(--state-danger-bd); }
-        .cal-grid__event--success { background-color: var(--state-success-bg); border: 1px solid var(--state-success-bd); }
-        .cal-detail { border: 1px solid var(--border-1); border-radius: var(--r-lg); background-color: var(--surface-1); padding: var(--sp-16); margin-top: var(--sp-16); display: none; }
-        .cal-detail__header { display: flex; align-items: center; gap: var(--sp-8); margin-bottom: var(--sp-12); }
-        .cal-detail__title { font-size: var(--fs-17); font-weight: var(--fw-semibold); }
-        .cal-detail__actions { display: flex; gap: var(--sp-8); margin-bottom: var(--sp-16); }
-        .cal-event-card { padding: var(--sp-10); border-radius: var(--r-md); margin-bottom: var(--sp-8); border: 1px solid var(--border-1); }
-        .cal-event-card--ai { border-color: var(--state-ai-bd); background-color: var(--state-ai-bg); }
-        .cal-event-card--alert { border-color: var(--state-danger-bd); background-color: var(--state-danger-bg); }
-        .cal-event-card__meta { font-size: var(--fs-12); color: var(--text-3); margin-bottom: var(--sp-4); }
-        .cal-event-card__title { font-size: var(--fs-14); font-weight: var(--fw-semibold); margin-bottom: var(--sp-6); }
-    </style>
+    <link rel="stylesheet" href="/assets/css/redesign.css">
 </head>
 <body>
 <a class="skip-link" href="#main">Aller au contenu</a>
-<div class="app" data-sidebar="compact">
+<div class="app" data-sidebar="expanded">
     <?php include __DIR__ . '/partials/sidebar.php'; ?>
     <div class="app-main">
-        <header class="app-topbar">
-            <div class="app-topbar__left">
-                <button class="btn btn--icon btn--sm" id="menu-toggle" aria-label="Ouvrir la navigation"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg></button>
-                <div class="app-topbar__scope">Calendrier</div>
-            </div>
-            <div class="app-topbar__right">
-                <button class="btn btn--icon btn--sm" id="theme-selector" type="button" title="Basculer clair / sombre" aria-label="Basculer le thème clair ou sombre">☀️</button>
-                <a class="btn btn--sm btn--primary" href="/tasks">Nouvelle tâche</a>
-            </div>
-        </header>
-        <main class="app-content" id="main" tabindex="0">
+        <?php $scope = 'Calendrier'; include __DIR__ . '/partials/topbar.php'; ?>
+        <main class="app-content page-enter" id="main" tabindex="0">
             <div class="app-content__inner">
-                <?php if ($state === 'loading'): ?>
-                    <div class="loading"><span class="spinner"></span>Chargement du calendrier…</div>
-                <?php elseif ($state === 'unauthorized'): ?>
-                    <div class="error-banner">Session expirée — veuillez vous reconnecter.</div>
+
+                <div class="page-head">
+                    <div class="page-head__main">
+                        <span class="page-head__eyebrow">Activité</span>
+                        <h1 class="page-head__title">Calendrier des événements</h1>
+                        <p class="page-head__desc">Visualisez jour par jour les événements réels enregistrés par la plateforme : alertes, commandes, réceptions, inventaires.</p>
+                    </div>
+                    <div class="page-head__actions">
+                        <a class="btn btn--secondary btn--sm" href="/alerts">Centre d’alertes</a>
+                        <?php if (\App\Core\Rbac::can('events.view')): ?>
+                            <a class="btn btn--primary btn--sm" href="/events">Tous les événements</a>
+                        <?php endif; ?>
+                    </div>
+                </div>
+
+                <?php if ($state === 'unauthorized'): ?>
+                    <div class="error-banner">Session expirée — redirection…</div>
                     <script>window.location.href = '/login';</script>
-                <?php elseif ($state === 'forbidden'): ?>
-                    <div class="error-banner">Permission requise : wms.view.</div>
                 <?php else: ?>
-                    <div class="cal-nav">
-                        <button class="cal-nav__btn" id="prev-month"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
-                        <div class="cal-nav__label">
-                            <span id="month-label">Octobre 2026</span>
-                            <span class="text-13" style="color: var(--text-3);">Semaine du <span id="week-label">12</span> au <span id="week-label-end">18</span></span>
-                        </div>
-                        <button class="cal-nav__btn" id="next-month"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></button>
-                        <button class="cal-nav__today" id="today-btn">Aujourd'hui</button>
-                    </div>
 
-                    <div class="cal-grid" id="cal-grid">
-                        <?php for ($d = 1; $d <= 31; $d++): ?>
-                            <div class="cal-grid__day <?php echo $d === (int)date('d') ? 'cal-grid__day--today' : ''; ?>" data-day="<?php echo $d; ?>">
-                                <div class="cal-grid__day-num"><?php echo $d; ?></div>
-                                <div class="cal-grid__day-events">
-                                    <?php $dayEvents = array_filter($events ?? [], fn($e) => (int)date('d', strtotime($e['date'] ?? '')) === $d); ?>
-                                    <?php foreach (array_slice($dayEvents, 0, 3) as $ev): ?>
-                                        <?php $isAlert = !empty($ev['alert']); ?>
-                                        <div class="cal-grid__event <?php echo $isAlert ? 'cal-grid__event--alert' : 'cal-grid__event--success'; ?>">
-                                            <svg class="icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><?php echo $isAlert ? '<path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/>' : '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>'; ?></svg>
-                                            <span><?php echo htmlspecialchars($ev['title'] ?? 'Tâche'); ?></span>
-                                        </div>
-                                    <?php endforeach; ?>
-                                </div>
+                <div class="cal-layout">
+                    <section class="card cal-card" aria-label="Calendrier mensuel">
+                        <div class="cal-toolbar">
+                            <div class="cluster" style="gap: 6px;">
+                                <button class="topbar-toggle" type="button" id="cal-prev" aria-label="Mois précédent" title="Mois précédent">
+                                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+                                </button>
+                                <button class="topbar-toggle" type="button" id="cal-next" aria-label="Mois suivant" title="Mois suivant">
+                                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+                                </button>
+                                <h2 class="cal-month" id="cal-month" aria-live="polite">—</h2>
                             </div>
-                        <?php endfor; ?>
-                    </div>
+                            <button class="btn btn--sm btn--secondary" type="button" id="cal-today">Aujourd’hui</button>
+                        </div>
+                        <div class="cal-grid" id="cal-dow" aria-hidden="true"></div>
+                        <div class="cal-grid" id="cal-grid" role="grid" aria-label="Jours du mois"></div>
+                        <div class="flex items-center gap-12 mt-16" style="flex-wrap: wrap; font-size: 11.5px; color: var(--text-3);">
+                            <span class="flex items-center gap-8"><span class="cal-dot"></span> Événement</span>
+                            <span class="flex items-center gap-8"><span class="cal-dot cal-dot--critical"></span> Critique</span>
+                            <span class="flex items-center gap-8"><span class="cal-dot cal-dot--high"></span> Haute priorité</span>
+                        </div>
+                    </section>
 
-                    <div class="cal-detail" id="cal-detail">
-                        <div class="cal-detail__header">
-                            <h2 class="cal-detail__title">Tâche n° <span id="detail-id">-</span></h2>
-                            <button class="btn btn--sm btn--ghost" id="close-detail">Fermer</button>
-                        </div>
-                        <div class="cal-detail__actions">
-                            <a class="btn btn--sm btn--primary" href="/tasks/<span id="detail-id-url"></span>">Ouvrir</a>
-                            <a class="btn btn--sm btn--ghost" href="#" id="toggle-complete">Marquer terminée</a>
-                        </div>
-                        <div class="cal-detail__body">
-                            <p><b>Assignée à :</b> <span id="detail-assigned">—</span></p>
-                            <p><b>Emplacement :</b> <span id="detail-location">—</span></p>
-                            <p><b>Priorité :</b> <span id="detail-priority">—</span></p>
-                            <p><b>Statut :</b> <span id="detail-status">—</span></p>
-                            <p class="text-13"><b>Description :</b> <span id="detail-desc">—</span></p>
-                        </div>
-                    </div>
+                    <aside class="cal-side">
+                        <section class="card cal-card">
+                            <div class="panel__header" style="padding: 0 0 12px; border-bottom: 1px solid var(--border-subtle); margin-bottom: 12px;">
+                                <h2 class="card__title" id="cal-day-title">Événements du jour</h2>
+                            </div>
+                            <ul class="cal-events" id="cal-events" aria-live="polite"></ul>
+                        </section>
+                        <section class="card cal-card">
+                            <h2 class="card__title mb-12">Activité récente</h2>
+                            <div class="stack stack--tight" id="cal-stats"></div>
+                        </section>
+                    </aside>
+                </div>
 
-                    <div class="stat-strip" style="margin-top: var(--sp-16);">
-                        <div class="stat-row"><div class="stat-num"><?php echo (int)($stats['total'] ?? 0); ?></div><div class="stat-lbl">Événements</div></div>
-                        <div class="stat-row"><div class="stat-num"><?php echo (int)($stats['by_day']['today'] ?? 0); ?></div><div class="stat-lbl">Aujourd'hui</div></div>
-                        <div class="stat-row"><div class="stat-num"><?php echo (int)($stats['by_day']['this_week'] ?? 0); ?></div><div class="stat-lbl">Cette semaine</div></div>
-                    </div>
                 <?php endif; ?>
             </div>
         </main>
     </div>
     <div class="app-scrim" data-sidebar-close hidden></div>
 </div>
-<script type="module" src="/assets/js/core/dom.js"></script>
-<script type="module" src="/assets/js/ui/menu.js"></script>
-<script type="module" src="/assets/js/core/format.js"></script>
+
+<script>window.__SM_EVENTS__ = <?php echo json_encode($eventsPourJs, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP); ?>;</script>
 <script type="module">
-    import { initTheme } from '/assets/js/ui/theme.js';
-    initTheme();
-    
-</script>
-<script>
-    (function () {
-        const grid = document.getElementById('cal-grid');
-        const detail = document.getElementById('cal-detail');
-        const detailId = document.getElementById('detail-id');
-        const detailIdUrl = document.getElementById('detail-id-url');
-        const closeDetail = document.getElementById('close-detail');
-        const toggleComplete = document.getElementById('toggle-complete');
+    const events = Array.isArray(window.__SM_EVENTS__) ? window.__SM_EVENTS__ : [];
+    const byDay = new Map();
+    for (const ev of events) {
+        const day = String(ev.at || '').slice(0, 10);
+        if (!day) continue;
+        if (!byDay.has(day)) byDay.set(day, []);
+        byDay.get(day).push(ev);
+    }
+    for (const list of byDay.values()) {
+        list.sort((a, b) => String(a.at).localeCompare(String(b.at)));
+    }
 
-        grid.addEventListener('click', (e) => {
-            const cell = e.target.closest('.cal-grid__day');
-            if (!cell) return;
-            const id = cell.dataset.day;
-            detail.style.display = 'block';
-            detailId.textContent = id;
-            detailIdUrl.textContent = id;
-            detail.querySelector('.cal-detail__body p').style.display = 'none';
-            toggleComplete.textContent = 'État initial';
+    const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    const today = new Date();
+    const todayIso = iso(today);
+    const firstEventDay = events.length ? String(events[0].at || '').slice(0, 10) : '';
+    const initialDay = byDay.has(todayIso) ? todayIso : (byDay.has(firstEventDay) ? firstEventDay : todayIso);
+
+    let current = new Date(today.getFullYear(), today.getMonth(), 1);
+    let selected = initialDay;
+
+    const monthLabel = document.getElementById('cal-month');
+    const grid = document.getElementById('cal-grid');
+    const dow = document.getElementById('cal-dow');
+    const dayTitle = document.getElementById('cal-day-title');
+    const listEl = document.getElementById('cal-events');
+    const statsEl = document.getElementById('cal-stats');
+
+    const formatLong = (isoDay) => {
+        const [y, m, d] = isoDay.split('-').map(Number);
+        return new Date(y, m - 1, d).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    };
+
+    const sevClass = (sev) => {
+        if (sev === 'CRITICAL') return 'critical';
+        if (sev === 'HIGH') return 'high';
+        if (sev === 'INFO' || sev === 'LOW') return 'info';
+        return '';
+    };
+
+    if (dow) {
+        ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'].forEach((j) => {
+            const c = document.createElement('div');
+            c.className = 'cal-dow';
+            c.textContent = j;
+            dow.appendChild(c);
         });
+    }
 
-        closeDetail.addEventListener('click', () => { detail.style.display = 'none'; });
+    function renderDayList() {
+        if (!listEl) return;
+        listEl.replaceChildren();
+        const dayEvents = byDay.get(selected) || [];
+        if (dayTitle) {
+            const label = selected === todayIso ? 'Aujourd’hui' : formatLong(selected);
+            dayTitle.textContent = label.charAt(0).toUpperCase() + label.slice(1);
+        }
+        if (dayEvents.length === 0) {
+            const li = document.createElement('li');
+            li.className = 'field__hint';
+            li.style.padding = '8px 0';
+            li.textContent = 'Aucun événement enregistré ce jour.';
+            listEl.appendChild(li);
+            return;
+        }
+        for (const ev of dayEvents) {
+            const li = document.createElement('li');
+            li.className = 'cal-event';
+            const dot = document.createElement('span');
+            dot.className = 'cal-event__dot' + (sevClass(ev.severity) ? ' cal-event__dot--' + sevClass(ev.severity) : '');
+            const body = document.createElement('div');
+            body.className = 'cal-event__body';
+            const title = document.createElement('div');
+            title.className = 'cal-event__title';
+            title.textContent = ev.title;
+            const meta = document.createElement('div');
+            meta.className = 'cal-event__meta';
+            const type = document.createElement('span');
+            type.className = 'badge badge--neutral badge--sm';
+            type.textContent = String(ev.type || 'ÉVÉNEMENT').replace(/_/g, ' ');
+            meta.appendChild(type);
+            body.append(title, meta);
+            const time = document.createElement('span');
+            time.className = 'cal-event__time';
+            time.textContent = String(ev.at || '').slice(11, 16);
+            li.append(dot, body, time);
+            listEl.appendChild(li);
+        }
+    }
 
-        toggleComplete.addEventListener('click', async () => {
-            const btn = toggleComplete;
-            btn.disabled = true;
-            try {
-                const res = await fetch('/api/tasks/999/complete', { method: 'POST' });
-                const data = await res.json();
-                if (res.ok) {
-                    btn.textContent = data.message || 'Terminée';
-                    btn.style.color = 'var(--state-success)';
-                } else {
-                    btn.textContent = 'Échec : ' + data.error?.message;
-                    btn.style.color = 'var(--state-danger)';
+    function renderStats() {
+        if (!statsEl) return;
+        statsEl.replaceChildren();
+        const total = events.length;
+        const crit = events.filter((e) => e.severity === 'CRITICAL').length;
+        const high = events.filter((e) => e.severity === 'HIGH').length;
+        const info = total - crit - high;
+        const rows = [
+            ['Événements chargés', total],
+            ['Critiques', crit],
+            ['Haute priorité', high],
+            ['Autres', info],
+        ];
+        for (const [label, val] of rows) {
+            const row = document.createElement('div');
+            row.className = 'flex items-center justify-between';
+            row.style.cssText = 'padding: 8px 0; border-bottom: 1px solid var(--border-subtle); font-size: 13px;';
+            const l = document.createElement('span');
+            l.className = 'text-2';
+            l.textContent = label;
+            const v = document.createElement('strong');
+            v.textContent = String(val);
+            row.append(l, v);
+            statsEl.appendChild(row);
+        }
+        if (events.length === 0) {
+            const p = document.createElement('p');
+            p.className = 'field__hint';
+            p.textContent = 'Aucun événement enregistré pour le moment.';
+            statsEl.appendChild(p);
+        }
+    }
+
+    function renderGrid() {
+        if (!grid) return;
+        const year = current.getFullYear();
+        const month = current.getMonth();
+        if (monthLabel) {
+            const label = current.toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' });
+            monthLabel.textContent = label.charAt(0).toUpperCase() + label.slice(1);
+        }
+        grid.replaceChildren();
+
+        const first = new Date(year, month, 1);
+        const startOffset = (first.getDay() + 6) % 7; // lundi = 0
+        const start = new Date(year, month, 1 - startOffset);
+
+        for (let i = 0; i < 42; i++) {
+            const d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
+            const key = iso(d);
+            const evs = byDay.get(key) || [];
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'cal-day';
+            if (d.getMonth() !== month) btn.classList.add('is-outside');
+            if (key === todayIso) btn.classList.add('is-today');
+            if (key === selected) btn.classList.add('is-selected');
+            btn.dataset.date = key;
+            btn.setAttribute('aria-label', `${formatLong(key)} — ${evs.length} événement(s)`);
+
+            const num = document.createElement('span');
+            num.className = 'cal-day__num';
+            num.textContent = String(d.getDate());
+            btn.appendChild(num);
+
+            if (evs.length > 0) {
+                const dots = document.createElement('span');
+                dots.className = 'cal-day__dots';
+                evs.slice(0, 3).forEach((ev) => {
+                    const dot = document.createElement('span');
+                    dot.className = 'cal-dot' + (sevClass(ev.severity) ? ' cal-dot--' + sevClass(ev.severity) : '');
+                    dots.appendChild(dot);
+                });
+                btn.appendChild(dots);
+                if (evs.length > 3) {
+                    const count = document.createElement('span');
+                    count.className = 'cal-day__count';
+                    count.textContent = String(evs.length);
+                    btn.appendChild(count);
                 }
-            } catch (e) {
-                btn.textContent = 'Erreur réseau';
-                btn.style.color = 'var(--state-danger)';
-            } finally {
-                btn.disabled = false;
             }
-        });
-    })();
+
+            btn.addEventListener('click', () => {
+                selected = key;
+                if (d.getMonth() !== month) {
+                    current = new Date(d.getFullYear(), d.getMonth(), 1);
+                }
+                renderGrid();
+                renderDayList();
+            });
+            grid.appendChild(btn);
+        }
+    }
+
+    document.getElementById('cal-prev')?.addEventListener('click', () => {
+        current = new Date(current.getFullYear(), current.getMonth() - 1, 1);
+        renderGrid();
+    });
+    document.getElementById('cal-next')?.addEventListener('click', () => {
+        current = new Date(current.getFullYear(), current.getMonth() + 1, 1);
+        renderGrid();
+    });
+    document.getElementById('cal-today')?.addEventListener('click', () => {
+        current = new Date(today.getFullYear(), today.getMonth(), 1);
+        selected = todayIso;
+        renderGrid();
+        renderDayList();
+    });
+
+    renderGrid();
+    renderDayList();
+    renderStats();
 </script>
 </body>
 </html>
-

@@ -28,7 +28,7 @@ final class StockService
 {
     /** Types de mouvement qui augmentent le stock physique. */
     private const INBOUND = [
-        'RECEIPT', 'TRANSFER_IN', 'ADJUSTMENT_IN', 'RETURN_IN', 'PRODUCTION',
+        'RECEIPT', 'TRANSFER_IN', 'ADJUSTMENT_IN', 'RETURN_IN', 'PRODUCTION', 'PUTAWAY',
         'INVENTORY_GAIN', 'CROSSDOCK', 'REPLENISH_IN',
     ];
 
@@ -371,11 +371,67 @@ final class StockService
     /** Transfert entre entrepôts ou emplacements. */
     public static function transfer(array $data): array
     {
-        return self::applyMovement(array_merge($data, [
-            'movement_type'    => 'TRANSFER_IN',
-            'to_location_id'   => $data['to_location_id'] ?? null,
-            'from_location_id' => $data['from_location_id'] ?? null,
-        ]));
+        $productId = (int) ($data['product_id'] ?? 0);
+        $fromId    = (int) ($data['from_location_id'] ?? 0);
+        $toId      = (int) ($data['to_location_id'] ?? 0);
+        $quantity  = round((float) ($data['quantity'] ?? 0), 4);
+        $reason    = trim((string) ($data['reason'] ?? $data['reason_label'] ?? 'Transfert manuel'));
+
+        if ($productId <= 0) {
+            throw BusinessException::invalid('Produit requis pour le transfert.');
+        }
+        if ($fromId <= 0 || $toId <= 0) {
+            throw BusinessException::invalid('Emplacements de départ et d’arrivée requis pour le transfert.');
+        }
+        if ($fromId === $toId) {
+            throw BusinessException::invalid('Les emplacements de départ et d’arrivée doivent être différents.');
+        }
+        if ($quantity <= 0) {
+            throw BusinessException::invalid('La quantité du transfert doit être strictement positive.');
+        }
+        if ($reason === '') {
+            $reason = 'Transfert manuel';
+        }
+
+        return Database::transaction(function () use ($productId, $fromId, $toId, $quantity, $reason, $data): array {
+            $base = [
+                'product_id'       => $productId,
+                'variant_id'       => $data['variant_id'] ?? null,
+                'lot_id'           => $data['lot_id'] ?? null,
+                'from_location_id' => $fromId,
+                'to_location_id'   => $toId,
+                'quantity'         => $quantity,
+                'reason_code'      => 'TRANSFER',
+                'reason_label'     => $reason,
+                'notes'            => $data['notes'] ?? null,
+                'source_type'      => 'TRANSFER',
+            ];
+
+            // Sortie de l'emplacement d'origine (contrôle de disponibilité inclus).
+            $sortie = self::applyMovement(array_merge($base, ['movement_type' => 'TRANSFER_OUT']));
+            // Entrée dans l'emplacement de destination.
+            $entree = self::applyMovement(array_merge($base, ['movement_type' => 'TRANSFER_IN']));
+
+            Audit::log(
+                'STOCK_TRANSFER',
+                'stock_items',
+                (string) $productId,
+                'Transfert de ' . qty($quantity) . " vers emplacement #{$toId} — {$reason}",
+                'stock',
+                'INFO',
+                null,
+                ['product_id' => $productId, 'from_location_id' => $fromId, 'to_location_id' => $toId, 'quantity' => $quantity]
+            );
+
+            return [
+                'transfer_id'   => (string) ($data['reference'] ?? ''),
+                'movement_out'  => $sortie['id'] ?? null,
+                'movement_in'   => $entree['id'] ?? null,
+                'from_location_id' => $fromId,
+                'to_location_id'   => $toId,
+                'quantity'      => $quantity,
+            ];
+        });
     }
 
     /** Ajustement manuel avec motif obligatoire. */

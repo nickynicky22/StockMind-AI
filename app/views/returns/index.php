@@ -77,17 +77,18 @@ $peutTraiter  = Rbac::can('returns.process');
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="<?php echo htmlspecialchars(\App\Core\Auth::csrfToken()); ?>">
     <title>Retours clients — StockMind AI</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>↩️</text></svg>">
+    <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
     <link rel="stylesheet" href="/assets/css/tokens.css">
     <link rel="stylesheet" href="/assets/css/base.css">
     <link rel="stylesheet" href="/assets/css/layout.css">
     <link rel="stylesheet" href="/assets/css/components.css">
     <link rel="stylesheet" href="/assets/css/utilities.css">
+    <link rel="stylesheet" href="/assets/css/redesign.css">
     <link rel="stylesheet" href="/assets/css/page-table.css">
 </head>
 <body>
 <a class="skip-link" href="#main">Aller au contenu</a>
-<div class="app" data-sidebar="compact">
+<div class="app" data-sidebar="expanded">
     <?php include __DIR__ . '/../partials/sidebar.php'; ?>
     <div class="app-main">
         <?php include __DIR__ . '/../partials/topbar.php'; ?>
@@ -113,7 +114,7 @@ $peutTraiter  = Rbac::can('returns.process');
                     <div class="chip"><span class="chip__label">Réceptionnés</span><span class="chip__value"><?php echo (int) $statutRecus; ?></span></div>
                     <div class="chip"><span class="chip__label">Traités</span><span class="chip__value"><?php echo (int) $statutTraites; ?></span></div>
                     <div class="chip"><span class="chip__label">Refusés</span><span class="chip__value"><?php echo (int) ($parStatut['REJECTED'] ?? 0); ?></span></div>
-                    <div class="chip"><span class="chip__label">Valeur déclarée</span><span class="chip__value"><?php echo money($valeurTotale, null, 2); ?></span></div>
+                    <div class="chip"><span class="chip__label">Valeur déclarée</span><span class="chip__value"><?php echo money($valeurTotale); ?></span></div>
                 </div>
 
                 <div class="toolbar" style="display: flex; gap: var(--sp-8); flex-wrap: wrap; align-items: center; margin-bottom: var(--sp-16);">
@@ -167,7 +168,7 @@ $peutTraiter  = Rbac::can('returns.process');
                                         <td><span class="status-pill status-pill--<?php echo htmlspecialchars($sev); ?>"><span class="dot"></span><?php echo htmlspecialchars($libelleStatut); ?></span></td>
                                         <td><?php echo htmlspecialchars($motifs[$r['return_reason'] ?? ''] ?? (string) ($r['return_reason'] ?? '—')); ?></td>
                                         <td class="num"><?php echo (int) ($r['lignes'] ?? 0); ?></td>
-                                        <td class="num"><?php echo money((float) ($r['total_value'] ?? 0), null, 2); ?></td>
+                                        <td class="num"><?php echo money((float) ($r['total_value'] ?? 0)); ?></td>
                                         <td><?php echo htmlspecialchars(dt($r['requested_at'] ?? null, false)); ?></td>
                                         <td>
                                             <button class="btn btn--sm btn--secondary" type="button" data-return-open="<?php echo $ident; ?>">Détail</button>

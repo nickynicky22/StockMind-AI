@@ -18,6 +18,33 @@ analytique et intelligence artificielle.
 
 ---
 
+## Aperçu
+
+| Tableau de bord | Copilote IA |
+| --- | --- |
+| ![Tableau de bord](docs/screenshots/dashboard.png) | ![Copilote IA](docs/screenshots/copilot.png) |
+| **Rapport stratégique IA** | **Santé applicative** |
+| ![Rapport IA](docs/screenshots/report-ia.png) | ![Santé](docs/screenshots/health.png) |
+
+Autres captures dans `docs/screenshots/` : stock, achats, ventes, WMS,
+recommandations IA, alertes, utilisateurs, documents.
+
+### Fonctionnalités IA
+
+| Fonction | Écran | Comportement |
+| --- | --- | --- |
+| Copilote conversationnel | `/ai/copilot` | Question en langage naturel, réponse construite à partir des données réelles (KPI, stocks, risques) ; Gemini ou moteur local |
+| Recommandations | `/ai/recommendations` | Suggestions justifiées, avec confiance et impact estimé ; les actions à fort impact créent une décision à valider |
+| Rapport stratégique | `/reports/ai` | Rapport exécutif sur les stocks immobilisés, les retards fournisseurs et les ruptures probables |
+| Prévisions et anomalies | `/forecasts`, `/anomalies` | Prévision de demande, détection d'anomalies, cycle d'investigation |
+| Simulations | `/ai/simulations` | Scénarios *what-if* et comparaison côte à côte |
+| Santé de l'IA | `/health` | Fournisseur actif, modèle et dernier contrôle |
+
+Sans clé Gemini, ces écrans restent utilisables : un moteur analytique local
+prend le relais, et l'écran de santé le signale.
+
+---
+
 ## 1. Démarrage rapide
 
 ### Prérequis
@@ -35,6 +62,8 @@ analytique et intelligence artificielle.
 # 1. Configuration
 cp .env.example .env
 #    Renseigner DB_USERNAME / DB_PASSWORD, puis GEMINI_API_KEY (optionnelle)
+#    Modèle conseillé : GEMINI_MODEL=gemini-3.5-flash-lite
+#    Sous Windows/WAMP, garder AI_CA_BUNDLE=storage/certs/cacert.pem
 
 # 2. Création du schéma et chargement du jeu de démonstration
 php cli/install.php
@@ -49,6 +78,19 @@ php -S 127.0.0.1:8080 -t public cli/dev-server.php
 L'API répond alors sur `http://127.0.0.1:8080/api/health`.
 Sous WAMP64, Apache sert directement `http://localhost/StockMind-AI/public`.
 
+### Configuration de l'IA (Gemini)
+
+1. Créer une clé sur [Google AI Studio](https://aistudio.google.com/apikey).
+2. La placer dans `.env` : `GEMINI_API_KEY=…` et `AI_ENABLED=true`.
+3. Vérifier que `GEMINI_MODEL=gemini-3.5-flash-lite`.
+4. Sous Windows/WAMP, garder `AI_CA_BUNDLE=storage/certs/cacert.pem` :
+   ce bundle d'autorités permet à curl de vérifier le certificat HTTPS de
+   Gemini. La vérification TLS reste active.
+5. Ouvrir `/health` : la ligne « Moteur IA » doit afficher
+   `Gemini (gemini-3.5-flash-lite)`.
+
+Sans clé, laisser `GEMINI_API_KEY` vide : le moteur local prend le relais.
+
 ### Comptes de démonstration (environnement local uniquement)
 
 > **Ces identifiants ne valent que pour un poste de démonstration locale.**
@@ -60,6 +102,9 @@ Sous WAMP64, Apache sert directement `http://localhost/StockMind-AI/public`.
 > Mot de passe provisoire par défaut du jeu de démonstration : voir la sortie de
 > `php cli/install.php`, ou `ReferenceSeeder::DEFAULT_PASSWORD` dans le code.
 > Les tests locaux (`cli/*.php`) l'utilisent via leur propre constante.
+
+Mot de passe commun du jeu de démonstration local : `Stockmind2026!`
+(à changer sur toute installation qui n'est pas une démonstration).
 
 | Identifiant | Rôle | Profil |
 | --- | --- | --- |
@@ -84,7 +129,7 @@ php cli/test-services.php   # services métier, en transaction annulée       (3
 php cli/e2e.php             # parcours réels via l'API HTTP                 (141 contrôles)
 php cli/test-security.php   # OWASP, CSRF, en-têtes, mots de passe          (37 vérifications)
 php cli/test-perf.php       # temps de réponse et robustesse                (12 vérifications)
-php cli/screens.php         # 63 écrans : 200 ADMIN, 401 anonyme, 403 par rôle
+php cli/screens.php         # 66 écrans : 200 ADMIN, 401 anonyme, 403 par rôle
 php cli/migrate.php --check # aucune migration en attente
 composer install            # outillage de test uniquement (PHPUnit)
 ./vendor/bin/phpunit        # tests unitaires et d'intégration              (95 tests, 233 assertions)
@@ -122,7 +167,7 @@ non nul en cas d'écart.
 
 ### Écrans livrés
 
-**63 pages HTML** sont servies par le routeur et balayées par `cli/screens.php` :
+**66 pages HTML** sont servies par le routeur et balayées par `cli/screens.php` :
 
 - **Pilotage** : `/dashboard`, `/dashboard/stock`, `/dashboard/purchases`,
   `/dashboard/sales`, `/dashboard/analytics`, `/alerts`, `/analytics`, `/risks`
@@ -160,7 +205,7 @@ Il vérifie le cloisonnement des rôles (401/403), le cycle d'investigation des
 anomalies et la comparaison de scénarios, puis déroule les parcours complets :
 demande d'achat → approbation → commande → réception → mise en stock ; commande
 client → réservation → prélèvement → expédition → livraison ; inventaire ;
-copilote ; administration. Le balayage exhaustif des 63 pages est assuré par
+copilote ; administration. Le balayage exhaustif des 66 pages est assuré par
 `php cli/screens.php http://127.0.0.1:8080`.
 Les suites se terminent par un code de sortie non nul en cas d'échec : elles
 sont utilisables telles quelles en intégration continue.
@@ -209,7 +254,7 @@ app/
 │       ├── CopilotService.php   Copilote : intention, RAG, réponse
 │       └── IntelligenceEngine.php Moteur local : recommandations, décisions
 ├── Seeders/              Jeu de démonstration (référentiels, réseau, opérations)
-└── routes.php            312 routes déclarées avec leur permission requise
+└── routes.php            316 routes déclarées avec leur permission requise
 
 bootstrap/    Autoloader PSR-4 maison + amorçage commun (web et CLI)
 cli/          install.php, smoke-test.php, test-services.php, e2e.php
@@ -264,7 +309,7 @@ ne peut pas être promis à un client.
 ## 5. API REST
 
 - **Base** : `/api`
-- **Catalogue** : `GET /api/docs` décrit les 234 routes API (méthode, chemin,
+- **Catalogue** : `GET /api/docs` décrit les 241 routes API (méthode, chemin,
   permission requise) depuis le routeur lui-même — cette description ne peut
   donc pas dériver du code. C'est le point de départ d'une future OpenAPI.
 - **Authentification** : cookie de session `HttpOnly` + `SameSite=Lax`
@@ -391,8 +436,8 @@ impact élevé créent une décision soumise à validation humaine.
 | 1 — Base de données (schéma, contraintes, index, vues) | Terminée |
 | 2 — Backend PHP (architecture, RBAC, règles métier, API) | Terminée |
 | 3 — Intelligence artificielle (fournisseur Gemini isolé, moteur local) | Terminée |
-| 4 — Frontend (interfaces, formulaires, tableaux, graphiques Chart.js) | Terminée — 63 écrans, cycle d'anomalie complet, comparaison de scénarios, thème partagé |
-| 5 — Intégration et qualité (parcours complets, sécurité, documentation) | Terminée — 7 suites, 63 écrans, 12/12 · 36/36 · 141 · 37 · 12 · 63/63 · 95 tests |
+| 4 — Frontend (interfaces, formulaires, tableaux, graphiques Chart.js) | Terminée — 66 écrans, cycle d'anomalie complet, comparaison de scénarios, thème partagé |
+| 5 — Intégration et qualité (parcours complets, sécurité, documentation) | Terminée — 7 suites, 66 écrans, 12/12 · 36/36 · 141 · 37 · 12 · 66/66 · 95 tests |
 | 6 — Modèles d'IA propriétaires (Python) et déploiement | À venir |
 
 Compatibilité SGBD vérifiée : import des deux scripts SQL et suites complètes

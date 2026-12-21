@@ -141,6 +141,7 @@
 
   --accent-electric:       #5B93FF;  /* accentuation principale, actions primaires */
   --accent-electric-hover: #7AA9FF;  /* survol de l'accent électrique */
+  --accent-1:              var(--accent-electric); /* alias historique (cases à cocher) */
 
   --signal-cyan:           #48E0E8;              /* IA & télémétrie */
   --signal-cyan-dim:       rgba(72, 224, 232, 0.12);
@@ -214,8 +215,11 @@
   --fs-13: 0.8125rem;  /* 13px — texte secondaire, cellules denses */
   --fs-14: 0.875rem;   /* 14px — texte courant de l'interface */
   --fs-15: 0.9375rem;  /* 15px — titres de section */
+  --fs-16: 1rem;       /* 16px — titres de modale */
   --fs-17: 1.0625rem;  /* 17px — sous-titres */
+  --fs-18: 1.125rem;   /* 18px — titres de carte */
   --fs-20: 1.25rem;    /* 20px — titres de page */
+  --fs-22: 1.375rem;   /* 22px — titres de rapport */
   --fs-24: 1.5rem;     /* 24px — titres de page larges */
   --fs-28: 1.75rem;    /* 28px — grands indicateurs intermédiaires */
   --fs-32: 2rem;       /* 32px — valeurs d'indicateurs mises en avant */
@@ -246,7 +250,9 @@
   --sp-4:  4px;
   --sp-6:  6px;
   --sp-8:  8px;
+  --sp-10: 10px;
   --sp-12: 12px;
+  --sp-14: 14px;
   --sp-16: 16px;
   --sp-20: 20px;
   --sp-24: 24px;
@@ -287,6 +293,7 @@
   --sh-lg:    0 12px 32px rgba(0, 0, 0, 0.70), 0 2px 8px rgba(0, 0, 0, 0.50);
   --sh-panel: 0 8px 24px -4px rgba(1, 15, 31, 0.65);
   --sh-modal: 0 16px 36px -8px rgba(0, 0, 0, 0.85);
+  --sh-xl:    0 20px 48px rgba(0, 0, 0, 0.80), 0 4px 12px rgba(0, 0, 0, 0.55);
 
   /* ---------------------------------------------------------------------------
      12. MOUVEMENT
@@ -403,6 +410,7 @@
   --sh-lg:    0 12px 32px rgba(16, 33, 42, 0.14), 0 2px 8px rgba(16, 33, 42, 0.06);
   --sh-panel: 0 8px 24px -4px rgba(16, 33, 42, 0.12);
   --sh-modal: 0 16px 36px -8px rgba(16, 33, 42, 0.22);
+  --sh-xl:    0 20px 48px rgba(16, 33, 42, 0.18), 0 4px 12px rgba(16, 33, 42, 0.08);
 
   /* Sidebar — largeur standard */
   --sidebar-w: 264px;

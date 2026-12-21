@@ -1,91 +1,88 @@
 <?php
 /**
- * Barre supérieure partagée par les pages métier — StockMind AI
- * Style: Deep Midnight Utilitarianism & Telemetry Precision
- *
+ * Barre supérieure partagée par les pages métier — StockMind AI.
  * Variable attendue : $scope — libellé de la page courante.
  */
 $scope = $scope ?? 'StockMind AI';
-?>
-        <header class="app-topbar">
-            <div class="app-topbar__left">
-                <button class="btn btn--icon btn--sm topbar-menu-btn" id="menu-toggle" aria-label="Ouvrir la navigation">
-                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M3 12h18M3 6h18M3 18h12"/>
-                    </svg>
-                </button>
-                <!-- Breadcrumb / scope -->
-                <div class="app-topbar__scope topbar-breadcrumb">
-                    <span class="topbar-breadcrumb__root">StockMind Tower</span>
-                    <svg class="topbar-breadcrumb__sep" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
-                    <span class="topbar-breadcrumb__current"><?php echo htmlspecialchars($scope); ?></span>
-                </div>
-                <!-- Indicateur Copilot IA -->
-                <div class="topbar-ai-badge" title="Moteur prédictif et copilote IA actifs">
-                    <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
-                    </svg>
-                    <span>Copilot IA Actif</span>
-                </div>
-            </div>
-            <div class="app-topbar__center">
-                <!-- Recherche globale : les produits sont le point d'entrée commun. -->
-                <form class="topbar-search" method="get" action="/products" role="search">
-                    <svg class="topbar-search__icon icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
-                    </svg>
-                    <input type="search" id="global-search" name="search" class="topbar-search__input" placeholder="Rechercher un produit (SKU, nom)…" aria-label="Rechercher un produit" value="<?php echo htmlspecialchars((string) ($_GET['search'] ?? '')); ?>">
-                    <kbd class="topbar-search__kbd" aria-hidden="true">Ctrl K</kbd>
-                </form>
-            </div>
-            <div class="app-topbar__right">
-                <!-- Notifications rapides -->
-                <a class="btn btn--icon btn--sm topbar-notif-btn" href="/alerts" aria-label="Ouvrir les alertes" id="notif-toggle" title="Centre d'alertes">
-                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
-                        <path d="M13.7 21a2 2 0 0 1-3.4 0"/>
-                    </svg>
-                    <span class="topbar-notif-dot" aria-hidden="true"></span>
-                </a>
-                <!-- Bascule de thème -->
-                <button class="btn btn--icon btn--sm" id="theme-selector" type="button" title="Basculer clair / sombre" aria-label="Basculer le thème">
-                    <svg class="icon topbar-theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/>
-                    </svg>
-                </button>
-                <!-- Profil utilisateur opérationnel -->
-                <a class="user-chip" href="/settings" aria-label="Ouvrir mon compte">
-                    <div class="user-chip__avatar">
-                        <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/>
-                        </svg>
-                    </div>
-                    <span class="user-chip__text"><?php echo htmlspecialchars(\App\Core\Auth::user()['first_name'] ?? 'Opérateur'); ?></span>
-                    <svg class="icon icon--sm user-chip__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M6 9l6 6 6-6"/>
-                    </svg>
-                </a>
-            </div>
-        </header>
-        <style>
-          .topbar-breadcrumb { display: flex; align-items: center; gap: 6px; font-size: 13px; font-family: var(--font-body); }
-          .topbar-breadcrumb__root { color: var(--text-3); font-weight: 500; }
-          .topbar-breadcrumb__sep { color: var(--border-2); flex: none; }
-          .topbar-breadcrumb__current { color: var(--text-1); font-weight: 600; }
-          .topbar-ai-badge { display: flex; align-items: center; gap: 6px; padding: 3px 8px; border-radius: 6px; background: rgba(5,20,36,0.8); border: 1px solid rgba(72,224,232,0.35); box-shadow: 0 0 8px rgba(72,224,232,0.20); color: var(--signal-cyan); font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap; }
-          .topbar-ai-badge .icon { color: var(--signal-cyan); }
-          .topbar-search { position: relative; display: flex; align-items: center; width: 340px; margin: 0; }
-          .user-chip { text-decoration: none; color: inherit; }
-          .topbar-search__icon { position: absolute; left: 10px; color: var(--text-3); pointer-events: none; }
-          .topbar-search__input { width: 100%; height: 34px; padding: 0 38px 0 32px; background: var(--surface-2); border: 1px solid var(--border-1); border-radius: 8px; color: var(--text-1); font-size: 13px; font-family: var(--font-body); transition: border-color var(--dur-1), box-shadow var(--dur-1); }
-          .topbar-search__input::placeholder { color: var(--text-3); }
-          .topbar-search__input:focus { outline: none; border-color: var(--accent-electric); box-shadow: 0 0 0 1px var(--accent-electric); }
-          .topbar-search__kbd { position: absolute; right: 8px; padding: 2px 5px; border-radius: 4px; background: var(--surface-2); border: 1px solid var(--border-1); color: var(--text-3); font-size: 10px; font-family: var(--font-mono); pointer-events: none; }
-          .topbar-notif-btn { position: relative; }
-          .topbar-notif-dot { position: absolute; top: 6px; right: 6px; width: 7px; height: 7px; border-radius: 50%; background: var(--alert-coral); box-shadow: 0 0 8px rgba(255,133,94,0.4); }
-          .user-chip { display: flex; align-items: center; gap: 6px; padding: 4px 8px; border-radius: 8px; cursor: pointer; border: 1px solid var(--border-1); background: var(--surface-1); transition: border-color var(--dur-1), background-color var(--dur-1); }
-          .user-chip:hover { border-color: var(--border-2); background: var(--surface-hover); }
-          .user-chip__avatar { width: 22px; height: 22px; border-radius: 50%; background: var(--surface-4); display: grid; place-items: center; color: var(--text-2); flex: none; }
-          .user-chip__chevron { color: var(--text-3); }
-        </style>
 
+$u = \App\Core\Auth::user() ?? [];
+$nomComplet = trim((string) ($u['first_name'] ?? '') . ' ' . (string) ($u['last_name'] ?? ''));
+$nomAffiche = $nomComplet !== '' ? $nomComplet : (string) ($u['username'] ?? 'Mon compte');
+$initiales  = strtoupper(mb_substr((string) ($u['first_name'] ?? $u['username'] ?? 'U'), 0, 1) . mb_substr((string) ($u['last_name'] ?? ''), 0, 1));
+if ($initiales === '') { $initiales = 'U'; }
+
+// Badge alertes réel (calculé une seule fois par page).
+if (!isset($badgeAlertes)) {
+    $badgeAlertes = 0;
+    try {
+        if (\App\Core\Rbac::can('alerts.view')) {
+            $statsAlertes = \App\Core\AlertEngine::statistics();
+            $badgeAlertes = (int) ($statsAlertes['ouvertes'] ?? 0);
+        }
+    } catch (\Throwable $e) {
+        $badgeAlertes = 0;
+    }
+}
+?>
+<header class="app-topbar">
+    <div class="app-topbar__left">
+        <button class="topbar-toggle topbar-menu-btn" id="menu-toggle" type="button" aria-label="Ouvrir la navigation" aria-controls="app-sidebar" aria-expanded="false">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+        </button>
+        <button class="topbar-toggle" id="sidebar-toggle" type="button" aria-label="Réduire ou agrandir le menu" title="Réduire / agrandir le menu">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+        </button>
+        <nav class="topbar-crumb" aria-label="Fil d'Ariane">
+            <span class="topbar-crumb__root">StockMind AI</span>
+            <svg class="topbar-crumb__sep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+            <span class="topbar-crumb__current"><?php echo e($scope); ?></span>
+        </nav>
+    </div>
+    <div class="app-topbar__center">
+        <form class="topbar-search" method="get" action="/products" role="search">
+            <svg class="topbar-search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="search" id="global-search" name="search" class="topbar-search__input" placeholder="Rechercher un produit, un SKU…" aria-label="Rechercher un produit" value="<?php echo e((string) ($_GET['search'] ?? '')); ?>">
+            <kbd class="topbar-search__kbd" aria-hidden="true">Ctrl K</kbd>
+        </form>
+    </div>
+    <div class="app-topbar__right">
+        <?php if (\App\Core\Rbac::can('alerts.view')): ?>
+        <a class="topbar-icon-btn" href="/alerts" aria-label="Alertes ouvertes : <?php echo (int) $badgeAlertes; ?>" title="Alertes">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+            <?php if ((int) $badgeAlertes > 0): ?>
+                <span class="topbar-notif-count" data-notif-count><?php echo (int) $badgeAlertes > 99 ? '99+' : (int) $badgeAlertes; ?></span>
+            <?php endif; ?>
+        </a>
+        <?php endif; ?>
+        <button class="topbar-icon-btn" id="theme-selector" type="button" title="Basculer clair / sombre" aria-label="Basculer le thème clair ou sombre">
+            <svg class="icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+            <svg class="icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <div class="menu-wrap">
+            <button class="topbar-user" type="button" data-menu-trigger="user-menu" aria-haspopup="menu" aria-expanded="false" aria-label="Menu du compte">
+                <span class="topbar-user__avatar" aria-hidden="true"><?php echo e($initiales); ?></span>
+                <span class="topbar-user__name"><?php echo e($nomAffiche); ?></span>
+                <svg class="topbar-user__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="menu" id="user-menu" role="menu" hidden>
+                <div class="menu__header">
+                    <b><?php echo e($nomAffiche); ?></b>
+                    <?php echo e((string) ($u['email'] ?? '')); ?>
+                </div>
+                <a class="menu__item" role="menuitem" href="/settings">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 1v2m0 18v2M4.2 4.2l1.4 1.4m12.8 12.8l1.4 1.4M1 12h2m18 0h2M4.2 19.8l1.4-1.4m12.8-12.8 1.4-1.4"/></svg>
+                    Mon compte et paramètres
+                </a>
+                <a class="menu__item" role="menuitem" href="/settings/password">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                    Changer mon mot de passe
+                </a>
+                <div class="menu__sep"></div>
+                <button class="menu__item menu__item--danger" role="menuitem" type="button" data-logout>
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                    Se déconnecter
+                </button>
+            </div>
+        </div>
+    </div>
+</header>

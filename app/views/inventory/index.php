@@ -1,304 +1,371 @@
 <?php
 /**
- * Inventaire — vue de consultation et de contrôle des stocks.
- * Style : Deep Midnight Utilitarianism & Telemetry Precision
- *
- * Consomme l'API : GET /api/stock/summary
- *                   GET /api/stock/items
+ * Stock — inventaire permanent par produit et emplacement.
+ * Actions réelles : ajustement (IN/OUT motivé) et transfert entre emplacements.
  */
+$state          = $state ?? 'loading';
+$summary        = $summary ?? [];
+$items          = $items ?? [];
+$meta           = $meta ?? [];
+$produits       = $produits ?? [];
+$emplacements   = $emplacements ?? [];
+$entrepots      = $entrepots ?? [];
+$peutAjuster    = $peutAjuster ?? false;
+$peutTransferer = $peutTransferer ?? false;
 
-$state = $state ?? 'loading';
-$summary = $summary ?? [];
-$items = $items ?? [];
+$recherche  = trim((string) ($_GET['search'] ?? ''));
+$entrepotId = (int) ($_GET['warehouse_id'] ?? 0);
+$page       = (int) ($meta['page'] ?? 1);
+$pages      = max(1, (int) ($meta['total_pages'] ?? 1));
+$total      = (int) ($meta['total'] ?? count($items));
+$devise     = $summary['devise'] ?? null;
 
-// Prépare les données de la carte de répartition des états
-$states = ['available' => 0, 'reserved' => 0, 'in_transit' => 0, 'blocked' => 0, 'shortage' => 0];
-foreach ($items ?? [] as $item) {
-    $available = (float)(($item['qty_on_hand'] ?? 0) - ($item['qty_reserved'] ?? 0) - ($item['qty_blocked'] ?? 0));
-    if ($available <= 0) { $states['shortage'] += 1; }
-    elseif (($item['qty_reserved'] ?? 0) > 0) { $states['reserved'] += 1; }
-    elseif (($item['qty_in_transit'] ?? 0) > 0) { $states['in_transit'] += 1; }
-    elseif (($item['qty_blocked'] ?? 0) > 0) { $states['blocked'] += 1; }
-    else { $states['available'] += 1; }
-}
-$totalEtats = array_sum($states);
+$qs = static function (array $extra = []) use ($recherche, $entrepotId): string {
+    $params = array_filter(array_merge([
+        'search' => $recherche,
+        'warehouse_id' => $entrepotId ?: null,
+    ], $extra), static fn ($v) => $v !== null && $v !== '');
+    return $params ? '?' . http_build_query($params) : '';
+};
 ?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Contrôle des Stocks — StockMind AI</title>
+    <title>Stock — StockMind AI</title>
     <?php include __DIR__ . '/../partials/theme.php'; ?>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📦</text></svg>">
+    <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
     <link rel="stylesheet" href="/assets/css/tokens.css">
     <link rel="stylesheet" href="/assets/css/base.css">
     <link rel="stylesheet" href="/assets/css/layout.css">
     <link rel="stylesheet" href="/assets/css/components.css">
     <link rel="stylesheet" href="/assets/css/utilities.css">
-    <style>
-        .inv-header {
-            display: flex;
-            align-items: flex-start;
-            justify-content: space-between;
-            gap: var(--sp-16);
-            flex-wrap: wrap;
-            margin-bottom: var(--sp-20);
-        }
-        .inv-header__title {
-            font-family: var(--font-headline);
-            font-size: var(--fs-24);
-            font-weight: var(--fw-bold);
-            color: var(--text-1);
-            letter-spacing: -0.015em;
-        }
-        .inv-breakdown {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
-            gap: var(--sp-12);
-            margin-bottom: var(--sp-20);
-        }
-        .inv-gauge-card {
-            display: flex;
-            flex-direction: column;
-            gap: var(--sp-6);
-            padding: var(--sp-12) var(--sp-16);
-            border: 1px solid var(--border-1);
-            border-radius: var(--r-lg);
-            background-color: var(--surface-1);
-        }
-    </style>
+    <link rel="stylesheet" href="/assets/css/redesign.css">
 </head>
 <body>
 <a class="skip-link" href="#main">Aller au contenu</a>
-<div class="app" data-sidebar="compact">
+<div class="app" data-sidebar="expanded">
     <?php include __DIR__ . '/../partials/sidebar.php'; ?>
     <div class="app-main">
-        <?php
-        $scope = 'Contrôle des Stocks';
-        include __DIR__ . '/../partials/topbar.php';
-        ?>
-        <main class="app-content page-enter" id="main">
+        <?php $scope = 'Stock'; include __DIR__ . '/../partials/topbar.php'; ?>
+        <main class="app-content page-enter" id="main" tabindex="0">
             <div class="app-content__inner">
-                <!-- En-tête de page -->
-                <div class="inv-header">
-                    <div>
-                        <div class="telemetry-pill" style="margin-bottom: var(--sp-6);">
-                            <span class="telemetry-pill__dot"></span>
-                            <span class="uppercase">Inventaire Permanent & Disponibilité</span>
-                        </div>
-                        <h1 class="inv-header__title">État Global des Stocks</h1>
-                        <p class="text-3 text-13" style="margin: 4px 0 0;">Visualisation temps réel des volumes physiques, réservations et encours de transit.</p>
+
+                <div class="page-head">
+                    <div class="page-head__main">
+                        <span class="page-head__eyebrow">Inventaire permanent</span>
+                        <h1 class="page-head__title">Stock</h1>
+                        <p class="page-head__desc">Disponibilités réelles par produit et emplacement. Ajustez ou transférez une quantité en quelques secondes.</p>
                     </div>
-                    <div class="cluster">
-                        <a class="btn btn--secondary" href="/inventories">
-                            <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h7v7H3z"/><path d="M14 3h7v7h-7z"/><path d="M3 14h7v7H3z"/><path d="M14 14h7v7h-7z"/></svg>
-                            <span>Sessions d'inventaire</span>
-                        </a>
-                        <a class="btn btn--secondary" href="/api/export/stock?format=csv" download>
-                            <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                            <span>Export CSV</span>
-                        </a>
-                        <a class="btn btn--primary" href="/items/add">
-                            <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-                            <span>Saisir un mouvement</span>
-                        </a>
+                    <div class="page-head__actions">
+                        <a class="btn btn--secondary btn--sm" href="/api/export/stock?format=csv" download>Exporter CSV</a>
+                        <?php if ($peutTransferer): ?>
+                            <button class="btn btn--secondary btn--sm" type="button" data-modal-open="modal-transfer">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18"/><path d="M15 6l6 6-6 6"/><path d="M9 6l-6 6 6 6"/></svg>
+                                Transférer
+                            </button>
+                        <?php endif; ?>
+                        <?php if ($peutAjuster): ?>
+                            <button class="btn btn--primary btn--sm" type="button" id="btn-open-adjust" data-modal-open="modal-adjust">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                                Ajuster le stock
+                            </button>
+                        <?php endif; ?>
                     </div>
                 </div>
 
-                <?php if ($state === 'loading'): ?>
-                    <div class="loading-block">
-                        <span class="spinner spinner--lg"></span>
-                        <span>Synchronisation des états de stock…</span>
-                    </div>
-                <?php elseif ($state === 'unauthorized'): ?>
-                    <div class="toast toast--danger" style="margin-bottom: var(--sp-16);">
-                        <div class="toast__content">Session expirée — veuillez vous reconnecter.</div>
-                    </div>
+                <?php if ($state === 'unauthorized'): ?>
+                    <div class="error-banner">Session expirée — redirection vers la connexion…</div>
                     <script>window.location.href = '/login';</script>
                 <?php elseif ($state === 'forbidden'): ?>
-                    <div class="toast toast--danger" style="margin-bottom: var(--sp-16);">
-                        <div class="toast__content">Permission requise : stock.view.</div>
-                    </div>
+                    <div class="error-banner">Permission requise : stock.view.</div>
                 <?php else: ?>
+
                     <?php if (!empty($summary)): ?>
-                        <!-- Indicateurs clés -->
-                        <div class="grid grid--kpi" style="margin-bottom: var(--sp-20);">
-                            <div class="kpi-card">
-                                <div class="kpi-card__header">
-                                    <div>
-                                        <span class="kpi-card__label">Produits Actifs</span>
-                                        <div class="kpi-card__value">
-                                            <b><?php echo (int)($summary['nb_produits'] ?? 0); ?></b>
-                                        </div>
-                                    </div>
-                                    <div class="kpi-card__icon" style="color: var(--accent-electric);">
-                                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></svg>
-                                    </div>
+                    <div class="grid grid--kpi mb-24" aria-label="Indicateurs du stock">
+                        <article class="kpi-card kpi-card--indigo">
+                            <div class="kpi-card__header">
+                                <div>
+                                    <span class="kpi-card__label">Références actives</span>
+                                    <div class="kpi-card__value"><b><?php echo (int) ($summary['nb_produits'] ?? 0); ?></b></div>
                                 </div>
-                                <div class="kpi-card__footer">
-                                    <span class="text-11 text-3">Catalogue actif</span>
-                                </div>
+                                <div class="kpi-card__icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></svg></div>
                             </div>
-
-                            <div class="kpi-card">
-                                <div class="kpi-card__header">
-                                    <div>
-                                        <span class="kpi-card__label">Valeur Financière</span>
-                                        <div class="kpi-card__value">
-                                            <b><?php echo number_format($summary['stock_value'] ?? 0, 0, ',', ' '); ?></b>
-                                            <span><?php echo htmlspecialchars($summary['devise'] ?? 'EUR'); ?></span>
-                                        </div>
-                                    </div>
-                                    <div class="kpi-card__icon" style="color: var(--signal-cyan);">
-                                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-                                    </div>
+                            <div class="kpi-card__footer"><span class="text-3">Catalogue actif</span></div>
+                        </article>
+                        <article class="kpi-card kpi-card--sky">
+                            <div class="kpi-card__header">
+                                <div>
+                                    <span class="kpi-card__label">Valeur du stock</span>
+                                    <div class="kpi-card__value"><b title="<?php echo e(money((float) ($summary['stock_value'] ?? 0), $devise)); ?>"><?php echo e(money_compact((float) ($summary['stock_value'] ?? 0), $devise, false)); ?></b><span><?php echo e(currency_label($devise)); ?></span></div>
                                 </div>
-                                <div class="kpi-card__footer">
-                                    <span class="text-11 text-success">Valorisation nette</span>
-                                </div>
+                                <div class="kpi-card__icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1v22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
                             </div>
-
-                            <div class="kpi-card">
-                                <div class="kpi-card__header">
-                                    <div>
-                                        <span class="kpi-card__label" style="color: var(--alert-coral);">Ruptures Immédiates</span>
-                                        <div class="kpi-card__value">
-                                            <b style="color: var(--alert-coral);"><?php echo (int)($summary['en_rupture'] ?? 0); ?></b>
-                                            <span>réfs</span>
-                                        </div>
-                                    </div>
-                                    <div class="kpi-card__icon" style="color: var(--alert-coral); border-color: rgba(255,133,94,0.3); box-shadow: var(--glow-coral);">
-                                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-                                    </div>
+                            <div class="kpi-card__footer"><span class="text-3">Valorisation au coût</span></div>
+                        </article>
+                        <article class="kpi-card kpi-card--rose">
+                            <div class="kpi-card__header">
+                                <div>
+                                    <span class="kpi-card__label">En rupture</span>
+                                    <div class="kpi-card__value"><b><?php echo (int) ($summary['en_rupture'] ?? 0); ?></b><span>références</span></div>
                                 </div>
-                                <div class="kpi-card__footer">
-                                    <span class="badge badge--coral badge--sm">Priorité haute</span>
-                                </div>
+                                <div class="kpi-card__icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg></div>
                             </div>
-
-                            <div class="kpi-card">
-                                <div class="kpi-card__header">
-                                    <div>
-                                        <span class="kpi-card__label" style="color: var(--state-warning);">Sous Seuil Minimum</span>
-                                        <div class="kpi-card__value">
-                                            <b style="color: var(--state-warning);"><?php echo (int)($summary['sous_seuil'] ?? 0); ?></b>
-                                            <span>réfs</span>
-                                        </div>
-                                    </div>
-                                    <div class="kpi-card__icon" style="color: var(--state-warning);">
-                                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-                                    </div>
+                            <div class="kpi-card__footer"><span class="text-3">Quantité disponible nulle</span></div>
+                        </article>
+                        <article class="kpi-card kpi-card--amber">
+                            <div class="kpi-card__header">
+                                <div>
+                                    <span class="kpi-card__label">Sous le seuil</span>
+                                    <div class="kpi-card__value"><b><?php echo (int) ($summary['sous_seuil'] ?? 0); ?></b><span>références</span></div>
                                 </div>
-                                <div class="kpi-card__footer">
-                                    <span class="badge badge--warning badge--sm">À réapprovisionner</span>
-                                </div>
+                                <div class="kpi-card__icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg></div>
                             </div>
-                        </div>
-
-                        <!-- Répartition des états de volume avec jauges linéaires -->
-                        <div class="inv-breakdown">
-                            <div class="inv-gauge-card">
-                                <div class="flex-between">
-                                    <span class="text-11 uppercase text-3">Disponible</span>
-                                    <span class="tnum font-semibold text-success"><?php echo (int)($states['available'] ?? 0); ?></span>
-                                </div>
-                                <div class="capacity-gauge">
-                                    <div class="capacity-gauge__fill capacity-gauge__fill--success" style="width: <?php echo $totalEtats > 0 ? round(100 / $totalEtats * $states['available']) : 0; ?>%;"></div>
-                                </div>
-                            </div>
-                            <div class="inv-gauge-card">
-                                <div class="flex-between">
-                                    <span class="text-11 uppercase text-3">Réservé</span>
-                                    <span class="tnum font-semibold text-electric"><?php echo (int)($states['reserved'] ?? 0); ?></span>
-                                </div>
-                                <div class="capacity-gauge">
-                                    <div class="capacity-gauge__fill capacity-gauge__fill--electric" style="width: <?php echo $totalEtats > 0 ? round(100 / $totalEtats * $states['reserved']) : 0; ?>%;"></div>
-                                </div>
-                            </div>
-                            <div class="inv-gauge-card">
-                                <div class="flex-between">
-                                    <span class="text-11 uppercase text-3">En Transit</span>
-                                    <span class="tnum font-semibold text-cyan"><?php echo (int)($states['in_transit'] ?? 0); ?></span>
-                                </div>
-                                <div class="capacity-gauge">
-                                    <div class="capacity-gauge__fill capacity-gauge__fill--cyan" style="width: <?php echo $totalEtats > 0 ? round(100 / $totalEtats * $states['in_transit']) : 0; ?>%;"></div>
-                                </div>
-                            </div>
-                            <div class="inv-gauge-card">
-                                <div class="flex-between">
-                                    <span class="text-11 uppercase text-3">Rupture / Alerte</span>
-                                    <span class="tnum font-semibold text-coral"><?php echo (int)($states['shortage'] ?? 0); ?></span>
-                                </div>
-                                <div class="capacity-gauge">
-                                    <div class="capacity-gauge__fill capacity-gauge__fill--danger" style="width: <?php echo $totalEtats > 0 ? round(100 / $totalEtats * $states['shortage']) : 0; ?>%;"></div>
-                                </div>
-                            </div>
-                        </div>
+                            <div class="kpi-card__footer"><span class="text-3">À réapprovisionner</span></div>
+                        </article>
+                    </div>
                     <?php endif; ?>
 
-                    <!-- Tableau haute densité -->
-                    <div class="panel">
-                        <div class="panel__header">
-                            <h2 class="panel__title">
-                                <svg class="icon icon--muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h18v18H3z"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
-                                <span>Inventaire détaillé par référence</span>
-                            </h2>
-                            <span class="badge badge--neutral badge--sm"><?php echo (int)($items ? count($items) : 0); ?> références</span>
+                    <form class="filters" method="get" action="/stock" role="search">
+                        <div class="filters__search">
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                            <input type="search" name="search" placeholder="Rechercher un produit ou un SKU…" value="<?php echo e($recherche); ?>" aria-label="Rechercher dans le stock">
                         </div>
+                        <select name="warehouse_id" aria-label="Filtrer par entrepôt">
+                            <option value="">Tous les entrepôts</option>
+                            <?php foreach ($entrepots as $w): ?>
+                                <option value="<?php echo (int) $w['id']; ?>"<?php echo $entrepotId === (int) $w['id'] ? ' selected' : ''; ?>><?php echo e((string) $w['name']); ?></option>
+                            <?php endforeach; ?>
+                        </select>
+                        <button class="btn btn--secondary btn--sm" type="submit">Filtrer</button>
+                        <?php if ($recherche !== '' || $entrepotId > 0): ?>
+                            <a class="btn btn--ghost btn--sm" href="/stock">Réinitialiser</a>
+                        <?php endif; ?>
+                        <span class="filters__spacer"></span>
+                        <span class="filters__count"><?php echo $total; ?> ligne(s) de stock</span>
+                    </form>
+
+                    <section class="panel">
                         <div class="table-wrap">
-                            <table class="table data-table">
+                            <table class="table">
                                 <thead>
                                     <tr>
-                                        <th>Produit</th>
-                                        <th>Catégorie</th>
-                                        <th>Emplacement</th>
-                                        <th style="text-align: right;">Disponible (u)</th>
-                                        <th style="text-align: right;">Réservé (u)</th>
-                                        <th style="text-align: right;">Transit (u)</th>
-                                        <th style="text-align: right;">Valeur (€)</th>
-                                        <th>Dernier mouvement</th>
+                                        <th scope="col">Produit</th>
+                                        <th scope="col">Emplacement</th>
+                                        <th scope="col" class="num">Disponible</th>
+                                        <th scope="col" class="num">Réservé</th>
+                                        <th scope="col" class="num">Valeur</th>
+                                        <th scope="col">État</th>
+                                        <th scope="col" class="num">Actions</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     <?php if (empty($items)): ?>
                                         <tr>
-                                            <td colspan="8" style="text-align: center; padding: var(--sp-24); color: var(--text-3);">
-                                                Aucun article répertorié.
+                                            <td colspan="7">
+                                                <div class="empty">
+                                                    <span class="empty__icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5"/></svg></span>
+                                                    <span class="empty__title">Aucune ligne de stock</span>
+                                                    <span class="empty__text">Modifiez la recherche ou le filtre d’entrepôt.</span>
+                                                </div>
                                             </td>
                                         </tr>
                                     <?php else: ?>
                                         <?php foreach ($items as $item): ?>
+                                            <?php
+                                            $dispo = (float) ($item['qty_available'] ?? 0);
+                                            $seuil = (float) ($item['reorder_point'] ?? 0);
+                                            if ($dispo <= 0) {
+                                                $etat = ['danger', 'Rupture'];
+                                            } elseif ($seuil > 0 && $dispo <= $seuil) {
+                                                $etat = ['warn', 'Sous seuil'];
+                                            } else {
+                                                $etat = ['ok', 'Disponible'];
+                                            }
+                                            ?>
                                             <tr>
-                                                <td><span class="font-semibold text-1"><?php echo htmlspecialchars($item['product_name'] ?? '—'); ?></span></td>
-                                                <td><span class="badge badge--neutral badge--sm"><?php echo htmlspecialchars($item['category'] ?? 'Général'); ?></span></td>
-                                                <td><span class="mono text-2"><?php echo htmlspecialchars($item['location_code'] ?? '—'); ?></span></td>
-                                                <td class="num font-semibold text-1"><?php echo htmlspecialchars(qty($item['qty_available'] ?? 0)); ?></td>
-                                                <td class="num text-3"><?php echo qty($item['qty_reserved'] ?? 0); ?></td>
-                                                <td class="num text-3"><?php echo qty($item['qty_in_transit'] ?? 0); ?></td>
-                                                <td class="num text-1"><?php echo htmlspecialchars(money($item['stock_value'] ?? 0)); ?></td>
-                                                <td class="text-3 text-12"><?php echo htmlspecialchars(dt($item['last_movement_at'] ?? null, false)); ?></td>
+                                                <td>
+                                                    <span class="cell-main"><?php echo e((string) ($item['product_name'] ?? '—')); ?></span>
+                                                    <span class="cell-sub mono"><?php echo e((string) ($item['sku'] ?? '')); ?><?php if (!empty($item['lot_number'])): ?> · Lot <?php echo e((string) $item['lot_number']); ?><?php endif; ?></span>
+                                                </td>
+                                                <td>
+                                                    <span class="cell-main" style="font-weight: 500;"><?php echo e((string) ($item['warehouse_name'] ?? '—')); ?></span>
+                                                    <span class="cell-sub mono"><?php echo e((string) ($item['location_code'] ?? '—')); ?></span>
+                                                </td>
+                                                <td class="num"><strong style="color: var(--text-1);"><?php echo e(qty($dispo)); ?></strong></td>
+                                                <td class="num"><?php echo e(qty($item['qty_reserved'] ?? 0)); ?></td>
+                                                <td class="num"><?php echo e(money((float) ($item['stock_value'] ?? 0), $devise)); ?></td>
+                                                <td><span class="status-pill status-pill--<?php echo e($etat[0]); ?>"><span class="dot"></span><?php echo e($etat[1]); ?></span></td>
+                                                <td class="num">
+                                                    <div class="row-actions" style="justify-content: flex-end;">
+                                                        <?php if ($peutAjuster): ?>
+                                                            <button type="button" class="btn btn--sm btn--secondary js-adjust"
+                                                                data-product-id="<?php echo (int) ($item['product_id'] ?? 0); ?>"
+                                                                data-location-id="<?php echo (int) ($item['location_id'] ?? 0); ?>"
+                                                                data-product-name="<?php echo e((string) ($item['product_name'] ?? '')); ?>"
+                                                                data-location-code="<?php echo e((string) ($item['location_code'] ?? '')); ?>"
+                                                                data-qty="<?php echo e(qty($dispo)); ?>">Ajuster</button>
+                                                        <?php endif; ?>
+                                                        <?php if ($peutTransferer): ?>
+                                                            <button type="button" class="btn btn--sm btn--ghost js-transfer"
+                                                                data-product-id="<?php echo (int) ($item['product_id'] ?? 0); ?>"
+                                                                data-location-id="<?php echo (int) ($item['location_id'] ?? 0); ?>"
+                                                                data-product-name="<?php echo e((string) ($item['product_name'] ?? '')); ?>"
+                                                                data-location-code="<?php echo e((string) ($item['location_code'] ?? '')); ?>"
+                                                                data-qty="<?php echo e(qty($dispo)); ?>">Transférer</button>
+                                                        <?php endif; ?>
+                                                    </div>
+                                                </td>
                                             </tr>
                                         <?php endforeach; ?>
                                     <?php endif; ?>
                                 </tbody>
                             </table>
                         </div>
-                    </div>
+                        <?php if ($pages > 1): ?>
+                            <div class="pagination">
+                                <span class="pagination__count">Page <?php echo $page; ?> / <?php echo $pages; ?> · <?php echo $total; ?> ligne(s)</span>
+                                <div class="pagination__nav">
+                                    <a class="pagination__btn" href="/stock<?php echo e($qs(['page' => max(1, $page - 1)])); ?>" <?php echo $page <= 1 ? 'aria-disabled="true"' : ''; ?>>Précédent</a>
+                                    <a class="pagination__btn" href="/stock<?php echo e($qs(['page' => min($pages, $page + 1)])); ?>" <?php echo $page >= $pages ? 'aria-disabled="true"' : ''; ?>>Suivant</a>
+                                </div>
+                            </div>
+                        <?php endif; ?>
+                    </section>
+
                 <?php endif; ?>
             </div>
         </main>
     </div>
+
+    <?php if ($peutAjuster): ?>
+    <div class="modal-scrim" id="modal-adjust" hidden>
+        <div class="modal modal--md" role="dialog" aria-modal="true" aria-labelledby="modal-adjust-title">
+            <div class="modal__header">
+                <div>
+                    <h2 class="modal__title" id="modal-adjust-title">Ajuster le stock</h2>
+                    <p class="modal__subtitle">Toute entrée ou sortie manuelle exige un motif tracé dans le journal.</p>
+                </div>
+                <button class="modal__close" type="button" data-modal-close aria-label="Fermer">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <form id="form-adjust">
+                <div class="modal__body">
+                    <div class="modal__error" data-modal-error hidden></div>
+                    <p class="field__hint" data-adjust-context hidden style="margin-bottom: 12px;"></p>
+                    <div class="form-grid">
+                        <div class="field field--full">
+                            <label class="field__label" for="adj-product">Produit</label>
+                            <select class="field__input" id="adj-product" name="product_id" required>
+                                <option value="">Choisir un produit…</option>
+                                <?php foreach ($produits as $p): ?>
+                                    <option value="<?php echo (int) $p['id']; ?>"><?php echo e((string) $p['name'] . ' — ' . (string) $p['sku']); ?></option>
+                                <?php endforeach; ?>
+                            </select>
+                        </div>
+                        <div class="field field--full">
+                            <label class="field__label" for="adj-location">Emplacement</label>
+                            <select class="field__input" id="adj-location" name="location_id" required>
+                                <option value="">Choisir un emplacement…</option>
+                                <?php foreach ($emplacements as $l): ?>
+                                    <option value="<?php echo (int) $l['id']; ?>"><?php echo e((string) $l['warehouse_name'] . ' · ' . (string) $l['code']); ?></option>
+                                <?php endforeach; ?>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label class="field__label" for="adj-direction">Sens</label>
+                            <select class="field__input" id="adj-direction" name="direction">
+                                <option value="IN">Entrée (+)</option>
+                                <option value="OUT">Sortie (−)</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label class="field__label" for="adj-quantity">Quantité</label>
+                            <input class="field__input" id="adj-quantity" name="quantity" type="number" min="0.001" step="any" placeholder="0" required data-autofocus>
+                        </div>
+                        <div class="field field--full">
+                            <label class="field__label" for="adj-reason">Motif</label>
+                            <input class="field__input" id="adj-reason" name="reason" type="text" maxlength="180" placeholder="Casse, écart de comptage, don, retour…" required>
+                            <p class="field__hint">Le motif est enregistré dans le mouvement et le journal d’audit.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal__footer">
+                    <button class="btn btn--secondary" type="button" data-modal-close>Annuler</button>
+                    <button class="btn btn--primary" type="submit">Enregistrer l’ajustement</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <?php endif; ?>
+
+    <?php if ($peutTransferer): ?>
+    <div class="modal-scrim" id="modal-transfer" hidden>
+        <div class="modal modal--md" role="dialog" aria-modal="true" aria-labelledby="modal-transfer-title">
+            <div class="modal__header">
+                <div>
+                    <h2 class="modal__title" id="modal-transfer-title">Transférer du stock</h2>
+                    <p class="modal__subtitle">Déplace une quantité d’un emplacement vers un autre. Le stock total reste identique.</p>
+                </div>
+                <button class="modal__close" type="button" data-modal-close aria-label="Fermer">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <form id="form-transfer">
+                <div class="modal__body">
+                    <div class="modal__error" data-modal-error hidden></div>
+                    <p class="field__hint" data-adjust-context hidden style="margin-bottom: 12px;"></p>
+                    <div class="form-grid">
+                        <div class="field field--full">
+                            <label class="field__label" for="tr-product">Produit</label>
+                            <select class="field__input" id="tr-product" name="product_id" required>
+                                <option value="">Choisir un produit…</option>
+                                <?php foreach ($produits as $p): ?>
+                                    <option value="<?php echo (int) $p['id']; ?>"><?php echo e((string) $p['name'] . ' — ' . (string) $p['sku']); ?></option>
+                                <?php endforeach; ?>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label class="field__label" for="tr-from">Emplacement source</label>
+                            <select class="field__input" id="tr-from" name="from_location_id" required>
+                                <option value="">Source…</option>
+                                <?php foreach ($emplacements as $l): ?>
+                                    <option value="<?php echo (int) $l['id']; ?>"><?php echo e((string) $l['warehouse_name'] . ' · ' . (string) $l['code']); ?></option>
+                                <?php endforeach; ?>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label class="field__label" for="tr-to">Emplacement destination</label>
+                            <select class="field__input" id="tr-to" name="to_location_id" required>
+                                <option value="">Destination…</option>
+                                <?php foreach ($emplacements as $l): ?>
+                                    <option value="<?php echo (int) $l['id']; ?>"><?php echo e((string) $l['warehouse_name'] . ' · ' . (string) $l['code']); ?></option>
+                                <?php endforeach; ?>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label class="field__label" for="tr-qty">Quantité</label>
+                            <input class="field__input" id="tr-qty" name="quantity" type="number" min="0.001" step="any" required>
+                        </div>
+                        <div class="field">
+                            <label class="field__label" for="tr-reason">Motif</label>
+                            <input class="field__input" id="tr-reason" name="reason" type="text" maxlength="180" value="Transfert manuel">
+                        </div>
+                    </div>
+                </div>
+                <div class="modal__footer">
+                    <button class="btn btn--secondary" type="button" data-modal-close>Annuler</button>
+                    <button class="btn btn--primary" type="submit">Valider le transfert</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <?php endif; ?>
+
     <div class="app-scrim" data-sidebar-close hidden></div>
 </div>
-
-<script type="module" src="/assets/js/core/dom.js"></script>
-<script type="module" src="/assets/js/ui/menu.js"></script>
-<script type="module" src="/assets/js/core/format.js"></script>
-<script type="module">
-    import { initTheme } from '/assets/js/ui/theme.js';
-    initTheme();
-</script>
+<script type="module" src="/assets/js/ui/stock.js"></script>
 </body>
 </html>
-

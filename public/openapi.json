@@ -17,11 +17,11 @@
     "tags": [
         {
             "name": "admin",
-            "description": "18 opération(s)"
+            "description": "20 opération(s)"
         },
         {
             "name": "ai",
-            "description": "17 opération(s)"
+            "description": "21 opération(s)"
         },
         {
             "name": "alerts",
@@ -33,11 +33,11 @@
         },
         {
             "name": "auth",
-            "description": "7 opération(s)"
+            "description": "11 opération(s)"
         },
         {
             "name": "catalog",
-            "description": "90 opération(s)"
+            "description": "92 opération(s)"
         },
         {
             "name": "dashboard",
@@ -49,10 +49,18 @@
         },
         {
             "name": "documents",
-            "description": "6 opération(s)"
+            "description": "8 opération(s)"
         },
         {
             "name": "events",
+            "description": "2 opération(s)"
+        },
+        {
+            "name": "export",
+            "description": "1 opération(s)"
+        },
+        {
+            "name": "files",
             "description": "2 opération(s)"
         },
         {
@@ -62,6 +70,10 @@
         {
             "name": "inventories",
             "description": "5 opération(s)"
+        },
+        {
+            "name": "products",
+            "description": "2 opération(s)"
         },
         {
             "name": "purchasing",
@@ -469,6 +481,85 @@
                     "admin"
                 ],
                 "summary": "GET /api/admin/roles",
+                "security": [
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "x-permission": "roles.view",
+                "x-audience": "authentifie",
+                "parameters": [
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "default": 1
+                        }
+                    },
+                    {
+                        "name": "per_page",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 200,
+                            "default": 25
+                        }
+                    },
+                    {
+                        "name": "search",
+                        "in": "query",
+                        "required": false,
+                        "description": "Filtre textuel, lorsque la ressource le prend en charge.",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Succès",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Success"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthenticated"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "409": {
+                        "$ref": "#/components/responses/Conflict"
+                    },
+                    "419": {
+                        "$ref": "#/components/responses/Csrf"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/Validation"
+                    },
+                    "500": {
+                        "$ref": "#/components/responses/ServerError"
+                    }
+                },
+                "description": "Permission requise : roles.view. Les requêtes mutantes doivent porter l'en-tête X-Requested-With: XMLHttpRequest ou un jeton CSRF (X-CSRF-Token), en plus d'être de même origine."
+            }
+        },
+        "/api/admin/roles/matrix": {
+            "get": {
+                "operationId": "admin.roles.matrix",
+                "tags": [
+                    "admin"
+                ],
+                "summary": "GET /api/admin/roles/matrix",
                 "security": [
                     {
                         "cookieAuth": []
@@ -1258,6 +1349,63 @@
                 "description": "Permission requise : users.reset_password. Les requêtes mutantes doivent porter l'en-tête X-Requested-With: XMLHttpRequest ou un jeton CSRF (X-CSRF-Token), en plus d'être de même origine."
             }
         },
+        "/api/admin/users/{id}/sessions": {
+            "delete": {
+                "operationId": "admin.users.sessions",
+                "tags": [
+                    "admin"
+                ],
+                "summary": "DELETE /api/admin/users/{id}/sessions",
+                "security": [
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "x-permission": "users.update",
+                "x-audience": "authentifie",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Succès",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Success"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthenticated"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "409": {
+                        "$ref": "#/components/responses/Conflict"
+                    },
+                    "419": {
+                        "$ref": "#/components/responses/Csrf"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/Validation"
+                    },
+                    "500": {
+                        "$ref": "#/components/responses/ServerError"
+                    }
+                },
+                "description": "Permission requise : users.update. Les requêtes mutantes doivent porter l'en-tête X-Requested-With: XMLHttpRequest ou un jeton CSRF (X-CSRF-Token), en plus d'être de même origine."
+            }
+        },
         "/api/admin/users/{id}/toggle": {
             "post": {
                 "operationId": "admin.users.toggle",
@@ -1419,6 +1567,130 @@
                 "x-permission": "ai.anomaly_investigate",
                 "x-audience": "authentifie",
                 "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "Succès",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Success"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthenticated"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "409": {
+                        "$ref": "#/components/responses/Conflict"
+                    },
+                    "419": {
+                        "$ref": "#/components/responses/Csrf"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/Validation"
+                    },
+                    "500": {
+                        "$ref": "#/components/responses/ServerError"
+                    },
+                    "201": {
+                        "description": "Ressource créée",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Success"
+                                }
+                            }
+                        }
+                    }
+                },
+                "description": "Permission requise : ai.anomaly_investigate. Les requêtes mutantes doivent porter l'en-tête X-Requested-With: XMLHttpRequest ou un jeton CSRF (X-CSRF-Token), en plus d'être de même origine."
+            }
+        },
+        "/api/ai/anomalies/{id}": {
+            "get": {
+                "operationId": "ai.anomalies.show",
+                "tags": [
+                    "ai"
+                ],
+                "summary": "GET /api/ai/anomalies/{id}",
+                "security": [
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "x-permission": "ai.anomaly_view",
+                "x-audience": "authentifie",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Succès",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Success"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthenticated"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "409": {
+                        "$ref": "#/components/responses/Conflict"
+                    },
+                    "419": {
+                        "$ref": "#/components/responses/Csrf"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/Validation"
+                    },
+                    "500": {
+                        "$ref": "#/components/responses/ServerError"
+                    }
+                },
+                "description": "Permission requise : ai.anomaly_view. Les requêtes mutantes doivent porter l'en-tête X-Requested-With: XMLHttpRequest ou un jeton CSRF (X-CSRF-Token), en plus d'être de même origine."
+            }
+        },
+        "/api/ai/anomalies/{id}/status": {
+            "post": {
+                "operationId": "ai.anomalies.status",
+                "tags": [
+                    "ai"
+                ],
+                "summary": "POST /api/ai/anomalies/{id}/status",
+                "security": [
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "x-permission": "ai.anomaly_investigate",
+                "x-audience": "authentifie",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
                 "responses": {
                     "200": {
                         "description": "Succès",
@@ -2265,6 +2537,141 @@
                     }
                 },
                 "description": "Permission requise : ai.recommendation_manage. Les requêtes mutantes doivent porter l'en-tête X-Requested-With: XMLHttpRequest ou un jeton CSRF (X-CSRF-Token), en plus d'être de même origine."
+            }
+        },
+        "/api/ai/report": {
+            "get": {
+                "operationId": "ai.report.get",
+                "tags": [
+                    "ai"
+                ],
+                "summary": "GET /api/ai/report",
+                "security": [
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "x-permission": "analytics.view",
+                "x-audience": "authentifie",
+                "parameters": [
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "default": 1
+                        }
+                    },
+                    {
+                        "name": "per_page",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 200,
+                            "default": 25
+                        }
+                    },
+                    {
+                        "name": "search",
+                        "in": "query",
+                        "required": false,
+                        "description": "Filtre textuel, lorsque la ressource le prend en charge.",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Succès",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Success"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthenticated"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "409": {
+                        "$ref": "#/components/responses/Conflict"
+                    },
+                    "419": {
+                        "$ref": "#/components/responses/Csrf"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/Validation"
+                    },
+                    "500": {
+                        "$ref": "#/components/responses/ServerError"
+                    }
+                },
+                "description": "Permission requise : analytics.view. Les requêtes mutantes doivent porter l'en-tête X-Requested-With: XMLHttpRequest ou un jeton CSRF (X-CSRF-Token), en plus d'être de même origine."
+            },
+            "post": {
+                "operationId": "ai.report.post",
+                "tags": [
+                    "ai"
+                ],
+                "summary": "POST /api/ai/report",
+                "security": [
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "x-permission": "analytics.view",
+                "x-audience": "authentifie",
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "Succès",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Success"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthenticated"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "409": {
+                        "$ref": "#/components/responses/Conflict"
+                    },
+                    "419": {
+                        "$ref": "#/components/responses/Csrf"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/Validation"
+                    },
+                    "500": {
+                        "$ref": "#/components/responses/ServerError"
+                    },
+                    "201": {
+                        "description": "Ressource créée",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Success"
+                                }
+                            }
+                        }
+                    }
+                },
+                "description": "Permission requise : analytics.view. Les requêtes mutantes doivent porter l'en-tête X-Requested-With: XMLHttpRequest ou un jeton CSRF (X-CSRF-Token), en plus d'être de même origine."
             }
         },
         "/api/ai/simulate": {
@@ -3648,6 +4055,59 @@
                 "description": "Permission requise : analytics.view. Les requêtes mutantes doivent porter l'en-tête X-Requested-With: XMLHttpRequest ou un jeton CSRF (X-CSRF-Token), en plus d'être de même origine."
             }
         },
+        "/api/auth/forgot-password": {
+            "post": {
+                "operationId": "auth.forgot_password",
+                "tags": [
+                    "auth"
+                ],
+                "summary": "[public] POST /api/auth/forgot-password",
+                "security": [],
+                "x-permission": null,
+                "x-audience": "public",
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "Succès",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Success"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthenticated"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "409": {
+                        "$ref": "#/components/responses/Conflict"
+                    },
+                    "419": {
+                        "$ref": "#/components/responses/Csrf"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/Validation"
+                    },
+                    "500": {
+                        "$ref": "#/components/responses/ServerError"
+                    },
+                    "201": {
+                        "description": "Ressource créée",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Success"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
         "/api/auth/login": {
             "post": {
                 "operationId": "auth.login",
@@ -4031,6 +4491,170 @@
                     }
                 },
                 "description": "Permission requise : aucune (authentification seule). Les requêtes mutantes doivent porter l'en-tête X-Requested-With: XMLHttpRequest ou un jeton CSRF (X-CSRF-Token), en plus d'être de même origine."
+            }
+        },
+        "/api/auth/profile": {
+            "put": {
+                "operationId": "auth.profile",
+                "tags": [
+                    "auth"
+                ],
+                "summary": "PUT /api/auth/profile",
+                "security": [
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "x-permission": null,
+                "x-audience": "authentifie",
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "Succès",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Success"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthenticated"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "409": {
+                        "$ref": "#/components/responses/Conflict"
+                    },
+                    "419": {
+                        "$ref": "#/components/responses/Csrf"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/Validation"
+                    },
+                    "500": {
+                        "$ref": "#/components/responses/ServerError"
+                    },
+                    "201": {
+                        "description": "Ressource créée",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Success"
+                                }
+                            }
+                        }
+                    }
+                },
+                "description": "Permission requise : aucune (authentification seule). Les requêtes mutantes doivent porter l'en-tête X-Requested-With: XMLHttpRequest ou un jeton CSRF (X-CSRF-Token), en plus d'être de même origine."
+            }
+        },
+        "/api/auth/register": {
+            "post": {
+                "operationId": "auth.register",
+                "tags": [
+                    "auth"
+                ],
+                "summary": "[public] POST /api/auth/register",
+                "security": [],
+                "x-permission": null,
+                "x-audience": "public",
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "Succès",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Success"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthenticated"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "409": {
+                        "$ref": "#/components/responses/Conflict"
+                    },
+                    "419": {
+                        "$ref": "#/components/responses/Csrf"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/Validation"
+                    },
+                    "500": {
+                        "$ref": "#/components/responses/ServerError"
+                    },
+                    "201": {
+                        "description": "Ressource créée",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Success"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/auth/reset-password": {
+            "post": {
+                "operationId": "auth.reset_password",
+                "tags": [
+                    "auth"
+                ],
+                "summary": "[public] POST /api/auth/reset-password",
+                "security": [],
+                "x-permission": null,
+                "x-audience": "public",
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "Succès",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Success"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthenticated"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "409": {
+                        "$ref": "#/components/responses/Conflict"
+                    },
+                    "419": {
+                        "$ref": "#/components/responses/Csrf"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/Validation"
+                    },
+                    "500": {
+                        "$ref": "#/components/responses/ServerError"
+                    },
+                    "201": {
+                        "description": "Ressource créée",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Success"
+                                }
+                            }
+                        }
+                    }
+                }
             }
         },
         "/api/auth/sessions": {
@@ -6692,6 +7316,122 @@
                     "catalog"
                 ],
                 "summary": "POST /api/catalog/products",
+                "security": [
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "x-permission": "products.create",
+                "x-audience": "authentifie",
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "Succès",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Success"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthenticated"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "409": {
+                        "$ref": "#/components/responses/Conflict"
+                    },
+                    "419": {
+                        "$ref": "#/components/responses/Csrf"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/Validation"
+                    },
+                    "500": {
+                        "$ref": "#/components/responses/ServerError"
+                    },
+                    "201": {
+                        "description": "Ressource créée",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Success"
+                                }
+                            }
+                        }
+                    }
+                },
+                "description": "Permission requise : products.create. Les requêtes mutantes doivent porter l'en-tête X-Requested-With: XMLHttpRequest ou un jeton CSRF (X-CSRF-Token), en plus d'être de même origine."
+            }
+        },
+        "/api/catalog/products/import/confirm": {
+            "post": {
+                "operationId": "catalog.products.import.confirm",
+                "tags": [
+                    "catalog"
+                ],
+                "summary": "POST /api/catalog/products/import/confirm",
+                "security": [
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "x-permission": "products.create",
+                "x-audience": "authentifie",
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "Succès",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Success"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthenticated"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "409": {
+                        "$ref": "#/components/responses/Conflict"
+                    },
+                    "419": {
+                        "$ref": "#/components/responses/Csrf"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/Validation"
+                    },
+                    "500": {
+                        "$ref": "#/components/responses/ServerError"
+                    },
+                    "201": {
+                        "description": "Ressource créée",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Success"
+                                }
+                            }
+                        }
+                    }
+                },
+                "description": "Permission requise : products.create. Les requêtes mutantes doivent porter l'en-tête X-Requested-With: XMLHttpRequest ou un jeton CSRF (X-CSRF-Token), en plus d'être de même origine."
+            }
+        },
+        "/api/catalog/products/import/preview": {
+            "post": {
+                "operationId": "catalog.products.import.preview",
+                "tags": [
+                    "catalog"
+                ],
+                "summary": "POST /api/catalog/products/import/preview",
                 "security": [
                     {
                         "cookieAuth": []
@@ -10256,6 +10996,128 @@
                 "description": "Permission requise : documents.delete. Les requêtes mutantes doivent porter l'en-tête X-Requested-With: XMLHttpRequest ou un jeton CSRF (X-CSRF-Token), en plus d'être de même origine."
             }
         },
+        "/api/documents/{id}/files": {
+            "get": {
+                "operationId": "documents.files.index",
+                "tags": [
+                    "documents"
+                ],
+                "summary": "GET /api/documents/{id}/files",
+                "security": [
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "x-permission": "documents.view",
+                "x-audience": "authentifie",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Succès",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Success"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthenticated"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "409": {
+                        "$ref": "#/components/responses/Conflict"
+                    },
+                    "419": {
+                        "$ref": "#/components/responses/Csrf"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/Validation"
+                    },
+                    "500": {
+                        "$ref": "#/components/responses/ServerError"
+                    }
+                },
+                "description": "Permission requise : documents.view. Les requêtes mutantes doivent porter l'en-tête X-Requested-With: XMLHttpRequest ou un jeton CSRF (X-CSRF-Token), en plus d'être de même origine."
+            },
+            "post": {
+                "operationId": "documents.files.store",
+                "tags": [
+                    "documents"
+                ],
+                "summary": "POST /api/documents/{id}/files",
+                "security": [
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "x-permission": "documents.update",
+                "x-audience": "authentifie",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Succès",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Success"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthenticated"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "409": {
+                        "$ref": "#/components/responses/Conflict"
+                    },
+                    "419": {
+                        "$ref": "#/components/responses/Csrf"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/Validation"
+                    },
+                    "500": {
+                        "$ref": "#/components/responses/ServerError"
+                    },
+                    "201": {
+                        "description": "Ressource créée",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Success"
+                                }
+                            }
+                        }
+                    }
+                },
+                "description": "Permission requise : documents.update. Les requêtes mutantes doivent porter l'en-tête X-Requested-With: XMLHttpRequest ou un jeton CSRF (X-CSRF-Token), en plus d'être de même origine."
+            }
+        },
         "/api/events": {
             "get": {
                 "operationId": "events.index",
@@ -10412,6 +11274,177 @@
                     }
                 },
                 "description": "Permission requise : events.view. Les requêtes mutantes doivent porter l'en-tête X-Requested-With: XMLHttpRequest ou un jeton CSRF (X-CSRF-Token), en plus d'être de même origine."
+            }
+        },
+        "/api/export/{resource}": {
+            "get": {
+                "operationId": "export.resource",
+                "tags": [
+                    "export"
+                ],
+                "summary": "GET /api/export/{resource}",
+                "security": [
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "x-permission": null,
+                "x-audience": "authentifie",
+                "parameters": [
+                    {
+                        "name": "resource",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Succès",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Success"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthenticated"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "409": {
+                        "$ref": "#/components/responses/Conflict"
+                    },
+                    "419": {
+                        "$ref": "#/components/responses/Csrf"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/Validation"
+                    },
+                    "500": {
+                        "$ref": "#/components/responses/ServerError"
+                    }
+                },
+                "description": "Permission requise : aucune (authentification seule). Les requêtes mutantes doivent porter l'en-tête X-Requested-With: XMLHttpRequest ou un jeton CSRF (X-CSRF-Token), en plus d'être de même origine."
+            }
+        },
+        "/api/files/{uuid}": {
+            "delete": {
+                "operationId": "files.destroy",
+                "tags": [
+                    "files"
+                ],
+                "summary": "DELETE /api/files/{uuid}",
+                "security": [
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "x-permission": "documents.update",
+                "x-audience": "authentifie",
+                "parameters": [
+                    {
+                        "name": "uuid",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Succès",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Success"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthenticated"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "409": {
+                        "$ref": "#/components/responses/Conflict"
+                    },
+                    "419": {
+                        "$ref": "#/components/responses/Csrf"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/Validation"
+                    },
+                    "500": {
+                        "$ref": "#/components/responses/ServerError"
+                    }
+                },
+                "description": "Permission requise : documents.update. Les requêtes mutantes doivent porter l'en-tête X-Requested-With: XMLHttpRequest ou un jeton CSRF (X-CSRF-Token), en plus d'être de même origine."
+            }
+        },
+        "/api/files/{uuid}/download": {
+            "get": {
+                "operationId": "files.download",
+                "tags": [
+                    "files"
+                ],
+                "summary": "GET /api/files/{uuid}/download",
+                "security": [
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "x-permission": "documents.view",
+                "x-audience": "authentifie",
+                "parameters": [
+                    {
+                        "name": "uuid",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Succès",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Success"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthenticated"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "409": {
+                        "$ref": "#/components/responses/Conflict"
+                    },
+                    "419": {
+                        "$ref": "#/components/responses/Csrf"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/Validation"
+                    },
+                    "500": {
+                        "$ref": "#/components/responses/ServerError"
+                    }
+                },
+                "description": "Permission requise : documents.view. Les requêtes mutantes doivent porter l'en-tête X-Requested-With: XMLHttpRequest ou un jeton CSRF (X-CSRF-Token), en plus d'être de même origine."
             }
         },
         "/api/health": {
@@ -10812,6 +11845,122 @@
                     }
                 },
                 "description": "Permission requise : inventory.validate. Les requêtes mutantes doivent porter l'en-tête X-Requested-With: XMLHttpRequest ou un jeton CSRF (X-CSRF-Token), en plus d'être de même origine."
+            }
+        },
+        "/api/products/import/confirm": {
+            "post": {
+                "operationId": "products.import.confirm",
+                "tags": [
+                    "products"
+                ],
+                "summary": "POST /api/products/import/confirm",
+                "security": [
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "x-permission": "products.create",
+                "x-audience": "authentifie",
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "Succès",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Success"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthenticated"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "409": {
+                        "$ref": "#/components/responses/Conflict"
+                    },
+                    "419": {
+                        "$ref": "#/components/responses/Csrf"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/Validation"
+                    },
+                    "500": {
+                        "$ref": "#/components/responses/ServerError"
+                    },
+                    "201": {
+                        "description": "Ressource créée",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Success"
+                                }
+                            }
+                        }
+                    }
+                },
+                "description": "Permission requise : products.create. Les requêtes mutantes doivent porter l'en-tête X-Requested-With: XMLHttpRequest ou un jeton CSRF (X-CSRF-Token), en plus d'être de même origine."
+            }
+        },
+        "/api/products/import/preview": {
+            "post": {
+                "operationId": "products.import.preview",
+                "tags": [
+                    "products"
+                ],
+                "summary": "POST /api/products/import/preview",
+                "security": [
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "x-permission": "products.create",
+                "x-audience": "authentifie",
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "Succès",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Success"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthenticated"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "409": {
+                        "$ref": "#/components/responses/Conflict"
+                    },
+                    "419": {
+                        "$ref": "#/components/responses/Csrf"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/Validation"
+                    },
+                    "500": {
+                        "$ref": "#/components/responses/ServerError"
+                    },
+                    "201": {
+                        "description": "Ressource créée",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Success"
+                                }
+                            }
+                        }
+                    }
+                },
+                "description": "Permission requise : products.create. Les requêtes mutantes doivent porter l'en-tête X-Requested-With: XMLHttpRequest ou un jeton CSRF (X-CSRF-Token), en plus d'être de même origine."
             }
         },
         "/api/purchasing/dashboard": {

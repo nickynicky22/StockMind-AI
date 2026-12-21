@@ -302,13 +302,13 @@ final class ReferenceSeeder
     public static function userDefinitions(): array
     {
         return [
-            ['admin', 'admin@stockmind.local', 'Amine', 'Bensalah', 'ADMIN', 'Administrateur plateforme', 'Systèmes', '#4f46e5'],
-            ['direction', 'direction@stockmind.local', 'Claire', 'Fontaine', 'DIRECTION', 'Directrice générale', 'Direction', '#0f766e'],
-            ['stock', 'stock@stockmind.local', 'Karim', 'Haddad', 'STOCK_MANAGER', 'Responsable stock', 'Logistique', '#b45309'],
-            ['magasinier', 'magasinier@stockmind.local', 'Lucas', 'Moreau', 'WAREHOUSE_OPERATOR', 'Magasinier', 'Entrepôt', '#0369a1'],
-            ['achats', 'achats@stockmind.local', 'Sofia', 'Rebbache', 'PURCHASING', 'Responsable achats', 'Achats', '#7c3aed'],
-            ['commercial', 'commercial@stockmind.local', 'Julien', 'Perrin', 'SALES', 'Responsable commercial', 'Ventes', '#be123c'],
-            ['analyste', 'analyste@stockmind.local', 'Inès', 'Benali', 'ANALYST', 'Data analyst', 'Direction', '#15803d'],
+            ['admin', 'admin@stockmind.local', 'Kouassi', 'Yao', 'ADMIN', 'Administrateur plateforme', 'Systèmes', '#4f46e5'],
+            ['direction', 'direction@stockmind.local', 'Aminata', 'Koné', 'DIRECTION', 'Directrice générale', 'Direction', '#0f766e'],
+            ['stock', 'stock@stockmind.local', 'Koffi', 'N\'Guessan', 'STOCK_MANAGER', 'Responsable stock', 'Logistique', '#b45309'],
+            ['magasinier', 'magasinier@stockmind.local', 'Moussa', 'Traoré', 'WAREHOUSE_OPERATOR', 'Magasinier', 'Entrepôt', '#0369a1'],
+            ['achats', 'achats@stockmind.local', 'Aya', 'Kouamé', 'PURCHASING', 'Responsable achats', 'Achats', '#7c3aed'],
+            ['commercial', 'commercial@stockmind.local', 'Serge', 'Ouattara', 'SALES', 'Responsable commercial', 'Ventes', '#be123c'],
+            ['analyste', 'analyste@stockmind.local', 'Fatoumata', 'Diabaté', 'ANALYST', 'Data analyst', 'Direction', '#15803d'],
         ];
     }
 
@@ -480,18 +480,18 @@ final class ReferenceSeeder
     private static function brands(): int
     {
         $brands = [
-            ['TCHNO', 'TechnoVision', 'France', 'Électronique grand public'],
-            ['POWERX', 'PowerX', 'Allemagne', 'Outillage et équipements industriels'],
-            ['AQUA', 'AquaPure', 'Italie', 'Électroménager et traitement d\'eau'],
-            ['NORDIK', 'Nordik Furniture', 'Suède', 'Mobilier professionnel'],
-            ['SAFEGU', 'SafeGuard', 'France', 'Équipements de protection individuelle'],
-            ['PACKPRO', 'PackPro', 'Pays-Bas', 'Solutions d\'emballage'],
-            ['NUTFARM', 'NutriFarm', 'Espagne', 'Produits alimentaires'],
-            ['ROBUST', 'RobustTools', 'Pologne', 'Outillage lourd'],
-            ['OMNITECH', 'OmniTech', 'Chine', 'Composants électroniques'],
-            ['CLEANLAB', 'CleanLab', 'Belgique', 'Produits d\'entretien professionnels'],
-            ['EUROCABLE', 'EuroCable Systems', 'Allemagne', 'Câblage réseau et composants électriques'],
-            ['MEDITERRA', 'Mediterra Fresh', 'France', 'Produits frais et réfrigérés'],
+            ['TCHNO', 'IvoireTech', 'Côte d\'Ivoire', 'Électronique grand public'],
+            ['POWERX', 'AfriTools', 'Côte d\'Ivoire', 'Outillage et équipements industriels'],
+            ['AQUA', 'FroidIvoire', 'Côte d\'Ivoire', 'Électroménager et froid professionnel'],
+            ['NORDIK', 'Mobilier Baoulé', 'Côte d\'Ivoire', 'Mobilier professionnel'],
+            ['SAFEGU', 'Sécurité Plus CI', 'Côte d\'Ivoire', 'Équipements de protection individuelle'],
+            ['PACKPRO', 'Emballage Ivoire', 'Côte d\'Ivoire', 'Solutions d\'emballage'],
+            ['NUTFARM', 'Terroir CI', 'Côte d\'Ivoire', 'Produits alimentaires locaux'],
+            ['ROBUST', 'Outils Robustes CI', 'Côte d\'Ivoire', 'Outillage lourd'],
+            ['OMNITECH', 'Abidjan Composants', 'Côte d\'Ivoire', 'Composants électroniques'],
+            ['CLEANLAB', 'Propreté Ivoire', 'Côte d\'Ivoire', 'Produits d\'entretien professionnels'],
+            ['EUROCABLE', 'Câble Ivoire', 'Côte d\'Ivoire', 'Câblage réseau et composants électriques'],
+            ['MEDITERRA', 'Frais du Littoral', 'Côte d\'Ivoire', 'Produits frais et réfrigérés'],
         ];
 
         $count = 0;
@@ -516,9 +516,9 @@ final class ReferenceSeeder
     private static function settings(): int
     {
         $settings = [
-            ['company_name', 'NovaDistrib Industrie', 'STRING', 'general', 'Raison sociale', 'Nom affiché dans l\'interface'],
-            ['company_currency', 'EUR', 'STRING', 'general', 'Devise', 'Devise par défaut de la plateforme'],
-            ['company_timezone', 'Europe/Paris', 'STRING', 'general', 'Fuseau horaire', 'Fuseau de référence'],
+            ['company_name', 'Ivoire Distribution', 'STRING', 'general', 'Raison sociale', 'Nom affiché dans l\'interface'],
+            ['company_currency', 'XOF', 'STRING', 'general', 'Devise', 'Devise par défaut de la plateforme'],
+            ['company_timezone', 'Africa/Abidjan', 'STRING', 'general', 'Fuseau horaire', 'Fuseau de référence'],
             ['stock.valuation_method', 'AVERAGE', 'STRING', 'stock', 'Méthode de valorisation', 'AVERAGE, FIFO, LIFO ou STANDARD'],
             ['stock.low_stock_ratio', '1.0', 'DECIMAL', 'stock', 'Ratio de seuil bas', 'Multiplicateur appliqué au point de commande'],
             ['stock.overstock_days', '90', 'INTEGER', 'stock', 'Seuil de surstock (jours)', 'Couverture au-delà de laquelle le stock est jugé excédentaire'],
@@ -538,7 +538,7 @@ final class ReferenceSeeder
             ['ai.require_human_validation', 'true', 'BOOLEAN', 'ai', 'Validation humaine obligatoire', 'Conserve le contrôle humain sur les décisions à impact'],
             ['alert.dedup_window_hours', '24', 'INTEGER', 'alerts', 'Fenêtre d\'anti-doublon (heures)', 'Délai avant de re-signaler une alerte identique'],
             ['alert.max_per_scan', '500', 'INTEGER', 'alerts', 'Alertes maximales par analyse', 'Protection contre les tempêtes d\'alertes'],
-            ['purchasing.approval_threshold', '5000', 'DECIMAL', 'purchasing', 'Seuil d\'approbation (montant)', 'Au-dessus, une validation supplémentaire est requise'],
+            ['purchasing.approval_threshold', '3000000', 'DECIMAL', 'purchasing', 'Seuil d\'approbation (montant)', 'Au-dessus, une validation supplémentaire est requise'],
             ['wms.pick_strategy', 'FEFO', 'STRING', 'wms', 'Stratégie de prélèvement', 'FIFO, FEFO ou LIFO'],
             ['wms.auto_putaway', 'true', 'BOOLEAN', 'wms', 'Rangement automatique suggéré', 'Propose un emplacement à la réception'],
             ['wms.crossdock_enabled', 'true', 'BOOLEAN', 'wms', 'Cross-docking activé', 'Permet l\'expédition directe sans stockage'],
@@ -643,9 +643,9 @@ final class ReferenceSeeder
                 'tags' => 'achat,approbation,validation,seuil,demande d\'achat',
                 'content' => "Toute demande d'achat suit le circuit : BESOIN > DEMANDE > APPROBATION > COMMANDE FOURNISSEUR > RÉCEPTION > CONTRÔLE > MISE EN STOCK.\n\n"
                     . "Seuils de validation :\n"
-                    . "- Moins de 5 000 € : validation par le responsable du service demandeur.\n"
-                    . "- De 5 000 € à 25 000 € : validation du responsable achats.\n"
-                    . "- Au-delà de 25 000 € : validation conjointe du responsable achats et de la direction.\n\n"
+                    . "- Moins de 3 000 000 FCFA : validation par le responsable du service demandeur.\n"
+                    . "- De 3 000 000 à 15 000 000 FCFA : validation du responsable achats.\n"
+                    . "- Au-delà de 15 000 000 FCFA : validation conjointe du responsable achats et de la direction.\n\n"
                     . "Une demande créée automatiquement par le moteur d'alerte (origine LOW_STOCK_ALERT) ou par l'IA (origine AI_RECOMMENDATION) suit exactement le même circuit d'approbation : aucune commande automatique n'est passée sans validation humaine explicite.\n\n"
                     . "Chaque approbation ou refus est journalisé avec son auteur, sa date et son motif.",
             ],

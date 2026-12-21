@@ -1763,18 +1763,18 @@ $contactsPage = $suite->page('/contacts', 'ADMIN');
 $suite->check(
     'Page contacts : nom du tiers et email affichés',
     $contactsPage['status'] === 200
-        && str_contains($contactsPage['raw'], 'TechnoVision Distribution')
-        && str_contains($contactsPage['raw'], '@f-001-demo.fr'),
+        && str_contains($contactsPage['raw'], 'IvoireTech Distribution')
+        && str_contains($contactsPage['raw'], '@f-001-demo.ci'),
     'text/html + organisation + adresse',
     'HTTP ' . $contactsPage['status']
 );
 
 // La recherche libre porte aussi sur le nom du tiers rattaché.
-$contactsParTiers = $suite->page('/contacts?search=TechnoVision', 'ADMIN');
+$contactsParTiers = $suite->page('/contacts?search=IvoireTech', 'ADMIN');
 $suite->check(
     'Page contacts : recherche par nom de tiers',
     $contactsParTiers['status'] === 200
-        && str_contains($contactsParTiers['raw'], '@f-001-demo.fr')
+        && str_contains($contactsParTiers['raw'], '@f-001-demo.ci')
         && !str_contains($contactsParTiers['raw'], 'Aucun enregistrement ne correspond'),
     'résultats filtrés',
     'HTTP ' . $contactsParTiers['status']

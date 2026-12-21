@@ -152,14 +152,15 @@ $router->get(
 //  PAGES MÉTIER (HTML)
 // =====================================================================
 
-$router->get('/dashboard', static function () use ($render, $presenteAlertes): Response {
+$router->get('/dashboard', static function (Request $request) use ($render, $presenteAlertes): Response {
     $kpis  = AnalyticsService::kpis();
     $stats = AlertEngine::statistics();
 
     // Série quotidienne de la valeur du stock : ancrée sur la valeur
     // courante (qui intègre déjà les mouvements du jour) et reconstruite
     // vers le passé à partir des flux réels (total_cost) sur 7 jours.
-    $fenetre = 7;
+    $joursChoisis = (int) $request->queryInt('days', 7);
+    $fenetre = in_array($joursChoisis, [7, 14, 30, 90], true) ? $joursChoisis : 7;
     $flux = [];
     foreach (Database::select(
         "SELECT DATE(performed_at) AS jour,
@@ -204,7 +205,7 @@ $router->get('/dashboard', static function () use ($render, $presenteAlertes): R
     // Recommandations IA en attente de décision.
     $recommandations = [];
     foreach (Database::select(
-        "SELECT id, rec_type, title, impact_level, estimated_value, currency
+        "SELECT id, rec_type, title, impact_level, estimated_value, currency, confidence
            FROM ai_recommendations
           WHERE status = 'NEW'
           ORDER BY FIELD(impact_level,'HIGH','MEDIUM','LOW'), confidence DESC, id DESC
@@ -218,6 +219,7 @@ $router->get('/dashboard', static function () use ($render, $presenteAlertes): R
             'impact' => $estime > 0.0
                 ? money($estime, $rec['currency'] ?? null)
                 : (string) ($rec['impact_level'] ?? ''),
+            'confidence' => (int) round((float) ($rec['confidence'] ?? 0)),
         ];
     }
 
@@ -235,7 +237,7 @@ $router->get('/dashboard', static function () use ($render, $presenteAlertes): R
         'tendances' => [
             'intervalle' => $fenetre,
             'valeur_j1'  => $valeurCourante,
-            'devise'     => Config::string('DEFAULT_CURRENCY', 'EUR'),
+            'devise'     => Config::string('DEFAULT_CURRENCY', 'XOF'),
             'variation'  => $variation,
         ],
         'alertes' => [
@@ -247,6 +249,8 @@ $router->get('/dashboard', static function () use ($render, $presenteAlertes): R
         'entrepots' => [],
         // Série brute consommée par le graphique (charts.js).
         'trend' => ['labels' => $libelles, 'values' => $valeurs],
+        'periode' => $fenetre,
+        'alertes_critiques' => (int) ($stats['critiques'] ?? 0),
     ];
 
     return $render(__DIR__ . '/../app/views/dashboard/index.php', ['data' => $donneesPage]);
@@ -401,35 +405,7 @@ $router->get('/products/form', static function () use ($render): Response {
     ]);
 }, 'products.create');
 
-$router->get('/suppliers', static function (Request $request) use ($render): Response {
-    $page      = max(1, (int) $request->query('page', 1));
-    $parPage   = min(100, max(25, (int) $request->query('per_page', 25)));
-    $recherche = trim((string) $request->query('search', ''));
-
-    $where  = '1=1';
-    $params = [];
-    if ($recherche !== '') {
-        $where .= ' AND (s.name LIKE :search OR s.code LIKE :search OR s.email LIKE :search)';
-        $params[':search'] = '%' . $recherche . '%';
-    }
-
-    $total = (int) Database::scalar('SELECT COUNT(*) FROM suppliers s WHERE ' . $where, $params);
-    $rows  = Database::select(
-        'SELECT s.* FROM suppliers s WHERE ' . $where . ' ORDER BY s.name ASC LIMIT ' . $parPage . ' OFFSET ' . (($page - 1) * $parPage),
-        $params
-    );
-
-    return $render(__DIR__ . '/../app/views/suppliers/list.php', [
-        'state'    => 'data',
-        'suppliers' => $rows,
-        'meta'     => ['page' => $page, 'per_page' => $parPage, 'total' => $total, 'total_pages' => max(1, (int) ceil($total / $parPage))],
-        'search'   => $recherche,
-    ]);
-}, 'suppliers.view');
-
 // --- Scoring fournisseur ------------------------------------------------
-// Liste des fiches de score historisées : une fiche par fournisseur et par
-// période, produite par le calcul de score (POS /api/purchasing/suppliers/{id}/score).
 $router->get('/suppliers/scorecards', static function (Request $request) use ($render, $ctrlFlux, $deballer): Response {
     $lignes = $deballer($ctrlFlux->scorecards($request));
 
@@ -439,8 +415,7 @@ $router->get('/suppliers/scorecards', static function (Request $request) use ($r
     ]);
 }, 'purchases.view');
 
-// Détail du score d'un fournisseur. La page lit les valeurs persistées (mises à
-// jour par le dernier calcul) : un GET ne doit pas déclencher d'écriture.
+// Détail du score d'un fournisseur (valeurs persistées, lecture seule).
 $router->get('/suppliers/{id}/score', static function (Request $request) use ($render): Response {
     $id = (int) $request->param('id');
 
@@ -459,97 +434,8 @@ $router->get('/suppliers/{id}/score', static function (Request $request) use ($r
     ]);
 }, 'suppliers.view');
 
-$router->get('/customers', static function (Request $request) use ($render): Response {
-    $page      = max(1, (int) $request->query('page', 1));
-    $parPage   = min(100, max(25, (int) $request->query('per_page', 25)));
-    $recherche = trim((string) $request->query('search', ''));
-
-    $where  = '1=1';
-    $params = [];
-    if ($recherche !== '') {
-        $where .= ' AND (c.name LIKE :search OR c.code LIKE :search OR c.email LIKE :search)';
-        $params[':search'] = '%' . $recherche . '%';
-    }
-
-    $total = (int) Database::scalar('SELECT COUNT(*) FROM customers c WHERE ' . $where, $params);
-    $rows  = Database::select(
-        'SELECT c.* FROM customers c WHERE ' . $where . ' ORDER BY c.name ASC LIMIT ' . $parPage . ' OFFSET ' . (($page - 1) * $parPage),
-        $params
-    );
-
-    return $render(__DIR__ . '/../app/views/customers/list.php', [
-        'state'    => 'data',
-        'customers' => $rows,
-        'meta'     => ['page' => $page, 'per_page' => $parPage, 'total' => $total, 'total_pages' => max(1, (int) ceil($total / $parPage))],
-        'search'   => $recherche,
-    ]);
-}, 'customers.view');
-
-$router->get('/categories', static function (Request $request) use ($render): Response {
-    $page      = max(1, (int) $request->query('page', 1));
-    $parPage   = min(100, max(25, (int) $request->query('per_page', 25)));
-    $recherche = trim((string) $request->query('search', ''));
-
-    $where  = '1=1';
-    $params = [];
-    if ($recherche !== '') {
-        $where .= ' AND (c.name LIKE :search OR c.code LIKE :search)';
-        $params[':search'] = '%' . $recherche . '%';
-    }
-
-    $total = (int) Database::scalar('SELECT COUNT(*) FROM categories c WHERE ' . $where, $params);
-    $rows  = Database::select(
-        'SELECT c.* FROM categories c WHERE ' . $where . ' ORDER BY c.name ASC LIMIT ' . $parPage . ' OFFSET ' . (($page - 1) * $parPage),
-        $params
-    );
-
-    return $render(__DIR__ . '/../app/views/categories/list.php', [
-        'state'    => 'data',
-        'categories' => $rows,
-        'meta'     => ['page' => $page, 'per_page' => $parPage, 'total' => $total, 'total_pages' => max(1, (int) ceil($total / $parPage))],
-        'search'   => $recherche,
-    ]);
-}, 'categories.view');
-
-$router->get('/brands', static function (Request $request) use ($render): Response {
-    $page      = max(1, (int) $request->query('page', 1));
-    $parPage   = min(100, max(25, (int) $request->query('per_page', 25)));
-    $recherche = trim((string) $request->query('search', ''));
-    $where     = '1=1';
-    $params    = [];
-    if ($recherche !== '') {
-        $where .= ' AND (b.name LIKE :search OR b.code LIKE :search)';
-        $params[':search'] = '%' . $recherche . '%';
-    }
-    $total = (int) Database::scalar('SELECT COUNT(*) FROM brands b WHERE ' . $where, $params);
-    $rows  = Database::select('SELECT b.* FROM brands b WHERE ' . $where . ' ORDER BY b.name ASC LIMIT ' . $parPage . ' OFFSET ' . (($page - 1) * $parPage), $params);
-    return $render(__DIR__ . '/../app/views/brands/list.php', [
-        'state'   => 'data',
-        'brands'  => $rows,
-        'meta'    => ['page' => $page, 'per_page' => $parPage, 'total' => $total, 'total_pages' => max(1, (int) ceil($total / $parPage))],
-        'search'  => $recherche,
-    ]);
-}, 'brands.view');
-
-$router->get('/units', static function (Request $request) use ($render): Response {
-    $page      = max(1, (int) $request->query('page', 1));
-    $parPage   = min(100, max(25, (int) $request->query('per_page', 25)));
-    $recherche = trim((string) $request->query('search', ''));
-    $where     = '1=1';
-    $params    = [];
-    if ($recherche !== '') {
-        $where .= ' AND (u.code LIKE :search OR u.name LIKE :search)';
-        $params[':search'] = '%' . $recherche . '%';
-    }
-    $total = (int) Database::scalar('SELECT COUNT(*) FROM units u WHERE ' . $where, $params);
-    $rows  = Database::select('SELECT u.* FROM units u WHERE ' . $where . ' ORDER BY u.name ASC LIMIT ' . $parPage . ' OFFSET ' . (($page - 1) * $parPage), $params);
-    return $render(__DIR__ . '/../app/views/units/list.php', [
-        'state'  => 'data',
-        'units'  => $rows,
-        'meta'   => ['page' => $page, 'per_page' => $parPage, 'total' => $total, 'total_pages' => max(1, (int) ceil($total / $parPage))],
-        'search' => $recherche,
-    ]);
-}, 'units.view');
+// Les écrans fournisseurs, clients, catégories, marques et unités sont
+// servis par le référentiel générique (voir $references plus bas).
 
 $router->get('/items/add', static function () use ($render): Response {
     return $render(__DIR__ . '/../app/views/products/form.php', [
@@ -585,17 +471,37 @@ $router->get('/stock', static function (Request $request) use ($render, $ctrlSto
     $sommaire = $deballer($ctrlStock->summary($request))['data'];
     $lignes   = $deballer($ctrlStock->items($request));
 
+    $produits = Database::select(
+        'SELECT p.id, p.sku, p.name
+           FROM products p
+          WHERE p.deleted_at IS NULL AND p.is_active = 1
+          ORDER BY p.name ASC'
+    );
+    $emplacements = Database::select(
+        "SELECT l.id, l.code, l.full_code, l.warehouse_id, w.name AS warehouse_name
+           FROM locations l
+           JOIN warehouses w ON w.id = l.warehouse_id
+          WHERE l.is_active = 1
+          ORDER BY w.name ASC, l.code ASC"
+    );
+    $entrepots = Database::select('SELECT id, name FROM warehouses WHERE deleted_at IS NULL ORDER BY name ASC');
+
     return $render(__DIR__ . '/../app/views/inventory/index.php', [
         'state'   => 'data',
         'summary' => [
             'nb_produits'  => (int) ($sommaire['references_actives'] ?? 0),
             'stock_value'  => (float) ($sommaire['valeur_totale'] ?? 0),
-            'devise'       => Config::string('DEFAULT_CURRENCY', 'EUR'),
+            'devise'       => Config::string('DEFAULT_CURRENCY', 'XOF'),
             'en_rupture'   => (int) ($sommaire['en_rupture'] ?? 0),
             'sous_seuil'   => (int) ($sommaire['sous_seuil'] ?? 0),
         ],
-        'items' => $lignes['data'],
-        'meta'  => $lignes['meta'],
+        'items'        => $lignes['data'],
+        'meta'         => $lignes['meta'],
+        'produits'     => $produits,
+        'emplacements' => $emplacements,
+        'entrepots'    => $entrepots,
+        'peutAjuster'  => Rbac::can('stock.adjust'),
+        'peutTransferer' => Rbac::can('stock.transfer'),
     ]);
 }, 'stock.view');
 
@@ -652,8 +558,13 @@ $router->get('/inventories', static function (Request $request) use ($render, $c
     $lignes = $deballer($ctrlStock->inventories($request));
 
     return $render(__DIR__ . '/../app/views/inventories/index.php', [
-        'inventaires' => $lignes['data'],
-        'meta'        => $lignes['meta'],
+        'inventaires'  => $lignes['data'],
+        'meta'         => $lignes['meta'],
+        'entrepots'    => Database::select('SELECT id, name FROM warehouses WHERE deleted_at IS NULL ORDER BY name ASC'),
+        'categories'   => Database::select('SELECT id, name FROM categories ORDER BY name ASC'),
+        'peutCreer'    => Rbac::can('inventory.create'),
+        'peutCompter'  => Rbac::can('inventory.count'),
+        'peutValider'  => Rbac::can('inventory.validate'),
     ]);
 }, 'inventory.view');
 
@@ -696,6 +607,80 @@ $typesEmplacement = [
 ];
 
 $references = [
+    'categories' => [
+        'chemin' => '/categories', 'titre' => 'Catégories', 'icone' => '🗂️',
+        'permission' => 'categories.view',
+        'description' => 'Catégories de produits : hiérarchie, description et statut. Une catégorie peut avoir une catégorie parente.',
+        'placeholder' => 'Code, nom ou description…',
+        'colonnes' => [
+            ['cle' => 'code', 'libelle' => 'Code', 'format' => 'code'],
+            ['cle' => 'name', 'libelle' => 'Nom'],
+            ['cle' => 'parent_name', 'libelle' => 'Catégorie parente'],
+            ['cle' => 'description', 'libelle' => 'Description'],
+            ['cle' => 'is_active', 'libelle' => 'Statut', 'format' => 'bool', 'vrai' => 'Active', 'faux' => 'Inactive'],
+        ],
+    ],
+    'brands' => [
+        'chemin' => '/brands', 'titre' => 'Marques', 'icone' => '⭐',
+        'permission' => 'brands.view',
+        'description' => 'Marques rattachées aux produits : code, pays, site web et statut.',
+        'placeholder' => 'Code, nom ou pays…',
+        'colonnes' => [
+            ['cle' => 'code', 'libelle' => 'Code', 'format' => 'code'],
+            ['cle' => 'name', 'libelle' => 'Nom'],
+            ['cle' => 'country', 'libelle' => 'Pays'],
+            ['cle' => 'website', 'libelle' => 'Site web'],
+            ['cle' => 'is_active', 'libelle' => 'Statut', 'format' => 'bool', 'vrai' => 'Active', 'faux' => 'Inactive'],
+        ],
+    ],
+    'units' => [
+        'chemin' => '/units', 'titre' => 'Unités', 'icone' => '⚖️',
+        'permission' => 'units.view',
+        'description' => 'Unités de mesure utilisées par les produits et les conversions : code, symbole, catégorie et statut.',
+        'placeholder' => 'Code, nom ou symbole…',
+        'colonnes' => [
+            ['cle' => 'code', 'libelle' => 'Code', 'format' => 'code'],
+            ['cle' => 'name', 'libelle' => 'Nom'],
+            ['cle' => 'symbol', 'libelle' => 'Symbole'],
+            ['cle' => 'category', 'libelle' => 'Catégorie', 'format' => 'pill'],
+            ['cle' => 'is_active', 'libelle' => 'Statut', 'format' => 'bool', 'vrai' => 'Active', 'faux' => 'Inactive'],
+        ],
+    ],
+    'suppliers' => [
+        'chemin' => '/suppliers', 'titre' => 'Fournisseurs', 'icone' => '🏭',
+        'permission' => 'suppliers.view',
+        'description' => 'Fournisseurs : coordonnées, conditions commerciales, délais, risque et statut. Ouvrez les fiches de score pour comparer leur fiabilité.',
+        'placeholder' => 'Code, nom, e-mail ou ville…',
+        'actions' => [
+            ['href' => '/suppliers/scorecards', 'libelle' => 'Fiches de score', 'permission' => 'purchases.view'],
+            ['href' => '/api/export/suppliers?format=csv', 'libelle' => 'Exporter CSV', 'download' => true],
+        ],
+        'colonnes' => [
+            ['cle' => 'code', 'libelle' => 'Code', 'format' => 'code'],
+            ['cle' => 'name', 'libelle' => 'Fournisseur'],
+            ['cle' => 'city', 'libelle' => 'Ville'],
+            ['cle' => 'country', 'libelle' => 'Pays'],
+            ['cle' => 'status', 'libelle' => 'Statut', 'format' => 'pill'],
+            ['cle' => 'risk_level', 'libelle' => 'Risque', 'format' => 'pill'],
+            ['cle' => 'score_global', 'libelle' => 'Score', 'format' => 'num', 'classe' => 'num'],
+            ['cle' => 'is_preferred', 'libelle' => 'Préféré', 'format' => 'bool', 'vrai' => 'Oui', 'faux' => 'Non'],
+        ],
+    ],
+    'customers' => [
+        'chemin' => '/customers', 'titre' => 'Clients', 'icone' => '🤝',
+        'permission' => 'customers.view',
+        'description' => 'Clients : coordonnées, type, segment, plafond de crédit et statut.',
+        'placeholder' => 'Code, nom, e-mail ou ville…',
+        'colonnes' => [
+            ['cle' => 'code', 'libelle' => 'Code', 'format' => 'code'],
+            ['cle' => 'name', 'libelle' => 'Client'],
+            ['cle' => 'customer_type', 'libelle' => 'Type', 'format' => 'pill'],
+            ['cle' => 'city', 'libelle' => 'Ville'],
+            ['cle' => 'segment', 'libelle' => 'Segment'],
+            ['cle' => 'status', 'libelle' => 'Statut', 'format' => 'pill'],
+            ['cle' => 'credit_limit', 'libelle' => 'Plafond crédit', 'format' => 'money', 'classe' => 'num'],
+        ],
+    ],
     'lots' => [
         'chemin' => '/lots', 'titre' => 'Lots', 'icone' => '🏷️',
         'permission' => 'stock.view',
@@ -880,9 +865,16 @@ foreach ($references as $ressource => $ecran) {
         $ecran['permission'], $ecran['permission'], $ecran['permission'], $ecran['permission'],
     ];
 
+    /** @var array<int, array{href:string, libelle:string, permission?:string, download?:bool}> $actionsEcran */
+    $actionsEcran = $ecran['actions'] ?? [];
+    $actionsEcran = array_values(array_filter(
+        $actionsEcran,
+        static fn (array $lien): bool => !isset($lien['permission']) || Rbac::can((string) $lien['permission'])
+    ));
+
     $router->get(
         $ecran['chemin'],
-        static function (Request $request) use ($render, $ctrlCatalogue, $deballer, $ecran, $ressource, $droits): Response {
+        static function (Request $request) use ($render, $ctrlCatalogue, $deballer, $ecran, $ressource, $droits, $actionsEcran): Response {
             $lignes = $deballer($ctrlCatalogue->listResource($request, $ressource));
 
             return $render(__DIR__ . '/../app/views/references/list.php', [
@@ -895,6 +887,7 @@ foreach ($references as $ressource => $ecran) {
                 'ressource'   => $ressource,
                 'recherchePlaceholder' => $ecran['placeholder'],
                 'colonnes'    => $ecran['colonnes'],
+                'actions'     => $actionsEcran,
                 'champs'      => $ctrlCatalogue->formFields($ressource),
                 'droits'      => [
                     'creer'     => Rbac::can($droits[1]),
@@ -917,28 +910,89 @@ $router->get('/purchases', static function (Request $request) use ($render, $ctr
     $lignes = $deballer($ctrlFlux->purchaseOrders($request));
 
     return $render(__DIR__ . '/../app/views/purchasing/index.php', [
-        'orders' => $lignes['data'],
-        'meta'   => $lignes['meta'],
+        'orders'       => $lignes['data'],
+        'meta'         => $lignes['meta'],
+        'fournisseurs' => Database::select("SELECT id, name, code FROM suppliers WHERE status <> 'BLOCKED' ORDER BY name ASC"),
+        'entrepots'    => Database::select('SELECT id, name FROM warehouses WHERE deleted_at IS NULL ORDER BY name ASC'),
+        'produits'     => Database::select('SELECT id, sku, name, cost_price FROM products WHERE deleted_at IS NULL AND is_active = 1 ORDER BY name ASC'),
+        'peutCreer'    => Rbac::can('purchases.create'),
+        'peutModifier' => Rbac::can('purchases.update'),
+        'peutRecevoir' => Rbac::can('purchases.receive'),
     ]);
 }, 'purchases.view');
 
 $router->get('/sales', static function (Request $request) use ($render, $ctrlFlux, $deballer): Response {
-    $lignes  = $deballer($ctrlFlux->salesOrders($request));
-    $resume  = $deballer($ctrlFlux->salesDashboard($request))['data'];
+    $lignes = $deballer($ctrlFlux->salesOrders($request));
+
+    $stats = [
+        'total'         => (int) Database::scalar('SELECT COUNT(*) FROM sales_orders'),
+        'a_preparer'    => (int) Database::scalar("SELECT COUNT(*) FROM sales_orders WHERE status IN ('CONFIRMED','RESERVED','PARTIALLY_RESERVED','PICKING')"),
+        'expediees'     => (int) Database::scalar("SELECT COUNT(*) FROM sales_orders WHERE status IN ('SHIPPED','DELIVERED')"),
+        'avec_reliquat' => (int) Database::scalar('SELECT COUNT(*) FROM sales_orders WHERE has_backorder = 1'),
+        'ca'            => (float) Database::scalar("SELECT COALESCE(SUM(total_amount),0) FROM sales_orders WHERE status <> 'CANCELLED' AND order_date >= DATE_SUB(CURDATE(), INTERVAL 30 DAY)"),
+    ];
 
     return $render(__DIR__ . '/../app/views/sales/index.php', [
-        'resume' => is_array($resume['resume'] ?? null) ? $resume['resume'] : (is_array($resume) ? $resume : []),
-        'orders' => $lignes['data'],
-        'meta'   => $lignes['meta'],
+        'stats'        => $stats,
+        'orders'       => $lignes['data'],
+        'meta'         => $lignes['meta'],
+        'clients'      => Database::select("SELECT id, code, name FROM customers WHERE status = 'ACTIVE' ORDER BY name ASC"),
+        'entrepots'    => Database::select('SELECT id, name FROM warehouses WHERE deleted_at IS NULL ORDER BY name ASC'),
+        'produits'     => Database::select('SELECT id, sku, name, selling_price FROM products WHERE deleted_at IS NULL AND is_active = 1 AND is_sellable = 1 ORDER BY name ASC'),
+        'peutCreer'    => Rbac::can('sales.create'),
+        'peutReserver' => Rbac::can('sales.reserve'),
+        'peutExpedier' => Rbac::can('sales.ship'),
+        'peutAnnuler'  => Rbac::can('sales.cancel'),
     ]);
 }, 'sales.view');
+
+// Demandes d'achat : liste filtrable, création multi-lignes et décision.
+$router->get('/purchase-requests', static function (Request $request) use ($render, $ctrlFlux, $deballer): Response {
+    $lignes = $deballer($ctrlFlux->purchaseRequests($request));
+
+    return $render(__DIR__ . '/../app/views/purchasing/requests.php', [
+        'demandes'      => $lignes['data'],
+        'meta'          => $lignes['meta'],
+        'entrepots'     => Database::select('SELECT id, name FROM warehouses WHERE deleted_at IS NULL ORDER BY name ASC'),
+        'fournisseurs'  => Database::select("SELECT id, name, code FROM suppliers WHERE deleted_at IS NULL AND status <> 'BLACKLISTED' ORDER BY name ASC"),
+        'produits'      => Database::select('SELECT id, sku, name, cost_price FROM products WHERE deleted_at IS NULL AND is_active = 1 ORDER BY name ASC'),
+        'peutCreer'     => Rbac::can('purchases.create'),
+        'peutApprouver' => Rbac::can('purchases.approve'),
+        'recherche'     => trim((string) $request->query('search', '')),
+        'filtreStatut'  => (string) ($request->query('status') ?? ''),
+    ]);
+}, 'purchases.view');
+
+// Reliquats clients (backorders) : consultation, le traitement passe par la
+// réservation ou l'expédition de la commande client.
+$router->get('/backorders', static function (Request $request) use ($render, $ctrlFlux, $deballer): Response {
+    $lignes = $deballer($ctrlFlux->backorders($request));
+
+    return $render(__DIR__ . '/../app/views/sales/backorders.php', [
+        'reliquats'    => $lignes['data'],
+        'meta'         => $lignes['meta'],
+        'filtreStatut' => (string) ($request->query('status') ?? ''),
+    ]);
+}, 'sales.view');
+
+// WMS : réapprovisionnement des zones de prélèvement et cross-docking.
+$router->get('/wms', static function (Request $request) use ($render): Response {
+    return $render(__DIR__ . '/../app/views/operations/wms.php', [
+        'entrepots'      => Database::select('SELECT id, name FROM warehouses WHERE deleted_at IS NULL ORDER BY name ASC'),
+        'produits'       => Database::select('SELECT id, sku, name FROM products WHERE deleted_at IS NULL AND is_active = 1 ORDER BY name ASC'),
+        'peutReappro'    => Rbac::can('wms.replenish'),
+        'peutCrossdock'  => Rbac::can('wms.crossdock'),
+        'peutCreerTache' => Rbac::can('wms.assign'),
+    ]);
+}, 'wms.view');
 
 $router->get('/deliveries', static function (Request $request) use ($render, $ctrlFlux, $deballer): Response {
     $lignes = $deballer($ctrlFlux->deliveries($request));
 
     return $render(__DIR__ . '/../app/views/deliveries/index.php', [
-        'livraisons' => $lignes['data'],
-        'meta'       => $lignes['meta'],
+        'livraisons'    => $lignes['data'],
+        'meta'          => $lignes['meta'],
+        'peutConfirmer' => Rbac::can('sales.deliver'),
     ]);
 }, 'sales.view');
 
@@ -1216,6 +1270,7 @@ $router->get('/users', static function (Request $request) use ($render, $ctrlAdm
     return $render(__DIR__ . '/../app/views/users/index.php', [
         'utilisateurs' => $lignes['data'],
         'meta'         => $lignes['meta'],
+        'roles'        => Database::select('SELECT code, name FROM roles ORDER BY level DESC, name ASC'),
     ]);
 }, 'users.view');
 
@@ -1265,19 +1320,66 @@ $router->get('/events', static function (Request $request) use ($render, $ctrlIA
 $router->get('/admin/events', static fn (Request $r): Response => new Response(302, '', ['Location' => '/events']), 'events.view');
 
 $settingsPage = static function () use ($render): Response {
-    return $render(__DIR__ . '/../app/views/settings.php', []);
+    $user = Auth::user() ?? [];
+    $peutVoirSysteme = Rbac::can('settings.view');
+    $peutModifierSysteme = Rbac::can('settings.update');
+    $parametres = [];
+    if ($peutVoirSysteme) {
+        try {
+            foreach (Database::select(
+                'SELECT setting_key, setting_value, value_type, category, label, description
+                   FROM settings WHERE is_editable = 1 ORDER BY category ASC, label ASC'
+            ) as $row) {
+                $parametres[] = [
+                    'key'         => (string) $row['setting_key'],
+                    'value'       => (string) ($row['setting_value'] ?? ''),
+                    'type'        => (string) ($row['value_type'] ?? 'STRING'),
+                    'category'    => (string) ($row['category'] ?? 'general'),
+                    'label'       => (string) ($row['label'] ?? $row['setting_key']),
+                    'description' => (string) ($row['description'] ?? ''),
+                ];
+            }
+        } catch (\Throwable $e) {
+            $parametres = [];
+        }
+    }
+    return $render(__DIR__ . '/../app/views/settings.php', [
+        'user'                 => $user,
+        'parametres'           => $parametres,
+        'peutVoirSysteme'      => $peutVoirSysteme,
+        'peutModifierSysteme'  => $peutModifierSysteme,
+    ]);
 };
 
 $router->get('/settings', $settingsPage, 'dashboard.view');
 $router->get('/settings/password', $settingsPage, 'dashboard.view');
 
 $router->get('/calendar', static function (Request $request) use ($render, $ctrlIA, $deballer): Response {
-    $evenements = $deballer($ctrlIA->events($request))['data'];
-    $stats      = $deballer($ctrlIA->eventStatistics($request))['data'];
+    $stats = $deballer($ctrlIA->eventStatistics($request))['data'];
+
+    $lignes = Database::select(
+        'SELECT id, event_type, aggregate_type, aggregate_id, payload, severity, occurred_at
+           FROM events ORDER BY occurred_at DESC LIMIT 300'
+    );
+    $events = [];
+    foreach ($lignes as $ligne) {
+        $payload = json_decode((string) ($ligne['payload'] ?? ''), true);
+        $payload = is_array($payload) ? $payload : [];
+        $titre = $payload['title'] ?? $payload['message'] ?? $payload['reference'] ?? null;
+        $events[] = [
+            'id'             => (int) $ligne['id'],
+            'event_type'     => (string) $ligne['event_type'],
+            'aggregate_type' => (string) ($ligne['aggregate_type'] ?? ''),
+            'aggregate_id'   => $ligne['aggregate_id'],
+            'title'          => is_string($titre) && $titre !== '' ? $titre : humanize((string) $ligne['event_type']),
+            'severity'       => (string) ($payload['severity'] ?? $ligne['severity'] ?? 'INFO'),
+            'occurred_at'    => (string) $ligne['occurred_at'],
+        ];
+    }
 
     return $render(__DIR__ . '/../app/views/calendar.php', [
         'state'  => 'data',
-        'events' => is_array($evenements) ? $evenements : [],
+        'events' => $events,
         'stats'  => is_array($stats) ? $stats : [],
     ]);
 }, 'events.view');
@@ -1488,7 +1590,8 @@ $router->get('/api/admin/health', [AdminController::class, 'health'], 'settings.
 //  EXPORTS ET IMPORT (CSV & EXCEL)
 // =====================================================================
 
-$router->get('/api/export/{resource}', static function (Request $request, string $resource): Response {
+$router->get('/api/export/{resource}', static function (Request $request): Response {
+    $resource = (string) $request->param('resource');
     $format = (string) $request->query('format', 'csv');
     return ExportService::export($resource, $format);
 }, null, 'export.resource');

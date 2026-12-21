@@ -14,19 +14,56 @@ if (!function_exists('e')) {
     }
 }
 
-if (!function_exists('money')) {
-    /** Formate un montant selon la devise configurée. */
-    function money(float|int|string|null $amount, ?string $currency = null, int $decimals = 2): string
+if (!function_exists('currency_label')) {
+    /** Libellé court de la devise (FCFA pour le franc CFA). */
+    function currency_label(?string $currency = null): string
     {
-        $currency = $currency ?? Config::string('DEFAULT_CURRENCY', 'EUR');
-        $value = number_format((float) $amount, $decimals, ',', ' ');
+        $code = strtoupper($currency ?? Config::string('DEFAULT_CURRENCY', 'XOF'));
 
-        return match (strtoupper($currency)) {
+        return match ($code) {
+            'XOF' => 'FCFA',
+            'EUR' => '€',
+            'USD' => '$',
+            default => $code,
+        };
+    }
+}
+
+if (!function_exists('money')) {
+    /** Formate un montant selon la devise configurée (sans décimales en FCFA). */
+    function money(float|int|string|null $amount, ?string $currency = null, ?int $decimals = null): string
+    {
+        $currency = $currency ?? Config::string('DEFAULT_CURRENCY', 'XOF');
+        $code     = strtoupper($currency);
+        $decimals ??= $code === 'XOF' ? 0 : 2;
+        $value    = number_format((float) $amount, $decimals, ',', ' ');
+
+        return match ($code) {
             'EUR' => $value . ' €',
             'USD' => '$' . $value,
             'XOF' => $value . ' FCFA',
             default => $value . ' ' . $currency,
         };
+    }
+}
+
+if (!function_exists('money_compact')) {
+    /** Formate un montant en abrégé (M, Md) pour les cartes KPI. */
+    function money_compact(float|int|string|null $amount, ?string $currency = null, bool $withCurrency = true): string
+    {
+        $value = (float) $amount;
+        $abs   = abs($value);
+        $unit  = currency_label($currency);
+        $suffix = $withCurrency ? ' ' . $unit : '';
+
+        if ($abs >= 1_000_000_000) {
+            return number_format($value / 1_000_000_000, 2, ',', ' ') . ' Md' . $suffix;
+        }
+        if ($abs >= 1_000_000) {
+            return number_format($value / 1_000_000, 1, ',', ' ') . ' M' . $suffix;
+        }
+
+        return $withCurrency ? money($value, $currency) : number_format($value, 0, ',', ' ');
     }
 }
 

@@ -255,12 +255,12 @@ final class ProductImportService
                     'category_id'    => $row['category_id'] ?? null,
                     'brand_id'       => $row['brand_id'] ?? null,
                     'unit_id'        => $row['unit_id'] ?? 1,
-                    'purchase_price' => $row['purchase_price'] ?? 0.0,
+                    'cost_price'     => $row['purchase_price'] ?? 0.0,
                     'selling_price'  => $row['selling_price'] ?? 0.0,
                     'min_stock'      => $row['min_stock'] ?? 0,
                     'max_stock'      => $row['max_stock'] ?? 0,
                     'description'    => $row['description'] ?? null,
-                    'status'         => 'ACTIVE',
+                    'is_active'      => 1,
                     'updated_at'     => now(),
                 ];
 
@@ -271,7 +271,6 @@ final class ProductImportService
                     $updated++;
                 } else {
                     $data['sku']        = $sku;
-                    $data['uuid']       = uuid();
                     $data['created_at'] = now();
                     $newId = Database::insert('products', $data);
                     Audit::log('CREATE', 'product', (string) $newId, $row['name'], 'products', 'INFO');

@@ -167,7 +167,7 @@ final class PurchasingService
             foreach ($lines as $line) {
                 $subtotal += round((float) $line['quantity'] * (float) ($line['unit_price'] ?? 0), 2);
             }
-            $tax   = round($subtotal * 0.20, 2);
+            $tax   = round($subtotal * 0.18, 2);
             $total = round($subtotal + $tax, 2);
 
             $orderId = Database::insert('purchase_orders', [
@@ -178,7 +178,7 @@ final class PurchasingService
                 'status'         => 'DRAFT',
                 'order_date'     => $data['order_date'] ?? today(),
                 'expected_date'  => $data['expected_date'] ?? date('Y-m-d', strtotime('+' . (int) ($data['lead_time_days'] ?? 7) . ' days')),
-                'currency'       => 'EUR',
+                'currency'       => \App\Core\Config::string('DEFAULT_CURRENCY', 'XOF'),
                 'subtotal'       => $subtotal,
                 'tax_amount'     => $tax,
                 'total_amount'   => $total,
@@ -198,7 +198,7 @@ final class PurchasingService
                     'description'       => $line['description'] ?? null,
                     'qty_ordered'       => (float) $line['quantity'],
                     'unit_price'        => (float) ($line['unit_price'] ?? 0),
-                    'tax_rate'          => 20.0,
+                    'tax_rate'          => 18.0,
                     'line_total'        => $lineTotal,
                     'expected_date'     => $line['expected_date'] ?? ($data['expected_date'] ?? null),
                 ]);
@@ -340,6 +340,7 @@ final class PurchasingService
             $totalGap = 0.0;
             $gapLines = 0;
             $anyRejected = false;
+            $acceptedLines = [];
 
             foreach ($receivedLines as $line) {
                 $productId = (int) $line['product_id'];
@@ -427,6 +428,12 @@ final class PurchasingService
 
                 // Mise en stock effective
                 if ($qtyAccepted > 0 && $putawayLocation !== null) {
+                    $acceptedLines[] = [
+                        'product_id'  => $productId,
+                        'lot_id'      => $lotId,
+                        'qty'         => $qtyAccepted,
+                        'location_id' => (int) $putawayLocation,
+                    ];
                     StockService::applyMovement([
                         'movement_type'     => 'RECEIPT',
                         'product_id'        => $productId,
@@ -516,9 +523,71 @@ final class PurchasingService
                 'delay_days' => $delayDays,
             ], 'id = :id', [':id' => (int) $order['id']]);
 
-            // Rangement : une tâche WMS est créée pour les quantités en zone de réception
+            // Cross-docking automatique : une quantité reçue qui correspond à une
+            // commande client en reliquat repart directement vers l'expédition.
+            // La tâche créée ici déplace le stock ; le rangement ne prend que
+            // le reste pour éviter toute manutention en double.
+            $crossdockCreated = [];
+            $crossdockByProduct = [];
+            if (self::crossdockEnabled()) {
+                foreach ($acceptedLines as $item) {
+                    $backorders = Database::select(
+                        "SELECT so.id AS order_id, so.reference AS order_reference,
+                                SUM(sol.qty_backordered) AS qty_backordered
+                         FROM sales_order_lines sol
+                         JOIN sales_orders so ON so.id = sol.sales_order_id
+                         WHERE sol.product_id = :pid AND sol.qty_backordered > 0
+                           AND so.status NOT IN ('CANCELLED','DELIVERED')
+                         GROUP BY so.id, so.reference, so.priority, so.order_date
+                         ORDER BY FIELD(so.priority,'URGENT','HIGH','NORMAL','LOW'), so.order_date ASC",
+                        [':pid' => $item['product_id']]
+                    );
+                    if ($backorders === []) {
+                        continue;
+                    }
+
+                    $pending = 0.0;
+                    foreach ($backorders as $backorder) {
+                        $pending += (float) $backorder['qty_backordered'];
+                    }
+                    $crossdockQty = min((float) $item['qty'], $pending);
+                    if ($crossdockQty <= 0.0001) {
+                        continue;
+                    }
+
+                    $taskId = WmsService::createTask([
+                        'task_type'        => 'CROSSDOCK',
+                        'warehouse_id'     => $warehouseId,
+                        'priority'         => 'HIGH',
+                        'source_type'      => 'GOODS_RECEIPT',
+                        'source_id'        => $receiptId,
+                        'source_reference' => $reference,
+                        'from_location_id' => $item['location_id'],
+                        'notes'            => 'Cross-docking automatique — réception ' . $reference
+                                              . ' vers commande(s) ' . implode(', ', array_column($backorders, 'order_reference')),
+                    ], [[
+                        'product_id'       => $item['product_id'],
+                        'lot_id'           => $item['lot_id'],
+                        'from_location_id' => $item['location_id'],
+                        'qty_expected'     => $crossdockQty,
+                        'notes'            => 'Réorientation directe vers expédition',
+                    ]], $userId);
+
+                    if ($taskId > 0) {
+                        $crossdockByProduct[$item['product_id']] = ($crossdockByProduct[$item['product_id']] ?? 0.0) + $crossdockQty;
+                        $crossdockCreated[] = [
+                            'id'      => $taskId,
+                            'product_id' => $item['product_id'],
+                            'qty'     => $crossdockQty,
+                            'orders'  => array_column($backorders, 'order_reference'),
+                        ];
+                    }
+                }
+            }
+
+            // Rangement : une tâche WMS est créée pour les quantités restantes en zone de réception
             if ($stagingLocation !== null && $gapLines >= 0) {
-                WmsService::createPutawayTask($receiptId, $reference, $warehouseId, $stagingLocation, $userId);
+                WmsService::createPutawayTask($receiptId, $reference, $warehouseId, $stagingLocation, $userId, $crossdockByProduct);
             }
 
             EventBus::emit('GOODS_RECEIPT_CREATED', [
@@ -568,8 +637,22 @@ final class PurchasingService
                 'is_late'     => $isLate,
                 'delay_days'  => $delayDays,
                 'order_status' => $orderStatus,
+                'crossdock_tasks' => count($crossdockCreated),
+                'crossdock'   => $crossdockCreated,
+                'message'     => 'Réception ' . $reference . ' enregistrée.'
+                    . ($crossdockCreated !== []
+                        ? ' ' . count($crossdockCreated) . ' tâche(s) de cross-docking créée(s) automatiquement.'
+                        : ''),
             ];
         });
+    }
+
+    /** Cross-docking automatique activé dans les réglages (activé par défaut). */
+    private static function crossdockEnabled(): bool
+    {
+        $value = Database::scalar("SELECT setting_value FROM settings WHERE setting_key = 'wms.crossdock_enabled'");
+
+        return $value === null ? true : filter_var($value, FILTER_VALIDATE_BOOLEAN);
     }
 
     // ==================================================================

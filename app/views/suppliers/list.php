@@ -1,115 +1,143 @@
 <?php
 /**
- * Fournisseurs — liste des fournisseurs.
+ * Fournisseurs — liste et accès au score.
  */
-
-$state = $state ?? 'loading';
-$error = $error ?? null;
+$state     = $state ?? 'data';
+$error     = $error ?? null;
 $suppliers = $suppliers ?? [];
-$meta = $meta ?? [];
-$search = $search ?? '';
+$meta      = $meta ?? [];
+$search    = $search ?? '';
+
+$page  = max(1, (int) ($meta['page'] ?? 1));
+$pages = max(1, (int) ($meta['total_pages'] ?? 1));
+$total = (int) ($meta['total'] ?? count($suppliers));
 ?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <?php include __DIR__ . '/../partials/theme.php'; ?>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Fournisseurs — StockMind AI</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏢</text></svg>">
+    <?php include __DIR__ . '/../partials/theme.php'; ?>
+    <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
     <link rel="stylesheet" href="/assets/css/tokens.css">
     <link rel="stylesheet" href="/assets/css/base.css">
     <link rel="stylesheet" href="/assets/css/layout.css">
     <link rel="stylesheet" href="/assets/css/components.css">
     <link rel="stylesheet" href="/assets/css/utilities.css">
-    <style nonce="<?php echo htmlspecialchars($cspNonce ?? ''); ?>">
-        .table-wrap { overflow-x: auto; border: 1px solid var(--border-1); border-radius: var(--r-md); background-color: var(--surface-1); }
-        .table { width: 100%; border-collapse: collapse; font-size: var(--fs-13); }
-        .table th { text-align: left; padding: var(--sp-12) var(--sp-16); background-color: var(--surface-2); font-weight: var(--fw-medium); border-bottom: 1px solid var(--border-1); white-space: nowrap; }
-        .table td { padding: var(--sp-12) var(--sp-16); border-bottom: 1px solid var(--border-subtle); white-space: nowrap; }
-        .pagination { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-12); margin-top: var(--sp-16); }
-        .pagination__count { font-size: var(--fs-13); color: var(--text-2); }
-        .toolbar { display: flex; gap: var(--sp-8); flex-wrap: wrap; align-items: center; margin-bottom: var(--sp-16); }
-        .toolbar__search { flex: 1 1 280px; display: flex; gap: var(--sp-4); }
-    </style>
+    <link rel="stylesheet" href="/assets/css/redesign.css">
 </head>
 <body>
 <a class="skip-link" href="#main">Aller au contenu</a>
-<div class="app" data-sidebar="compact">
+<div class="app" data-sidebar="expanded">
     <?php include __DIR__ . '/../partials/sidebar.php'; ?>
     <div class="app-main">
-        <?php include __DIR__ . '/../partials/topbar.php'; ?>
-        <main class="app-content" id="main" tabindex="0">
+        <?php $scope = 'Fournisseurs'; include __DIR__ . '/../partials/topbar.php'; ?>
+        <main class="app-content page-enter" id="main" tabindex="0">
             <div class="app-content__inner">
-                <?php if ($state === 'loading'): ?>
-                    <div class="loading"><span class="spinner"></span>Chargement des fournisseurs…</div>
-                <?php elseif ($state === 'unauthorized'): ?>
-                    <div class="error-banner">Session expirée — veuillez vous reconnecter.</div>
-                    <script nonce="<?php echo htmlspecialchars($cspNonce ?? ''); ?>">window.location.href = '/login';</script>
+
+                <div class="page-head">
+                    <div class="page-head__main">
+                        <span class="page-head__eyebrow">Catalogue</span>
+                        <h1 class="page-head__title">Fournisseurs</h1>
+                        <p class="page-head__desc">Trouvez un partenaire, consultez son contact et ouvrez sa fiche de score.</p>
+                    </div>
+                    <div class="page-head__actions">
+                        <a class="btn btn--secondary btn--sm" href="/api/export/suppliers?format=csv" download>Exporter CSV</a>
+                        <?php if (\App\Core\Rbac::can('purchases.view')): ?>
+                            <a class="btn btn--secondary btn--sm" href="/suppliers/scorecards">Fiches de score</a>
+                        <?php endif; ?>
+                    </div>
+                </div>
+
+                <?php if ($state === 'unauthorized'): ?>
+                    <div class="error-banner">Session expirée — redirection…</div>
+                    <script>window.location.href = '/login';</script>
                 <?php elseif ($state === 'forbidden'): ?>
-                    <div class="error-banner">Vous n'avez pas la permission d'accéder à cette liste (suppliers.view).</div>
+                    <div class="error-banner">Permission requise : suppliers.view.</div>
                 <?php elseif ($state === 'error'): ?>
-                    <div class="error-banner"><?php echo htmlspecialchars($error['message'] ?? 'Erreur'); ?></div>
+                    <div class="error-banner"><?php echo e((string) ($error['message'] ?? 'Erreur de chargement.')); ?></div>
                 <?php else: ?>
-                    <div class="page-header">
-                        <div class="page-header__main">
-                            <h1 class="page-header__title">Fournisseurs</h1>
-                            <p class="page-header__description">Référentiel des fournisseurs et partenaires.</p>
+
+                    <form class="filters" method="get" action="/suppliers" role="search">
+                        <div class="filters__search">
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                            <input type="search" name="search" placeholder="Nom, code ou e-mail…" value="<?php echo e($search); ?>" aria-label="Rechercher un fournisseur">
                         </div>
-                    </div>
-                    <div class="toolbar">
-                        <div class="toolbar__search">
-                            <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-                            <input type="search" id="search-input" placeholder="Rechercher…" value="<?php echo htmlspecialchars($search); ?>">
+                        <button class="btn btn--secondary btn--sm" type="submit">Rechercher</button>
+                        <?php if ($search !== ''): ?>
+                            <a class="btn btn--ghost btn--sm" href="/suppliers">Réinitialiser</a>
+                        <?php endif; ?>
+                        <span class="filters__spacer"></span>
+                        <span class="filters__count"><?php echo $total; ?> fournisseur(s)</span>
+                    </form>
+
+                    <section class="panel">
+                        <div class="table-wrap">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Code</th>
+                                        <th scope="col">Fournisseur</th>
+                                        <th scope="col">Contact</th>
+                                        <th scope="col">Ville</th>
+                                        <th scope="col">Score</th>
+                                        <th scope="col" class="num">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <?php if (empty($suppliers)): ?>
+                                        <tr><td colspan="6">
+                                            <div class="empty">
+                                                <span class="empty__title">Aucun fournisseur trouvé</span>
+                                                <span class="empty__text">Modifiez votre recherche.</span>
+                                            </div>
+                                        </td></tr>
+                                    <?php else: ?>
+                                        <?php foreach ($suppliers as $s): ?>
+                                            <tr>
+                                                <td class="mono"><?php echo e((string) ($s['code'] ?? '—')); ?></td>
+                                                <td>
+                                                    <span class="cell-main"><?php echo e((string) ($s['name'] ?? '—')); ?></span>
+                                                    <span class="cell-sub"><?php echo e((string) ($s['status'] ?? '')); ?></span>
+                                                </td>
+                                                <td>
+                                                    <?php if (!empty($s['email'])): ?><span class="cell-sub" style="margin-top: 0; color: var(--text-2);"><?php echo e((string) $s['email']); ?></span><?php endif; ?>
+                                                    <?php if (!empty($s['phone'])): ?><span class="cell-sub"><?php echo e((string) $s['phone']); ?></span><?php endif; ?>
+                                                    <?php if (empty($s['email']) && empty($s['phone'])): ?>—<?php endif; ?>
+                                                </td>
+                                                <td><?php echo e((string) ($s['city'] ?? '—')); ?></td>
+                                                <td>
+                                                    <?php if (isset($s['score_global']) && $s['score_global'] !== null): ?>
+                                                        <span class="badge <?php echo (float) $s['score_global'] >= 80 ? 'badge--success' : ((float) $s['score_global'] >= 60 ? 'badge--warning' : 'badge--danger'); ?>"><?php echo e(number_format((float) $s['score_global'], 1, ',', ' ')); ?> / 100</span>
+                                                    <?php else: ?>
+                                                        <span class="text-3">—</span>
+                                                    <?php endif; ?>
+                                                </td>
+                                                <td class="num">
+                                                    <a class="btn btn--sm btn--secondary" href="/suppliers/<?php echo (int) ($s['id'] ?? 0); ?>/score">Voir le score</a>
+                                                </td>
+                                            </tr>
+                                        <?php endforeach; ?>
+                                    <?php endif; ?>
+                                </tbody>
+                            </table>
                         </div>
-                        <div class="btn-group" style="margin-left: auto;">
-                            <a class="btn btn--sm btn--secondary" href="/api/export/suppliers?format=csv" title="Exporter en CSV" download>
-                                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> CSV
-                            </a>
-                            <a class="btn btn--sm btn--secondary" href="/api/export/suppliers?format=excel" title="Exporter en Excel" download>
-                                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Excel
-                            </a>
-                        </div>
-                    </div>
-                    <div class="table-wrap">
-                        <table class="table">
-                            <thead>
-                                <tr>
-                                    <th>Code</th>
-                                    <th>Raison sociale</th>
-                                    <th>Email</th>
-                                    <th>Téléphone</th>
-                                    <th>Statut</th>
-                                    <th>Score</th>
-                                    <th>Action</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <?php foreach ($suppliers as $s): ?>
-                                <tr>
-                                    <td><?php echo htmlspecialchars($s['code'] ?? '—'); ?></td>
-                                    <td><?php echo htmlspecialchars($s['name'] ?? '—'); ?></td>
-                                    <td><?php echo htmlspecialchars($s['email'] ?? '—'); ?></td>
-                                    <td><?php echo htmlspecialchars($s['phone'] ?? '—'); ?></td>
-                                    <td><?php echo htmlspecialchars($s['status'] ?? '—'); ?></td>
-                                    <td><?php echo htmlspecialchars($s['score_global'] ?? '—'); ?></td>
-                                    <td><a class="btn btn--sm btn--ghost" href="/suppliers/<?php echo (int)($s['id'] ?? 0); ?>">Détail</a></td>
-                                </tr>
-                                <?php endforeach; ?>
-                            </tbody>
-                        </table>
-                    </div>
-                    <?php if (!empty($meta)): ?>
-                        <div class="pagination">
-                            <span class="pagination__count"><?php echo (int)$meta['page']; ?>/<?php echo (int)$meta['total_pages'] ?? '0'; ?> · <?php echo (int)$meta['total']; ?> fournisseur(s)</span>
-                        </div>
-                    <?php endif; ?>
+                        <?php if ($pages > 1): ?>
+                            <div class="pagination">
+                                <span class="pagination__count">Page <?php echo $page; ?> / <?php echo $pages; ?> · <?php echo $total; ?> fournisseur(s)</span>
+                                <div class="pagination__nav">
+                                    <a class="pagination__btn" href="/suppliers?page=<?php echo max(1, $page - 1); ?><?php echo $search !== '' ? '&search=' . urlencode($search) : ''; ?>" <?php echo $page <= 1 ? 'aria-disabled="true"' : ''; ?>>Précédent</a>
+                                    <a class="pagination__btn" href="/suppliers?page=<?php echo min($pages, $page + 1); ?><?php echo $search !== '' ? '&search=' . urlencode($search) : ''; ?>" <?php echo $page >= $pages ? 'aria-disabled="true"' : ''; ?>>Suivant</a>
+                                </div>
+                            </div>
+                        <?php endif; ?>
+                    </section>
                 <?php endif; ?>
             </div>
         </main>
     </div>
+    <div class="app-scrim" data-sidebar-close hidden></div>
 </div>
-<script src="/assets/js/core/dom.js"></script>
-<script src="/assets/js/ui/menu.js"></script>
 </body>
 </html>

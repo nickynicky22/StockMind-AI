@@ -23,12 +23,13 @@ $estOk = $etat === 'OK';
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Santé applicative — StockMind AI</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🩺</text></svg>">
+    <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
     <link rel="stylesheet" href="/assets/css/tokens.css">
     <link rel="stylesheet" href="/assets/css/base.css">
     <link rel="stylesheet" href="/assets/css/layout.css">
     <link rel="stylesheet" href="/assets/css/components.css">
     <link rel="stylesheet" href="/assets/css/utilities.css">
+    <link rel="stylesheet" href="/assets/css/redesign.css">
     <?php include __DIR__ . '/../partials/theme.php'; ?>
     <style>
         .health-banner { display: flex; align-items: center; justify-content: space-between; padding: var(--sp-20); border-radius: var(--r-lg); margin-bottom: var(--sp-24); }
@@ -47,7 +48,7 @@ $estOk = $etat === 'OK';
 </head>
 <body>
 <a class="skip-link" href="#main">Aller au contenu</a>
-<div class="app" data-sidebar="compact">
+<div class="app" data-sidebar="expanded">
     <?php include __DIR__ . '/../partials/sidebar.php'; ?>
     <div class="app-main">
         <?php include __DIR__ . '/../partials/topbar.php'; ?>
@@ -59,7 +60,7 @@ $estOk = $etat === 'OK';
                         <span class="page-head__hint">Diagnostic des services, persistance, ressources système et moteur d'intelligence</span>
                     </div>
                     <div class="btn-group">
-                        <button class="btn btn--sm btn--primary" type="button" onclick="window.location.reload();">
+                        <button class="btn btn--sm btn--primary" type="button" id="btn-refresh-health">
                             <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg> Rafraîchir
                         </button>
                     </div>
@@ -146,7 +147,7 @@ $estOk = $etat === 'OK';
                         </div>
                         <div class="health-row">
                             <span class="health-row__key">Moteur IA</span>
-                            <span class="health-row__val"><?php echo \App\Core\Config::isAiConfigured() ? 'Gemini 2.5 Flash' : 'Moteur déterministe local (repli)'; ?></span>
+                            <span class="health-row__val"><?php echo \App\Core\Config::isAiConfigured() ? 'Gemini (' . htmlspecialchars(\App\Core\Config::string('GEMINI_MODEL', 'gemini-3.5-flash-lite')) . ')' : 'Moteur déterministe local (repli)'; ?></span>
                         </div>
                         <div class="health-row">
                             <span class="health-row__key">Mode de résilience</span>
@@ -165,6 +166,7 @@ $estOk = $etat === 'OK';
 <script type="module">
     import { initTheme } from '/assets/js/ui/theme.js';
     initTheme();
+    document.getElementById('btn-refresh-health')?.addEventListener('click', () => window.location.reload());
 </script>
 </body>
 </html>

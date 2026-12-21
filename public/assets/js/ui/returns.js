@@ -69,7 +69,7 @@ const esc = (value) =>
         .replaceAll("'", '&#039;');
 
 const fmtQty = (value) => Number(value ?? 0).toLocaleString('fr-FR', { maximumFractionDigits: 2 });
-const fmtMoney = (value) => Number(value ?? 0).toLocaleString('fr-FR', { style: 'currency', currency: 'EUR' });
+const fmtMoney = (value) => Number(value ?? 0).toLocaleString('fr-FR', { maximumFractionDigits: 0 }) + ' FCFA';
 const fmtDate = (value) => {
     if (!value || String(value).startsWith('0000')) return '—';
     const date = new Date(String(value).replace(' ', 'T'));
