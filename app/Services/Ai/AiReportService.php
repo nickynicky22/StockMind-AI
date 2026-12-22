@@ -125,7 +125,7 @@ final class AiReportService
     }
 
     /** Calcul d'un score de santé synthétique de la Supply Chain sur 100 */
-    private static function computeHealthScore(float $capital, int $retards, int $ruptures): int
+    public static function computeHealthScore(float $capital, int $retards, int $ruptures): int
     {
         $score = 100;
         // Pénalités de surstock

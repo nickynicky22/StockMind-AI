@@ -8,6 +8,7 @@ use App\Core\BusinessException;
 use App\Core\Config;
 use App\Core\Database;
 use App\Core\Logger;
+use App\Core\Rbac;
 use App\Services\AnalyticsService;
 
 /**
@@ -43,8 +44,8 @@ final class CopilotService
      * Traite une question utilisateur de bout en bout.
      *
      * @return array{
-     *   answer:string, intent:string, sources:array, data:array,
-     *   provider:string, model:?string, tokens:?int, latency_ms:int,
+     *   message_id:int, answer:string, intent:string, sources:array, donnees:array,
+     *   sources_donnees:array, provider:string, model:?string, tokens:?int, latency_ms:int,
      *   conversation_uuid:string, error:?string, degraded:bool
      * }
      */
@@ -76,29 +77,42 @@ final class CopilotService
         // 6) Génération de la réponse
         $error = null;
         $degraded = false;
+        $answer = '';
         $providerName = $this->provider->name();
         $modelName = null;
         $tokens = null;
 
         if ($this->provider->isConfigured()) {
-            try {
-                $messages = $this->buildMessages($history, $question);
-                $response = $this->provider->chat(
-                    $messages,
-                    $this->systemInstruction($intent),
-                    ['temperature' => 0.3, 'maxTokens' => 2048]
-                );
+            // Deux tentatives : Gemini renvoie parfois un 503 « haute demande » passager.
+            for ($tentative = 1; $tentative <= 2; $tentative++) {
+                try {
+                    $messages = $this->buildMessages($history, $question);
+                    $response = $this->provider->chat(
+                        $messages,
+                        $this->systemInstruction($intent, $groundingData['sources'] ?? []),
+                        ['temperature' => 0.3, 'maxTokens' => 2048]
+                    );
 
-                $answer = $response['text'];
-                $modelName = $response['model'];
-                $tokens = ($response['tokens_input'] ?? 0) + ($response['tokens_output'] ?? 0);
-            } catch (\Throwable $e) {
-                // Repli automatique : l'utilisateur obtient toujours une réponse
-                $error = $e->getMessage();
-                $degraded = true;
-                Logger::warning('Copilote : repli sur le moteur local', ['error' => $error]);
-                $answer = $this->localAnswer($question, $intent, $groundingData, $documents);
-                $providerName = 'moteur-local';
+                    $answer = $response['text'];
+                    $modelName = $response['model'];
+                    $tokens = ($response['tokens_input'] ?? 0) + ($response['tokens_output'] ?? 0);
+                    $error = null;
+                    $degraded = false;
+                    break;
+                } catch (\Throwable $e) {
+                    // Repli automatique : l'utilisateur obtient toujours une réponse
+                    $error = $e->getMessage();
+                    $degraded = true;
+                    Logger::warning('Copilote : repli sur le moteur local', ['error' => $error]);
+                    $answer = $this->localAnswer($question, $intent, $groundingData, $documents);
+                    $providerName = 'moteur-local';
+
+                    if ($tentative === 1 && self::isTransient($e)) {
+                        usleep(600000);
+                        continue;
+                    }
+                    break;
+                }
             }
         } else {
             $degraded = true;
@@ -151,6 +165,7 @@ final class CopilotService
                 $documents
             ),
             'donnees'   => $groundingData['resume'] ?? [],
+            'sources_donnees' => $groundingData['sources'] ?? [],
             'provider'  => $providerName,
             'model'     => $modelName,
             'tokens'    => $tokens,
@@ -205,9 +220,10 @@ final class CopilotService
     }
 
     /** Instructions système : cadre le rôle et interdit toute invention de donnée. */
-    private function systemInstruction(string $intent): string
+    private function systemInstruction(string $intent, array $sources = []): string
     {
         $company = Config::string('APP_COMPANY', Config::string('APP_NAME'));
+        $listeSources = $sources === [] ? 'non précisée' : implode(', ', $sources);
 
         return <<<TEXT
         Tu es le copilote Supply Chain de la plateforme {$company}.
@@ -234,6 +250,8 @@ final class CopilotService
         - Réponds en français.
 
         Contexte d'analyse détecté : {$intent}.
+        Sources de données lues pour cette question : {$listeSources}.
+        Quand tu cites un chiffre, indique sa source entre parenthèses (par exemple « stock actuel : 12 unités, seuil 20 »).
         TEXT;
     }
 
@@ -247,27 +265,46 @@ final class CopilotService
      */
     private function buildGroundingData(string $intent, array $scope): array
     {
+        // Périmètre du rôle : une question hors habilitation retombe sur la
+        // synthèse de stock, autorisée à tous les rôles métier.
+        $permissionsIntent = [
+            'FOURNISSEURS' => 'purchases.view', 'ACHATS' => 'purchases.view',
+            'VENTES' => 'sales.view', 'SURSTOCK' => 'stock.view',
+            'DECISION' => 'ai.decision_view', 'ENTREPOT' => 'warehouses.view',
+            'RETOURS' => 'returns.view', 'ANOMALIE' => 'ai.anomaly_view',
+            'INVENTAIRE' => 'inventory.view', 'PREVISION' => 'ai.forecast_view',
+        ];
+        if (isset($permissionsIntent[$intent]) && !Rbac::can($permissionsIntent[$intent])) {
+            $intent = 'STOCK_GLOBAL';
+        }
+
         $kpis = AnalyticsService::kpis();
         $resume = [];
         $brut = [];
+        $sources = ['products', 'stock_items', 'alerts'];
 
-        $resume['Indicateurs clés'] = [
+        $indicateurs = [
             'Valeur totale du stock'  => money($kpis['valeur_stock']),
             'Références actives'      => $kpis['references_actives'],
             'Références en rupture'   => $kpis['references_en_rupture'],
             'Références sous seuil'   => $kpis['references_sous_seuil'],
             'Références en surstock'  => $kpis['references_surstock'],
-            'Chiffre d\'affaires 30j' => money($kpis['ca_30j']),
-            'Taux de marge 30j'       => percent($kpis['taux_marge_30j']),
             'Taux de service'         => percent($kpis['taux_service']),
             'Rotation du stock'       => $kpis['rotation_stock'],
             'Couverture (jours)'      => $kpis['couverture_jours'],
             'Alertes critiques'       => $kpis['alertes_critiques'],
         ];
+        if (Rbac::can('sales.view')) {
+            $indicateurs['Chiffre d\'affaires 30j'] = money($kpis['ca_30j']);
+            $indicateurs['Taux de marge 30j'] = percent($kpis['taux_marge_30j']);
+            $sources[] = 'sales_orders';
+        }
+        $resume['Indicateurs clés'] = $indicateurs;
 
         switch ($intent) {
             case 'RISQUE_RUPTURE':
             case 'REAPPRO':
+                $sources = array_merge($sources, ['v_stock_availability', 'sales_order_lines', 'suppliers']);
                 $risks = array_slice(AnalyticsService::stockoutRisk(25), 0, 20);
                 $brut['risque_rupture'] = $risks;
                 $resume['Produits les plus exposés au risque de rupture'] = array_map(
@@ -305,6 +342,7 @@ final class CopilotService
                 break;
 
             case 'FOURNISSEURS':
+                $sources = array_merge($sources, ['suppliers', 'purchase_orders']);
                 $suppliers = $this->supplierPerformance();
                 $brut['fournisseurs'] = $suppliers;
                 $resume['Performance des fournisseurs'] = array_map(
@@ -341,6 +379,7 @@ final class CopilotService
                 break;
 
             case 'VENTES':
+                $sources = array_merge($sources, ['sales_order_lines', 'customers']);
                 $brut['top_produits'] = AnalyticsService::topProducts('ca', 90, 12);
                 $resume['Meilleurs produits par chiffre d\'affaires (90 j)'] = array_map(
                     static fn (array $p): array => [
@@ -373,6 +412,7 @@ final class CopilotService
                 break;
 
             case 'ANOMALIE':
+                $sources = array_merge($sources, ['anomaly_detections']);
                 $brut['anomalies'] = Database::select(
                     "SELECT a.reference, a.anomaly_type, a.title, a.severity, a.status,
                             a.detected_value, a.expected_value, a.deviation_pct, a.detected_at,
@@ -392,6 +432,7 @@ final class CopilotService
                 break;
 
             case 'ENTREPOT':
+                $sources = array_merge($sources, ['warehouses']);
                 $brut['entrepots'] = AnalyticsService::stockByWarehouse();
                 $brut['performance'] = AnalyticsService::warehousePerformance();
                 $resume['Occupation et valeur par entrepôt'] = array_map(
@@ -445,6 +486,7 @@ final class CopilotService
                 break;
 
             case 'PREVISION':
+                $sources = array_merge($sources, ['demand_forecasts']);
                 $brut['previsions'] = Database::select(
                     "SELECT p.sku, p.name, SUM(f.forecast_qty) AS qty_prevue, AVG(f.confidence) AS confiance,
                             MIN(f.forecast_date) AS du, MAX(f.forecast_date) AS au
@@ -470,7 +512,24 @@ final class CopilotService
                 break;
         }
 
-        return ['resume' => $resume, 'brut' => $brut];
+        return [
+            'resume'  => $resume,
+            'brut'    => $brut,
+            'sources' => array_values(array_unique($sources)),
+        ];
+    }
+
+    /** Panne passagère du fournisseur (surcharge, quota momentané) ? */
+    private static function isTransient(\Throwable $e): bool
+    {
+        $message = mb_strtolower($e->getMessage());
+
+        return str_contains($message, 'high demand')
+            || str_contains($message, 'temporar')
+            || str_contains($message, 'unavailable')
+            || str_contains($message, 'rate limit')
+            || str_contains($message, '429')
+            || str_contains($message, '503');
     }
 
     private function supplierPerformance(): array
@@ -683,6 +742,14 @@ final class CopilotService
                               . '2. Vérifier les indicateurs de rotation et de couverture.' . "\n"
                               . '3. Lancer une analyse d\'anomalies si un écart semble inexpliqué.',
         };
+
+        if (($grounding['sources'] ?? []) !== []) {
+            $lines[] = '';
+            $lines[] = '## Sources de données';
+            foreach ($grounding['sources'] as $source) {
+                $lines[] = '- ' . $source;
+            }
+        }
 
         if ($documents !== []) {
             $lines[] = '';

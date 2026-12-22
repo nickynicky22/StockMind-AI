@@ -23,25 +23,48 @@ analytique et intelligence artificielle.
 | Tableau de bord | Copilote IA |
 | --- | --- |
 | ![Tableau de bord](docs/screenshots/dashboard.png) | ![Copilote IA](docs/screenshots/copilot.png) |
+| **Briefing IA du jour** | **Explication d'un graphique** |
+| ![Briefing IA](docs/screenshots/briefing-ia.png) | ![Explication IA](docs/screenshots/explain-ia.png) |
 | **Rapport stratégique IA** | **Santé applicative** |
 | ![Rapport IA](docs/screenshots/report-ia.png) | ![Santé](docs/screenshots/health.png) |
 
-Autres captures dans `docs/screenshots/` : stock, achats, ventes, WMS,
-recommandations IA, alertes, utilisateurs, documents.
+Autres captures dans `docs/screenshots/` : fiche produit avec conseils IA
+(`product-ia.png`), thème sombre (`dashboard-dark.png`, `explain-dark.png`),
+mobile (`dashboard-mobile.png`, `briefing-mobile.png`, `product-mobile-dark.png`),
+stock, achats, ventes, WMS, recommandations IA, alertes, utilisateurs, documents.
 
 ### Fonctionnalités IA
 
 | Fonction | Écran | Comportement |
 | --- | --- | --- |
-| Copilote conversationnel | `/ai/copilot` | Question en langage naturel, réponse construite à partir des données réelles (KPI, stocks, risques) ; Gemini ou moteur local |
+| Copilote conversationnel | `/ai/copilot` | Question en langage naturel, historique, réponse construite sur les données réelles et la documentation interne ; sources affichées |
+| Explication des graphiques | Tableau de bord, `/reports/ai` | Bouton « ✦ Expliquer » : ce que montre le graphique, la tendance, les causes probables, les actions, avec les chiffres et leur source |
+| Briefing quotidien | Tableau de bord, copilote | 5 à 8 points clés du jour (alertes, ruptures, retards, KPI), synthèse rédigée par Gemini |
+| Suggestions proactives | Tableau de bord, fiche produit | Actions prioritaires avec lien direct vers la page concernée |
 | Recommandations | `/ai/recommendations` | Suggestions justifiées, avec confiance et impact estimé ; les actions à fort impact créent une décision à valider |
 | Rapport stratégique | `/reports/ai` | Rapport exécutif sur les stocks immobilisés, les retards fournisseurs et les ruptures probables |
-| Prévisions et anomalies | `/forecasts`, `/anomalies` | Prévision de demande, détection d'anomalies, cycle d'investigation |
-| Simulations | `/ai/simulations` | Scénarios *what-if* et comparaison côte à côte |
+| Prévisions et anomalies | `/forecasts`, `/risks`, `/anomalies` | Jours de stock restants, prévision de demande, détection d'anomalies, cycle d'investigation |
+| Simulations | `/ai/simulations` | Scénarios *what-if* (demande, délai fournisseur) et comparaison côte à côte |
+| Export de l'analyse | `/reports/ai` | Rapport texte, PDF et impression |
 | Santé de l'IA | `/health` | Fournisseur actif, modèle et dernier contrôle |
 
 Sans clé Gemini, ces écrans restent utilisables : un moteur analytique local
 prend le relais, et l'écran de santé le signale.
+
+### Comment l'IA lit les données
+
+L'IA n'a jamais de SQL libre. Elle appelle des outils de données en lecture
+seule (produits, stock, mouvements, achats, fournisseurs, ventes, entrepôts,
+alertes, utilisateurs, anomalies), chacun protégé par une permission. Chaque
+réponse chiffrée cite la date et la source (« stock actuel : 12 unités,
+seuil 20 »). Si une donnée manque, l'IA le dit. Un magasinier n'obtient pas les
+données réservées à la direction.
+
+Garde-fous : délai borné, deux tentatives sur erreur passagère, limitation à
+20 demandes par minute et par utilisateur, repli local calculé sur les données
+quand Gemini est indisponible.
+
+Détail complet : [`docs/IA.md`](docs/IA.md).
 
 ---
 
@@ -132,7 +155,7 @@ php cli/test-perf.php       # temps de réponse et robustesse                (12
 php cli/screens.php         # 66 écrans : 200 ADMIN, 401 anonyme, 403 par rôle
 php cli/migrate.php --check # aucune migration en attente
 composer install            # outillage de test uniquement (PHPUnit)
-./vendor/bin/phpunit        # tests unitaires et d'intégration              (95 tests, 233 assertions)
+./vendor/bin/phpunit        # tests unitaires et d'intégration              (118 tests, 290 assertions)
 ```
 
 ### Qualité du code
@@ -254,7 +277,7 @@ app/
 │       ├── CopilotService.php   Copilote : intention, RAG, réponse
 │       └── IntelligenceEngine.php Moteur local : recommandations, décisions
 ├── Seeders/              Jeu de démonstration (référentiels, réseau, opérations)
-└── routes.php            316 routes déclarées avec leur permission requise
+└── routes.php            322 routes déclarées avec leur permission requise
 
 bootstrap/    Autoloader PSR-4 maison + amorçage commun (web et CLI)
 cli/          install.php, smoke-test.php, test-services.php, e2e.php
@@ -309,7 +332,7 @@ ne peut pas être promis à un client.
 ## 5. API REST
 
 - **Base** : `/api`
-- **Catalogue** : `GET /api/docs` décrit les 241 routes API (méthode, chemin,
+- **Catalogue** : `GET /api/docs` décrit les 247 routes API (méthode, chemin,
   permission requise) depuis le routeur lui-même — cette description ne peut
   donc pas dériver du code. C'est le point de départ d'une future OpenAPI.
 - **Authentification** : cookie de session `HttpOnly` + `SameSite=Lax`
@@ -437,7 +460,7 @@ impact élevé créent une décision soumise à validation humaine.
 | 2 — Backend PHP (architecture, RBAC, règles métier, API) | Terminée |
 | 3 — Intelligence artificielle (fournisseur Gemini isolé, moteur local) | Terminée |
 | 4 — Frontend (interfaces, formulaires, tableaux, graphiques Chart.js) | Terminée — 66 écrans, cycle d'anomalie complet, comparaison de scénarios, thème partagé |
-| 5 — Intégration et qualité (parcours complets, sécurité, documentation) | Terminée — 7 suites, 66 écrans, 12/12 · 36/36 · 141 · 37 · 12 · 66/66 · 95 tests |
+| 5 — Intégration et qualité (parcours complets, sécurité, documentation) | Terminée — 7 suites, 66 écrans, 12/12 · 36/36 · 141 · 37 · 12 · 66/66 · 118 tests |
 | 6 — Modèles d'IA propriétaires (Python) et déploiement | À venir |
 
 Compatibilité SGBD vérifiée : import des deux scripts SQL et suites complètes

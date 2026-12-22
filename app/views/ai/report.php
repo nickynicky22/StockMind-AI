@@ -31,6 +31,7 @@ $scope               = 'Rapport IA Supply Chain';
     <link rel="stylesheet" href="/assets/css/utilities.css">
     <link rel="stylesheet" href="/assets/css/redesign.css">
     <link rel="stylesheet" href="/assets/css/page-table.css">
+    <link rel="stylesheet" href="/assets/css/ai-insights.css">
     <style>
         .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--sp-16); margin-bottom: var(--sp-24); }
         .kpi-card { background: var(--surface-1); border: 1px solid var(--border-subtle); border-radius: var(--r-lg); padding: var(--sp-16); display: flex; flex-direction: column; gap: var(--sp-6); }
@@ -77,6 +78,8 @@ $scope               = 'Rapport IA Supply Chain';
                         <button class="btn btn--sm btn--secondary" type="button" id="btn-print-report">
                             <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg> Imprimer / PDF
                         </button>
+                        <a class="btn btn--sm btn--secondary" href="/api/ai/briefing/export?format=md" download>Télécharger l'analyse (.md)</a>
+                        <a class="btn btn--sm btn--secondary" href="/api/ai/briefing/export?format=pdf">Télécharger l'analyse (PDF)</a>
                     </div>
                 </div>
 
@@ -86,6 +89,7 @@ $scope               = 'Rapport IA Supply Chain';
                             <?php echo money((float) ($metrics['capital_immobilise'] ?? 0)); ?>
                         </span>
                         <span class="kpi-card__lbl">Capital immobilisé (Surstock)</span>
+                        <button class="ai-explain" type="button" data-ai-explain="capital_immobilise" data-ai-label="Capital immobilisé en surstock">✦ Expliquer</button>
                     </div>
                     <div class="kpi-card">
                         <span class="kpi-card__val" style="color: var(--state-danger, #dc2626);">
@@ -93,18 +97,21 @@ $scope               = 'Rapport IA Supply Chain';
                             <span class="text-13" style="font-weight: normal; color: var(--text-3);">(<?php echo money((float) ($metrics['montant_commandes_retard'] ?? 0)); ?>)</span>
                         </span>
                         <span class="kpi-card__lbl">Commandes fournisseurs en retard</span>
+                        <button class="ai-explain" type="button" data-ai-explain="commandes_retard" data-ai-label="Commandes fournisseurs en retard">✦ Expliquer</button>
                     </div>
                     <div class="kpi-card">
                         <span class="kpi-card__val" style="color: var(--state-danger, #dc2626);">
                             <?php echo (int) ($metrics['ruptures_probables'] ?? 0); ?>
                         </span>
                         <span class="kpi-card__lbl">Ruptures probables (30 j)</span>
+                        <button class="ai-explain" type="button" data-ai-explain="ruptures_probables" data-ai-label="Ruptures probables">✦ Expliquer</button>
                     </div>
                     <div class="kpi-card">
                         <span class="kpi-card__val" style="color: var(--c-primary-600);">
                             <?php echo (int) ($metrics['score_sante_supply'] ?? 80); ?> / 100
                         </span>
                         <span class="kpi-card__lbl">Score de santé Supply Chain</span>
+                        <button class="ai-explain" type="button" data-ai-explain="score_sante" data-ai-label="Score de santé Supply Chain">✦ Expliquer</button>
                     </div>
                 </div>
 
@@ -235,7 +242,9 @@ $scope               = 'Rapport IA Supply Chain';
 <script type="module" src="/assets/js/core/format.js"></script>
 <script type="module">
     import { initTheme } from '/assets/js/ui/theme.js';
+    import { initAiInsights } from '/assets/js/ui/ai-insights.js';
     initTheme();
+    initAiInsights();
 
     document.getElementById('btn-print-report')?.addEventListener('click', () => window.print());
 

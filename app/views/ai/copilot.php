@@ -43,6 +43,7 @@ $suggestions = [
     <link rel="stylesheet" href="/assets/css/utilities.css">
     <link rel="stylesheet" href="/assets/css/redesign.css">
     <link rel="stylesheet" href="/assets/css/page-copilot.css">
+    <link rel="stylesheet" href="/assets/css/ai-insights.css">
 </head>
 <body>
 <a class="skip-link" href="#main">Aller au contenu</a>
@@ -61,6 +62,7 @@ $suggestions = [
                     <aside class="copilot-aside">
                         <p class="copilot-aside__title">Historique</p>
                         <button class="btn btn--sm btn--primary" type="button" id="copilot-new">Nouvelle conversation</button>
+                        <button class="btn btn--sm btn--ai" type="button" data-ai-briefing>Briefing du jour</button>
                         <ul class="copilot-conversations" id="copilot-conversations"></ul>
                     </aside>
 
@@ -113,8 +115,10 @@ $suggestions = [
 <script type="module">
     import { initTheme } from '/assets/js/ui/theme.js';
     import { initCopilot } from '/assets/js/ui/copilot.js';
+    import { initAiInsights } from '/assets/js/ui/ai-insights.js';
 
     initTheme();
+    initAiInsights();
     
     initCopilot();
 </script>

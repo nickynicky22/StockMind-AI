@@ -95,6 +95,18 @@ function rendreMessage(message) {
         bloc.appendChild(panneau);
     }
 
+    // Sources de données réelles utilisées pour répondre
+    if (Array.isArray(message.sources_donnees) && message.sources_donnees.length > 0) {
+        const donnees = el('div', 'copilot-sources');
+        donnees.appendChild(el('p', 'copilot-sources__title', 'Données de l\'entreprise lues'));
+        const liste = el('ul');
+        message.sources_donnees.forEach((source) => {
+            liste.appendChild(el('li', 'copilot-source__excerpt', String(source)));
+        });
+        donnees.appendChild(liste);
+        bloc.appendChild(donnees);
+    }
+
     // Métadonnées et notation
     const outils = el('div', 'copilot-tools');
 
@@ -255,6 +267,7 @@ async function demander(question) {
             role: 'assistant',
             content: donnees.answer ?? '(réponse vide)',
             sources: donnees.sources ?? [],
+            sources_donnees: donnees.sources_donnees ?? [],
             intent: donnees.intent ?? null,
             model: donnees.model ?? null,
             latency_ms: donnees.latency_ms ?? null,

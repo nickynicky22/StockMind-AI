@@ -223,6 +223,12 @@ $router->get('/dashboard', static function (Request $request) use ($render, $pre
         ];
     }
 
+    try {
+        $suggestionsIa = (new \App\Services\Ai\DailyBriefingService())->suggestions(4);
+    } catch (\Throwable) {
+        $suggestionsIa = [];
+    }
+
     $donneesPage = [
         'kpis' => [
             'stock_value'      => $valeurCourante,
@@ -245,6 +251,7 @@ $router->get('/dashboard', static function (Request $request) use ($render, $pre
             'donnees'  => $donnees,
         ],
         'ia' => ['recommandations' => $recommandations],
+        'suggestions' => $suggestionsIa,
         'risques'  => [],
         'entrepots' => [],
         // Série brute consommée par le graphique (charts.js).
@@ -1445,6 +1452,16 @@ $router->post('/api/ai/copilot/ask', [IntelligenceController::class, 'copilotAsk
 $router->get('/api/ai/copilot/conversations', [IntelligenceController::class, 'copilotConversations'], 'ai.copilot', 'ai.copilot.conversations');
 $router->get('/api/ai/copilot/conversations/{uuid}', [IntelligenceController::class, 'copilotMessages'], 'ai.copilot', 'ai.copilot.messages');
 $router->post('/api/ai/copilot/messages/{id}/rate', [IntelligenceController::class, 'rateMessage'], 'ai.copilot', 'ai.copilot.rate');
+
+// --- IA connectée aux données : explications, briefing, suggestions --------
+// Chaque route vérifie sa permission ; les outils de données appliquent en plus
+// le périmètre du rôle (un magasinier n'obtient pas les données de direction).
+$router->get('/api/ai/charts', [IntelligenceController::class, 'charts'], 'ai.copilot', 'ai.charts');
+$router->post('/api/ai/explain', [IntelligenceController::class, 'explainChart'], 'ai.copilot', 'ai.explain');
+$router->post('/api/ai/briefing', [IntelligenceController::class, 'briefing'], 'ai.copilot', 'ai.briefing');
+$router->get('/api/ai/briefing/export', [IntelligenceController::class, 'briefingExport'], 'ai.copilot', 'ai.briefing.export');
+$router->get('/api/ai/suggestions', [IntelligenceController::class, 'suggestions'], 'ai.copilot', 'ai.suggestions');
+$router->get('/api/ai/products/{id}/advice', [IntelligenceController::class, 'productAdvice'], 'products.view', 'ai.product.advice');
 
 // --- Documents ------------------------------------------------------
 $router->get('/api/documents', [IntelligenceController::class, 'documents'], 'documents.view', 'documents.index');

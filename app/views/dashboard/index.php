@@ -42,6 +42,7 @@ $dateJour = date('d/m/Y');
     <link rel="stylesheet" href="/assets/css/components.css">
     <link rel="stylesheet" href="/assets/css/utilities.css">
     <link rel="stylesheet" href="/assets/css/redesign.css">
+    <link rel="stylesheet" href="/assets/css/ai-insights.css">
 </head>
 <body>
 <a class="skip-link" href="#main">Aller au contenu</a>
@@ -76,6 +77,10 @@ $dateJour = date('d/m/Y');
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                             Exporter
                         </a>
+                        <button class="btn btn--sm btn--ai" type="button" data-ai-briefing>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4L4.2 7.7l5.4-.8z"/></svg>
+                            Briefing IA du jour
+                        </button>
                         <?php if ($can('sales.create')): ?>
                             <a class="btn btn--primary btn--sm" href="/sales?new=1">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
@@ -108,6 +113,7 @@ $dateJour = date('d/m/Y');
                                 <?php echo $variation >= 0 ? '+' : ''; ?><?php echo number_format($variation, 1, ',', ' '); ?> % sur <?php echo (int) $periode; ?> j
                             </span>
                             <span class="text-3"><?php echo $totalRefs; ?> réf. actives</span>
+                            <button class="ai-explain" type="button" data-ai-explain="stock_value" data-ai-label="Valeur du stock">✦ Expliquer</button>
                         </div>
                     </article>
 
@@ -124,6 +130,7 @@ $dateJour = date('d/m/Y');
                         <div class="kpi-card__footer">
                             <a class="text-link" style="color: var(--text-link); font-weight: 600;" href="/stock">Voir le stock</a>
                             <span class="text-3"><?php echo (int) ($data['alertes_critiques'] ?? 0); ?> alerte(s) critique(s)</span>
+                            <button class="ai-explain" type="button" data-ai-explain="ruptures" data-ai-label="Ruptures de stock">✦ Expliquer</button>
                         </div>
                     </article>
 
@@ -140,6 +147,7 @@ $dateJour = date('d/m/Y');
                         <div class="kpi-card__footer">
                             <a href="/products" style="color: var(--text-link); font-weight: 600;">À réapprovisionner</a>
                             <a href="/purchases" style="color: var(--text-link); font-weight: 600;">Créer un achat</a>
+                            <button class="ai-explain" type="button" data-ai-explain="sous_seuil" data-ai-label="Sous le seuil minimum">✦ Expliquer</button>
                         </div>
                     </article>
 
@@ -156,18 +164,50 @@ $dateJour = date('d/m/Y');
                         <div class="kpi-card__footer">
                             <span class="text-3">Commandes servies</span>
                             <a href="/analytics" style="color: var(--text-link); font-weight: 600;">Analyser</a>
+                            <button class="ai-explain" type="button" data-ai-explain="taux_service" data-ai-label="Taux de service">✦ Expliquer</button>
                         </div>
                     </article>
                 </div>
 
-                <div class="grid" style="grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 16px; align-items: start; margin-bottom: 24px;">
+                <?php if (!empty($data['suggestions'])): ?>
+                    <section class="panel mb-24" aria-labelledby="ai-suggest-title">
+                        <div class="panel__header">
+                            <h2 class="panel__title" id="ai-suggest-title">
+                                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4L4.2 7.7l5.4-.8z"/></svg>
+                                Suggestions de l'IA
+                            </h2>
+                            <button class="btn btn--sm btn--ai" type="button" data-ai-briefing>Briefing complet</button>
+                        </div>
+                        <div class="panel__body">
+                            <div class="ai-suggestions">
+                                <?php foreach ($data['suggestions'] as $suggestion): ?>
+                                    <div class="ai-suggestion ai-suggestion--<?php echo e((string) ($suggestion['niveau'] ?? 'INFO')); ?>">
+                                        <div class="ai-suggestion__main">
+                                            <p class="ai-suggestion__title"><?php echo e((string) ($suggestion['titre'] ?? '')); ?></p>
+                                            <p class="ai-suggestion__detail"><?php echo e((string) ($suggestion['detail'] ?? '')); ?></p>
+                                        </div>
+                                        <div class="text-right">
+                                            <span class="ai-suggestion__level"><?php echo e((string) ($suggestion['niveau'] ?? 'INFO')); ?></span><br>
+                                            <a class="text-link" style="color: var(--text-link); font-weight: 600; font-size: 12.5px;" href="<?php echo e((string) ($suggestion['lien'] ?? '#')); ?>"><?php echo e((string) ($suggestion['libelle_lien'] ?? 'Ouvrir')); ?></a>
+                                        </div>
+                                    </div>
+                                <?php endforeach; ?>
+                            </div>
+                        </div>
+                    </section>
+                <?php endif; ?>
+
+                <div class="grid dashboard-split" style="gap: 16px; align-items: start; margin-bottom: 24px;">
                     <section class="panel" aria-labelledby="trend-title">
                         <div class="panel__header">
                             <h2 class="panel__title" id="trend-title">
                                 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 16l4-4 4 4 5-6"/></svg>
                                 Évolution de la valeur du stock
                             </h2>
-                            <span class="badge badge--neutral"><?php echo (int) $periode; ?> derniers jours</span>
+                            <div class="flex items-center gap-8">
+                                <span class="badge badge--neutral"><?php echo (int) $periode; ?> derniers jours</span>
+                                <button class="ai-explain" type="button" data-ai-explain="stock_value" data-ai-label="Évolution de la valeur du stock">✦ Expliquer</button>
+                            </div>
                         </div>
                         <div class="chart-panel__canvas" id="trend-chart"></div>
                         <div class="panel__footer flex items-center justify-between" style="flex-wrap: wrap; gap: 12px;">
@@ -306,6 +346,9 @@ $dateJour = date('d/m/Y');
 <script src="/assets/js/vendor/chart.umd.js"></script>
 <script type="module">
     import { renderDashboard } from '/assets/js/ui/charts.js';
+    import { initAiInsights } from '/assets/js/ui/ai-insights.js';
+
+    initAiInsights();
 
     const pane = document.getElementById('trend-chart');
     const trend = window.__SM_TREND__ || {};

@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace App\Modules;
 
 use App\Core\AlertEngine;
+use App\Core\AiGuard;
 use App\Core\Audit;
 use App\Core\Auth;
 use App\Core\Concerns\PaginatesSql;
@@ -13,7 +14,11 @@ use App\Core\Database;
 use App\Core\EventBus;
 use App\Core\Request;
 use App\Core\Response;
+use App\Services\Ai\AiDataTools;
+use App\Services\Ai\AiExplainService;
+use App\Services\Ai\AiExportService;
 use App\Services\Ai\CopilotService;
+use App\Services\Ai\DailyBriefingService;
 use App\Services\Ai\IntelligenceEngine;
 use App\Services\AnalyticsService;
 
@@ -517,6 +522,176 @@ final class IntelligenceController extends Controller
         return $ok
             ? Response::success(null, 'Merci pour votre retour.')
             : Response::notFound('Message introuvable.');
+    }
+
+    /* ================================================================== *
+     *  EXPLICATION DES GRAPHIQUES, BRIEFING ET SUGGESTIONS
+     * ================================================================== */
+
+    /** GET /api/ai/charts — graphiques explicables par le rôle courant */
+    public function charts(Request $request): Response
+    {
+        return Response::success(['charts' => (new AiExplainService())->charts()]);
+    }
+
+    /**
+     * POST /api/ai/explain — explication d'un graphique à partir des données réelles.
+     * Corps : { chart: "stock_value" }
+     */
+    public function explainChart(Request $request): Response
+    {
+        [$ok, $data] = $this->validate($request, [
+            'chart' => 'required|string|max:60',
+        ], ['chart' => 'graphique']);
+        if (!$ok) {
+            return $data;
+        }
+
+        $attente = AiGuard::attempt('explain', Auth::id(), max(1, Config::int('AI_RATE_LIMIT_MAX', 20)), 60);
+        if ($attente !== null) {
+            return Response::error(
+                'AI_RATE_LIMITED',
+                "Trop de demandes d'explication en peu de temps. Réessayez dans {$attente} seconde(s).",
+                429
+            );
+        }
+        AiGuard::cleanup();
+
+        try {
+            return Response::success((new AiExplainService())->explain((string) $data['chart']));
+        } catch (\App\Core\BusinessException $e) {
+            return Response::error('INVALID_CHART', $e->getMessage(), 422);
+        } catch (\Throwable $e) {
+            return Response::error('AI_UNAVAILABLE', AiGuard::friendlyError($e), 503);
+        }
+    }
+
+    /** POST /api/ai/briefing — briefing quotidien (5 à 8 points) */
+    public function briefing(Request $request): Response
+    {
+        $attente = AiGuard::attempt('briefing', Auth::id(), max(1, Config::int('AI_RATE_LIMIT_MAX', 20)), 60);
+        if ($attente !== null) {
+            return Response::error(
+                'AI_RATE_LIMITED',
+                "Trop de demandes de briefing en peu de temps. Réessayez dans {$attente} seconde(s).",
+                429
+            );
+        }
+        AiGuard::cleanup();
+
+        $avecIa = !filter_var($request->input('local_only', false), FILTER_VALIDATE_BOOLEAN);
+
+        try {
+            return Response::success((new DailyBriefingService())->build($avecIa));
+        } catch (\Throwable $e) {
+            return Response::error('AI_UNAVAILABLE', AiGuard::friendlyError($e), 503);
+        }
+    }
+
+    /** GET /api/ai/briefing/export?format=md|pdf — rapport texte ou PDF */
+    public function briefingExport(Request $request): Response
+    {
+        $briefing = (new DailyBriefingService())->build(false);
+        $format = strtolower((string) $request->query('format', 'md'));
+
+        if ($format === 'pdf') {
+            return AiExportService::briefingPdf($briefing);
+        }
+
+        return AiExportService::briefingText($briefing);
+    }
+
+    /** GET /api/ai/suggestions — suggestions proactives avec lien d'action */
+    public function suggestions(Request $request): Response
+    {
+        $limit = max(1, min($request->queryInt('limit', 4), 8));
+        return Response::success(['suggestions' => (new DailyBriefingService())->suggestions($limit)]);
+    }
+
+    /**
+     * GET /api/ai/products/{id}/advice — conseils IA d'une fiche produit.
+     * Calcul local instantané : stock, seuil, consommation, risque, actions.
+     */
+    public function productAdvice(Request $request, string $id): Response
+    {
+        $productId = (int) $id;
+        $produit = Database::selectOne(
+            "SELECT p.id, p.sku, p.name, p.min_stock, p.safety_stock, p.reorder_point, p.abc_xyz_class,
+                    p.is_active, c.name AS category
+               FROM products p
+               LEFT JOIN categories c ON c.id = p.category_id
+              WHERE p.id = :id AND p.deleted_at IS NULL",
+            [':id' => $productId]
+        );
+
+        if ($produit === null) {
+            return Response::notFound('Produit introuvable.');
+        }
+
+        $stock = Database::selectOne(
+            "SELECT COALESCE(SUM(qty_on_hand), 0) AS qty_on_hand,
+                    COALESCE(SUM(qty_reserved), 0) AS qty_reserved,
+                    COALESCE(SUM(qty_blocked), 0) AS qty_blocked,
+                    COALESCE(SUM(qty_on_hand - qty_reserved - qty_blocked), 0) AS qty_disponible,
+                    COALESCE(SUM((qty_on_hand - qty_reserved - qty_blocked) * unit_cost), 0) AS valeur
+               FROM stock_items WHERE product_id = :pid",
+            [':pid' => $productId]
+        ) ?? [];
+
+        $ventes = Database::selectOne(
+            "SELECT COALESCE(SUM(sol.qty_ordered), 0) AS quantite
+               FROM sales_order_lines sol
+               JOIN sales_orders so ON so.id = sol.sales_order_id
+              WHERE sol.product_id = :pid
+                AND so.status NOT IN ('CANCELLED','DRAFT')
+                AND so.order_date >= DATE_SUB(CURDATE(), INTERVAL 90 DAY)",
+            [':pid' => $productId]
+        ) ?? [];
+
+        $disponible = (float) ($stock['qty_disponible'] ?? 0);
+        $consoJour = round(((float) ($ventes['quantite'] ?? 0)) / 90, 2);
+        $couverture = $consoJour > 0 ? round($disponible / $consoJour, 1) : null;
+        $seuil = (float) ($produit['min_stock'] ?? 0);
+
+        $suggestions = [];
+        if ($disponible <= 0) {
+            $suggestions[] = ['niveau' => 'CRITIQUE', 'texte' => 'Stock disponible nul. Créer une demande d\'achat immédiatement.', 'lien' => '/purchases?new=1', 'libelle' => 'Créer un achat'];
+        } elseif ($seuil > 0 && $disponible < $seuil) {
+            $suggestions[] = ['niveau' => 'HAUT', 'texte' => 'Stock disponible ' . qty($disponible) . ' sous le seuil de ' . qty($seuil) . '. Prévoir un réapprovisionnement.', 'lien' => '/purchases?new=1', 'libelle' => 'Créer un achat'];
+        }
+
+        if ($couverture !== null && $couverture < 15) {
+            $suggestions[] = ['niveau' => 'HAUT', 'texte' => 'Couverture faible : ' . number_format($couverture, 1, ',', ' ') . ' jours au rythme de vente actuel (' . number_format($consoJour, 2, ',', ' ') . ' unité/jour).', 'lien' => '/forecasts', 'libelle' => 'Voir les prévisions'];
+        } elseif ($couverture !== null && $couverture > 180) {
+            $suggestions[] = ['niveau' => 'MOYEN', 'texte' => 'Couverture élevée : ' . number_format($couverture, 0, ',', ' ') . ' jours. Le stock immobilise ' . money((float) ($stock['valeur'] ?? 0)) . '.', 'lien' => '/risks', 'libelle' => 'Analyser le surstock'];
+        }
+
+        if ($suggestions === []) {
+            $suggestions[] = ['niveau' => 'INFO', 'texte' => 'Situation normale : stock au-dessus du seuil et couverture cohérente avec les ventes des 90 derniers jours.', 'lien' => '/stock', 'libelle' => 'Voir le stock'];
+        }
+
+        return Response::success([
+            'produit' => [
+                'id'         => (int) $produit['id'],
+                'sku'        => (string) $produit['sku'],
+                'nom'        => (string) $produit['name'],
+                'categorie'  => (string) ($produit['category'] ?? ''),
+                'classe'     => (string) ($produit['abc_xyz_class'] ?? ''),
+                'seuil_min'  => $seuil,
+            ],
+            'chiffres' => [
+                'stock_disponible'          => $disponible,
+                'stock_reserve'             => (float) ($stock['qty_reserved'] ?? 0),
+                'stock_bloque'              => (float) ($stock['qty_blocked'] ?? 0),
+                'valeur_stock'              => (float) ($stock['valeur'] ?? 0),
+                'ventes_90_jours'           => (float) ($ventes['quantite'] ?? 0),
+                'consommation_journaliere'  => $consoJour,
+                'couverture_jours'          => $couverture,
+                'date_du_jour'              => date('Y-m-d'),
+            ],
+            'sources'     => ['products', 'stock_items', 'sales_order_lines'],
+            'suggestions' => $suggestions,
+        ]);
     }
 
     /* ================================================================== *

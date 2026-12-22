@@ -36,6 +36,7 @@ $titre      = $estEdition ? 'Modifier le produit' : 'Nouveau produit';
     <link rel="stylesheet" href="/assets/css/components.css">
     <link rel="stylesheet" href="/assets/css/utilities.css">
     <link rel="stylesheet" href="/assets/css/redesign.css">
+    <link rel="stylesheet" href="/assets/css/ai-insights.css">
     <style>
         .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: var(--sp-16) var(--sp-24); }
         .field { display: flex; flex-direction: column; gap: var(--sp-4); }
@@ -80,6 +81,17 @@ $titre      = $estEdition ? 'Modifier le produit' : 'Nouveau produit';
                     <div class="error-summary" role="alert">Produit introuvable. <a href="/products">Retour à la liste</a></div>
                 <?php elseif ($state === 'error'): ?>
                     <div class="error-summary" role="alert"><?php echo htmlspecialchars((string) ($error['message'] ?? 'Une erreur est survenue.')); ?></div>
+                <?php endif; ?>
+
+                <?php if ($estEdition): ?>
+                    <section class="panel mb-16" aria-labelledby="ai-product-title">
+                        <div class="panel__header">
+                            <h2 class="panel__title" id="ai-product-title">Conseils IA sur ce produit</h2>
+                        </div>
+                        <div class="panel__body" data-ai-advice="<?php echo (int) $product['id']; ?>">
+                            <p class="text-3">Analyse en cours…</p>
+                        </div>
+                    </section>
                 <?php endif; ?>
 
                 <div class="error-summary" id="form-errors" role="alert" tabindex="-1" hidden></div>
@@ -298,6 +310,10 @@ $titre      = $estEdition ? 'Modifier le produit' : 'Nouveau produit';
     formulaire.addEventListener('input', () => {
         document.getElementById('form-note').textContent = 'Modifications non enregistrées.';
     });
+</script>
+<script type="module">
+    import { initAiInsights } from '/assets/js/ui/ai-insights.js';
+    initAiInsights();
 </script>
 </body>
 </html>

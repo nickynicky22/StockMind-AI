@@ -55,6 +55,35 @@ final class PdfReportService
         ]);
     }
 
+    /**
+     * Document générique : mêmes blocs que les rapports de tableau de bord
+     * (titre, sous-titre, KPI, alertes, tableaux). Utilisé pour exporter une
+     * analyse IA en PDF.
+     *
+     * @param array<string,mixed> $donnees
+     */
+    public static function document(array $donnees, string $code, string $label): Response
+    {
+        $rapport = new self();
+        $pdf = $rapport->construire($donnees, $label);
+
+        Audit::log(
+            'EXPORT', 'ai_document', $code,
+            'Export PDF : ' . $label,
+            'general', 'INFO', null, null,
+            ['format' => 'pdf', 'rapport' => $code]
+        );
+
+        $nom = 'stockmind-' . preg_replace('/[^a-z0-9-]+/', '-', $code) . '-' . date('Ymd') . '.pdf';
+
+        return new Response(200, $pdf, [
+            'Content-Type'           => 'application/pdf',
+            'Content-Disposition'    => 'attachment; filename="' . $nom . '"',
+            'Cache-Control'          => 'no-store, no-cache, must-revalidate',
+            'X-Content-Type-Options' => 'nosniff',
+        ]);
+    }
+
     /** @param array<string,mixed> $donnees */
     private function construire(array $donnees, string $label): string
     {
