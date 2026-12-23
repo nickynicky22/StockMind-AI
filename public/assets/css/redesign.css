@@ -1804,3 +1804,89 @@ html[data-theme="dark"] .quick-action__icon { background-color: rgba(99, 102, 24
 .text-danger { color: var(--state-danger) !important; }
 .text-success { color: var(--state-success) !important; }
 .text-link { color: var(--text-link); }
+
+/* ----------------------------------------------------------------------------
+   5. IDENTITÉ VISUELLE — logo, illustrations, pages d'erreur, chargement
+   (voir documentation/identite_visuelle.md)
+   ------------------------------------------------------------------------- */
+
+.page-head { position: relative; }
+.page-head__main, .page-head__actions { position: relative; z-index: 1; }
+.page-head__art {
+  position: absolute;
+  right: 0;
+  top: -18px;
+  z-index: 0;
+  width: 220px;
+  height: auto;
+  opacity: 0.42;
+  pointer-events: none;
+  user-select: none;
+}
+html[data-theme="dark"] .page-head__art { opacity: 0.55; }
+@media (max-width: 1023px) { .page-head__art { display: none; } }
+
+.page-head__eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 3px;
+  height: 12px;
+  border-radius: 2px;
+  background-color: currentColor;
+}
+html[data-theme="dark"] .page-head__eyebrow { color: #A5B4FC; }
+
+.empty__art {
+  display: block;
+  width: 132px;
+  max-width: 60%;
+  height: auto;
+  margin: 2px auto 6px;
+}
+
+.loading-brand__art {
+  width: 56px;
+  height: 56px;
+  animation: sm-brand-breathe 2.4s ease-in-out infinite;
+}
+@keyframes sm-brand-breathe {
+  0%, 100% { transform: scale(0.94); opacity: 0.75; }
+  50% { transform: scale(1); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .loading-brand__art { animation: none; }
+}
+
+.error-page {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background-color: var(--bg-app);
+}
+.error-page__card {
+  width: 100%;
+  max-width: 480px;
+  padding: 32px 28px;
+  text-align: center;
+  background-color: var(--surface-1);
+  border: 1px solid var(--border-1);
+  border-radius: var(--r-xl);
+  box-shadow: var(--sh-panel);
+}
+.error-page__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+  font-family: var(--font-headline);
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text-1);
+  text-decoration: none;
+}
+.error-page__brand img { width: 36px; height: 36px; border-radius: 10px; }
+.error-page__art { display: block; width: 200px; max-width: 70%; height: auto; margin: 8px auto 12px; }
+.error-page__title { margin: 0 0 8px; font-family: var(--font-headline); font-size: 24px; font-weight: 800; letter-spacing: -0.02em; color: var(--text-1); }
+.error-page__text { max-width: 42ch; margin: 0 auto 20px; color: var(--text-2); font-size: 13.5px; line-height: 1.55; }

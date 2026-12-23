@@ -98,7 +98,7 @@ function rendreMessage(message) {
     // Sources de données réelles utilisées pour répondre
     if (Array.isArray(message.sources_donnees) && message.sources_donnees.length > 0) {
         const donnees = el('div', 'copilot-sources');
-        donnees.appendChild(el('p', 'copilot-sources__title', 'Données de l\'entreprise lues'));
+        donnees.appendChild(el('p', 'copilot-sources__title', "Données de l'entreprise lues"));
         const liste = el('ul');
         message.sources_donnees.forEach((source) => {
             liste.appendChild(el('li', 'copilot-source__excerpt', String(source)));

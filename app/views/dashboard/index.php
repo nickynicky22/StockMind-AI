@@ -60,6 +60,7 @@ $dateJour = date('d/m/Y');
             <div class="app-content__inner">
 
                 <div class="page-head">
+                    <img class="page-head__art" src="/assets/img/illustrations/dashboard-flux.svg" width="220" height="93" alt="" aria-hidden="true">
                     <div class="page-head__main">
                         <span class="page-head__eyebrow">Synthèse du <?php echo e($dateJour); ?></span>
                         <h1 class="page-head__title">Bonjour<?php echo $prenom !== '' ? ', ' . e($prenom) : ''; ?></h1>
@@ -91,8 +92,8 @@ $dateJour = date('d/m/Y');
                 </div>
 
                 <?php if (empty($kpis)): ?>
-                    <div class="empty">
-                        <span class="spinner spinner--lg"></span>
+                    <div class="empty loading-brand">
+                        <img class="loading-brand__art" src="/assets/img/illustrations/chargement.svg" width="56" height="56" alt="" aria-hidden="true">
                         <span>Chargement des indicateurs…</span>
                     </div>
                 <?php else: ?>

@@ -101,7 +101,7 @@ $total = (int) ($meta['total'] ?? count($products));
                                     <?php if (empty($products)): ?>
                                         <tr><td colspan="8">
                                             <div class="empty">
-                                                <span class="empty__icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></svg></span>
+                                                <img class="empty__art" src="/assets/img/illustrations/etat-vide-produits.svg" width="160" height="120" alt="">
                                                 <span class="empty__title">Aucun produit trouvé</span>
                                                 <span class="empty__text"><?php echo $search !== '' ? 'Essayez un autre terme de recherche.' : 'Créez votre premier produit ou importez un fichier CSV.'; ?></span>
                                             </div>

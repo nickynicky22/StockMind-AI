@@ -39,7 +39,7 @@ $error = $error ?? null;
             </ul>
         </div>
         <figure class="login-visual__figure">
-            <img src="/assets/img/login-hero.jpg" alt="Illustration d’un entrepôt connecté avec tableaux de bord analytiques" width="1392" height="752">
+            <img src="/assets/img/illustrations/login-hero.svg" alt="Entrepôt, tableau de bord et assistant IA reliés" width="1200" height="700">
         </figure>
         <div class="login-visual__foot">© <?php echo date('Y'); ?> StockMind AI · <?php echo e(\App\Core\Config::string('APP_COMPANY', 'Gestion de stock')); ?></div>
     </section>

@@ -146,7 +146,7 @@ $qs = static function (array $extra = []) use ($recherche, $statutFiltre): strin
                                 <?php if (empty($orders)): ?>
                                     <tr><td colspan="6">
                                         <div class="empty">
-                                            <span class="empty__icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5h16v14H4z"/><path d="M8 12h8"/></svg></span>
+                                            <img class="empty__art" src="/assets/img/illustrations/etat-vide-ventes.svg" width="160" height="120" alt="">
                                             <span class="empty__title">Aucune commande client</span>
                                             <span class="empty__text"><?php echo $peutCreer ? 'Créez une commande : le stock disponible est réservé automatiquement.' : 'Aucune commande ne correspond aux filtres.'; ?></span>
                                             <?php if ($peutCreer): ?>

@@ -149,6 +149,7 @@ $qs = static function (array $extra = []) use ($recherche, $direction): string {
                                     <?php if (empty($movements)): ?>
                                         <tr><td colspan="8">
                                             <div class="empty">
+                                                <img class="empty__art" src="/assets/img/illustrations/etat-vide-mouvements.svg" width="160" height="120" alt="">
                                                 <span class="empty__title">Aucun mouvement trouvé</span>
                                                 <span class="empty__text">Modifiez les filtres pour élargir la recherche.</span>
                                             </div>

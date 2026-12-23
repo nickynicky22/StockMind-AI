@@ -1,12 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="StockMind AI">
-  <defs>
-    <linearGradient id="sm-g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#6366F1"/>
-      <stop offset="1" stop-color="#4338CA"/>
-    </linearGradient>
-  </defs>
-  <rect width="64" height="64" rx="16" fill="url(#sm-g)"/>
-  <path d="M32 13 49 22v20L32 51 15 42V22z" fill="none" stroke="#fff" stroke-width="3.2" stroke-linejoin="round"/>
-  <path d="M15 22l17 9 17-9M32 31v20" fill="none" stroke="#fff" stroke-width="3.2" stroke-linejoin="round"/>
-  <circle cx="47" cy="17" r="7" fill="#34D399" stroke="#fff" stroke-width="2.5"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="StockMind AI">
+  <rect width="512" height="512" rx="112" fill="#4F46E5"/>
+  <g transform="translate(64 64) scale(6)">
+    <polygon points="32,7 54,19 32,31 10,19" fill="#E0E7FF"/>
+    <polygon points="10,19 32,31 32,57 10,45" fill="#FFFFFF"/>
+    <polygon points="32,31 54,19 54,45 32,57" fill="#C7D2FE"/>
+    <path d="M10 19 32 31 54 19M32 31v26" fill="none" stroke="#4F46E5" stroke-opacity="0.22" stroke-width="1.5" stroke-linejoin="round"/>
+    <polygon points="32,11 34.5,16.5 40,19 34.5,21.5 32,27 29.5,21.5 24,19 29.5,16.5" fill="#0E7490"/>
+  </g>
 </svg>

@@ -1,0 +1,36 @@
+<?php
+/**
+ * Page introuvable (404) — hors API.
+ * Documentée dans documentation/identite_visuelle.md.
+ */
+?>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Page introuvable — StockMind AI</title>
+    <?php include __DIR__ . '/../partials/theme.php'; ?>
+    <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+    <link rel="stylesheet" href="/assets/css/tokens.css">
+    <link rel="stylesheet" href="/assets/css/base.css">
+    <link rel="stylesheet" href="/assets/css/layout.css">
+    <link rel="stylesheet" href="/assets/css/components.css">
+    <link rel="stylesheet" href="/assets/css/utilities.css">
+    <link rel="stylesheet" href="/assets/css/redesign.css">
+</head>
+<body>
+<main class="error-page" id="main">
+    <div class="error-page__card">
+        <a class="error-page__brand" href="/dashboard">
+            <img src="/assets/img/logo.svg" alt="" width="36" height="36">
+            StockMind AI
+        </a>
+        <img class="error-page__art" src="/assets/img/illustrations/error-404.svg" width="240" height="180" alt="Colis ouvert examiné à la loupe">
+        <h1 class="error-page__title">Page introuvable</h1>
+        <p class="error-page__text">L’adresse demandée n’existe pas ou a changé. Revenez au tableau de bord pour retrouver vos stocks, vos commandes et vos alertes.</p>
+        <a class="btn btn--primary" href="/dashboard">Retour au tableau de bord</a>
+    </div>
+</main>
+</body>
+</html>

@@ -155,7 +155,9 @@
   margin: auto;
   text-align: center;
   color: var(--text-3);
-  max-width: 46ch;
+  max-width: 48ch;
+  padding: 148px 16px 8px;
+  background: url('/assets/img/illustrations/ia-assistant.svg') center top / 200px auto no-repeat;
 }
 
 .copilot-msg {

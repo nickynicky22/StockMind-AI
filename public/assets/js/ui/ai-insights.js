@@ -101,7 +101,9 @@ function drawer() {
     const fermer = el('button', 'ai-drawer__close', '×');
     fermer.type = 'button';
     fermer.setAttribute('aria-label', 'Fermer le panneau');
-    fermer.addEventListener('click', () => { panneau.hidden = true; });
+    fermer.addEventListener('click', () => {
+        panneau.hidden = true;
+    });
 
     head.appendChild(titres);
     head.appendChild(fermer);
@@ -139,9 +141,10 @@ function loading(body, message) {
 /** Affiche les sources de données sous l'analyse. */
 function sourcesBlock(body, sources, provider) {
     const meta = el('div', 'ai-drawer__meta');
-    const libelle = provider === 'gemini'
-        ? 'Analyse rédigée par Gemini sur les chiffres ci-dessus.'
-        : 'Analyse calculée localement sur les chiffres ci-dessus.';
+    const libelle =
+        provider === 'gemini'
+            ? 'Analyse rédigée par Gemini sur les chiffres ci-dessus.'
+            : 'Analyse calculée localement sur les chiffres ci-dessus.';
     meta.appendChild(el('p', '', libelle));
 
     if (Array.isArray(sources) && sources.length > 0) {
@@ -157,7 +160,7 @@ function sourcesBlock(body, sources, provider) {
 /** Demande et affiche l'explication d'un graphique. */
 async function explain(chart, label) {
     const body = openDrawer(label || 'Explication du graphique', 'Calculée sur les données du jour');
-    loading(body, 'Lecture des données et rédaction de l\'explication…');
+    loading(body, "Lecture des données et rédaction de l'explication…");
 
     try {
         const reponse = await post('ai/explain', { chart });
@@ -189,7 +192,7 @@ async function explain(chart, label) {
         }
     } catch (erreur) {
         body.textContent = '';
-        body.appendChild(el('div', 'ai-drawer__error', erreur?.message ?? 'L\'explication est indisponible.'));
+        body.appendChild(el('div', 'ai-drawer__error', erreur?.message ?? "L'explication est indisponible."));
     }
 }
 
@@ -254,12 +257,14 @@ async function productAdvice(productId, container) {
         container.textContent = '';
 
         const resume = el('p', '');
-        const couverture = chiffres.couverture_jours === null
-            ? 'couverture inconnue (aucune vente sur 90 jours)'
-            : `couverture ${Number(chiffres.couverture_jours).toLocaleString('fr-FR', { maximumFractionDigits: 1 })} jours`;
-        resume.textContent = `Stock disponible : ${Number(chiffres.stock_disponible).toLocaleString('fr-FR')} unités, `
-            + `seuil minimum : ${Number(donnees.produit?.seuil_min ?? 0).toLocaleString('fr-FR')} unités, ${couverture}. `
-            + `Source : stock disponible au ${chiffres.date_du_jour ?? 'jour'}.`;
+        const couverture =
+            chiffres.couverture_jours === null
+                ? 'couverture inconnue (aucune vente sur 90 jours)'
+                : `couverture ${Number(chiffres.couverture_jours).toLocaleString('fr-FR', { maximumFractionDigits: 1 })} jours`;
+        resume.textContent =
+            `Stock disponible : ${Number(chiffres.stock_disponible).toLocaleString('fr-FR')} unités, ` +
+            `seuil minimum : ${Number(donnees.produit?.seuil_min ?? 0).toLocaleString('fr-FR')} unités, ${couverture}. ` +
+            `Source : stock disponible au ${chiffres.date_du_jour ?? 'jour'}.`;
         container.appendChild(resume);
 
         const liste = el('ul', 'ai-points');

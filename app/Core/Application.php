@@ -150,10 +150,13 @@ final class Application
             return Response::notFound("La ressource demandée n'existe pas.");
         }
 
-        // Pour une page inconnue, on renvoie le frontend (routage côté client)
-        $index = $this->basePath . '/public/index.html';
-        if (is_file($index)) {
-            return new Response(200, (string) file_get_contents($index), ['Content-Type' => 'text/html; charset=utf-8']);
+        // Page inconnue hors API : page HTML illustrée, avec le statut 404.
+        $view = $this->basePath . '/app/views/errors/404.php';
+        if (is_file($view)) {
+            ob_start();
+            include $view;
+            $html = (string) ob_get_clean();
+            return new Response(404, $html, ['Content-Type' => 'text/html; charset=utf-8']);
         }
 
         return Response::notFound('Page introuvable.');
