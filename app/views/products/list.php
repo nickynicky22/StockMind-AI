@@ -101,7 +101,7 @@ $total = (int) ($meta['total'] ?? count($products));
                                     <?php if (empty($products)): ?>
                                         <tr><td colspan="8">
                                             <div class="empty">
-                                                <img class="empty__art" src="/assets/img/illustrations/etat-vide-produits.svg" width="160" height="120" alt="">
+                                                <?php $illu = $search !== '' ? 'etat-vide-recherche' : 'etat-vide-ajout'; $illuClass = 'empty__art'; include __DIR__ . '/../partials/illustration.php'; unset($illu, $illuClass); ?>
                                                 <span class="empty__title">Aucun produit trouvé</span>
                                                 <span class="empty__text"><?php echo $search !== '' ? 'Essayez un autre terme de recherche.' : 'Créez votre premier produit ou importez un fichier CSV.'; ?></span>
                                             </div>
@@ -198,6 +198,10 @@ $total = (int) ($meta['total'] ?? count($products));
                         </div>
                     </div>
                 </div>
+                <div class="notice notice--success" id="import-success" role="status" style="display: flex; align-items: center; gap: 12px; margin-top: 12px;" hidden>
+                    <?php $illu = 'confirmation-succes'; $illuClass = 'import-success__art'; include __DIR__ . '/../partials/illustration.php'; unset($illu, $illuClass); ?>
+                    <span id="import-success-text">Importation terminée.</span>
+                </div>
             </div>
             <div class="modal__footer">
                 <button class="btn btn--secondary" type="button" data-modal-close>Fermer</button>
@@ -225,6 +229,8 @@ $total = (int) ($meta['total'] ?? count($products));
     const validBadge = document.getElementById('preview-valid-badge');
     const errorBadge = document.getElementById('preview-error-badge');
     const csrf = document.querySelector('meta[name="csrf-token"]')?.content ?? '';
+    const successBox = document.getElementById('import-success');
+    const successText = document.getElementById('import-success-text');
     let currentToken = '';
 
     fileInput?.addEventListener('change', async (e) => {
@@ -319,8 +325,13 @@ $total = (int) ($meta['total'] ?? count($products));
         try {
             const { res, json } = await postJson('/api/products/import/confirm', { token: currentToken });
             if (res.ok) {
-                notify(json.data?.message || 'Importation terminée.', 'success');
-                setTimeout(() => window.location.reload(), 700);
+                const message = json.data?.message || 'Importation terminée.';
+                notify(message, 'success');
+                if (successBox) {
+                    if (successText) successText.textContent = message;
+                    successBox.hidden = false;
+                }
+                setTimeout(() => window.location.reload(), 1100);
             } else {
                 notifyError(json.error || json.data, 'Importation impossible');
                 confirmBtn.disabled = false;

@@ -26,7 +26,16 @@
             <img src="/assets/img/logo.svg" alt="" width="36" height="36">
             StockMind AI
         </a>
-        <img class="error-page__art" src="/assets/img/illustrations/error-404.svg" width="240" height="180" alt="Colis ouvert examiné à la loupe">
+        <?php
+        $illu = 'erreur-404';
+        $illuAlt = 'Colis ouvert examiné à la loupe';
+        $illuClass = 'error-page__art';
+        $illuLoading = 'eager';
+        $illuFetchpriority = 'high';
+        $illuHidden = false;
+        include __DIR__ . '/../partials/illustration.php';
+        unset($illu, $illuAlt, $illuClass, $illuLoading, $illuFetchpriority, $illuHidden);
+        ?>
         <h1 class="error-page__title">Page introuvable</h1>
         <p class="error-page__text">L’adresse demandée n’existe pas ou a changé. Revenez au tableau de bord pour retrouver vos stocks, vos commandes et vos alertes.</p>
         <a class="btn btn--primary" href="/dashboard">Retour au tableau de bord</a>

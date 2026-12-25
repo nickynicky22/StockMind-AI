@@ -90,6 +90,7 @@ $lienPagination = static function (int $page) use ($meta, $search): string {
                     </div>
                     <?php if ($categories === []): ?>
                         <div class="empty">
+                            <?php $illu = 'etat-vide-recherche'; $illuClass = 'empty__art'; include __DIR__ . '/../partials/illustration.php'; unset($illu, $illuClass); ?>
                             <p><?php echo (string) $search !== '' ? 'Aucune catégorie ne correspond à cette recherche.' : 'Aucune catégorie enregistrée pour le moment.'; ?></p>
                             <?php if ((string) $search !== ''): ?>
                                 <p><a class="back-link" href="/categories">Effacer la recherche</a></p>

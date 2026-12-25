@@ -90,7 +90,7 @@ $ecart = static function (float $avant, float $apres, callable $format): string 
                 <?php if ($message !== null): ?>
                     <div class="alert alert--danger"><?php echo htmlspecialchars((string) $message); ?></div>
                 <?php elseif ($simulations === []): ?>
-                    <div class="table-wrap"><p class="empty-state">Aucune simulation à comparer.</p></div>
+                    <div class="table-wrap"><div class="empty-state"><?php $illu = 'ia-pilotage'; $illuClass = 'empty__art'; include __DIR__ . '/../partials/illustration.php'; unset($illu, $illuClass); ?><p>Aucune simulation à comparer.</p></div></div>
                 <?php else: ?>
                     <section class="section" aria-label="Synthèse comparative">
                         <div class="section__header">

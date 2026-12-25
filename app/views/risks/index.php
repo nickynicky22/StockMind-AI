@@ -121,7 +121,7 @@ $niveauLabel = static function (string $niveau): string {
                             <span class="section__hint"><?php echo count($rupture); ?> produit(s)</span>
                         </div>
                         <?php if (empty($rupture)): ?>
-                            <p class="empty-state">Aucun risque de rupture identifié avec ces filtres.</p>
+                            <div class="empty-state"><?php $illu = 'alerte-stock'; $illuClass = 'empty__art'; include __DIR__ . '/../partials/illustration.php'; unset($illu, $illuClass); ?><p>Aucun risque de rupture identifié avec ces filtres.</p></div>
                         <?php else: ?>
                             <div class="table-wrap">
                                 <table class="table">
@@ -167,7 +167,7 @@ $niveauLabel = static function (string $niveau): string {
                             <span class="section__hint"><?php echo count($surstock); ?> produit(s)</span>
                         </div>
                         <?php if (empty($surstock)): ?>
-                            <p class="empty-state">Aucun risque de surstock identifié avec ces filtres.</p>
+                            <div class="empty-state"><?php $illu = 'etat-vide-recherche'; $illuClass = 'empty__art'; include __DIR__ . '/../partials/illustration.php'; unset($illu, $illuClass); ?><p>Aucun risque de surstock identifié avec ces filtres.</p></div>
                         <?php else: ?>
                             <div class="table-wrap">
                                 <table class="table">

@@ -131,7 +131,7 @@ $scenarios = [
                 <section class="section" aria-label="Simulations enregistrées" style="margin-top: var(--sp-16);">
                     <div class="section__header"><h2 class="section__title">Simulations enregistrées</h2></div>
                     <?php if (empty($simulations)): ?>
-                        <div class="table-wrap"><p class="empty-state">Aucune simulation enregistrée.<?php echo $peutExecuter ? ' Cochez « Enregistrer » puis lancez un scénario.' : ''; ?></p></div>
+                        <div class="table-wrap"><div class="empty-state"><?php $illu = 'ia-pilotage'; $illuClass = 'empty__art'; include __DIR__ . '/../partials/illustration.php'; unset($illu, $illuClass); ?><p>Aucune simulation enregistrée.<?php echo $peutExecuter ? ' Cochez « Enregistrer » puis lancez un scénario.' : ''; ?></p></div></div>
                     <?php else: ?>
                         <form method="get" action="/ai/simulations/compare" id="compare-form">
                         <div class="table-wrap">

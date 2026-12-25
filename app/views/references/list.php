@@ -259,7 +259,10 @@ $cellule = static function (array $colonne, array $ligne) use ($severite): strin
 
                     <?php if (empty($lignes)): ?>
                         <div class="table-wrap">
-                            <p class="empty-state"><?php echo $recherche !== '' ? 'Aucun enregistrement ne correspond à « ' . htmlspecialchars($recherche) . ' ».' : 'Aucun enregistrement dans ce référentiel.'; ?></p>
+                            <div class="empty-state">
+                                <?php $illu = 'etat-vide-recherche'; $illuClass = 'empty__art'; include __DIR__ . '/../partials/illustration.php'; unset($illu, $illuClass); ?>
+                                <p><?php echo $recherche !== '' ? 'Aucun enregistrement ne correspond à « ' . htmlspecialchars($recherche) . ' ».' : 'Aucun enregistrement dans ce référentiel.'; ?></p>
+                            </div>
                         </div>
                     <?php else: ?>
                         <div class="table-wrap">

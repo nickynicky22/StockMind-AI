@@ -82,7 +82,7 @@ $reel   = array_map(static fn (array $l): ?float => ($l['reel'] ?? null)  ? null
                 <section class="section" aria-label="Prévu contre réel">
                     <div class="section__header"><h2 class="section__title">Prévu contre réel (par date de prévision)</h2></div>
                     <?php if ($serie === []): ?>
-                        <div class="table-wrap"><p class="empty-state">Aucune prévision à venir.<?php echo $peutGenerer ? ' Utilisez « Générer les prévisions ».' : ''; ?></p></div>
+                        <div class="table-wrap"><div class="empty-state"><?php $illu = 'ia-pilotage'; $illuClass = 'empty__art'; include __DIR__ . '/../partials/illustration.php'; unset($illu, $illuClass); ?><p>Aucune prévision à venir.<?php echo $peutGenerer ? ' Utilisez « Générer les prévisions ».' : ''; ?></p></div></div>
                     <?php else: ?>
                         <div class="chart-box" id="forecast-chart"></div>
                     <?php endif; ?>

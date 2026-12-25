@@ -105,7 +105,7 @@ $csrf = \App\Core\Auth::csrfToken();
                 <?php endif; ?>
 
                 <?php if ($documents === []): ?>
-                    <div class="empty"><p>Aucun document.</p></div>
+                    <div class="empty"><?php $illu = 'etat-vide-recherche'; $illuClass = 'empty__art'; include __DIR__ . '/../partials/illustration.php'; unset($illu, $illuClass); ?><p>Aucun document.</p></div>
                 <?php else: ?>
                     <div class="table-wrap">
                         <table class="table">

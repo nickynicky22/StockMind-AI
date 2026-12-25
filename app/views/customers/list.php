@@ -48,6 +48,14 @@ $search = $search ?? '';
                         </a>
                     </div>
                 </div>
+                <?php if (empty($customers)): ?>
+                    <div class="table-wrap">
+                        <div class="empty-state">
+                            <?php $illu = 'fiches-tiers'; $illuClass = 'empty__art'; include __DIR__ . '/../partials/illustration.php'; unset($illu, $illuClass); ?>
+                            <p>Aucun client enregistré pour le moment.</p>
+                        </div>
+                    </div>
+                <?php else: ?>
                 <div class="table-wrap">
                     <table class="table">
                         <thead>
@@ -72,6 +80,7 @@ $search = $search ?? '';
                         </tbody>
                     </table>
                 </div>
+                <?php endif; ?>
             </div>
         </main>
     </div>

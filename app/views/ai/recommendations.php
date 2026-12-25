@@ -55,7 +55,7 @@ $impacts = ['HIGH' => ['danger', 'Élevé'], 'MEDIUM' => ['warn', 'Moyen'], 'LOW
                 <div class="alert alert--neutral" id="rec-feedback" role="status" aria-live="polite" hidden style="margin-bottom: var(--sp-12);"></div>
 
                 <?php if (empty($recommandations)): ?>
-                    <div class="table-wrap"><p class="empty-state"><?php echo $peutGerer ? 'Aucune recommandation. Cliquez sur « Générer les recommandations » pour lancer l’analyse.' : 'Aucune recommandation pour le moment.'; ?></p></div>
+                    <div class="table-wrap"><div class="empty-state"><?php $illu = 'ia-pilotage'; $illuClass = 'empty__art'; include __DIR__ . '/../partials/illustration.php'; unset($illu, $illuClass); ?><p><?php echo $peutGerer ? 'Aucune recommandation. Cliquez sur « Générer les recommandations » pour lancer l’analyse.' : 'Aucune recommandation pour le moment.'; ?></p></div></div>
                 <?php else: ?>
                     <div class="table-wrap">
                         <table class="table">

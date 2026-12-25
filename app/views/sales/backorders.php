@@ -101,6 +101,7 @@ $lienPage = static function (int $p) use ($filtreStatut): string {
                                 <?php if (empty($reliquats)): ?>
                                     <tr><td colspan="9">
                                         <div class="empty">
+                                            <?php $illu = 'etat-vide-recherche'; $illuClass = 'empty__art'; include __DIR__ . '/../partials/illustration.php'; unset($illu, $illuClass); ?>
                                             <span class="empty__title">Aucun reliquat</span>
                                             <span class="empty__text">Toutes les commandes sont servies pour ce filtre.</span>
                                         </div>

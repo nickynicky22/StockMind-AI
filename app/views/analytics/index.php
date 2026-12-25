@@ -52,6 +52,7 @@ $topDix = array_slice((array) $tops, 0, 10);
         <main class="app-content" id="main" tabindex="0">
             <div class="app-content__inner">
                 <div class="page-head">
+                    <?php $illu = 'bandeau-graphique'; $illuClass = 'page-head__art page-head__art--bandeau'; include __DIR__ . '/../partials/illustration.php'; unset($illu, $illuClass); ?>
                     <h1>Analytique</h1>
                     <span class="page-head__hint">Indicateurs consolidés — période courante</span>
                 </div>
@@ -81,7 +82,7 @@ $topDix = array_slice((array) $tops, 0, 10);
                 <section class="section" aria-label="Détail des produits phares" style="margin-top: var(--sp-16);">
                     <div class="section__header"><h2 class="section__title">Détail</h2></div>
                     <?php if (empty($topDix)): ?>
-                        <div class="table-wrap"><p class="empty-state">Aucune donnée de vente sur la période.</p></div>
+                        <div class="table-wrap"><div class="empty-state"><?php $illu = 'tableau-de-bord'; $illuClass = 'empty__art'; include __DIR__ . '/../partials/illustration.php'; unset($illu, $illuClass); ?><p>Aucune donnée de vente sur la période.</p></div></div>
                     <?php else: ?>
                         <div class="table-wrap">
                             <table class="table">

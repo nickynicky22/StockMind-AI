@@ -26,8 +26,22 @@ $error = $error ?? null;
 <div class="login-page">
     <section class="login-visual" aria-label="Présentation de StockMind AI">
         <div class="login-visual__brand">
-            <img src="/assets/img/logo.svg" alt="" width="40" height="40">
-            <div>StockMind AI<small>Gestion de stock intelligente</small></div>
+            <?php
+            $src = '/assets/img/brand/logo-horizontal-sombre.png';
+            $alt = 'StockMind AI';
+            $width = 1200;
+            $height = 330;
+            $class = 'login-brand-logo';
+            $loading = 'eager';
+            $decoding = 'async';
+            $fetchpriority = 'high';
+            $sizes = '';
+            $ariaHidden = false;
+            $webp = '/assets/img/brand/logo-horizontal-sombre.webp';
+            include __DIR__ . '/partials/picture.php';
+            unset($src, $alt, $width, $height, $class, $loading, $decoding, $fetchpriority, $sizes, $ariaHidden, $webp);
+            ?>
+            <small>Gestion de stock intelligente</small>
         </div>
         <div class="login-visual__copy">
             <h2>Votre stock, clair et sous contrôle.</h2>
@@ -39,7 +53,16 @@ $error = $error ?? null;
             </ul>
         </div>
         <figure class="login-visual__figure">
-            <img src="/assets/img/illustrations/login-hero.svg" alt="Entrepôt, tableau de bord et assistant IA reliés" width="1200" height="700">
+            <?php
+            $illu = 'accueil';
+            $illuAlt = 'Entrepôt, tableau de bord et assistant IA reliés';
+            $illuClass = 'login-hero';
+            $illuLoading = 'eager';
+            $illuFetchpriority = 'high';
+            $illuHidden = false;
+            include __DIR__ . '/partials/illustration.php';
+            unset($illu, $illuAlt, $illuClass, $illuLoading, $illuFetchpriority, $illuHidden);
+            ?>
         </figure>
         <div class="login-visual__foot">© <?php echo date('Y'); ?> StockMind AI · <?php echo e(\App\Core\Config::string('APP_COMPANY', 'Gestion de stock')); ?></div>
     </section>
@@ -47,8 +70,21 @@ $error = $error ?? null;
     <section class="login-panel">
         <div class="login-card">
             <div class="login-card__mobile-brand">
-                <img src="/assets/img/logo.svg" alt="" width="34" height="34">
-                StockMind AI
+                <?php
+                $src = '/assets/img/brand/logo-horizontal-clair.png';
+                $alt = 'StockMind AI';
+                $width = 1165;
+                $height = 298;
+                $class = 'login-mobile-logo';
+                $loading = 'eager';
+                $decoding = 'async';
+                $fetchpriority = 'high';
+                $sizes = '';
+                $ariaHidden = false;
+                $webp = '/assets/img/brand/logo-horizontal-clair.webp';
+                include __DIR__ . '/partials/picture.php';
+                unset($src, $alt, $width, $height, $class, $loading, $decoding, $fetchpriority, $sizes, $ariaHidden, $webp);
+                ?>
             </div>
             <div class="login-card__eyebrow">Espace sécurisé</div>
             <h1 class="login-card__title">Connexion</h1>

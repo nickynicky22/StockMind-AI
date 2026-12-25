@@ -88,10 +88,13 @@ $derniere = $historique[0] ?? [];
 
                 <?php if ($jamaisCalcule): ?>
                     <div class="table-wrap">
-                        <p class="empty-state">
+                        <div class="empty-state">
+                            <?php $illu = 'tableau-de-bord'; $illuClass = 'empty__art'; include __DIR__ . '/../partials/illustration.php'; unset($illu, $illuClass); ?>
+                            <p>
                             Ce fournisseur n'a pas encore de score.
                             <?php echo $peutRecalculer ? 'Lancez « Recalculer le score » pour le calculer à partir des commandes et réceptions des 365 derniers jours.' : 'Un utilisateur habilité (suppliers.score) doit lancer le calcul.'; ?>
-                        </p>
+                            </p>
+                        </div>
                     </div>
                 <?php else: ?>
                     <div class="chips">
@@ -164,7 +167,7 @@ $derniere = $historique[0] ?? [];
                 <section class="section" aria-label="Historique des scores" style="margin-top: var(--sp-16);">
                     <div class="section__header"><h2 class="section__title">Historique des calculs</h2></div>
                     <?php if (empty($historique)): ?>
-                        <div class="table-wrap"><p class="empty-state">Aucun calcul historisé.</p></div>
+                        <div class="table-wrap"><div class="empty-state"><?php $illu = 'etat-vide-recherche'; $illuClass = 'empty__art'; include __DIR__ . '/../partials/illustration.php'; unset($illu, $illuClass); ?><p>Aucun calcul historisé.</p></div></div>
                     <?php else: ?>
                         <div class="table-wrap">
                             <table class="table">

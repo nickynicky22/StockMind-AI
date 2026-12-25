@@ -134,11 +134,15 @@ try {
 </style>
 <aside class="app-sidebar" id="app-sidebar" aria-label="Navigation principale">
     <a class="app-sidebar__brand" href="/dashboard" aria-label="StockMind AI — Accueil">
-        <img class="brand-logo" src="/assets/img/logo.svg" alt="" width="34" height="34">
-        <span class="brand-text">
-          <span class="brand-text__name">StockMind AI</span>
-          <span class="brand-text__org"><?php echo e(\App\Core\Config::string('APP_COMPANY', 'Gestion de stock')); ?></span>
-        </span>
+        <picture class="brand-logo-full brand-logo-full--clair">
+            <source type="image/webp" srcset="/assets/img/brand/logo-horizontal-clair.webp">
+            <img src="/assets/img/brand/logo-horizontal-clair.png" alt="" width="1165" height="298" decoding="async">
+        </picture>
+        <picture class="brand-logo-full brand-logo-full--sombre">
+            <source type="image/webp" srcset="/assets/img/brand/logo-horizontal-sombre.webp">
+            <img src="/assets/img/brand/logo-horizontal-sombre.png" alt="" width="1200" height="330" decoding="async">
+        </picture>
+        <img class="brand-logo brand-logo--compact" src="/assets/img/logo.svg" alt="" width="34" height="34">
     </a>
     <nav class="app-sidebar__nav" aria-label="Navigation">
         <?php foreach ($liens as $groupe => $groupeMeta): ?>

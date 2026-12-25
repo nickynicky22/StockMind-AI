@@ -89,6 +89,7 @@ $total = (int) ($meta['total'] ?? count($suppliers));
                                     <?php if (empty($suppliers)): ?>
                                         <tr><td colspan="6">
                                             <div class="empty">
+                                                <?php $illu = 'fiches-tiers'; $illuClass = 'empty__art'; include __DIR__ . '/../partials/illustration.php'; unset($illu, $illuClass); ?>
                                                 <span class="empty__title">Aucun fournisseur trouvé</span>
                                                 <span class="empty__text">Modifiez votre recherche.</span>
                                             </div>

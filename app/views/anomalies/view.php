@@ -244,7 +244,7 @@ $positionEtape = match ($statutCourant) {
 
                             <h4 style="margin: var(--sp-16) 0 var(--sp-8); font-size: var(--fs-13);">Journal d'investigation</h4>
                             <?php if (empty($anomalie['investigation_notes'])): ?>
-                                <p class="empty-state">Aucune note d'investigation enregistrée.</p>
+                                <div class="empty-state"><?php $illu = 'ia-pilotage'; $illuClass = 'empty__art empty__art--sm'; include __DIR__ . '/../partials/illustration.php'; unset($illu, $illuClass); ?><p>Aucune note d'investigation enregistrée.</p></div>
                             <?php else: ?>
                                 <pre class="notes" id="anomaly-notes"><?php echo htmlspecialchars((string) $anomalie['investigation_notes']); ?></pre>
                             <?php endif; ?>

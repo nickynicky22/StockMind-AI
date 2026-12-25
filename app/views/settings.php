@@ -42,6 +42,7 @@ $categoryLabels = [
             <div class="app-content__inner">
 
                 <div class="page-head">
+                    <?php $illu = 'colis-atelier'; $illuClass = 'page-head__art page-head__art--sm'; include __DIR__ . '/partials/illustration.php'; unset($illu, $illuClass); ?>
                     <div class="page-head__main">
                         <span class="page-head__eyebrow">Mon compte</span>
                         <h1 class="page-head__title">Paramètres</h1>

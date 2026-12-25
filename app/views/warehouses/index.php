@@ -50,7 +50,7 @@ $meta      = $meta ?? [];
                 </div>
 
                 <?php if (empty($entrepots)): ?>
-                    <div class="table-wrap"><p class="empty-state">Aucun entrepôt enregistré.</p></div>
+                    <div class="table-wrap"><div class="empty-state"><?php $illu = 'livraison-commande'; $illuClass = 'empty__art'; include __DIR__ . '/../partials/illustration.php'; unset($illu, $illuClass); ?><p>Aucun entrepôt enregistré.</p></div></div>
                 <?php else: ?>
                     <div class="table-wrap">
                         <table class="table">

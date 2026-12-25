@@ -165,7 +165,7 @@ $qs = static function (array $extra = []) use ($recherche, $entrepotId): string 
                                         <tr>
                                             <td colspan="7">
                                                 <div class="empty">
-                                                    <span class="empty__icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5"/></svg></span>
+                                                    <?php $illu = 'etat-vide-recherche'; $illuClass = 'empty__art'; include __DIR__ . '/../partials/illustration.php'; unset($illu, $illuClass); ?>
                                                     <span class="empty__title">Aucune ligne de stock</span>
                                                     <span class="empty__text">Modifiez la recherche ou le filtre d’entrepôt.</span>
                                                 </div>

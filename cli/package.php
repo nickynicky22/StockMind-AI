@@ -45,6 +45,7 @@ $cliAutorise = [
     'cli/backup.php',
     'cli/build-icons.php',
     'cli/dev-server.php',
+    'cli/optimize-images.php',
     'cli/e2e.php',
     'cli/export-sql.php',
     'cli/install.php',
@@ -63,6 +64,7 @@ $cliAutorise = [
 $docsAutorise = [
     'docs/DEPLOYMENT.md',
     'docs/GUIDE.md',
+    'docs/IA.md',
     'docs/INSTALLATION-CLIENT.md',
     'docs/INTERFACE.md',
     'docs/NEXT_STEPS.md',
@@ -83,6 +85,7 @@ $docsAutorise = [
 
 /** Dossiers de documentation livrés en bloc (livrables de phase) */
 $docsDossiersAutorises = [
+    'docs/screenshots',
     'docs/phase-1-validation',
     'docs/phase-2-conception',
     'docs/phase-3-developpement',
@@ -143,6 +146,7 @@ $exclusionsMotifs = [
     '#^storage/logs/.+#',
     '#^storage/backups/.+#',
     '#^storage/tmp(/|$)#',
+    '#^storage/asset-sources(/|$)#',
     '#^storage/cache/.+#',
     '#(^|/)tmp[-_]#',
     '#\.tmp$#',

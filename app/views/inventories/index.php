@@ -111,7 +111,7 @@ $qs = static function (array $extra = []) use ($statutFiltre, $entrepotFiltre): 
                                 <?php if (empty($inventaires)): ?>
                                     <tr><td colspan="8">
                                         <div class="empty">
-                                            <span class="empty__icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span>
+                                            <?php $illu = 'colis-atelier'; $illuClass = 'empty__art'; include __DIR__ . '/../partials/illustration.php'; unset($illu, $illuClass); ?>
                                             <span class="empty__title">Aucune campagne d’inventaire</span>
                                             <span class="empty__text"><?php echo $peutCreer ? 'Ouvrez un inventaire pour figer le stock théorique et démarrer le comptage.' : 'Aucune campagne ne correspond aux filtres.'; ?></span>
                                             <?php if ($peutCreer): ?>

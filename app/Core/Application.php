@@ -119,6 +119,9 @@ final class Application
 
         if ($e instanceof \PDOException) {
             Logger::exception($e, ['type' => 'database']);
+            if (!$this->request->isApi()) {
+                return $this->serverErrorPage();
+            }
             return Response::error(
                 'DATABASE_ERROR',
                 Config::isDebug()
@@ -129,6 +132,10 @@ final class Application
         }
 
         Logger::exception($e);
+
+        if (!$this->request->isApi()) {
+            return $this->serverErrorPage();
+        }
 
         $detail = Config::isDebug()
             ? ['exception' => get_class($e), 'file' => $e->getFile(), 'line' => $e->getLine()]
@@ -160,6 +167,20 @@ final class Application
         }
 
         return Response::notFound('Page introuvable.');
+    }
+
+    /** Page HTML d'erreur technique (hors API) : aucun détail interne exposé. */
+    private function serverErrorPage(): Response
+    {
+        $view = $this->basePath . '/app/views/errors/500.php';
+        if (is_file($view)) {
+            ob_start();
+            include $view;
+            $html = (string) ob_get_clean();
+            return new Response(500, $html, ['Content-Type' => 'text/html; charset=utf-8']);
+        }
+
+        return Response::error('SERVER_ERROR', 'Une erreur interne est survenue. L\'incident a été journalisé.', 500);
     }
 
     private function send(Response $response): void

@@ -149,7 +149,7 @@ $resolues = (int) ($stats['resolues_30j'] ?? 0);
                                 <?php if (empty($alerts)): ?>
                                     <tr><td colspan="5">
                                         <div class="empty">
-                                            <span class="empty__icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>
+                                            <?php $illu = 'confirmation-valide'; $illuClass = 'empty__art'; include __DIR__ . '/../partials/illustration.php'; unset($illu, $illuClass); ?>
                                             <span class="empty__title">Aucune alerte ouverte</span>
                                             <span class="empty__text">Vos seuils sont respectés. Relancez l’analyse pour actualiser.</span>
                                         </div>

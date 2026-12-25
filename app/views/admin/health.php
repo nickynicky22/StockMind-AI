@@ -55,6 +55,7 @@ $estOk = $etat === 'OK';
         <main class="app-content" id="main" tabindex="0">
             <div class="app-content__inner">
                 <div class="page-head">
+                    <?php $illu = 'erreur-reseau'; $illuClass = 'page-head__art page-head__art--sm'; include __DIR__ . '/../partials/illustration.php'; unset($illu, $illuClass); ?>
                     <div>
                         <h1>Santé applicative</h1>
                         <span class="page-head__hint">Diagnostic des services, persistance, ressources système et moteur d'intelligence</span>

@@ -4,7 +4,7 @@
 > de l'interface. Il décrit la marque, le logo, la palette, les typographies,
 > les illustrations et leur emplacement dans l'application réelle.
 >
-> Date : 23 décembre 2026.
+> Date : 24 décembre 2026 (mise à jour après intégration des visuels générés).
 
 ---
 
@@ -106,10 +106,15 @@ Toutes les déclinaisons existent en SVG dans `public/assets/img/brand/` et
 | Version horizontale | `brand/logo-horizontal.svg` | Symbole à gauche, mot « StockMind » en indigo encre, « AI » en cyan signal, sur une seule ligne. Hauteur du symbole = hauteur de la ligne de texte. | En-tête de document, courriel, page de connexion bureau, signature. |
 | Version verticale | `brand/logo-vertical.svg` | Symbole centré au-dessus du mot « StockMind AI », puis la baseline « Gestion de stock intelligente » en gris ardoise. | Page de connexion mobile, couverture, présentations. |
 | Carré application / réseaux | `brand/logo-carre.svg` | Carré 512 × 512, coins arrondis (rayon 112), fond indigo `#4F46E5`, cube clair et étincelle cyan `#0E7490`. Lisible à 1024 px comme à 40 px. | Icône d'application, réseaux sociaux, vignette de partage. |
-| Favicon | `public/assets/img/favicon.svg` | Carré arrondi indigo, **M** blanc. Le monogramme est préféré au cube complet, car la lettre reste lisible à 16 px. | Onglet du navigateur. |
+| Favicon | `public/assets/img/favicon.svg` | Carré arrondi indigo `#4F46E5`, cube clair et étincelle cyan `#0EA5E9`. Exports PNG 16/32/48 et `public/favicon.ico`. | Onglet du navigateur. |
 | Version monochrome | `brand/logo-monochrome.svg` | Cube en contour (trait 3 unités) et étincelle pleine, une seule encre `#0F172A`. Utilisable en `currentColor` dans un SVG inline. | Impression noir et blanc, tampon, gravure, documents administratifs. |
 | Version sur fond sombre | `brand/logo-fond-sombre.svg` | Symbole éclairci (faces `#818CF8`, `#6366F1`, `#4F46E5`) et mot en blanc `#F8FAFC`, « AI » en cyan clair `#38BDF8`. | Barre latérale sombre, thème sombre, présentations sur fond nuit. |
-| Logo de l'application | `public/assets/img/logo.svg` | Reprend le carré application indigo. C'est le fichier affiché dans la barre latérale et sur la connexion. | Interface. |
+| Logo de l'application | `public/assets/img/logo.svg` | Symbole cube seul dans un carré indigo arrondi, étincelle cyan. | Mode replié de la barre latérale, favicon, icône compacte. |
+| Logo horizontal clair | `brand/logo-horizontal-clair.webp` / `.png` | Cube + « StockMind AI » (texte indigo encre, « AI » cyan) sur fond transparent, 1165 × 298. | Barre latérale en thème clair, carte de connexion mobile, README. |
+| Logo horizontal sombre | `brand/logo-horizontal-sombre.webp` / `.png` | Cube + « StockMind AI » (texte blanc, « AI » cyan) sur fond transparent, 1200 × 330. | Connexion (panneau gauche), barre latérale en thème sombre, README en thème sombre. |
+| Logo vertical | `brand/logo-vertical.webp` / `.png` | Cube au-dessus de « StockMind AI » et de la devise « Gestion de stock intelligente », texte sombre sur fond transparent, 729 × 677. | Documentation et présentations sur fond clair. |
+
+<img src="../public/assets/img/brand/logo-vertical.png" alt="Logo vertical StockMind AI — Gestion de stock intelligente" width="240">
 
 Le mot-symbole est toujours écrit **StockMind AI** (deux majuscules à « AI »,
 une espace avant « AI »). Dans le logo horizontal, « StockMind » est en gras
@@ -258,7 +263,43 @@ couleurs, son format et son emplacement. La colonne **Mode** distingue :
 | 10 | Écran de chargement | **SVG produit** + **CSS** | `illustrations/chargement.svg` | Bloc de chargement du tableau de bord (`/dashboard`) quand les indicateurs ne sont pas encore là ; animation CSS lente respectant `prefers-reduced-motion`. |
 | 11 | Banques d'illustrations plus riches (scènes d'entrepôt photoréalistes, tutoriels visuels, couvertures de rapports) | **Génération d'image ultérieure** | à définir | Non installées aujourd'hui. À produire plus tard uniquement si un écran en a besoin, en respectant la palette et le style plat ci-dessus. |
 
-### 5.1 Détail par illustration
+### 5.1 Visuels générés intégrés (décembre 2026)
+
+Les 19 illustrations ci-dessous sont livrées en WebP (prioritaire) et PNG (repli)
+dans `public/assets/img/illustrations/`. Elles sont affichées par
+`app/views/partials/illustration.php`, qui s'appuie sur `partials/picture.php`.
+Les images décoratives portent `alt=""` et `aria-hidden="true"` ; le chargement
+est différé (`loading="lazy"`) hors écran. Les visuels 404, 500 et le visuel
+d'accueil sont chargés immédiatement (`loading="eager"`) avec un `alt` utile.
+
+| Visuel | Fichiers | Emplacement dans l'application |
+| --- | --- | --- |
+| Visuel d'accueil | `accueil.webp` / `.png` | Page `/login`, panneau gauche `.login-visual__figure` (remplace `login-hero.svg`). |
+| Pilotage IA | `ia-pilotage.webp` / `.png` | Accueil vide du copilote `/ai/copilot` (`.copilot-empty`), états vides des recommandations, décisions, simulations, comparaison, prévisions et note d'anomalie ; bloc « Aucune recommandation en attente » du tableau de bord. |
+| Erreur réseau | `erreur-reseau.webp` / `.png` | En-tête décoratif de `/health` (santé applicative). |
+| Recherche sans résultat | `etat-vide-recherche.webp` / `.png` | Liste produits en recherche, reliquats, stock, catégories, marques, unités, référentiels, documents, surstock, anomalies et historique de score fournisseur. |
+| Confirmation après action | `confirmation-succes.webp` / `.png` | Modale d'import CSV des produits, encart de succès après import. |
+| Tableau de bord | `tableau-de-bord.webp` / `.png` | État vide de l'analytique, tableaux de bord par rôle, fiches de score fournisseur. |
+| Livraison et commande | `livraison-commande.webp` / `.png` | États vides des ventes, livraisons et entrepôts. |
+| Page 404 | `erreur-404.webp` / `.png` | `app/views/errors/404.php`, illustration principale (remplace `error-404.svg`). |
+| Page 500 | `erreur-500.webp` / `.png` | `app/views/errors/500.php`, page d'erreur technique servie hors API par `Application::serverErrorPage()`. |
+| Colis atelier | `colis-atelier.webp` / `.png` | État vide des campagnes d'inventaire, en-tête décoratif des paramètres. |
+| Mouvements en cycle | `mouvements-cycle.webp` / `.png` | États vides des mouvements, tâches WMS, retours clients et blocs réappro/cross-docking du WMS. |
+| Validation simple | `confirmation-valide.webp` / `.png` | État vide « Aucune alerte ouverte » de `/alerts`. |
+| Fiches tiers | `fiches-tiers.webp` / `.png` | États vides des listes clients et fournisseurs. |
+| Bandeau graphique | `bandeau-graphique.webp` / `.png` | En-têtes décoratifs de `/dashboard`, `/analytics` et `/reports/ai`. |
+| État vide d'ajout | `etat-vide-ajout.webp` / `.png` | Liste produits vide sans recherche (créer ou importer un premier produit). |
+| Bon de commande | `bon-commande.webp` / `.png` | États vides des commandes fournisseurs et des demandes d'achat. |
+| Entrées et sorties | `entrees-sorties-stock.webp` / `.png` | En-tête décoratif du journal des mouvements `/movements`. |
+| Alerte de stock | `alerte-stock.webp` / `.png` | État vide « Aucun risque de rupture » de `/risks`. |
+| Confirmation rapide | `confirmation-simple.webp` / `.png` | Bloc « Aucune alerte active » du tableau de bord. |
+
+Les SVG historiques (`login-hero.svg`, `dashboard-flux.svg`,
+`etat-vide-produits.svg`, `etat-vide-ventes.svg`, `etat-vide-mouvements.svg`,
+`ia-assistant.svg`, `error-404.svg`, `error-403.svg`, `chargement.svg`) restent
+dans le dépôt ; les vues ciblées utilisent désormais les WebP/PNG ci-dessus.
+
+### 5.2 Détail par illustration
 
 **1. `login-hero.svg` — page de connexion**
 
@@ -436,3 +477,10 @@ couleurs, son format et son emplacement. La colonne **Mode** distingue :
 | `public/assets/img/illustrations/error-404.svg` | Illustration page introuvable. |
 | `public/assets/img/illustrations/error-403.svg` | Illustration accès refusé. |
 | `public/assets/img/illustrations/chargement.svg` | Indicateur de chargement du tableau de bord. |
+| `public/assets/img/brand/app-icon.svg` + `app-icon-1024.png`, `-512.png`, `-192.png` | Icône d'application vectorielle et ses exports PNG. |
+| `public/assets/img/brand/favicon-16.png`, `favicon-32.png`, `favicon-48.png`, `public/favicon.ico` | Favicons cube. |
+| `public/apple-touch-icon.png` | Icône Apple 180 × 180. |
+| `public/assets/img/brand/logo-horizontal-clair.webp` / `.png` | Logo horizontal pour fond clair. |
+| `public/assets/img/brand/logo-horizontal-sombre.webp` / `.png` | Logo horizontal pour fond sombre. |
+| `public/assets/img/brand/logo-vertical.webp` / `.png` | Logo vertical avec devise. |
+| `public/assets/img/illustrations/*.webp` / `.png` | 19 illustrations intégrées (liste en 5.1). |

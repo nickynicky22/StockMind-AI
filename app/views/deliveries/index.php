@@ -96,6 +96,7 @@ $qs = static function (array $extra = []) use ($recherche, $statutFiltre): strin
                                 <?php if (empty($livraisons)): ?>
                                     <tr><td colspan="7">
                                         <div class="empty">
+                                            <?php $illu = 'livraison-commande'; $illuClass = 'empty__art'; include __DIR__ . '/../partials/illustration.php'; unset($illu, $illuClass); ?>
                                             <span class="empty__title">Aucune livraison</span>
                                             <span class="empty__text">Expédiez une commande client pour créer une livraison.</span>
                                         </div>

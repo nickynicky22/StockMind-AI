@@ -123,7 +123,7 @@ $lienPage = static function (int $page) use ($filtres): string {
                 </form>
 
                 <?php if (empty($anomalies)): ?>
-                    <div class="table-wrap"><p class="empty-state">Aucune anomalie ne correspond à ces filtres.</p></div>
+                    <div class="table-wrap"><div class="empty-state"><?php $illu = 'etat-vide-recherche'; $illuClass = 'empty__art'; include __DIR__ . '/../partials/illustration.php'; unset($illu, $illuClass); ?><p>Aucune anomalie ne correspond à ces filtres.</p></div></div>
                 <?php else: ?>
                     <div class="table-wrap">
                         <table class="table">

@@ -45,7 +45,7 @@ $risques = ['LOW' => ['ok', 'Faible'], 'MEDIUM' => ['warn', 'Moyen'], 'HIGH' => 
                 </div>
 
                 <?php if (empty($decisions)): ?>
-                    <div class="table-wrap"><p class="empty-state">Aucune décision en attente. Le moteur en crée lors de la génération de recommandations.</p></div>
+                    <div class="table-wrap"><div class="empty-state"><?php $illu = 'ia-pilotage'; $illuClass = 'empty__art'; include __DIR__ . '/../partials/illustration.php'; unset($illu, $illuClass); ?><p>Aucune décision en attente. Le moteur en crée lors de la génération de recommandations.</p></div></div>
                 <?php else: ?>
                     <div class="table-wrap">
                         <table class="table">

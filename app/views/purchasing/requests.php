@@ -192,6 +192,7 @@ $lienPage = static function (int $p) use ($recherche, $filtreStatut): string {
                                 <?php if (empty($demandes)): ?>
                                     <tr><td colspan="<?php echo $peutApprouver ? 10 : 9; ?>">
                                         <div class="empty">
+                                            <?php $illu = 'bon-commande'; $illuClass = 'empty__art'; include __DIR__ . '/../partials/illustration.php'; unset($illu, $illuClass); ?>
                                             <span class="empty__title">Aucune demande d'achat</span>
                                             <span class="empty__text">Créez une demande ou modifiez les filtres.</span>
                                         </div>

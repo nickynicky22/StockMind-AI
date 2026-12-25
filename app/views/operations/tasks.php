@@ -137,7 +137,7 @@ $peutExecuter = Rbac::can('wms.pick');
                 </div>
 
                 <?php if (empty($taches)): ?>
-                    <div class="table-wrap"><p class="empty-state">Aucune tâche logistique pour ces critères.</p></div>
+                    <div class="table-wrap"><div class="empty-state"><?php $illu = 'mouvements-cycle'; $illuClass = 'empty__art'; include __DIR__ . '/../partials/illustration.php'; unset($illu, $illuClass); ?><p>Aucune tâche logistique pour ces critères.</p></div></div>
                 <?php else: ?>
                     <?php foreach ($taches as $t): ?>
                         <?php

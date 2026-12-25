@@ -65,7 +65,7 @@ $risqueDe = static function ($score): array {
                 </div>
 
                 <?php if (empty($scorecards)): ?>
-                    <div class="table-wrap"><p class="empty-state">Aucune fiche de score. Lancez un premier calcul depuis la fiche d'un fournisseur.</p></div>
+                    <div class="table-wrap"><div class="empty-state"><?php $illu = 'tableau-de-bord'; $illuClass = 'empty__art'; include __DIR__ . '/../partials/illustration.php'; unset($illu, $illuClass); ?><p>Aucune fiche de score. Lancez un premier calcul depuis la fiche d'un fournisseur.</p></div></div>
                 <?php else: ?>
                     <div class="table-wrap">
                         <table class="table">

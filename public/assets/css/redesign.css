@@ -289,6 +289,21 @@ html[data-theme="dark"] .app-sidebar {
   box-shadow: 0 4px 10px rgba(79, 70, 229, 0.25);
 }
 
+.brand-logo-full { display: block; width: auto; height: 30px; max-width: 100%; flex: none; }
+.brand-logo-full--sombre { display: none; }
+html[data-theme="dark"] .brand-logo-full--clair { display: none; }
+html[data-theme="dark"] .brand-logo-full--sombre { display: block; }
+.brand-logo--compact { display: none; }
+.app[data-sidebar="compact"] .brand-logo-full { display: none !important; }
+.app[data-sidebar="compact"] .brand-logo--compact { display: block; }
+@media (max-width: 1023px) {
+  .app[data-sidebar="compact"] .brand-logo-full--clair { display: block !important; }
+  html[data-theme="dark"] .app[data-sidebar="compact"] .brand-logo-full--clair { display: none !important; }
+  .app[data-sidebar="compact"] .brand-logo-full--sombre { display: none !important; }
+  html[data-theme="dark"] .app[data-sidebar="compact"] .brand-logo-full--sombre { display: block !important; }
+  .app[data-sidebar="compact"] .brand-logo--compact { display: none !important; }
+}
+
 .app-sidebar .brand-text__name {
   font-family: var(--font-headline);
   font-size: 15px;
@@ -1491,8 +1506,9 @@ textarea.field__input, textarea.input { min-height: 84px; resize: vertical; }
     linear-gradient(160deg, #1E1B4B 0%, #312E81 45%, #0F172A 100%);
 }
 
-.login-visual__brand { display: flex; align-items: center; gap: 12px; font-family: var(--font-headline); font-size: 19px; font-weight: 800; letter-spacing: -0.02em; color: #fff; }
-.login-visual__brand img { width: 40px; height: 40px; border-radius: 12px; }
+.login-visual__brand { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; font-family: var(--font-headline); font-size: 19px; font-weight: 800; letter-spacing: -0.02em; color: #fff; }
+.login-visual__brand .img-picture { display: block; max-width: 100%; }
+.login-visual__brand img { display: block; width: auto; height: 42px; max-width: 100%; border-radius: 0; }
 .login-visual__brand small { display: block; font-family: var(--font-body); font-size: 11.5px; font-weight: 500; color: rgba(224, 231, 255, 0.7); letter-spacing: 0; margin-top: 2px; }
 
 .login-visual__copy h2 {
@@ -1520,7 +1536,8 @@ textarea.field__input, textarea.input { min-height: 84px; resize: vertical; }
   box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.55);
   max-height: 300px;
 }
-.login-visual__figure img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.login-visual__figure .img-picture { display: block; width: 100%; }
+.login-visual__figure img { display: block; width: 100%; height: 100%; max-height: 280px; object-fit: contain; }
 
 .login-visual__foot { font-size: 11.5px; color: rgba(224, 231, 255, 0.55); }
 
@@ -1541,7 +1558,8 @@ textarea.field__input, textarea.input { min-height: 84px; resize: vertical; }
 }
 
 .login-card__mobile-brand { display: none; align-items: center; gap: 10px; margin-bottom: 22px; font-family: var(--font-headline); font-weight: 800; font-size: 18px; color: var(--text-1); }
-.login-card__mobile-brand img { width: 34px; height: 34px; border-radius: 10px; }
+.login-card__mobile-brand .img-picture { display: block; }
+.login-card__mobile-brand img { display: block; width: auto; height: 34px; max-width: 100%; border-radius: 0; }
 
 .login-card__eyebrow { font-size: 12px; font-weight: 700; color: #6366F1; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px; }
 .login-card__title { font-family: var(--font-headline); font-size: 26px; font-weight: 800; letter-spacing: -0.03em; color: var(--text-1); margin: 0 0 6px; }
@@ -1843,6 +1861,54 @@ html[data-theme="dark"] .page-head__eyebrow { color: #A5B4FC; }
   height: auto;
   margin: 2px auto 6px;
 }
+
+/* Image réutilisable (partials/picture.php) : WebP prioritaire, repli PNG. */
+.img-picture {
+  display: inline-block;
+  max-width: 100%;
+  line-height: 0;
+}
+.img-picture > img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Illustrations dans les états vides (listes, tableaux, fiches). */
+.empty .img-picture,
+.empty-state .img-picture {
+  display: block;
+  width: 132px;
+  max-width: 60%;
+  margin: 2px auto 8px;
+}
+.empty-state .img-picture { max-width: 120px; }
+.empty .img-picture > img,
+.empty-state .img-picture > img { width: 100%; height: auto; }
+.empty-state p { margin: 0; }
+.empty__art--sm { width: 92px; }
+.import-success__art { width: 88px; height: auto; flex: none; }
+
+/* Tableau sans données sur petit écran : l'état vide reste centré et lisible. */
+@media (max-width: 720px) {
+  .table-wrap:has(.empty) { overflow-x: visible; }
+  .table-wrap:has(.empty) table { display: block; min-width: 0 !important; width: 100%; }
+  .table-wrap:has(.empty) thead { display: none; }
+  .table-wrap:has(.empty) tbody,
+  .table-wrap:has(.empty) tr,
+  .table-wrap:has(.empty) td { display: block; width: 100%; height: auto; padding: 0; border: 0; white-space: normal; }
+  .table-wrap:has(.empty) td > .empty { border: 0; background: transparent; padding: 28px 16px; }
+}
+
+/* États vides illustrés du WMS (blocs remplis par le script). */
+#rep-empty:not([hidden]),
+#xd-empty:not([hidden]) {
+  padding-top: 150px;
+  background: url('/assets/img/illustrations/mouvements-cycle.webp') center top / 180px auto no-repeat;
+  text-align: center;
+}
+
+.page-head__art--bandeau { width: 250px; top: -6px; }
+.page-head__art--sm { width: 190px; }
 
 .loading-brand__art {
   width: 56px;

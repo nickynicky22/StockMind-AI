@@ -55,6 +55,7 @@ $qs = static function (array $extra = []) use ($recherche, $direction): string {
             <div class="app-content__inner">
 
                 <div class="page-head">
+                    <?php $illu = 'entrees-sorties-stock'; $illuClass = 'page-head__art page-head__art--sm'; include __DIR__ . '/../partials/illustration.php'; unset($illu, $illuClass); ?>
                     <div class="page-head__main">
                         <span class="page-head__eyebrow">Traçabilité</span>
                         <h1 class="page-head__title">Mouvements de stock</h1>
@@ -149,7 +150,7 @@ $qs = static function (array $extra = []) use ($recherche, $direction): string {
                                     <?php if (empty($movements)): ?>
                                         <tr><td colspan="8">
                                             <div class="empty">
-                                                <img class="empty__art" src="/assets/img/illustrations/etat-vide-mouvements.svg" width="160" height="120" alt="">
+                                                <?php $illu = 'mouvements-cycle'; $illuClass = 'empty__art'; include __DIR__ . '/../partials/illustration.php'; unset($illu, $illuClass); ?>
                                                 <span class="empty__title">Aucun mouvement trouvé</span>
                                                 <span class="empty__text">Modifiez les filtres pour élargir la recherche.</span>
                                             </div>

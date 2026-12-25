@@ -111,6 +111,7 @@ $tonKpi = static fn (string $tone): string => match ($tone) {
         <main class="app-content" id="main" tabindex="0">
             <div class="app-content__inner">
                 <div class="page-head">
+                    <?php $illu = 'tableau-de-bord'; $illuClass = 'page-head__art page-head__art--sm'; include __DIR__ . '/../partials/illustration.php'; unset($illu, $illuClass); ?>
                     <div>
                         <h1><?php echo htmlspecialchars($titre); ?></h1>
                         <?php if ($sousTitre !== ''): ?><p class="text-2 text-3"><?php echo htmlspecialchars($sousTitre); ?></p><?php endif; ?>
@@ -169,7 +170,7 @@ $tonKpi = static fn (string $tone): string => match ($tone) {
                             <?php endif; ?>
                         </div>
                         <?php if (($table['lignes'] ?? []) === []): ?>
-                            <p class="empty-state"><?php echo htmlspecialchars($table['vide'] ?? 'Aucune donnée.'); ?></p>
+                            <div class="empty-state"><?php $illu = 'tableau-de-bord'; $illuClass = 'empty__art'; include __DIR__ . '/../partials/illustration.php'; unset($illu, $illuClass); ?><p><?php echo htmlspecialchars($table['vide'] ?? 'Aucune donnée.'); ?></p></div>
                         <?php else: ?>
                             <div class="table-wrap">
                                 <table class="table">

@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="public/assets/img/brand/logo-horizontal-sombre.png">
+    <img src="public/assets/img/brand/logo-horizontal-clair.png" alt="StockMind AI — Gestion de stock intelligente" width="420">
+  </picture>
+</p>
+
 # StockMind AI — Plateforme intelligente de gestion des stocks et Supply Chain
 
 ![CI](https://github.com/nickynicky22/StockMind-AI/actions/workflows/ci.yml/badge.svg)
@@ -15,6 +22,14 @@ analytique et intelligence artificielle.
 - **API** : REST / JSON, authentification par session + RBAC (129 permissions)
 - **Frontend** : HTML5 / CSS3 / JavaScript Vanilla, Chart.js — écrans métier servis par le routeur (voir `docs/INTERFACE.md`)
 - **IA** : Gemini API derrière un fournisseur d'IA agnostique, avec moteur local de repli
+
+### Identité visuelle
+
+- **Logos** : `public/assets/img/brand/logo-horizontal-clair.*` (texte sombre, fonds clairs), `logo-horizontal-sombre.*` (texte blanc, fonds sombres), `logo-vertical.*` (symbole, nom et devise « Gestion de stock intelligente »). Le symbole de référence est `logo-symbole.svg` ; l'icône d'application est `app-icon.svg` avec ses exports PNG 1024, 512 et 192.
+- **Barre latérale** : logo horizontal clair en thème clair, version fond sombre en thème sombre, cube seul en mode replié.
+- **Connexion** : logo horizontal blanc en haut du panneau gauche, logo horizontal clair sur la carte mobile, visuel d'accueil `illustrations/accueil.*`.
+- **Application** : 19 illustrations WebP + PNG dans `public/assets/img/illustrations/` pour les états vides, en-têtes de tableau de bord, module IA, pages 404 et 500, alertes, mouvements, commandes et fiches clients/fournisseurs. Les emplacements exacts sont décrits dans `documentation/identite_visuelle.md` et `documentation/plan_illustrations.md`.
+- **Documentation** : le logo vertical est présenté dans `documentation/identite_visuelle.md`.
 
 ---
 

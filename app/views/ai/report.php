@@ -44,7 +44,7 @@ $scope               = 'Rapport IA Supply Chain';
         .report-paper th, .report-paper td { padding: var(--sp-8) var(--sp-12); border: 1px solid var(--border-subtle); }
         .report-paper th { background: var(--surface-2); font-weight: var(--fw-semibold); }
         .report-paper blockquote { margin: var(--sp-12) 0; padding: var(--sp-8) var(--sp-16); border-left: 4px solid var(--c-primary-500); background: var(--surface-2); border-radius: 0 var(--r-md) var(--r-md) 0; }
-        .tab-nav { display: flex; gap: var(--sp-8); margin-bottom: var(--sp-16); border-bottom: 1px solid var(--border-2); }
+        .tab-nav { display: flex; flex-wrap: wrap; gap: var(--sp-8); margin-bottom: var(--sp-16); border-bottom: 1px solid var(--border-2); }
         .tab-btn { padding: var(--sp-8) var(--sp-16); border: none; background: transparent; font-weight: var(--fw-medium); color: var(--text-2); cursor: pointer; border-bottom: 2px solid transparent; }
         .tab-btn.is-active { color: var(--c-primary-600); border-bottom-color: var(--c-primary-600); }
         .tab-content { display: none; }
@@ -65,6 +65,7 @@ $scope               = 'Rapport IA Supply Chain';
         <main class="app-content" id="main" tabindex="0">
             <div class="app-content__inner">
                 <div class="page-head">
+                    <?php $illu = 'bandeau-graphique'; $illuClass = 'page-head__art page-head__art--bandeau'; include __DIR__ . '/../partials/illustration.php'; unset($illu, $illuClass); ?>
                     <div>
                         <h1>Rapport Stratégique Supply Chain IA</h1>
                         <span class="page-head__hint">

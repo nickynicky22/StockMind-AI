@@ -156,8 +156,8 @@
   text-align: center;
   color: var(--text-3);
   max-width: 48ch;
-  padding: 148px 16px 8px;
-  background: url('/assets/img/illustrations/ia-assistant.svg') center top / 200px auto no-repeat;
+  padding: 178px 16px 8px;
+  background: url('/assets/img/illustrations/ia-pilotage.webp') center top / 190px auto no-repeat;
 }
 
 .copilot-msg {
@@ -369,7 +369,16 @@
 
 @media (max-width: 900px) {
   .copilot {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .copilot-aside,
+  .copilot-main {
+    min-width: 0;
+  }
+
+  .copilot-mode {
+    overflow-wrap: anywhere;
   }
 
   .copilot-aside {

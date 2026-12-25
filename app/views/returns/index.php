@@ -138,7 +138,7 @@ $peutTraiter  = Rbac::can('returns.process');
                 </div>
 
                 <?php if (empty($retours)): ?>
-                    <div class="table-wrap"><p class="empty-state">Aucun retour client pour ces critères.</p></div>
+                    <div class="table-wrap"><div class="empty-state"><?php $illu = 'mouvements-cycle'; $illuClass = 'empty__art'; include __DIR__ . '/../partials/illustration.php'; unset($illu, $illuClass); ?><p>Aucun retour client pour ces critères.</p></div></div>
                 <?php else: ?>
                     <div class="table-wrap">
                         <table class="table">
