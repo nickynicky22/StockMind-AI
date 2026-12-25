@@ -144,7 +144,7 @@ $router->group('/api/auth', null, static function (Router $router): void {
 $router->get(
     '/api/docs',
     static fn (): Response => Response::success(['routes' => $router->routes()]),
-    null,
+    'settings.view',
     'api.docs'
 );
 
@@ -1263,6 +1263,11 @@ $router->get('/documents', static function (Request $request) use ($render, $ctr
 
 // --- Rapport IA Supply Chain ---------------------------------------------
 $router->get('/reports/ai', static function (Request $request) use ($render): Response {
+    $attente = \App\Core\AiGuard::attempt('report', Auth::id(), max(1, Config::int('AI_RATE_LIMIT_MAX', 20)), 60);
+    if ($attente !== null) {
+        return Response::error('AI_RATE_LIMITED', "Trop de générations de rapport en peu de temps. Réessayez dans {$attente} seconde(s).", 429);
+    }
+    \App\Core\AiGuard::cleanup();
     $report = AiReportService::generate();
     return $render(__DIR__ . '/../app/views/ai/report.php', [
         'report' => $report,
@@ -1639,8 +1644,7 @@ $router->post('/api/catalog/products/import/preview', static function (Request $
 
 $router->post('/api/products/import/confirm', static function (Request $request): Response {
     $token = (string) ($request->input('token') ?? '');
-    $rows  = $request->input('rows');
-    $result = ProductImportService::confirm($token, is_array($rows) ? $rows : null);
+    $result = ProductImportService::confirm($token);
     if (!empty($result['success'])) {
         return Response::success($result, $result['message'] ?? 'Importation réussie.');
     }
@@ -1649,8 +1653,7 @@ $router->post('/api/products/import/confirm', static function (Request $request)
 
 $router->post('/api/catalog/products/import/confirm', static function (Request $request): Response {
     $token = (string) ($request->input('token') ?? '');
-    $rows  = $request->input('rows');
-    $result = ProductImportService::confirm($token, is_array($rows) ? $rows : null);
+    $result = ProductImportService::confirm($token);
     if (!empty($result['success'])) {
         return Response::success($result, $result['message'] ?? 'Importation réussie.');
     }
@@ -1661,10 +1664,13 @@ $router->post('/api/catalog/products/import/confirm', static function (Request $
 //  RAPPORT STRATÉGIQUE IA
 // =====================================================================
 
-$router->get('/api/ai/report', static function (): Response {
+$genererRapportIa = static function (): Response {
+    $attente = \App\Core\AiGuard::attempt('report', Auth::id(), max(1, Config::int('AI_RATE_LIMIT_MAX', 20)), 60);
+    if ($attente !== null) {
+        return Response::error('AI_RATE_LIMITED', "Trop de générations de rapport en peu de temps. Réessayez dans {$attente} seconde(s).", 429);
+    }
+    \App\Core\AiGuard::cleanup();
     return Response::success(AiReportService::generate());
-}, 'analytics.view', 'ai.report.get');
-
-$router->post('/api/ai/report', static function (): Response {
-    return Response::success(AiReportService::generate());
-}, 'analytics.view', 'ai.report.post');
+};
+$router->get('/api/ai/report', $genererRapportIa, 'analytics.view', 'ai.report.get');
+$router->post('/api/ai/report', $genererRapportIa, 'analytics.view', 'ai.report.post');

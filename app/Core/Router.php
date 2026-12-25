@@ -167,14 +167,15 @@ final class Router
                 );
             }
 
-            // 4) Protection CSRF sur TOUTES les requêtes mutantes, API comprise.
-            //    Le contrôle d'origine seul ne suffit pas : un formulaire HTML
-            //    simple émis par un autre site n'envoie pas toujours d'en-tête
-            //    Origin exploitable. On exige donc, en plus de la même origine,
-            //    soit le jeton de session, soit l'en-tête personnalisé
-            //    X-Requested-With qu'un site tiers ne peut pas poser sans
-            //    contrôle CORS préalable.
-            if (in_array($method, ['POST', 'PUT', 'PATCH', 'DELETE'], true) && Auth::check()) {
+            // 4) Protection CSRF sur TOUTES les requêtes mutantes, API comprise,
+            //    y compris les routes publiques (connexion, inscription, mot de
+            //    passe oublié). Le contrôle d'origine seul ne suffit pas : un
+            //    formulaire HTML simple émis par un autre site n'envoie pas
+            //    toujours d'en-tête Origin exploitable. On exige donc, en plus
+            //    de la même origine, soit le jeton de session, soit l'en-tête
+            //    personnalisé X-Requested-With qu'un site tiers ne peut pas
+            //    poser sans contrôle CORS préalable.
+            if (in_array($method, ['POST', 'PUT', 'PATCH', 'DELETE'], true)) {
                 if (!$request->isSameOrigin()) {
                     return Response::forbidden('Origine de la requête non autorisée.');
                 }

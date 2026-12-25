@@ -100,7 +100,7 @@ $modulesDisponibles = ['products', 'stock', 'purchases', 'sales', 'users', 'role
                         <select id="f-action" name="action">
                             <option value="">Toutes les actions</option>
                             <?php foreach ($actionsDisponibles as $act): ?>
-                                <option value="<?php echo $act; ?>" <?php echo (($_GET['action'] ?? '') === $act) ? 'selected' : ''; ?>><?php echo $act; ?></option>
+                                <option value="<?php echo htmlspecialchars((string) $act); ?>" <?php echo (($_GET['action'] ?? '') === $act) ? 'selected' : ''; ?>><?php echo htmlspecialchars((string) $act); ?></option>
                             <?php endforeach; ?>
                         </select>
                     </div>
@@ -109,7 +109,7 @@ $modulesDisponibles = ['products', 'stock', 'purchases', 'sales', 'users', 'role
                         <select id="f-module" name="module">
                             <option value="">Tous les modules</option>
                             <?php foreach ($modulesDisponibles as $mod): ?>
-                                <option value="<?php echo $mod; ?>" <?php echo (($_GET['module'] ?? '') === $mod) ? 'selected' : ''; ?>><?php echo $mod; ?></option>
+                                <option value="<?php echo htmlspecialchars((string) $mod); ?>" <?php echo (($_GET['module'] ?? '') === $mod) ? 'selected' : ''; ?>><?php echo htmlspecialchars((string) $mod); ?></option>
                             <?php endforeach; ?>
                         </select>
                     </div>
@@ -249,6 +249,7 @@ $modulesDisponibles = ['products', 'stock', 'purchases', 'sales', 'users', 'role
 <script type="module" src="/assets/js/core/format.js"></script>
 <script type="module">
     import { initTheme } from '/assets/js/ui/theme.js';
+    import { renderAuditMeta, renderAuditDiff, renderAuditContext } from '/assets/js/ui/audit-diff.js';
     initTheme();
 
     const modal = document.getElementById('diff-modal');
@@ -287,82 +288,9 @@ $modulesDisponibles = ['products', 'stock', 'purchases', 'sales', 'users', 'role
             try { if (btn.dataset.context) context = JSON.parse(btn.dataset.context); } catch (e) {}
 
             titleRef.textContent = `Réf. ${ref} — ${action}`;
-            metaContainer.innerHTML = `
-                <div><strong>Date :</strong> ${date}</div>
-                <div><strong>Opérateur :</strong> ${user} &bull; <strong>IP :</strong> ${ip}</div>
-                <div><strong>Cible :</strong> ${entity}</div>
-            `;
-
-            // Construction du diff
-            let diffHtml = '';
-            const allKeys = new Set();
-            if (before && typeof before === 'object') Object.keys(before).forEach(k => allKeys.add(k));
-            if (after && typeof after === 'object') Object.keys(after).forEach(k => allKeys.add(k));
-
-            if (allKeys.size > 0) {
-                diffHtml += `
-                    <table class="diff-table">
-                        <thead>
-                            <tr>
-                                <th>Champ</th>
-                                <th>État avant (ancienne valeur)</th>
-                                <th>État après (nouvelle valeur)</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                `;
-                for (const key of allKeys) {
-                    const oldVal = before ? before[key] : '—';
-                    const newVal = after ? after[key] : '—';
-                    const formatVal = (v) => {
-                        if (v === null || v === undefined) return '<em>null</em>';
-                        if (typeof v === 'object') return JSON.stringify(v);
-                        return String(v);
-                    };
-                    diffHtml += `
-                        <tr>
-                            <td class="mono font-semibold">${key}</td>
-                            <td class="diff-val--old">${formatVal(oldVal)}</td>
-                            <td class="diff-val--new">${formatVal(newVal)}</td>
-                        </tr>
-                    `;
-                }
-                diffHtml += '</tbody></table>';
-            } else if (context && context.changes) {
-                diffHtml += `
-                    <table class="diff-table">
-                        <thead>
-                            <tr>
-                                <th>Champ</th>
-                                <th>Avant</th>
-                                <th>Après</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                `;
-                for (const [key, diff] of Object.entries(context.changes)) {
-                    diffHtml += `
-                        <tr>
-                            <td class="mono font-semibold">${key}</td>
-                            <td class="diff-val--old">${diff.avant ?? '—'}</td>
-                            <td class="diff-val--new">${diff.apres ?? '—'}</td>
-                        </tr>
-                    `;
-                }
-                diffHtml += '</tbody></table>';
-            } else {
-                diffHtml = '<p class="text-13 text-3">Aucun changement de champ atomique identifié.</p>';
-            }
-            tableContainer.innerHTML = diffHtml;
-
-            if (context) {
-                contextContainer.innerHTML = `
-                    <h4>Contexte technique</h4>
-                    <pre class="mono text-12" style="background: var(--surface-2); padding: var(--sp-12); border-radius: var(--r-md); overflow-x: auto;">${JSON.stringify(context, null, 2)}</pre>
-                `;
-            } else {
-                contextContainer.innerHTML = '';
-            }
+            metaContainer.innerHTML = renderAuditMeta(date, user, ip, entity);
+            tableContainer.innerHTML = renderAuditDiff(before, after, context);
+            contextContainer.innerHTML = renderAuditContext(context);
 
             modal.classList.add('is-open');
         });

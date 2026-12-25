@@ -481,6 +481,16 @@ final class IntelligenceController extends Controller
             return $data;
         }
 
+        $attente = AiGuard::attempt('copilot', Auth::id(), max(1, Config::int('AI_RATE_LIMIT_MAX', 20)), 60);
+        if ($attente !== null) {
+            return Response::error(
+                'AI_RATE_LIMITED',
+                "Trop de questions au copilote en peu de temps. Réessayez dans {$attente} seconde(s).",
+                429
+            );
+        }
+        AiGuard::cleanup();
+
         $copilot = new CopilotService();
         $answer  = $copilot->ask(
             (string) $data['question'],

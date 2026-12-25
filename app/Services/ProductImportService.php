@@ -194,14 +194,29 @@ final class ProductImportService
             ];
         }
 
-        // Token d'import pour la confirmation
+        // Jeton d'import à usage unique, lié à l'utilisateur et valable 15 min.
         $token = bin2hex(random_bytes(16));
-        $cacheFile = sys_get_temp_dir() . '/sm_import_' . $token . '.json';
-        file_put_contents($cacheFile, json_encode([
+        foreach (glob(self::cacheDir() . DIRECTORY_SEPARATOR . 'sm_import_*.json') ?: [] as $stale) {
+            if (is_file($stale) && filemtime($stale) < time() - 3600) {
+                @unlink($stale);
+            }
+        }
+        $ecrit = file_put_contents(self::cacheFile($token), json_encode([
             'user_id' => Auth::id(),
             'created' => time(),
-            'rows'    => array_filter($validatedRows, static fn (array $r): bool => $r['status'] === 'VALID'),
+            'rows'    => array_values(array_filter($validatedRows, static fn (array $r): bool => $r['status'] === 'VALID')),
         ], JSON_UNESCAPED_UNICODE));
+        if ($ecrit === false) {
+            return [
+                'success'     => false,
+                'message'     => 'Impossible d\'enregistrer l\'aperçu de l\'import.',
+                'total'       => count($validatedRows),
+                'valid_count' => $validCount,
+                'error_count' => $errorCount,
+                'rows'        => $validatedRows,
+                'token'       => '',
+            ];
+        }
 
         return [
             'success'     => true,
@@ -213,33 +228,90 @@ final class ProductImportService
         ];
     }
 
+        private static function cacheDir(): string
+    {
+        $base = defined('STOCKMIND_BASE_PATH') ? STOCKMIND_BASE_PATH : dirname(__DIR__, 2);
+        $dir  = $base . '/storage/tmp';
+        if (!is_dir($dir)) {
+            @mkdir($dir, 0775, true);
+        }
+        return $dir;
+    }
+
+    private static function cacheFile(string $token): string
+    {
+        return self::cacheDir() . DIRECTORY_SEPARATOR . 'sm_import_' . $token . '.json';
+    }
+
     /** Exécution et confirmation effective de l'import */
-    public static function confirm(string $token, ?array $manualRows = null): array
+    public static function confirm(string $token): array
     {
         Rbac::require('products.create');
 
+        $token = strtolower(trim($token));
+        $echec = static fn (string $message): array => [
+            'success' => false, 'message' => $message, 'imported' => 0, 'updated' => 0,
+        ];
+
+        if (!preg_match('/^[a-f0-9]{32}$/', $token)) {
+            return $echec('Jeton d\'import invalide ou expiré. Relancez l\'aperçu.');
+        }
+
+        $cacheFile = self::cacheFile($token);
+        if (!is_file($cacheFile)) {
+            return $echec('Jeton d\'import invalide ou expiré. Relancez l\'aperçu.');
+        }
+
+        $data = json_decode((string) file_get_contents($cacheFile), true);
+        if (!is_array($data) || !is_array($data['rows'] ?? null)) {
+            @unlink($cacheFile);
+            return $echec('Jeton d\'import invalide ou expiré. Relancez l\'aperçu.');
+        }
+
+        if ((int) ($data['user_id'] ?? 0) !== (int) Auth::id()) {
+            return $echec('Ce jeton d\'import ne correspond pas à votre session.');
+        }
+
+        if ((int) ($data['created'] ?? 0) <= 0 || (time() - (int) $data['created']) > 900) {
+            @unlink($cacheFile);
+            return $echec('Jeton d\'import expiré. Relancez l\'aperçu.');
+        }
+
+        // Le client ne fournit jamais les lignes : seules les lignes validées
+        // côté serveur lors de l'aperçu sont réimportées, après revérification.
         $rowsToImport = [];
-
-        if ($token !== '') {
-            $cacheFile = sys_get_temp_dir() . '/sm_import_' . $token . '.json';
-            if (file_exists($cacheFile)) {
-                $data = json_decode((string) file_get_contents($cacheFile), true);
-                $rowsToImport = $data['rows'] ?? [];
-                @unlink($cacheFile);
+        foreach ($data['rows'] as $row) {
+            if (!is_array($row)) {
+                continue;
             }
+            $rowSku  = trim((string) ($row['sku'] ?? ''));
+            $rowName = trim((string) ($row['name'] ?? ''));
+            if ($rowSku === '' || strlen($rowSku) > 60 || $rowName === '' || strlen($rowName) > 255) {
+                continue;
+            }
+            if ((float) ($row['purchase_price'] ?? 0) < 0 || (float) ($row['selling_price'] ?? 0) < 0) {
+                continue;
+            }
+            if ((int) ($row['min_stock'] ?? 0) < 0 || (int) ($row['max_stock'] ?? 0) < 0) {
+                continue;
+            }
+            $rowsToImport[] = [
+                'sku'            => $rowSku,
+                'name'           => $rowName,
+                'category_id'    => isset($row['category_id']) ? (int) $row['category_id'] : null,
+                'brand_id'       => isset($row['brand_id']) ? (int) $row['brand_id'] : null,
+                'unit_id'        => !empty($row['unit_id']) ? (int) $row['unit_id'] : 1,
+                'purchase_price' => (float) ($row['purchase_price'] ?? 0),
+                'selling_price'  => (float) ($row['selling_price'] ?? 0),
+                'min_stock'      => (int) ($row['min_stock'] ?? 0),
+                'max_stock'      => (int) ($row['max_stock'] ?? 0),
+                'description'    => isset($row['description']) ? (string) $row['description'] : null,
+            ];
         }
-
-        if ($rowsToImport === [] && is_array($manualRows)) {
-            $rowsToImport = array_filter($manualRows, static fn (array $r): bool => ($r['status'] ?? '') === 'VALID');
-        }
+        @unlink($cacheFile);
 
         if ($rowsToImport === []) {
-            return [
-                'success'  => false,
-                'message'  => 'Aucune ligne valide à importer ou jeton d\'import expiré.',
-                'imported' => 0,
-                'updated'  => 0,
-            ];
+            return $echec('Aucune ligne valide à importer ou jeton d\'import expiré.');
         }
 
         $imported = 0;
@@ -254,11 +326,11 @@ final class ProductImportService
                     'name'           => $row['name'],
                     'category_id'    => $row['category_id'] ?? null,
                     'brand_id'       => $row['brand_id'] ?? null,
-                    'unit_id'        => $row['unit_id'] ?? 1,
-                    'cost_price'     => $row['purchase_price'] ?? 0.0,
-                    'selling_price'  => $row['selling_price'] ?? 0.0,
-                    'min_stock'      => $row['min_stock'] ?? 0,
-                    'max_stock'      => $row['max_stock'] ?? 0,
+                    'unit_id'        => $row['unit_id'],
+                    'cost_price'     => (float) $row['purchase_price'],
+                    'selling_price'  => (float) $row['selling_price'],
+                    'min_stock'      => $row['min_stock'],
+                    'max_stock'      => $row['max_stock'],
                     'description'    => $row['description'] ?? null,
                     'is_active'      => 1,
                     'updated_at'     => now(),

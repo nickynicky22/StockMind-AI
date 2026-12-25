@@ -320,7 +320,7 @@ final class Auth
                         'expires_at'    => gmdate('Y-m-d H:i:s', time() + $lifetime),
                     ],
                     'id = :id',
-                    [':id' => session_id()]
+                    [':id' => $sessionKey]
                 );
                 $_SESSION['last_db_touch'] = time();
             } catch (\Throwable $e) {

@@ -29,6 +29,8 @@ declare(strict_types=1);
 const BASE_DEFAUT   = 'http://127.0.0.1:8080';
 const MDP_DEMO      = 'Stockmind2026!';
 
+require_once dirname(__DIR__) . '/bootstrap/app.php';
+
 $baseUrl = rtrim($argv[1] ?? BASE_DEFAUT, '/');
 
 final class Secu
@@ -143,6 +145,24 @@ final class Secu
         return $rep['status'] === 200;
     }
 
+    /** Identifiant de session du pot de cookies courant (valeur brute du cookie). */
+    public function sessionId(): string
+    {
+        foreach (@file($this->jar) ?: [] as $ligne) {
+            $ligne = trim((string) $ligne);
+            if (str_starts_with($ligne, '#HttpOnly_')) {
+                $ligne = substr($ligne, strlen('#HttpOnly_'));
+            } elseif ($ligne === '' || str_starts_with($ligne, '#')) {
+                continue;
+            }
+            $cols = explode("\t", $ligne);
+            if (count($cols) >= 7 && str_contains($cols[5], 'session')) {
+                return (string) $cols[6];
+            }
+        }
+        return '';
+    }
+
     public function synthese(): int
     {
         echo "\n" . str_repeat('═', 78) . "\n";
@@ -217,6 +237,7 @@ $refusAttendus = [
     ['POST', '/api/stock/adjust',       ['product_id' => 1, 'quantity' => 1, 'reason_code' => 'TEST', 'reason_label' => 'Test sécurité', 'movement_type' => 'ADJUSTMENT_OUT'], 'ANALYST', 403],
     ['PUT',  '/api/catalog/products/1', ['name' => 'X'], 'SALES', 403],
     ['DELETE', '/api/catalog/products/1', null, 'SALES', 403],
+    ['GET',  '/api/docs',               null, 'ANALYST', 403],
 ];
 $roles = ['ANALYST', 'SALES', 'STOCK_MANAGER', 'WAREHOUSE_OPERATOR', 'PURCHASING', 'DIRECTION'];
 $cookies = [];
@@ -237,14 +258,14 @@ foreach ($refusAttendus as [$methode, $chemin, $payload, $role, $attendu]) {
     curl_setopt_array($connexion, [
         CURLOPT_RETURNTRANSFER => true, CURLOPT_HEADER => true, CURLOPT_CUSTOMREQUEST => 'POST',
         CURLOPT_POSTFIELDS => json_encode(['username' => $identifiants[$role], 'password' => MDP_DEMO]),
-        CURLOPT_HTTPHEADER => ['Content-Type: application/json'], CURLOPT_TIMEOUT => 30,
+        CURLOPT_HTTPHEADER => ['Content-Type: application/json', 'X-Requested-With: XMLHttpRequest'], CURLOPT_TIMEOUT => 30,
     ]);
     $respConn = (string) curl_exec($connexion);
     curl_close($connexion);
     preg_match('/Set-Cookie: ([^;]+)/i', $respConn, $m);
     $cookieRole = $m[1] ?? '';
 
-    $headersReq = ['Content-Type: application/json', 'Accept: application/json'];
+    $headersReq = ['Content-Type: application/json', 'Accept: application/json', 'X-Requested-With: XMLHttpRequest'];
     if ($cookieRole !== '') {
         $headersReq[] = 'Cookie: ' . $cookieRole;
     }
@@ -344,6 +365,21 @@ $secu->ok(
     $ecritureEtrangere['status'] === 403,
     'HTTP ' . $ecritureEtrangere['status'],
     'HTTP ' . $ecritureEtrangere['status']
+);
+
+// Les routes publiques (connexion, mot de passe oublié) ne doivent pas non
+// plus accepter un formulaire tiers : CSRF de connexion et origine contrôlées.
+$loginSansEnTete = $secu->http('POST', '/api/auth/login', ['username' => 'admin', 'password' => MDP_DEMO], false, [], false);
+$secu->ok(
+    'Connexion publique sans en-tête ni jeton refusée (419)',
+    $loginSansEnTete['status'] === 419 && ($loginSansEnTete['body']['error']['code'] ?? '') === 'CSRF_INVALID',
+    'HTTP ' . $loginSansEnTete['status']
+);
+$loginOrigine = $secu->http('POST', '/api/auth/login', ['username' => 'admin', 'password' => MDP_DEMO], false, ['Origin: http://evil.example']);
+$secu->ok(
+    'Connexion publique avec origine étrangère refusée (403)',
+    $loginOrigine['status'] === 403,
+    'HTTP ' . $loginOrigine['status']
 );
 
 // =====================================================================
@@ -509,6 +545,36 @@ $secu->ok(
     count((array) ($sessions['body']['data'] ?? [])) . ' session(s), aucun champ d\'identité'
 );
 
+// La session active doit être touchée en base avec l'empreinte (sha256),
+// jamais avec l'identifiant brut du cookie.
+$sidCookie = $secu->sessionId();
+$empreinte = $sidCookie !== '' ? hash('sha256', $sidCookie) : '';
+$dossierSessions = session_save_path();
+$dossierSessions = $dossierSessions !== '' ? $dossierSessions : sys_get_temp_dir();
+$fichierSession = rtrim($dossierSessions, "/\\") . DIRECTORY_SEPARATOR . 'sess_' . $sidCookie;
+$dateAncienne = '2000-01-01 00:00:00';
+$sessionEditee = false;
+if ($empreinte !== '') {
+    \App\Core\Database::update('user_sessions', ['last_activity' => $dateAncienne], 'id = :id', [':id' => $empreinte]);
+}
+if ($empreinte !== '' && is_file($fichierSession)) {
+    $contenuSession = (string) file_get_contents($fichierSession);
+    $contenuModifie = preg_replace('/last_db_touch\|i:\d+;/', 'last_db_touch|i:0;', $contenuSession, 1);
+    if (is_string($contenuModifie) && $contenuModifie !== $contenuSession) {
+        $sessionEditee = file_put_contents($fichierSession, $contenuModifie) !== false;
+    }
+}
+$meApresTouch = $secu->http('GET', '/api/auth/me', null, true);
+$activiteBase = $empreinte !== ''
+    ? (string) \App\Core\Database::scalar('SELECT last_activity FROM user_sessions WHERE id = :id', [':id' => $empreinte])
+    : '';
+$secu->ok(
+    'Session active : last_activity mis à jour en base',
+    $sessionEditee && $meApresTouch['status'] === 200 && $activiteBase !== '' && $activiteBase !== $dateAncienne,
+    'last_activity=' . $activiteBase,
+    'session non actualisée (empreinte ou fichier de session introuvable)'
+);
+
 // Sans jeton de session et sans en-tête personnalisé, une mutation d'API doit
 // être refusée : c'est le seul rempart contre un formulaire émis par un autre
 // site avec le cookie de session du navigateur.
@@ -671,6 +737,45 @@ if ($creationCompte['status'] >= 200 && $creationCompte['status'] < 300) {
 }
 
 // =====================================================================
+//  10 bis. IMPORT CSV — INTÉGRITÉ DE LA CONFIRMATION
+// =====================================================================
+
+$secu->section('Import CSV — intégrité de la confirmation');
+
+$skuImport = 'SECU-IMPORT-' . strtoupper($suffix);
+$confirmationPirate = $secu->http('POST', '/api/products/import/confirm', [
+    'token' => '',
+    'rows'  => [['sku' => $skuImport, 'name' => 'Produit pirate', 'purchase_price' => 1, 'selling_price' => 1, 'status' => 'VALID']],
+], true);
+$recherchePirate = $secu->http('GET', '/api/catalog/products?search=' . rawurlencode($skuImport), null, true);
+$secu->ok(
+    'Confirmation sans jeton valide refusée, lignes client ignorées',
+    $confirmationPirate['status'] === 422 && empty($recherchePirate['body']['data']),
+    'HTTP ' . $confirmationPirate['status'],
+    'produit créé sans aperçu serveur'
+);
+
+$apercuImport = $secu->http('POST', '/api/products/import/preview', [
+    'csv_content' => "sku,name,purchase_price,selling_price\n{$skuImport},Produit test import,10,20",
+], true);
+$tokenImport = (string) ($apercuImport['body']['data']['token'] ?? '');
+$potAchats = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'stockmind-import-achats-' . getmypid() . '.txt';
+@unlink($potAchats);
+$connexionAchats = $secu->http('POST', '/api/auth/login', ['username' => 'achats', 'password' => MDP_DEMO], true, [], true, $potAchats);
+$confirmationAutre = $secu->http('POST', '/api/products/import/confirm', ['token' => $tokenImport], true, [], true, $potAchats);
+@unlink($potAchats);
+if ($tokenImport !== '') {
+    @unlink(dirname(__DIR__) . '/storage/tmp/sm_import_' . $tokenImport . '.json');
+}
+$rechercheAutre = $secu->http('GET', '/api/catalog/products?search=' . rawurlencode($skuImport), null, true);
+$secu->ok(
+    'Jeton d\'import lié à son auteur',
+    $apercuImport['status'] === 200 && $tokenImport !== '' && $connexionAchats['status'] === 200
+        && $confirmationAutre['status'] === 422 && empty($rechercheAutre['body']['data']),
+    'HTTP ' . $confirmationAutre['status']
+);
+
+// =====================================================================
 //  11. ROBUSTESSE — ENTRÉES MALFORMÉES
 // =====================================================================
 
@@ -710,6 +815,49 @@ $secu->ok(
 $paginationEcras = $secu->http('GET', '/api/stock/movements?per_page=999999', null, true);
 $perPage = (int) ($paginationEcras['body']['meta']['per_page'] ?? 0);
 $secu->ok('Pagination bornée (per_page ≤ 200)', $perPage > 0 && $perPage <= 200, 'per_page=' . $perPage);
+
+// =====================================================================
+//  11 bis. LIMITATION DE DÉBIT IA
+// =====================================================================
+
+$secu->section('Limitation de débit IA');
+
+$meAdmin = $secu->http('GET', '/api/auth/me', null, true);
+$uidAdmin = (int) ($meAdmin['body']['data']['user']['id'] ?? $meAdmin['body']['data']['id'] ?? 0);
+$dossierThrottle = dirname(__DIR__) . '/storage/cache/ai-throttle';
+if (!is_dir($dossierThrottle)) {
+    @mkdir($dossierThrottle, 0775, true);
+}
+$bucketCourant = intdiv(time(), 60);
+$fichiersThrottle = [];
+foreach (['report', 'copilot'] as $scope) {
+    foreach ([$bucketCourant, $bucketCourant + 1] as $bucket) {
+        $fichier = $dossierThrottle . DIRECTORY_SEPARATOR . $scope . '-' . $uidAdmin . '-' . $bucket . '.json';
+        file_put_contents($fichier, json_encode(['count' => 9999, 'scope' => $scope, 'user' => $uidAdmin, 'bucket' => $bucket]));
+        $fichiersThrottle[] = $fichier;
+    }
+}
+$repReportLimite = $secu->http('GET', '/api/ai/report', null, true);
+$repPageLimite = $secu->http('GET', '/reports/ai', null, true);
+$repCopilotLimite = $secu->http('POST', '/api/ai/copilot/ask', ['question' => 'Test limite de débit'], true);
+foreach ($fichiersThrottle as $fichier) {
+    @unlink($fichier);
+}
+$secu->ok(
+    'Rapport IA limité (429)',
+    $repReportLimite['status'] === 429 && ($repReportLimite['body']['error']['code'] ?? '') === 'AI_RATE_LIMITED',
+    'HTTP ' . $repReportLimite['status']
+);
+$secu->ok(
+    'Page rapport IA limitée (429)',
+    $repPageLimite['status'] === 429,
+    'HTTP ' . $repPageLimite['status']
+);
+$secu->ok(
+    'Copilote IA limité (429)',
+    $repCopilotLimite['status'] === 429 && ($repCopilotLimite['body']['error']['code'] ?? '') === 'AI_RATE_LIMITED',
+    'HTTP ' . $repCopilotLimite['status']
+);
 
 // =====================================================================
 //  12. TRAÇABILITÉ (audit)

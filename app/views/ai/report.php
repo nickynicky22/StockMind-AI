@@ -243,6 +243,7 @@ $scope               = 'Rapport IA Supply Chain';
 <script type="module" src="/assets/js/core/format.js"></script>
 <script type="module">
     import { initTheme } from '/assets/js/ui/theme.js';
+    import { renderMarkdown } from '/assets/js/ui/markdown.js';
     import { initAiInsights } from '/assets/js/ui/ai-insights.js';
     initTheme();
     initAiInsights();
@@ -262,31 +263,8 @@ $scope               = 'Rapport IA Supply Chain';
         });
     });
 
-    // Parseur markdown basique et élégant
-    function renderMarkdown(md) {
-        if (!md) return '<p>Aucun contenu.</p>';
-        let html = md
-            .replace(/^# (.*$)/gim, '<h1>$1</h1>')
-            .replace(/^## (.*$)/gim, '<h2>$1</h2>')
-            .replace(/^### (.*$)/gim, '<h3>$1</h3>')
-            .replace(/^\> (.*$)/gim, '<blockquote>$1</blockquote>')
-            .replace(/\*\*(.*?)\*\*/gim, '<strong>$1</strong>')
-            .replace(/\*(.*?)\*/gim, '<em>$1</em>')
-            .replace(/`([^`]+)`/gim, '<code class="mono">$1</code>')
-            .replace(/\n\n/gim, '</p><p>');
 
-        // Tables Markdown
-        html = html.replace(/\|(.+)\|/gim, (match) => {
-            const cells = match.split('|').filter(c => c.trim() !== '');
-            if (cells.some(c => c.includes('---'))) return '';
-            return '<tr>' + cells.map(c => `<td>${c.trim()}</td>`).join('') + '</tr>';
-        });
-        html = html.replace(/(<tr>.*?<\/tr>)+/gims, '<div class="table-wrap"><table>$1</table></div>');
-
-        return '<p>' + html + '</p>';
-    }
-
-    const rawMarkdown = <?php echo json_encode($markdownContent, JSON_UNESCAPED_UNICODE); ?>;
+    const rawMarkdown = <?php echo json_encode($markdownContent, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT); ?>;
     const container = document.getElementById('markdown-container');
     if (container) {
         container.innerHTML = renderMarkdown(rawMarkdown);
