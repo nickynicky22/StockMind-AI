@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 200" width="280" height="200" fill="none">
+  <circle cx="140" cy="104" r="74" stroke="#C7D2FE" stroke-width="2" stroke-dasharray="4 8" stroke-linecap="round" opacity="0.85"/>
+  <line x1="44" y1="178" x2="236" y2="178" stroke="#CBD5E1" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 9"/>
+  <g stroke-linejoin="round">
+    <polygon points="140,60 198,89 140,118 82,89" fill="#EEF2FF" stroke="#6366F1" stroke-width="3"/>
+    <polygon points="82,89 140,118 140,168 82,139" fill="#C7D2FE" stroke="#6366F1" stroke-width="3"/>
+    <polygon points="140,118 198,89 198,139 140,168" fill="#E0E7FF" stroke="#6366F1" stroke-width="3"/>
+  </g>
+  <polygon points="163,106.5 175,100.5 175,150.5 163,156.5" fill="#F8FAFC" opacity="0.75" stroke="#A5B4FC" stroke-width="2" stroke-linejoin="round"/>
+  <polygon points="163,106.5 175,100.5 117,71.5 105,77.5" fill="#F8FAFC" opacity="0.75" stroke="#A5B4FC" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M198 43 Q193 64 184 86" stroke="#A5B4FC" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 5"/>
+  <g transform="rotate(8 216 46)">
+    <rect x="190" y="29" width="56" height="34" rx="7" fill="#EEF2FF" stroke="#6366F1" stroke-width="2.5"/>
+    <circle cx="198" cy="46" r="3.5" stroke="#4F46E5" stroke-width="2" fill="#FFFFFF"/>
+    <line x1="207" y1="41" x2="236" y2="41" stroke="#A5B4FC" stroke-width="4" stroke-linecap="round"/>
+    <line x1="207" y1="51" x2="228" y2="51" stroke="#C7D2FE" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <rect x="30" y="42" width="54" height="42" rx="8" fill="#EEF2FF" stroke="#6366F1" stroke-width="2.5"/>
+  <rect x="40" y="64" width="7" height="12" rx="2" fill="#818CF8"/>
+  <rect x="52" y="56" width="7" height="20" rx="2" fill="#6366F1"/>
+  <rect x="64" y="50" width="7" height="26" rx="2" fill="#4F46E5"/>
+  <path d="M228 122 Q230 135 243 137 Q230 139 228 152 Q226 139 213 137 Q226 135 228 122 Z" fill="#38BDF8"/>
+  <path d="M58 112 Q59.5 120 67 121.5 Q59.5 123 58 131 Q56.5 123 49 121.5 Q56.5 120 58 112 Z" fill="#0EA5E9"/>
+  <circle cx="232" cy="70" r="3" fill="#C7D2FE"/>
+  <circle cx="44" cy="150" r="3" fill="#A5B4FC"/>
+  <circle cx="176" cy="30" r="2.5" fill="#C7D2FE"/>
+</svg>

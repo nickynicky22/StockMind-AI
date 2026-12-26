@@ -93,7 +93,16 @@ $dateJour = date('d/m/Y');
 
                 <?php if (empty($kpis)): ?>
                     <div class="empty loading-brand">
-                        <img class="loading-brand__art" src="/assets/img/illustrations/chargement.svg" width="56" height="56" alt="" aria-hidden="true">
+                        <svg class="loading-brand__art" viewBox="0 0 64 64" width="56" height="56" aria-hidden="true">
+                            <circle cx="32" cy="32" r="27" fill="none" stroke="#C7D2FE" stroke-width="3" stroke-linecap="round" stroke-dasharray="7 9"/>
+                            <g transform="translate(16 15) scale(0.5)">
+                                <polygon points="32,7 54,19 32,31 10,19" fill="#818CF8"/>
+                                <polygon points="10,19 32,31 32,57 10,45" fill="#4F46E5"/>
+                                <polygon points="32,31 54,19 54,45 32,57" fill="#3730A3"/>
+                                <path d="M10 19 32 31 54 19M32 31v26" fill="none" stroke="#FFFFFF" stroke-opacity="0.8" stroke-width="2" stroke-linejoin="round"/>
+                                <polygon points="32,11 34.5,16.5 40,19 34.5,21.5 32,27 29.5,21.5 24,19 29.5,16.5" fill="#0EA5E9"/>
+                            </g>
+                        </svg>
                         <span>Chargement des indicateurs…</span>
                     </div>
                 <?php else: ?>

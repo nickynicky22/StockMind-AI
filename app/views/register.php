@@ -38,6 +38,9 @@ $enabled = $enabled ?? false;
 <div class="login-wrap">
     <div class="login-card">
         <div class="login-card__header">
+            <div class="auth-card__art">
+                <img src="/assets/img/illustrations/inscription.svg" alt="" width="280" height="200" aria-hidden="true">
+            </div>
             <h1 class="login-card__title">Créer un compte</h1>
             <p class="login-card__subtitle">Le compte sera activé par un administrateur.</p>
         </div>

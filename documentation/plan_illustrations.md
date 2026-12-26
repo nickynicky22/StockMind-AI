@@ -95,18 +95,18 @@ sinon `<img>` simple. Un SVG reste rendu tel quel. Les attributs `loading`,
 
 | Écran / route | Fichier vue | Emplacement actuel | Image proposée | Notes |
 | --- | --- | --- | --- | --- |
-| `/login` | `app/views/login.php` | `.login-visual__figure` (SVG `login-hero.svg`) | Visuel d'accueil généré (lot 1) | Remplacer ou garder le SVG ; comparer le rendu sombre/clair |
-| `/register` | `app/views/register.php` | carte centrée seule | petite illustration d'accueil au-dessus du titre | optionnel, ne pas gêner les champs |
-| `/reset-password` | `app/views/reset-password.php` | carte centrée seule | petite illustration « sécurité » (lot 3) | optionnel |
-| 404 | `app/views/errors/404.php` | `.error-page__art` (SVG `error-404.svg`) | « 404 » colis + loupe (lot 3) | même emplacement, largeur 200–240 px |
-| 403 / refus | bandeaux `.error-banner` | pas de page dédiée | « 403 » ou cadenas (SVG `error-403.svg` existe) | ne pas changer la logique des bandeaux |
+| `/login` | `app/views/login.php` | `.login-visual__figure` (visuel d'accueil WebP/PNG) | Visuel d'accueil généré (lot 1) | Intégré |
+| `/register` | `app/views/register.php` | `.auth-card__art` au-dessus du titre | `illustrations/inscription.svg` | Intégré, 112 px sur mobile |
+| `/reset-password` | `app/views/reset-password.php` | `.auth-card__art` au-dessus du titre | `illustrations/reinitialisation-mot-de-passe.svg` | Intégré, 112 px sur mobile |
+| 404 | `app/views/errors/404.php` | `.error-page__art` (visuel `erreur-404` WebP/PNG) | « 404 » colis + loupe (lot 3) | Intégré |
+| 403 / refus | bandeaux `.error-banner` | pas de page dédiée | pas d'illustration | ne pas changer la logique des bandeaux |
 | 500 | pas de vue dédiée | `Application::exceptionResponse()` | « 500 » colis + engrenage (lot 3) | à prévoir seulement si une page HTML 500 est créée |
 
 ### 3.2 Tableaux de bord, analytique et rapports
 
 | Écran / route | Fichier vue | Emplacement | Image proposée |
 | --- | --- | --- | --- |
-| `/dashboard` | `app/views/dashboard/index.php` | `.page-head__art` (SVG `dashboard-flux.svg`) | tableau de bord / rapport (lot 2) |
+| `/dashboard` | `app/views/dashboard/index.php` | `.page-head__art` (visuel `bandeau-graphique`) | tableau de bord / rapport (lot 2) |
 | `/dashboard/stock`, `/purchases`, `/sales`, `/analytics` | `app/views/dashboard/role.php` | `.page-head` (aucune image) | une image par périmètre : flux, livraison, analyse (lots 2–3) |
 | `/analytics` | `app/views/analytics/index.php` | en-tête et état vide des ventes | tableau de bord / rapport (lot 2) |
 | `/reports/ai` | `app/views/ai/report.php` | en-tête du rapport | tableau de bord / rapport (lot 2) |
@@ -119,15 +119,16 @@ sinon `<img>` simple. Un SVG reste rendu tel quel. Les attributs `loading`,
 
 | Écran / route | Fichier vue / CSS | Emplacement | Image proposée |
 | --- | --- | --- | --- |
-| `/ai/copilot` | `app/views/ai/copilot.php`, `page-copilot.css` | fond `.copilot-empty` (SVG `ia-assistant.svg`) | cube + engrenages + ampoule (lot 2) |
+| `/ai/copilot` | `app/views/ai/copilot.php`, `page-copilot.css` | fond `.copilot-empty` (visuel `ia-pilotage`) | cube + engrenages + ampoule (lot 2) |
 | `/ai/recommendations` | `app/views/ai/recommendations.php` | `empty-state` | intelligence / pilotage (lot 2) |
 | `/ai/decisions` | `app/views/ai/decisions.php` | `empty-state` | intelligence / pilotage (lot 2) |
 
 ### 3.4 États vides des listes (33 vues)
 
 Toutes les vues ci-dessous ont déjà un bloc `.empty` ou `.empty-state`.
-Les trois listes qui utilisent déjà un SVG (`products`, `sales`, `movements`)
-gardent leur illustration ou passent au lot 2 « recherche sans résultat ».
+Les listes `products`, `sales` et `movements` utilisent les visuels WebP/PNG
+intégrés (`etat-vide-ajout`, `etat-vide-recherche`, `livraison-commande`,
+`mouvements-cycle`).
 
 | Vue | Route | Message / état | Image candidate |
 | --- | --- | --- | --- |
@@ -164,7 +165,7 @@ gardent leur illustration ou passent au lot 2 « recherche sans résultat ».
 
 | Écran | Fichier | Emplacement | Image candidate |
 | --- | --- | --- | --- |
-| Fiche produit | `app/views/products/form.php` | en-tête `.page-header` | petite icône / illustration facultative (lot 3 atelier) |
+| Fiche produit | `app/views/products/form.php` | en-tête `.product-header__art` | `illustrations/fiche-produit.svg` (intégré, 92 px sur mobile) |
 | Import CSV produits | `app/views/products/list.php` (modale) | après import réussi | colis + coche verte (lot 3) dans un encart de confirmation |
 | Réception / expédition / vente | `app/views/sales/index.php`, `purchasing/index.php` | message de succès | colis + coche verte + graphique (lot 2) ou coche simple (lot 3) |
 | Paramètres | `app/views/settings.php` | en-tête | colis atelier / sécurité (lot 3), optionnel |
@@ -210,7 +211,9 @@ gardent leur illustration ou passent au lot 2 « recherche sans résultat ».
 1. Lots 1 à 5 : sources rangées dans `storage/asset-sources/lot1/` à `lot5/`.
 2. Optimisation terminée : WebP + PNG dans `public/assets/img/illustrations/`
    et logos dans `public/assets/img/brand/` (profils `illustration` et `brand`,
-   détourage serré, nettoyage des pixels transparents).
+   détourage serré, nettoyage des pixels transparents). Trois SVG complètent la
+   série (`inscription.svg`, `reinitialisation-mot-de-passe.svg`,
+   `fiche-produit.svg`).
 3. Intégration terminée dans les vues avec `partials/illustration.php` et
    `partials/picture.php` : connexion, barre latérale, 404, 500, tableaux de
    bord, module IA, alertes, mouvements, commandes, fiches clients et
@@ -221,5 +224,7 @@ gardent leur illustration ou passent au lot 2 « recherche sans résultat ».
    `README.md`, ce plan. `package.php` autorise `docs/IA.md` et
    `docs/screenshots`.
 
-Reste optionnel : illustrer les pages d'inscription et de réinitialisation du
-mot de passe, ainsi que l'en-tête de la fiche produit.
+Terminé : les pages d'inscription (`inscription.svg`) et de réinitialisation du
+mot de passe (`reinitialisation-mot-de-passe.svg`) ainsi que l'en-tête de la
+fiche produit (`fiche-produit.svg`) sont illustrés. Les neuf anciens SVG
+historiques ont été supprimés.

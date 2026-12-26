@@ -63,10 +63,13 @@ $titre      = $estEdition ? 'Modifier le produit' : 'Nouveau produit';
         <?php $scope = 'Produit'; include __DIR__ . '/../partials/topbar.php'; ?>
         <main class="app-content" id="main" tabindex="0">
             <div class="app-content__inner">
-                <div class="page-header">
+                <div class="page-header product-header">
                     <div class="page-header__main">
                         <h1 class="page-header__title"><?php echo htmlspecialchars($titre); ?></h1>
                         <p class="page-header__description">Les champs marqués d'un astérisque sont obligatoires.</p>
+                    </div>
+                    <div class="product-header__art">
+                        <img src="/assets/img/illustrations/fiche-produit.svg" alt="" width="280" height="200" aria-hidden="true">
                     </div>
                     <div class="page-header__actions">
                         <a class="btn btn--sm btn--ghost" href="/products">← Retour à la liste</a>

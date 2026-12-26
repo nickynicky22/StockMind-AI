@@ -147,7 +147,7 @@ une espace avant « AI »). Dans le logo horizontal, « StockMind » est en gras
 - Ne pas utiliser le logo comme fond de page, motif répété ou image de
   décoration.
 - Ne pas animer le logo en permanence. Seul l'indicateur de chargement
-  dédié (`chargement.svg`) a une animation lente et documentée.
+  dédié du tableau de bord a une animation lente et documentée.
 - Ne pas utiliser l'étincelle seule comme logo : elle est toujours portée par
   le cube, sauf dans les illustrations où elle marque un contenu IA.
 
@@ -243,6 +243,7 @@ générique, aucun visage, aucun logo de tiers.
 Chaque illustration est listée avec son rôle, son style, sa composition, ses
 couleurs, son format et son emplacement. La colonne **Mode** distingue :
 
+- **WebP/PNG généré** : visuel raster livré en WebP (prioritaire) et PNG (repli) ;
 - **SVG produit** : fichier vectoriel créé dans ce dépôt ;
 - **CSS** : motif ou effet réalisé uniquement en feuille de style, sans
   fichier image ;
@@ -251,17 +252,20 @@ couleurs, son format et son emplacement. La colonne **Mode** distingue :
 
 | # | Image / rôle | Mode | Fichier | Écran et emplacement |
 | --- | --- | --- | --- | --- |
-| 1 | Visuel de connexion — montrer le stock, les flux et l'IA sur un seul espace | **SVG produit** | `illustrations/login-hero.svg` | Page `/login`, panneau gauche `.login-visual__figure`. Remplace l'ancienne photo JPG. |
-| 2 | Illustration du tableau de bord — rappeler le flux entrepôt → données → décision | **SVG produit** | `illustrations/dashboard-flux.svg` | En-tête du tableau de bord (`/dashboard`), filigrane discret à droite du `.page-head`, masqué sous 1024 px. |
-| 3 | État vide « aucun produit » | **SVG produit** | `illustrations/etat-vide-produits.svg` | Liste `/products` quand la liste est vide. |
-| 4 | État vide « aucune vente » | **SVG produit** | `illustrations/etat-vide-ventes.svg` | Liste `/sales` quand aucune commande n'existe ou ne correspond. |
-| 5 | État vide « aucun mouvement » | **SVG produit** | `illustrations/etat-vide-mouvements.svg` | Liste `/movements` quand le journal est vide ou filtré. |
-| 6 | Assistant IA — aider à poser une bonne question | **SVG produit** + **CSS** | `illustrations/ia-assistant.svg` | Fil de conversation vide du copilote (`/ai/copilot`), image d'arrière-plan au-dessus du texte d'aide (`.copilot-empty`, règle CSS dans `page-copilot.css`). |
+| 1 | Visuel de connexion — montrer le stock, les flux et l'IA sur un seul espace | **WebP/PNG généré** | `illustrations/accueil.webp` / `.png` | Page `/login`, panneau gauche `.login-visual__figure`. |
+| 2 | En-tête du tableau de bord — rappeler le pilotage par les données | **WebP/PNG généré** | `illustrations/bandeau-graphique.webp` / `.png` | En-tête de `/dashboard`, `/analytics` et `/reports/ai` (`.page-head__art`). |
+| 3 | État vide « aucun produit » | **WebP/PNG généré** | `illustrations/etat-vide-ajout.webp` / `.png` et `etat-vide-recherche.webp` / `.png` | Liste `/products` quand la liste est vide ou filtrée. |
+| 4 | État vide « aucune vente » | **WebP/PNG généré** | `illustrations/livraison-commande.webp` / `.png` | Liste `/sales`, livraisons et entrepôts sans donnée. |
+| 5 | État vide « aucun mouvement » | **WebP/PNG généré** | `illustrations/mouvements-cycle.webp` / `.png` | Journal `/movements`, tâches WMS, retours clients. |
+| 6 | Assistant IA — aider à poser une bonne question | **WebP/PNG généré** + **CSS** | `illustrations/ia-pilotage.webp` / `.png` | Fil de conversation vide du copilote (`/ai/copilot`, `.copilot-empty`), états vides et blocs IA. |
 | 7 | En-têtes de sections — repère de lecture | **CSS** | — (aucun fichier) | Trait court indigo devant `.page-head__eyebrow` et séparateur de `.panel__header` / `.section__header`, réalisés en pseudo-éléments CSS. |
-| 8 | Page d'erreur 404 | **SVG produit** | `illustrations/error-404.svg` | Page HTML « page introuvable » servie par `Application::notFoundResponse()` sur une adresse inconnue hors API. |
-| 9 | Page d'erreur 403 | **SVG produit** | `illustrations/error-403.svg` | Prête pour les écrans de refus ; les vues métier affichent aujourd'hui un bandeau texte `error-banner`. |
-| 10 | Écran de chargement | **SVG produit** + **CSS** | `illustrations/chargement.svg` | Bloc de chargement du tableau de bord (`/dashboard`) quand les indicateurs ne sont pas encore là ; animation CSS lente respectant `prefers-reduced-motion`. |
-| 11 | Banques d'illustrations plus riches (scènes d'entrepôt photoréalistes, tutoriels visuels, couvertures de rapports) | **Génération d'image ultérieure** | à définir | Non installées aujourd'hui. À produire plus tard uniquement si un écran en a besoin, en respectant la palette et le style plat ci-dessus. |
+| 8 | Page d'erreur 404 | **WebP/PNG généré** | `illustrations/erreur-404.webp` / `.png` | Page HTML « page introuvable » servie par `Application::notFoundResponse()` sur une adresse inconnue hors API. |
+| 9 | Page d'erreur 500 | **WebP/PNG généré** | `illustrations/erreur-500.webp` / `.png` | Page HTML d'erreur technique servie hors API par `Application::serverErrorPage()`. |
+| 10 | Écran de chargement | **SVG inline** + **CSS** | dans `app/views/dashboard/index.php` | Bloc de chargement du tableau de bord (`/dashboard`) quand les indicateurs ne sont pas encore là ; animation CSS lente respectant `prefers-reduced-motion`. |
+| 11 | Page d'inscription | **SVG produit** | `illustrations/inscription.svg` | Page `/register`, au-dessus du titre dans `.login-card__header` (`.auth-card__art`). |
+| 12 | Réinitialisation du mot de passe | **SVG produit** | `illustrations/reinitialisation-mot-de-passe.svg` | Page `/reset-password` (demande et nouveau mot de passe), au-dessus du titre dans la carte (`.auth-card__art`). |
+| 13 | En-tête de la fiche produit | **SVG produit** | `illustrations/fiche-produit.svg` | En-tête de `/products/{id}` et `/products/form` (`app/views/products/form.php`), bloc `.product-header__art`. |
+| 14 | Banques d'illustrations plus riches (scènes d'entrepôt photoréalistes, tutoriels visuels, couvertures de rapports) | **Génération d'image ultérieure** | à définir | Non installées aujourd'hui. À produire plus tard uniquement si un écran en a besoin, en respectant la palette et le style plat ci-dessus. |
 
 ### 5.1 Visuels générés intégrés (décembre 2026)
 
@@ -274,14 +278,14 @@ d'accueil sont chargés immédiatement (`loading="eager"`) avec un `alt` utile.
 
 | Visuel | Fichiers | Emplacement dans l'application |
 | --- | --- | --- |
-| Visuel d'accueil | `accueil.webp` / `.png` | Page `/login`, panneau gauche `.login-visual__figure` (remplace `login-hero.svg`). |
+| Visuel d'accueil | `accueil.webp` / `.png` | Page `/login`, panneau gauche `.login-visual__figure`. |
 | Pilotage IA | `ia-pilotage.webp` / `.png` | Accueil vide du copilote `/ai/copilot` (`.copilot-empty`), états vides des recommandations, décisions, simulations, comparaison, prévisions et note d'anomalie ; bloc « Aucune recommandation en attente » du tableau de bord. |
 | Erreur réseau | `erreur-reseau.webp` / `.png` | En-tête décoratif de `/health` (santé applicative). |
 | Recherche sans résultat | `etat-vide-recherche.webp` / `.png` | Liste produits en recherche, reliquats, stock, catégories, marques, unités, référentiels, documents, surstock, anomalies et historique de score fournisseur. |
 | Confirmation après action | `confirmation-succes.webp` / `.png` | Modale d'import CSV des produits, encart de succès après import. |
 | Tableau de bord | `tableau-de-bord.webp` / `.png` | État vide de l'analytique, tableaux de bord par rôle, fiches de score fournisseur. |
 | Livraison et commande | `livraison-commande.webp` / `.png` | États vides des ventes, livraisons et entrepôts. |
-| Page 404 | `erreur-404.webp` / `.png` | `app/views/errors/404.php`, illustration principale (remplace `error-404.svg`). |
+| Page 404 | `erreur-404.webp` / `.png` | `app/views/errors/404.php`, illustration principale. |
 | Page 500 | `erreur-500.webp` / `.png` | `app/views/errors/500.php`, page d'erreur technique servie hors API par `Application::serverErrorPage()`. |
 | Colis atelier | `colis-atelier.webp` / `.png` | État vide des campagnes d'inventaire, en-tête décoratif des paramètres. |
 | Mouvements en cycle | `mouvements-cycle.webp` / `.png` | États vides des mouvements, tâches WMS, retours clients et blocs réappro/cross-docking du WMS. |
@@ -294,144 +298,61 @@ d'accueil sont chargés immédiatement (`loading="eager"`) avec un `alt` utile.
 | Alerte de stock | `alerte-stock.webp` / `.png` | État vide « Aucun risque de rupture » de `/risks`. |
 | Confirmation rapide | `confirmation-simple.webp` / `.png` | Bloc « Aucune alerte active » du tableau de bord. |
 
-Les SVG historiques (`login-hero.svg`, `dashboard-flux.svg`,
+Trois illustrations SVG complètent ces visuels pour les écrans d'inscription
+(`inscription.svg`), de réinitialisation du mot de passe
+(`reinitialisation-mot-de-passe.svg`) et l'en-tête de la fiche produit
+(`fiche-produit.svg`). Elles reprennent les traits arrondis, les aplats
+lavande et les accents cyan de la série, sans texte incrusté, sur fond
+transparent. Le thème sombre les éclaircit par un léger filtre CSS
+(`html[data-theme="dark"]`). Sur mobile (390 px), elles se réduisent sans
+déborder : 112 px pour les pages d'authentification et 92 px pour la fiche
+produit.
+
+Les neuf anciens SVG historiques (`login-hero.svg`, `dashboard-flux.svg`,
 `etat-vide-produits.svg`, `etat-vide-ventes.svg`, `etat-vide-mouvements.svg`,
-`ia-assistant.svg`, `error-404.svg`, `error-403.svg`, `chargement.svg`) restent
-dans le dépôt ; les vues ciblées utilisent désormais les WebP/PNG ci-dessus.
+`ia-assistant.svg`, `error-404.svg`, `error-403.svg` et `chargement.svg`) ont
+été supprimés après vérification qu'aucune vue, feuille de style, script, test
+ou documentation ne les référençait plus. Le chargement du tableau de bord,
+seul usage restant de `chargement.svg`, est désormais un SVG inline dans
+`app/views/dashboard/index.php`.
 
-### 5.2 Détail par illustration
+### 5.2 Détail des illustrations SVG ajoutées
 
-**1. `login-hero.svg` — page de connexion**
+**11. `inscription.svg` — page d'inscription**
 
-- Rôle : donner une idée immédiate du métier en trois volumes : un entrepôt
-  à gauche, un tableau de bord au centre, un réseau de nœuds IA à droite.
-- Composition : panneau 1200 × 700, fond indigo encre `#0F172A` avec grille
-  discrète. À gauche, deux travées d'étagères isométriques avec des colis
-  indigo et un colis mis en avant. Au centre, une carte blanche inclinée avec
-  trois barres indigo et une courbe cyan. À droite, quatre nœuds reliés par
-  des traits cyan et une étincelle. En bas, une ligne de convoyage
-  horizontale relie les trois zones.
-- Couleurs : fond `#0F172A`, volumes `#4F46E5` / `#6366F1` / `#3730A3`,
-  traits `#334155`, accents `#0EA5E9`, texte simulé `#CBD5E1` et `#64748B`.
-- Format : SVG, dimensions déclarées 1200 × 700, `role="img"` et titre
-  accessible.
-- Affichage : `.login-visual__figure`, largeur 100 %, hauteur maximale 300 px,
-  recadré par `object-fit: cover`.
+- Rôle : accueillir sans gêner la saisie et rappeler la création d'un compte.
+- Composition : colis isométrique indigo, carte de profil flottante avec
+  pastille plus cyan, cercle en pointillés, étincelles et ligne de sol.
+- Couleurs : contours `#6366F1`, aplats `#EEF2FF` / `#E0E7FF` / `#C7D2FE`,
+  accents cyan `#0EA5E9` et `#38BDF8`.
+- Format : SVG transparent, viewBox 280 × 200, sans texte.
+- Affichage : `.auth-card__art` centré au-dessus du titre, largeur 150 px
+  (112 px sous 640 px), `alt=""` et `aria-hidden="true"`.
 
-**2. `dashboard-flux.svg` — tableau de bord**
+**12. `reinitialisation-mot-de-passe.svg` — réinitialisation du mot de passe**
 
-- Rôle : rappeler que le tableau de bord relie l'entrepôt, les données et la
-  décision, sans concurrencer les KPI.
-- Composition : 260 × 110, trois petits blocs isométriques à gauche, une
-  ligne de flux ondulée au centre avec trois nœuds, une étincelle à droite.
-  Formes fines, sans texte.
-- Couleurs : indigo `#6366F1` / `#4F46E5`, cyan `#0EA5E9`, neutres
-  `#CBD5E1`. Opacité finale réduite par CSS (0,48).
-- Format : SVG transparent.
-- Affichage : filigrane à droite de l'en-tête du tableau de bord, derrière
-  le contenu (`z-index: 0`), masqué sous 1024 px. Pur décor : `alt=""` et
+- Rôle : évoquer la sécurité du compte sans ton alarmiste.
+- Composition : cadenas indigo devant un colis, clé cyan flottante, cercle en
+  pointillés et étincelles.
+- Couleurs : contours `#6366F1` / `#4F46E5`, aplats lavande, accents `#0EA5E9`
+  et `#38BDF8`.
+- Format : SVG transparent, viewBox 280 × 200, sans texte.
+- Affichage : `.auth-card__art` au-dessus du titre, sur la demande comme sur le
+  choix du nouveau mot de passe.
+
+**13. `fiche-produit.svg` — en-tête de la fiche produit**
+
+- Rôle : identifier la fiche d'un produit (colis étiqueté, données associées).
+- Composition : colis isométrique avec bande adhésive, étiquette suspendue,
+  petite carte de barres indigo, étincelles cyan et ligne de sol.
+- Couleurs : contours `#6366F1`, aplats `#EEF2FF` / `#E0E7FF` / `#C7D2FE`,
+  accents cyan `#0EA5E9` et `#38BDF8`.
+- Format : SVG transparent, viewBox 280 × 200, sans texte.
+- Affichage : `.product-header__art` dans l'en-tête de `/products/{id}` et
+  `/products/form`, largeur 144 px (92 px sous 640 px), `alt=""` et
   `aria-hidden="true"`.
 
-**3. `etat-vide-produits.svg` — aucun produit**
-
-- Rôle : expliquer sans texte qu'un produit est un colis à enregistrer.
-- Composition : boîte isométrique ouverte, couvercles rabattus, étincelle et
-  signe plus dans le vide, petite ligne de sol.
-- Couleurs : faces `#EEF2FF`, `#C7D2FE`, contours `#4F46E5`, étincelle
-  `#0EA5E9`, sol `#CBD5E1`.
-- Format : SVG transparent, 160 × 120.
-- Affichage : `.empty__art` dans la liste des produits, avant le titre
-  « Aucun produit trouvé ».
-
-**4. `etat-vide-ventes.svg` — aucune vente**
-
-- Rôle : montrer un bon de commande qui attend d'être rempli.
-- Composition : feuille de commande verticale aux coins arrondis, trois
-  lignes grises, pastille de validation en pointillés, petits colis à droite.
-- Couleurs : papier `#FFFFFF` et `#F8FAFC`, contours `#4F46E5`, lignes
-  `#CBD5E1`, accent cyan `#0EA5E9`.
-- Format : SVG transparent, 160 × 120.
-- Affichage : `.empty__art` dans la liste des ventes.
-
-**5. `etat-vide-mouvements.svg` — aucun mouvement**
-
-- Rôle : représenter une entrée et une sortie qui n'ont pas encore eu lieu.
-- Composition : un colis central, une flèche indigo entrante à gauche et une
-  flèche cyan sortante à droite, reliées par une ligne pointillée.
-- Couleurs : colis `#EEF2FF` / `#C7D2FE`, flèches `#4F46E5` et `#0EA5E9`,
-  pointillés `#CBD5E1`.
-- Format : SVG transparent, 160 × 120.
-- Affichage : `.empty__art` dans le journal des mouvements.
-
-**6. `ia-assistant.svg` — aide de l'assistant IA**
-
-- Rôle : expliquer que le copilote répond sur les données réelles et la
-  documentation interne, et montrer qu'une bonne question est précise.
-- Composition : 240 × 140, bulle de dialogue arrondie à gauche contenant
-  trois lignes et une étincelle cyan, à droite une petite barre de données à
-  trois colonnes et un nœud cyan ; trait de liaison fin.
-- Couleurs : fond transparent, bulle `#EEF2FF` / `#F5F3FF`, contour
-  `#7C3AED` à 35 %, accents `#0EA5E9` et `#7C3AED`.
-- Format : SVG transparent, 240 × 140.
-- Affichage : arrière-plan centré en haut de `.copilot-empty` (fil vide),
-  avec un remplissage supérieur pour ne pas recouvrir le texte. Le texte
-  d'aide existant reste lisible dans les deux thèmes.
-
-**7. En-têtes de sections — CSS**
-
-- Rôle : marquer le début d'une section sans image.
-- Réalisation : petit trait vertical arrondi indigo de 3 × 12 px devant
-  l'eyebrow de page (`.page-head__eyebrow::before`) ; le filet de séparation
-  des panneaux reste une bordure CSS `1px`. Aucun fichier SVG.
-- Couleurs : `#4F46E5` en clair, `#A5B4FC` en sombre.
-
-**8. `error-404.svg` — page introuvable**
-
-- Rôle : signaler une adresse inconnue sans ton alarmiste.
-- Composition : colis isométrique entrouvert avec une loupe indigo devant,
-  étincelle en pointillés au-dessus, ligne de sol. Pas de chiffre « 404 »
-  dans l'image : le titre HTML le porte.
-- Couleurs : `#EEF2FF`, `#C7D2FE`, `#4F46E5`, accent `#0EA5E9`.
-- Format : SVG transparent, 240 × 180.
-- Affichage : page HTML 404 rendue par `Application::notFoundResponse()`,
-  avec logo, titre « Page introuvable », texte et lien de retour au tableau
-  de bord.
-
-**9. `error-403.svg` — accès refusé**
-
-- Rôle : montrer un colis verrouillé, sans dramatiser.
-- Composition : cadenas indigo devant un colis, bouclier discret derrière,
-  étincelle éteinte en gris.
-- Couleurs : mêmes teintes, accent danger réservé à un fin liseré `#DC2626`.
-- Format : SVG transparent, 240 × 180.
-- Affichage : réservé aux pages d'erreur 403. Les vues métier gardent leur
-  bandeau texte existant pour ne pas changer leur logique.
-
-**10. `chargement.svg` — écran de chargement**
-
-- Rôle : occuper l'attente du tableau de bord quand les indicateurs ne sont
-  pas encore rendus.
-- Composition : petit cube indigo (24 × 24) et son étincelle cyan, dans un
-  cercle ouvert en pointillés indigo très clair. Aucun texte dans l'image.
-- Couleurs : `#6366F1`, `#4F46E5`, `#0EA5E9`, cercle `#C7D2FE`.
-- Format : SVG transparent, 64 × 64.
-- Affichage : à la place de l'ancien spinner dans le bloc de chargement du
-  tableau de bord, avec le texte « Chargement des indicateurs… ». Animation
-  CSS de respiration et rotation lente (2,4 s), coupée par
-  `prefers-reduced-motion` sauf rotation lente minimale comme les autres
-  indicateurs de chargement.
-
-**11. Génération d'image ultérieure**
-
-- Aucune image photoréaliste n'est produite dans cette livraison. Si un
-  besoin apparaît (couverture de rapport PDF, tutoriel visuel, page de
-  présentation), la génération devra respecter : palette ci-dessus, lumière
-  neutre, style vectoriel ou photographie d'entrepôt sans visage identifiable,
-  aucun texte dans l'image (le texte reste en HTML), et validation d'un
-  humain avant intégration.
-
 ---
-
 ## 6. Application et cohérence avec l'existant
 
 - Les jetons de couleur existants (`tokens.css`, `redesign.css`) ne changent
@@ -468,15 +389,9 @@ dans le dépôt ; les vues ciblées utilisent désormais les WebP/PNG ci-dessus.
 | `public/assets/img/brand/logo-fond-sombre.svg` | Version sur fond sombre. |
 | `public/assets/img/logo.svg` | Logo affiché dans l'interface (carré application). |
 | `public/assets/img/favicon.svg` | Favicon (monogramme). |
-| `public/assets/img/illustrations/login-hero.svg` | Visuel de connexion. |
-| `public/assets/img/illustrations/dashboard-flux.svg` | Filigrane du tableau de bord. |
-| `public/assets/img/illustrations/etat-vide-produits.svg` | État vide produits. |
-| `public/assets/img/illustrations/etat-vide-ventes.svg` | État vide ventes. |
-| `public/assets/img/illustrations/etat-vide-mouvements.svg` | État vide mouvements. |
-| `public/assets/img/illustrations/ia-assistant.svg` | Aide de l'assistant IA. |
-| `public/assets/img/illustrations/error-404.svg` | Illustration page introuvable. |
-| `public/assets/img/illustrations/error-403.svg` | Illustration accès refusé. |
-| `public/assets/img/illustrations/chargement.svg` | Indicateur de chargement du tableau de bord. |
+| `public/assets/img/illustrations/inscription.svg` | Illustration page d'inscription. |
+| `public/assets/img/illustrations/reinitialisation-mot-de-passe.svg` | Illustration réinitialisation du mot de passe. |
+| `public/assets/img/illustrations/fiche-produit.svg` | Illustration en-tête de la fiche produit. |
 | `public/assets/img/brand/app-icon.svg` + `app-icon-1024.png`, `-512.png`, `-192.png` | Icône d'application vectorielle et ses exports PNG. |
 | `public/assets/img/brand/favicon-16.png`, `favicon-32.png`, `favicon-48.png`, `public/favicon.ico` | Favicons cube. |
 | `public/apple-touch-icon.png` | Icône Apple 180 × 180. |
@@ -484,3 +399,4 @@ dans le dépôt ; les vues ciblées utilisent désormais les WebP/PNG ci-dessus.
 | `public/assets/img/brand/logo-horizontal-sombre.webp` / `.png` | Logo horizontal pour fond sombre. |
 | `public/assets/img/brand/logo-vertical.webp` / `.png` | Logo vertical avec devise. |
 | `public/assets/img/illustrations/*.webp` / `.png` | 19 illustrations intégrées (liste en 5.1). |
+| `public/assets/img/illustrations/inscription.svg`, `reinitialisation-mot-de-passe.svg`, `fiche-produit.svg` | 3 illustrations SVG des écrans d'inscription, réinitialisation et fiche produit. |

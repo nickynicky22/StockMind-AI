@@ -48,6 +48,9 @@ $mode  = $token !== '' ? 'reset' : 'forgot';
 <a class="skip-link" href="#main">Aller au contenu</a>
 <div class="login-wrap">
     <main class="login-card" id="main">
+        <div class="auth-card__art">
+            <img src="/assets/img/illustrations/reinitialisation-mot-de-passe.svg" alt="" width="280" height="200" aria-hidden="true">
+        </div>
         <h1 class="login-card__title"><?php echo $mode === 'reset' ? 'Choisir un nouveau mot de passe' : 'Mot de passe oublié'; ?></h1>
 
         <div class="feedback feedback--error" id="reset-error" role="alert" hidden></div>

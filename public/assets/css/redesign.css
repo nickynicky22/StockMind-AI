@@ -1911,9 +1911,32 @@ html[data-theme="dark"] .page-head__eyebrow { color: #A5B4FC; }
 .page-head__art--sm { width: 190px; }
 
 .loading-brand__art {
+  display: block;
   width: 56px;
   height: 56px;
+  margin: 0 auto;
   animation: sm-brand-breathe 2.4s ease-in-out infinite;
+}
+
+/* Illustrations des pages d'inscription, de réinitialisation et de la fiche produit. */
+.auth-card__art {
+  display: block;
+  width: 150px;
+  max-width: 60%;
+  height: auto;
+  margin: 0 auto;
+}
+.login-card__header .auth-card__art { margin-bottom: 10px; }
+.auth-card__art img,
+.product-header__art img { display: block; width: 100%; height: auto; }
+.product-header { align-items: center; }
+.product-header__art { flex: none; width: 144px; max-width: 42%; }
+html[data-theme="dark"] .auth-card__art img,
+html[data-theme="dark"] .product-header__art img { filter: brightness(1.12) saturate(1.05); }
+@media (max-width: 639px) {
+  .auth-card__art { width: 112px; }
+  .product-header { align-items: flex-start; }
+  .product-header__art { width: 92px; }
 }
 @keyframes sm-brand-breathe {
   0%, 100% { transform: scale(0.94); opacity: 0.75; }
