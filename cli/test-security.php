@@ -860,6 +860,36 @@ $secu->ok(
 );
 
 // =====================================================================
+//  11 ter. DOCUMENTATION DE DÉVELOPPEMENT FERMÉE
+// =====================================================================
+
+$secu->section('Documentation de développement fermée');
+
+$docsDev = ['/dev', '/dev/', '/dev/styleguide.html', '/openapi.json'];
+$docsOuvertes = [];
+foreach ($docsDev as $chemin) {
+    $rep = $secu->http('GET', $chemin, null, false, [], false);
+    if (!in_array($rep['status'], [401, 404], true)) {
+        $docsOuvertes[] = $chemin . ' → HTTP ' . $rep['status'];
+    }
+}
+$secu->ok(
+    'Routes /dev et /openapi.json fermées en anonyme (401 ou 404)',
+    $docsOuvertes === [],
+    count($docsDev) . ' route(s)',
+    implode(' ; ', $docsOuvertes)
+);
+
+// Le serveur ne sert plus de fichier statique dev ou openapi.json.
+$statiqueOpenapi = $secu->http('GET', '/openapi.json', null, false, [], false);
+$aucunContenuOpenapi = !str_contains($statiqueOpenapi['raw'], '"openapi"');
+$secu->ok(
+    'Aucun fichier OpenAPI statique servi depuis public/',
+    $aucunContenuOpenapi && $statiqueOpenapi['status'] === 404,
+    'HTTP ' . $statiqueOpenapi['status']
+);
+
+// =====================================================================
 //  12. TRAÇABILITÉ (audit)
 // =====================================================================
 

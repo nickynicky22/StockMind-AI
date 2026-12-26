@@ -126,7 +126,7 @@ StockMind-AI/
 ├── cli/               Installation, tests, sauvegarde, archive, export
 ├── database/          schema.sql, scripts démo et production
 ├── docs/              Documentation (dont ce dossier)
-├── public/            index.php, assets, openapi.json, dev/styleguide.html
+├── public/            index.php, assets
 ├── storage/           Journaux, sauvegardes, temporaires
 ├── tests/             PHPUnit (unitaire et intégration)
 └── dist/              Archive livrable

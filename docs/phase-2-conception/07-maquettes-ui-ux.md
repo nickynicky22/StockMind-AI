@@ -5,7 +5,7 @@
 | Source | Contenu | Emplacement |
 | --- | --- | --- |
 | Système de design | Jetons, composants, navigation, accessibilité | `docs/INTERFACE.md` |
-| Galerie vivante | Composants rendus dans le navigateur | `public/dev/styleguide.html` |
+| Galerie vivante | Composants rendus dans le navigateur | `resources/dev/styleguide.html` (route `/dev/styleguide.html` si `DEV_DOCS_ENABLED=true`) |
 | Maquettes d'écrans | 127 écrans maquettés (HTML statique) | `stitch_stockmind_ai_design_system/` |
 | Application réelle | 63 écrans servis par le routeur | `http://127.0.0.1:8080` |
 

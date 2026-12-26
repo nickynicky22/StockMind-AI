@@ -24,11 +24,11 @@
 | DELETE | 20 |
 
 Le catalogue complet est exposé par `GET /api/docs`, construit depuis le
-routeur. Une description OpenAPI est disponible dans `public/openapi.json`,
+routeur. Une description OpenAPI est disponible dans `documentation/openapi.json`,
 régénérable avec :
 
 ```bash
-php cli/openapi.php --out=public/openapi.json --check
+php cli/openapi.php --out=documentation/openapi.json --check
 ```
 
 ## 12.3 Format des réponses

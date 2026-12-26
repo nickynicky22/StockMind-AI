@@ -10,7 +10,8 @@ use App\Core\Database;
  * ReferenceSeeder — données de référence : sécurité, référentiels, paramètres.
  *
  * Idempotent : chaque insertion vérifie l'existence préalable.
- * Mot de passe par défaut des comptes de démonstration : « Stockmind2026! »
+ * Le mot de passe provisoire n'est jamais publié dans la documentation : il est
+ * affiché par cli/install.php et doit être changé à la première connexion.
  */
 final class ReferenceSeeder
 {

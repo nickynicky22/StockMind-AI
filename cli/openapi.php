@@ -11,7 +11,7 @@ declare(strict_types=1);
  *
  * Usage :
  *   php cli/openapi.php                          # affiche le JSON sur la sortie standard
- *   php cli/openapi.php --out=public/openapi.json
+ *   php cli/openapi.php --out=documentation/openapi.json
  *   php cli/openapi.php --out=/tmp/openapi.json --check   # échoue si la spec est vide
  *
  * Sortie : code 0 en succès, 1 si --check et que la spécification est incomplète.

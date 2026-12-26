@@ -115,12 +115,37 @@ $router->publicRoute(
     'auth.register_page'
 );
 
-$router->publicRoute(
-    'GET',
-    '/dev',
-    static fn (): Response => $render(__DIR__ . '/../public/dev/index.html'),
-    'dev.page'
-);
+// Documentation de développement : servie uniquement si DEV_DOCS_ENABLED=true
+// (désactivé par défaut, y compris en local). Fichiers hors de public/ pour
+// empêcher tout accès statique direct.
+$devDocs = static function (string $fichier): Response {
+    if (!Config::bool('DEV_DOCS_ENABLED', false)) {
+        return Response::notFound("La documentation de développement n'est pas activée.");
+    }
+    $autorises = ['index.html', 'styleguide.html'];
+    if (!in_array($fichier, $autorises, true)) {
+        return Response::notFound('Documentation introuvable.');
+    }
+    $chemin = __DIR__ . '/../resources/dev/' . $fichier;
+    if (!is_file($chemin)) {
+        return Response::notFound('Documentation introuvable.');
+    }
+    return new Response(200, (string) file_get_contents($chemin), ['Content-Type' => 'text/html; charset=utf-8']);
+};
+$router->publicRoute('GET', '/dev', static fn (): Response => $devDocs('index.html'), 'dev.page');
+$router->publicRoute('GET', '/dev/{file}', static function (Request $request) use ($devDocs): Response {
+    return $devDocs(basename((string) $request->param('file')));
+}, 'dev.file');
+$router->publicRoute('GET', '/openapi.json', static function (): Response {
+    if (!Config::bool('DEV_DOCS_ENABLED', false)) {
+        return Response::notFound("La spécification de développement n'est pas activée.");
+    }
+    $chemin = __DIR__ . '/../documentation/openapi.json';
+    if (!is_file($chemin)) {
+        return Response::notFound('Spécification introuvable.');
+    }
+    return new Response(200, (string) file_get_contents($chemin), ['Content-Type' => 'application/json; charset=utf-8']);
+}, 'dev.openapi');
 
 // La connexion est la seule route POST publique : elle établit elle-même la
 // session. Déclarée protégée, elle renvoyait 401 avant même de lire les

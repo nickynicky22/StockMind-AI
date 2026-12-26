@@ -84,6 +84,9 @@ final class Config
             'PASSWORD_RESET_TTL' => 60,
             'UPLOAD_MAX_MB'    => 10,
             'ALLOW_SELF_REGISTRATION' => false,
+            // Documentation de développement (/dev, /openapi.json) : fermée
+            // par défaut, y compris en accès anonyme.
+            'DEV_DOCS_ENABLED'  => false,
             'AI_ENABLED'        => true,
             'AI_PROVIDER'       => 'gemini',
             'GEMINI_API_KEY'    => '',

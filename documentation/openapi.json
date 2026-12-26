@@ -21,7 +21,7 @@
         },
         {
             "name": "ai",
-            "description": "21 opération(s)"
+            "description": "27 opération(s)"
         },
         {
             "name": "alerts",
@@ -1734,6 +1734,222 @@
                 "description": "Permission requise : ai.anomaly_investigate. Les requêtes mutantes doivent porter l'en-tête X-Requested-With: XMLHttpRequest ou un jeton CSRF (X-CSRF-Token), en plus d'être de même origine."
             }
         },
+        "/api/ai/briefing": {
+            "post": {
+                "operationId": "ai.briefing",
+                "tags": [
+                    "ai"
+                ],
+                "summary": "POST /api/ai/briefing",
+                "security": [
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "x-permission": "ai.copilot",
+                "x-audience": "authentifie",
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "Succès",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Success"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthenticated"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "409": {
+                        "$ref": "#/components/responses/Conflict"
+                    },
+                    "419": {
+                        "$ref": "#/components/responses/Csrf"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/Validation"
+                    },
+                    "500": {
+                        "$ref": "#/components/responses/ServerError"
+                    },
+                    "201": {
+                        "description": "Ressource créée",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Success"
+                                }
+                            }
+                        }
+                    }
+                },
+                "description": "Permission requise : ai.copilot. Les requêtes mutantes doivent porter l'en-tête X-Requested-With: XMLHttpRequest ou un jeton CSRF (X-CSRF-Token), en plus d'être de même origine."
+            }
+        },
+        "/api/ai/briefing/export": {
+            "get": {
+                "operationId": "ai.briefing.export",
+                "tags": [
+                    "ai"
+                ],
+                "summary": "GET /api/ai/briefing/export",
+                "security": [
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "x-permission": "ai.copilot",
+                "x-audience": "authentifie",
+                "parameters": [
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "default": 1
+                        }
+                    },
+                    {
+                        "name": "per_page",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 200,
+                            "default": 25
+                        }
+                    },
+                    {
+                        "name": "search",
+                        "in": "query",
+                        "required": false,
+                        "description": "Filtre textuel, lorsque la ressource le prend en charge.",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Succès",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Success"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthenticated"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "409": {
+                        "$ref": "#/components/responses/Conflict"
+                    },
+                    "419": {
+                        "$ref": "#/components/responses/Csrf"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/Validation"
+                    },
+                    "500": {
+                        "$ref": "#/components/responses/ServerError"
+                    }
+                },
+                "description": "Permission requise : ai.copilot. Les requêtes mutantes doivent porter l'en-tête X-Requested-With: XMLHttpRequest ou un jeton CSRF (X-CSRF-Token), en plus d'être de même origine."
+            }
+        },
+        "/api/ai/charts": {
+            "get": {
+                "operationId": "ai.charts",
+                "tags": [
+                    "ai"
+                ],
+                "summary": "GET /api/ai/charts",
+                "security": [
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "x-permission": "ai.copilot",
+                "x-audience": "authentifie",
+                "parameters": [
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "default": 1
+                        }
+                    },
+                    {
+                        "name": "per_page",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 200,
+                            "default": 25
+                        }
+                    },
+                    {
+                        "name": "search",
+                        "in": "query",
+                        "required": false,
+                        "description": "Filtre textuel, lorsque la ressource le prend en charge.",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Succès",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Success"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthenticated"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "409": {
+                        "$ref": "#/components/responses/Conflict"
+                    },
+                    "419": {
+                        "$ref": "#/components/responses/Csrf"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/Validation"
+                    },
+                    "500": {
+                        "$ref": "#/components/responses/ServerError"
+                    }
+                },
+                "description": "Permission requise : ai.copilot. Les requêtes mutantes doivent porter l'en-tête X-Requested-With: XMLHttpRequest ou un jeton CSRF (X-CSRF-Token), en plus d'être de même origine."
+            }
+        },
         "/api/ai/copilot/ask": {
             "post": {
                 "operationId": "ai.copilot.ask",
@@ -2141,6 +2357,64 @@
                 "description": "Permission requise : ai.decision_approve. Les requêtes mutantes doivent porter l'en-tête X-Requested-With: XMLHttpRequest ou un jeton CSRF (X-CSRF-Token), en plus d'être de même origine."
             }
         },
+        "/api/ai/explain": {
+            "post": {
+                "operationId": "ai.explain",
+                "tags": [
+                    "ai"
+                ],
+                "summary": "POST /api/ai/explain",
+                "security": [
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "x-permission": "ai.copilot",
+                "x-audience": "authentifie",
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "Succès",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Success"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthenticated"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "409": {
+                        "$ref": "#/components/responses/Conflict"
+                    },
+                    "419": {
+                        "$ref": "#/components/responses/Csrf"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/Validation"
+                    },
+                    "500": {
+                        "$ref": "#/components/responses/ServerError"
+                    },
+                    "201": {
+                        "description": "Ressource créée",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Success"
+                                }
+                            }
+                        }
+                    }
+                },
+                "description": "Permission requise : ai.copilot. Les requêtes mutantes doivent porter l'en-tête X-Requested-With: XMLHttpRequest ou un jeton CSRF (X-CSRF-Token), en plus d'être de même origine."
+            }
+        },
         "/api/ai/forecasts": {
             "get": {
                 "operationId": "ai.forecasts",
@@ -2333,6 +2607,63 @@
                     }
                 },
                 "description": "Permission requise : ai.forecast_view. Les requêtes mutantes doivent porter l'en-tête X-Requested-With: XMLHttpRequest ou un jeton CSRF (X-CSRF-Token), en plus d'être de même origine."
+            }
+        },
+        "/api/ai/products/{id}/advice": {
+            "get": {
+                "operationId": "ai.product.advice",
+                "tags": [
+                    "ai"
+                ],
+                "summary": "GET /api/ai/products/{id}/advice",
+                "security": [
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "x-permission": "products.view",
+                "x-audience": "authentifie",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Succès",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Success"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthenticated"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "409": {
+                        "$ref": "#/components/responses/Conflict"
+                    },
+                    "419": {
+                        "$ref": "#/components/responses/Csrf"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/Validation"
+                    },
+                    "500": {
+                        "$ref": "#/components/responses/ServerError"
+                    }
+                },
+                "description": "Permission requise : products.view. Les requêtes mutantes doivent porter l'en-tête X-Requested-With: XMLHttpRequest ou un jeton CSRF (X-CSRF-Token), en plus d'être de même origine."
             }
         },
         "/api/ai/recommendations": {
@@ -2888,6 +3219,85 @@
                     }
                 },
                 "description": "Permission requise : ai.forecast_view. Les requêtes mutantes doivent porter l'en-tête X-Requested-With: XMLHttpRequest ou un jeton CSRF (X-CSRF-Token), en plus d'être de même origine."
+            }
+        },
+        "/api/ai/suggestions": {
+            "get": {
+                "operationId": "ai.suggestions",
+                "tags": [
+                    "ai"
+                ],
+                "summary": "GET /api/ai/suggestions",
+                "security": [
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "x-permission": "ai.copilot",
+                "x-audience": "authentifie",
+                "parameters": [
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "default": 1
+                        }
+                    },
+                    {
+                        "name": "per_page",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 200,
+                            "default": 25
+                        }
+                    },
+                    {
+                        "name": "search",
+                        "in": "query",
+                        "required": false,
+                        "description": "Filtre textuel, lorsque la ressource le prend en charge.",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Succès",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Success"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthenticated"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "409": {
+                        "$ref": "#/components/responses/Conflict"
+                    },
+                    "419": {
+                        "$ref": "#/components/responses/Csrf"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/Validation"
+                    },
+                    "500": {
+                        "$ref": "#/components/responses/ServerError"
+                    }
+                },
+                "description": "Permission requise : ai.copilot. Les requêtes mutantes doivent porter l'en-tête X-Requested-With: XMLHttpRequest ou un jeton CSRF (X-CSRF-Token), en plus d'être de même origine."
             }
         },
         "/api/alerts": {
@@ -10559,7 +10969,7 @@
                         "cookieAuth": []
                     }
                 ],
-                "x-permission": null,
+                "x-permission": "settings.view",
                 "x-audience": "authentifie",
                 "parameters": [
                     {
@@ -10623,7 +11033,7 @@
                         "$ref": "#/components/responses/ServerError"
                     }
                 },
-                "description": "Permission requise : aucune (authentification seule). Les requêtes mutantes doivent porter l'en-tête X-Requested-With: XMLHttpRequest ou un jeton CSRF (X-CSRF-Token), en plus d'être de même origine."
+                "description": "Permission requise : settings.view. Les requêtes mutantes doivent porter l'en-tête X-Requested-With: XMLHttpRequest ou un jeton CSRF (X-CSRF-Token), en plus d'être de même origine."
             }
         },
         "/api/documents": {

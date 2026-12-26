@@ -137,22 +137,10 @@ Sans clé, laisser `GEMINI_API_KEY` vide : le moteur local prend le relais.
 > première connexion : la plateforme bloque tout autre accès tant que ce
 > n'est pas fait (réglage `SECURITY_FORCE_PASSWORD_CHANGE`).
 >
-> Mot de passe provisoire par défaut du jeu de démonstration : voir la sortie de
-> `php cli/install.php`, ou `ReferenceSeeder::DEFAULT_PASSWORD` dans le code.
-> Les tests locaux (`cli/*.php`) l'utilisent via leur propre constante.
-
-Mot de passe commun du jeu de démonstration local : `Stockmind2026!`
-(à changer sur toute installation qui n'est pas une démonstration).
-
-| Identifiant | Rôle | Profil |
-| --- | --- | --- |
-| `admin` | ADMIN | Administration, rôles, permissions, audit |
-| `direction` | DIRECTION | KPI, performances, risques, décisions |
-| `stock` | STOCK_MANAGER | Stocks, mouvements, inventaires, ajustements |
-| `magasinier` | WAREHOUSE_OPERATOR | Réception, rangement, picking, expédition |
-| `achats` | PURCHASING | Demandes, commandes fournisseurs, réceptions |
-| `commercial` | SALES | Commandes clients, réservations, livraisons, retours |
-| `analyste` | ANALYST | Analyse, KPI, rapports, tendances |
+> Les comptes de démonstration et leur mot de passe provisoire sont affichés
+> uniquement par `php cli/install.php` à la fin de l'installation. Aucun
+> identifiant ni mot de passe n'est publié dans ce document. Les tests locaux
+> utilisent leur propre constante hors documentation.
 
 ---
 

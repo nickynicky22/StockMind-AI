@@ -3,7 +3,7 @@
 > **Étapes A et B** de la méthode de travail. Ce document fixe les décisions
 > avant tout développement de module. Les composants décrits ici sont déjà
 > écrits, testés et visibles dans la galerie de validation
-> (`public/dev/styleguide.html`).
+> (`resources/dev/styleguide.html`).
 
 ---
 
@@ -362,12 +362,12 @@ vivent à côté de ce composant, dans la même règle `@media`. Un fichier sép
 php -S 127.0.0.1:8080 -t public cli/dev-server.php
 ```
 
-Puis ouvrir `http://127.0.0.1:8080/dev/styleguide.html`.
+Puis ouvrir `http://127.0.0.1:8080/dev/styleguide.html (avec DEV_DOCS_ENABLED=true)`.
 
 Le script routeur est nécessaire : sans lui, le serveur intégré confie toute
 requête au contrôleur frontal et renvoie 404 pour chaque feuille de style.
 
-**Avec WAMP64** : `http://localhost/StockMind-AI/public/dev/styleguide.html`
+**Avec WAMP64** : `http://localhost/StockMind-AI/resources/dev/styleguide.html`
 (Apache sert les fichiers existants via `.htaccess`).
 
 **Régénérer les icônes** après ajout d'une source :

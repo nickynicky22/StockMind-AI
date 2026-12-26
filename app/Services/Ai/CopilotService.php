@@ -86,14 +86,18 @@ final class CopilotService
             // Deux tentatives : Gemini renvoie parfois un 503 « haute demande » passager.
             for ($tentative = 1; $tentative <= 2; $tentative++) {
                 try {
-                    $messages = $this->buildMessages($history, $question);
+                    $messages = $this->buildMessages($history, $question, $groundingData['resume'] ?? [], $intent);
                     $response = $this->provider->chat(
                         $messages,
                         $this->systemInstruction($intent, $groundingData['sources'] ?? []),
                         ['temperature' => 0.3, 'maxTokens' => 2048]
                     );
 
-                    $answer = $response['text'];
+                    $answerFiltree = PromptGuard::sanitizeOutput((string) ($response['text'] ?? ''));
+                    if ($answerFiltree === '') {
+                        throw new \RuntimeException('Réponse du fournisseur vide après filtrage de sécurité.');
+                    }
+                    $answer = $answerFiltree;
                     $modelName = $response['model'];
                     $tokens = ($response['tokens_input'] ?? 0) + ($response['tokens_output'] ?? 0);
                     $error = null;
@@ -122,6 +126,16 @@ final class CopilotService
 
         $latency = (int) round((microtime(true) - $started) * 1000);
 
+        // Filtrage de sécurité de la réponse finale, y compris le repli local.
+        $answer = PromptGuard::sanitizeOutput($answer);
+        $injectionSuspectee = PromptGuard::containsInjectionAttempt($question);
+        if ($injectionSuspectee) {
+            Logger::warning('Copilote : tentative d\'injection de prompt détectée', [
+                'user_id' => $userId,
+                'intent'  => $intent,
+            ]);
+        }
+
         // 7) Persistance
         $this->persistMessage($conversationId, 'user', $question, $intent);
         $messageId = $this->persistMessage($conversationId, 'assistant', $answer, $intent, [
@@ -148,7 +162,7 @@ final class CopilotService
             'INFO',
             null,
             null,
-            ['intent' => $intent, 'provider' => $providerName, 'degraded' => $degraded]
+            ['intent' => $intent, 'provider' => $providerName, 'degraded' => $degraded, 'injection_suspectee' => $injectionSuspectee]
         );
 
         return [
@@ -252,7 +266,9 @@ final class CopilotService
         Contexte d'analyse détecté : {$intent}.
         Sources de données lues pour cette question : {$listeSources}.
         Quand tu cites un chiffre, indique sa source entre parenthèses (par exemple « stock actuel : 12 unités, seuil 20 »).
-        TEXT;
+
+        TEXT
+        . "\n" . PromptGuard::antiInjectionRules('copilote Supply Chain');
     }
 
     // ==================================================================
@@ -646,18 +662,32 @@ final class CopilotService
     // MESSAGES
     // ==================================================================
 
-    private function buildMessages(array $history, string $question): array
+    /**
+     * Assemble l'historique neutralisé et le message utilisateur délimité.
+     *
+     * @param array<int,array<string,mixed>> $history
+     * @param array<string,mixed> $donnees
+     * @return array<int,array{role:string,content:string}>
+     */
+    private function buildMessages(array $history, string $question, array $donnees = [], string $intent = 'GENERAL'): array
     {
         $messages = [];
 
         foreach ($history as $message) {
+            $contenu = PromptGuard::sanitizeOutput((string) $message['content']);
+            if ($contenu === '') {
+                continue;
+            }
             $messages[] = [
                 'role'    => $message['role'] === 'ASSISTANT' ? 'assistant' : 'user',
-                'content' => (string) $message['content'],
+                'content' => $contenu,
             ];
         }
 
-        $messages[] = ['role' => 'user', 'content' => $question];
+        $messages[] = [
+            'role'    => 'user',
+            'content' => PromptGuard::buildCopilotUserMessage($question, $donnees, $intent),
+        ];
 
         return $messages;
     }

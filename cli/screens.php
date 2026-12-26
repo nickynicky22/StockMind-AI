@@ -39,7 +39,7 @@ $routes = $router->routes();
 
 /** Pages publiques ou hors périmètre métier. */
 $exclues = [
-    '/', '/login', '/register', '/reset-password', '/dev',
+    '/', '/login', '/register', '/reset-password', '/dev', '/dev/{file}', '/openapi.json',
     // Rapports PDF : documents binaires, couverts par les tests E2E et non par le balayage HTML.
     '/dashboard/stock/pdf', '/dashboard/purchases/pdf',
     '/dashboard/sales/pdf', '/dashboard/analytics/pdf',

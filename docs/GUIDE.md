@@ -56,7 +56,7 @@ cp .env.example .env  # Si .env.example existe, sinon créer .env
 
 ```env
 APP_ENV=development
-APP_DEBUG=true
+APP_DEBUG=false
 APP_URL=http://localhost/StockMind-AI/public
 
 DB_HOST=127.0.0.1
@@ -131,17 +131,11 @@ les deux répertoires vides), 1,2 Mo, 0 entrée interdite, 0 fichier parasite,
 
 ### 5. Comptes de démonstration
 
-Après installation, les comptes suivants sont disponibles :
-
-| Rôle | Nom d'utilisateur | Mot de passe |
-|---|---|---|
-| Administrateur | `admin` | *(défini à l'installation ou communiqué hors document)* |
-| Direction | `direction` | *(défini à l'installation ou communiqué hors document)* |
-| Responsable stock | `stock` | *(défini à l'installation ou communiqué hors document)* |
-| Magasinier | `magasinier` | *(défini à l'installation ou communiqué hors document)* |
-| Achats | `achats` | *(défini à l'installation ou communiqué hors document)* |
-| Commercial | `commercial` | *(défini à l'installation ou communiqué hors document)* |
-| Analyste | `analyste` | *(défini à l'installation ou communiqué hors document)* |
+Après installation, les sept comptes de démonstration (un par rôle) sont
+créés. Leurs noms d'utilisateur et le mot de passe provisoire commun sont
+affichés uniquement dans la sortie de `php cli/install.php` : ils ne sont pas
+publiés dans la documentation. Le mot de passe doit être remplacé dès la
+première connexion lorsque `SECURITY_FORCE_PASSWORD_CHANGE=true`.
 
 > Remarque : aucun mot de passe de démonstration n'est publié dans ce document. Il est défini lors de l'installation ou communiqué hors document. Le renouvellement forcé à la première connexion est piloté par `SECURITY_FORCE_PASSWORD_CHANGE` (actif par défaut ; il peut être désactivé sur un poste de démonstration).
 
@@ -342,7 +336,7 @@ Seuils de performance validés (tests automatisés) :
 
 ### Logs
 
-L'application enregistre les logs via `App\Core\Logger`. En mode développement, les erreurs sont affichées (APP_DEBUG=true). En production, préférer APP_DEBUG=false.
+L'application enregistre les logs via `App\Core\Logger`. En mode développement, les erreurs sont affichées (APP_DEBUG=false). En production, préférer APP_DEBUG=false.
 
 ## Où trouver les fichiers importants
 

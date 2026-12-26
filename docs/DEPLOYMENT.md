@@ -323,7 +323,7 @@ Le workflow échoue au premier test en échec : aucune étape n'est ignorée.
 | Imposer le renouvellement des mots de passe | `php cli/install.php --force-password-change` |
 | Sauvegarder / restaurer | `php cli/backup.php create` / `restore` |
 | Vérifier l'installation | `php cli/smoke-test.php` |
-| Publier la spécification d'API | `php cli/openapi.php --out=public/openapi.json` |
+| Publier la spécification d'API | `php cli/openapi.php --out=documentation/openapi.json` |
 | Consulter les journaux | `tail -f storage/logs/application-$(date +%F).log` |
 
 ### Journalisation
