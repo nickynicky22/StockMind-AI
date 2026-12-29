@@ -8,6 +8,7 @@
  * @var array<string,mixed> $data
  */
 $data = $data ?? [];
+$story      = $data['story'] ?? [];
 $kpis       = $data['kpis'] ?? [];
 $tendances  = $data['tendances'] ?? [];
 $alertes    = $data['alertes'] ?? [];
@@ -42,6 +43,7 @@ $dateJour = date('d/m/Y');
     <link rel="stylesheet" href="/assets/css/components.css">
     <link rel="stylesheet" href="/assets/css/utilities.css">
     <link rel="stylesheet" href="/assets/css/redesign.css">
+    <link rel="stylesheet" href="/assets/css/design-system.css">
     <link rel="stylesheet" href="/assets/css/ai-insights.css">
 </head>
 <body>
@@ -59,37 +61,7 @@ $dateJour = date('d/m/Y');
         <main class="app-content page-enter" id="main" tabindex="0">
             <div class="app-content__inner">
 
-                <div class="page-head">
-                    <?php $illu = 'bandeau-graphique'; $illuClass = 'page-head__art page-head__art--bandeau'; include __DIR__ . '/../partials/illustration.php'; unset($illu, $illuClass); ?>
-                    <div class="page-head__main">
-                        <span class="page-head__eyebrow">Synthèse du <?php echo e($dateJour); ?></span>
-                        <h1 class="page-head__title">Bonjour<?php echo $prenom !== '' ? ', ' . e($prenom) : ''; ?></h1>
-                        <p class="page-head__desc">L’essentiel de votre stock en un coup d’œil : valeur, ruptures, alertes et actions à mener.</p>
-                    </div>
-                    <div class="page-head__actions">
-                        <div class="segmented" role="group" aria-label="Période d’analyse">
-                            <?php foreach ($periodes as $j => $libelle): ?>
-                                <a class="segmented__item<?php echo $periode === $j ? ' is-active' : ''; ?>"
-                                   href="/dashboard?days=<?php echo (int) $j; ?>"
-                                   <?php echo $periode === $j ? 'aria-current="true"' : ''; ?>><?php echo e($libelle); ?></a>
-                            <?php endforeach; ?>
-                        </div>
-                        <a class="btn btn--secondary btn--sm" href="/api/export/stock?format=csv" download>
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                            Exporter
-                        </a>
-                        <button class="btn btn--sm btn--ai" type="button" data-ai-briefing>
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4L4.2 7.7l5.4-.8z"/></svg>
-                            Briefing IA du jour
-                        </button>
-                        <?php if ($can('sales.create')): ?>
-                            <a class="btn btn--primary btn--sm" href="/sales?new=1">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-                                Nouvelle vente
-                            </a>
-                        <?php endif; ?>
-                    </div>
-                </div>
+                <?php include __DIR__ . '/../partials/dashboard-hero.php'; ?>
 
                 <?php if (empty($kpis)): ?>
                     <div class="empty loading-brand">
@@ -355,11 +327,14 @@ $dateJour = date('d/m/Y');
 
 <script>window.__SM_TREND__ = <?php echo json_encode($data['trend'] ?? [], JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP); ?>;</script>
 <script src="/assets/js/vendor/chart.umd.js"></script>
+<script src="/assets/js/vendor/three.min.js"></script>
 <script type="module">
     import { renderDashboard } from '/assets/js/ui/charts.js';
     import { initAiInsights } from '/assets/js/ui/ai-insights.js';
+    import { initHeroScene } from '/assets/js/ui/hero-3d.js';
 
     initAiInsights();
+    initHeroScene();
 
     const pane = document.getElementById('trend-chart');
     const trend = window.__SM_TREND__ || {};

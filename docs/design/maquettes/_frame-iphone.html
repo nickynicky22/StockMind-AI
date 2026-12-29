@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Cadre iPhone — maquette mobile</title>
+<style>
+  html, body { margin: 0; background: #E9E4D8; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  body { display: grid; place-items: center; min-height: 100vh; padding: 24px; box-sizing: border-box; }
+  #phone { position: relative; padding: 16px; border-radius: 64px; background: linear-gradient(145deg, #2A2A2E, #111114); box-shadow: 0 30px 60px rgba(15, 23, 42, .30), inset 0 0 0 2px #3A3A40; }
+  #screen { position: relative; width: 390px; height: 844px; border-radius: 48px; overflow: hidden; background: #F6F3EC; display: flex; flex-direction: column; }
+  #statusbar { position: relative; flex: 0 0 54px; display: flex; align-items: flex-end; justify-content: space-between; padding: 0 26px 6px; box-sizing: border-box; background: #FFFDF8; font-size: 14px; font-weight: 700; color: #0F172A; }
+  #island { position: absolute; top: 11px; left: 50%; transform: translateX(-50%); width: 112px; height: 32px; border-radius: 20px; background: #0B0B0E; z-index: 5; }
+  #battery { display: inline-flex; align-items: center; gap: 5px; }
+  #battery i { display: block; width: 24px; height: 12px; border: 1.5px solid #0F172A; border-radius: 3px; padding: 1.5px; box-sizing: border-box; }
+  #battery i::after { content: ""; display: block; width: 70%; height: 100%; border-radius: 1.5px; background: #0F172A; }
+  #view { border: 0; width: 390px; flex: 1 1 auto; display: block; background: #F6F3EC; }
+</style>
+</head>
+<body>
+  <div id="phone">
+    <div id="screen">
+      <div id="statusbar"><span>9:41</span><div id="island"></div><span id="battery">5G <i></i></span></div>
+      <iframe id="view" title="Maquette mobile"></iframe>
+    </div>
+  </div>
+  <script>
+    const nom = new URLSearchParams(location.search).get('m') || 'accueil';
+    document.getElementById('view').src = nom + '.html';
+  </script>
+</body>
+</html>

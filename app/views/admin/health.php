@@ -30,6 +30,7 @@ $estOk = $etat === 'OK';
     <link rel="stylesheet" href="/assets/css/components.css">
     <link rel="stylesheet" href="/assets/css/utilities.css">
     <link rel="stylesheet" href="/assets/css/redesign.css">
+    <link rel="stylesheet" href="/assets/css/design-system.css">
     <?php include __DIR__ . '/../partials/theme.php'; ?>
     <style>
         .health-banner { display: flex; align-items: center; justify-content: space-between; padding: var(--sp-20); border-radius: var(--r-lg); margin-bottom: var(--sp-24); }

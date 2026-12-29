@@ -18,6 +18,7 @@ $lienPagination = static function (int $page) use ($meta, $search): string {
     <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
     <link rel="stylesheet" href="/assets/css/tokens.css"><link rel="stylesheet" href="/assets/css/base.css"><link rel="stylesheet" href="/assets/css/layout.css"><link rel="stylesheet" href="/assets/css/components.css"><link rel="stylesheet" href="/assets/css/utilities.css">
     <link rel="stylesheet" href="/assets/css/redesign.css">
+    <link rel="stylesheet" href="/assets/css/design-system.css">
     <style>.table-wrap{overflow-x:auto;border:1px solid var(--border-1);border-radius:var(--r-md);background:var(--surface-1)}.table{width:100%;border-collapse:collapse;font-size:var(--fs-13)}.table th{text-align:left;padding:var(--sp-12)var(--sp-16);background:var(--surface-2);border-bottom:1px solid var(--border-1);white-space:nowrap}.table td{padding:var(--sp-12)var(--sp-16);border-bottom:1px solid var(--border-subtle)}.toolbar{display:flex;gap:var(--sp-8);flex-wrap:wrap;align-items:center;margin-bottom:var(--sp-16)}.toolbar__search{flex:1 1 280px;display:flex;gap:var(--sp-4)}.toolbar__search input{flex:1}.pagination{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-12);margin-top:var(--sp-16);flex-wrap:wrap}.pagination__count{font-size:var(--fs-13);color:var(--text-2)}.empty{padding:var(--sp-40)var(--sp-24);text-align:center;color:var(--text-3)}</style>
 </head>
 <body><a class="skip-link" href="#main">Aller au contenu</a>

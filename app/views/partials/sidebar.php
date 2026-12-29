@@ -26,6 +26,7 @@ $liens = [
         'open' => true,
         'items' => [
             ['/dashboard', 'Tableau de bord', '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>', 'dashboard.view'],
+            ['/synthese', 'Récit du stock', '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M8 7h8M8 11h6"/>', 'stock.view'],
             ['/stock', 'Stock', '<path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/>', 'stock.view'],
             ['/alerts', 'Alertes', '<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/>', 'alerts.view'],
             ['/analytics', 'Analytique', '<path d="M3 3v18h18"/><path d="M7 16l4-4 4 4 5-6"/>', 'analytics.view'],

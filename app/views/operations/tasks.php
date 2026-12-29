@@ -72,6 +72,7 @@ $peutExecuter = Rbac::can('wms.pick');
     <link rel="stylesheet" href="/assets/css/components.css">
     <link rel="stylesheet" href="/assets/css/utilities.css">
     <link rel="stylesheet" href="/assets/css/redesign.css">
+    <link rel="stylesheet" href="/assets/css/design-system.css">
     <link rel="stylesheet" href="/assets/css/page-table.css">
     <style>
         .task-block { border: 1px solid var(--border-1); border-radius: var(--r-lg); background-color: var(--surface-1); margin-bottom: var(--sp-12); overflow: hidden; }

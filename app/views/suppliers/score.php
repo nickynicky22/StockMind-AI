@@ -47,6 +47,7 @@ $derniere = $historique[0] ?? [];
     <link rel="stylesheet" href="/assets/css/components.css">
     <link rel="stylesheet" href="/assets/css/utilities.css">
     <link rel="stylesheet" href="/assets/css/redesign.css">
+    <link rel="stylesheet" href="/assets/css/design-system.css">
     <link rel="stylesheet" href="/assets/css/page-table.css">
     <style>
         .critere { display: grid; grid-template-columns: minmax(140px, 200px) 1fr auto; align-items: center; gap: var(--sp-12); padding: var(--sp-10) 0; border-bottom: 1px solid var(--border-subtle); }

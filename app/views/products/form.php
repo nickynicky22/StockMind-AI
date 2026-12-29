@@ -36,6 +36,7 @@ $titre      = $estEdition ? 'Modifier le produit' : 'Nouveau produit';
     <link rel="stylesheet" href="/assets/css/components.css">
     <link rel="stylesheet" href="/assets/css/utilities.css">
     <link rel="stylesheet" href="/assets/css/redesign.css">
+    <link rel="stylesheet" href="/assets/css/design-system.css">
     <link rel="stylesheet" href="/assets/css/ai-insights.css">
     <style>
         .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: var(--sp-16) var(--sp-24); }
@@ -63,18 +64,19 @@ $titre      = $estEdition ? 'Modifier le produit' : 'Nouveau produit';
         <?php $scope = 'Produit'; include __DIR__ . '/../partials/topbar.php'; ?>
         <main class="app-content" id="main" tabindex="0">
             <div class="app-content__inner">
+                <?php if ($estEdition && !empty($recit['stock'])): ?>
+                    <?php include __DIR__ . '/../partials/product-story.php'; ?>
+                <?php else: ?>
                 <div class="page-header product-header">
                     <div class="page-header__main">
                         <h1 class="page-header__title"><?php echo htmlspecialchars($titre); ?></h1>
                         <p class="page-header__description">Les champs marqués d'un astérisque sont obligatoires.</p>
                     </div>
-                    <div class="product-header__art">
-                        <img src="/assets/img/illustrations/fiche-produit.svg" alt="" width="280" height="200" aria-hidden="true">
-                    </div>
                     <div class="page-header__actions">
                         <a class="btn btn--sm btn--ghost" href="/products">← Retour à la liste</a>
                     </div>
                 </div>
+                <?php endif; ?>
 
                 <?php if ($state === 'unauthorized'): ?>
                     <div class="error-summary" role="alert">Session expirée. <a href="/login">Se reconnecter</a>.</div>
@@ -318,5 +320,6 @@ $titre      = $estEdition ? 'Modifier le produit' : 'Nouveau produit';
     import { initAiInsights } from '/assets/js/ui/ai-insights.js';
     initAiInsights();
 </script>
+<script type="module" src="/assets/js/ui/narrative.js"></script>
 </body>
 </html>

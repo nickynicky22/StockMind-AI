@@ -51,6 +51,7 @@ $qs = static function (array $extra = []) use ($recherche, $statutFiltre): strin
     <link rel="stylesheet" href="/assets/css/components.css">
     <link rel="stylesheet" href="/assets/css/utilities.css">
     <link rel="stylesheet" href="/assets/css/redesign.css">
+    <link rel="stylesheet" href="/assets/css/design-system.css">
 </head>
 <body>
 <a class="skip-link" href="#main">Aller au contenu</a>
@@ -61,6 +62,7 @@ $qs = static function (array $extra = []) use ($recherche, $statutFiltre): strin
         <main class="app-content page-enter" id="main" tabindex="0">
             <div class="app-content__inner">
 
+                <?php $parcours = $parcours ?? []; ?>
                 <div class="page-head">
                     <div class="page-head__main">
                         <span class="page-head__eyebrow">Approvisionnement</span>
@@ -77,6 +79,8 @@ $qs = static function (array $extra = []) use ($recherche, $statutFiltre): strin
                         <?php endif; ?>
                     </div>
                 </div>
+
+                <?php include __DIR__ . '/../partials/purchase-journey.php'; ?>
 
                 <form class="filters" method="get" action="/purchases" role="search">
                     <div class="filters__search">
@@ -97,7 +101,7 @@ $qs = static function (array $extra = []) use ($recherche, $statutFiltre): strin
                     <span class="filters__count"><?php echo $total; ?> commande(s)</span>
                 </form>
 
-                <section class="panel">
+                <section class="panel" id="commandes">
                     <div class="table-wrap">
                         <table class="table">
                             <thead>
@@ -286,5 +290,6 @@ $qs = static function (array $extra = []) use ($recherche, $statutFiltre): strin
     <div class="app-scrim" data-sidebar-close hidden></div>
 </div>
 <script type="module" src="/assets/js/ui/purchasing.js"></script>
+<script type="module" src="/assets/js/ui/narrative.js"></script>
 </body>
 </html>

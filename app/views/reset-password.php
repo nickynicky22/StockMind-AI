@@ -26,6 +26,7 @@ $mode  = $token !== '' ? 'reset' : 'forgot';
     <link rel="stylesheet" href="/assets/css/components.css">
     <link rel="stylesheet" href="/assets/css/utilities.css">
     <link rel="stylesheet" href="/assets/css/redesign.css">
+    <link rel="stylesheet" href="/assets/css/design-system.css">
     <style>
         .login-wrap { min-height: 100dvh; display: grid; place-items: center; padding: var(--sp-20); background-color: var(--bg-app); }
         .login-card { width: 100%; max-width: 480px; padding: var(--sp-24); border: 1px solid var(--border-1); border-radius: var(--r-xl); background-color: var(--surface-1); box-shadow: var(--sh-lg); display: flex; flex-direction: column; gap: var(--sp-14); }

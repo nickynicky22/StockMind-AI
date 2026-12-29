@@ -19,6 +19,7 @@ $search = $search ?? '';
     <link rel="stylesheet" href="/assets/css/components.css">
     <link rel="stylesheet" href="/assets/css/utilities.css">
     <link rel="stylesheet" href="/assets/css/redesign.css">
+    <link rel="stylesheet" href="/assets/css/design-system.css">
     <style nonce="<?php echo htmlspecialchars($cspNonce ?? ''); ?>">
         .table-wrap { overflow-x: auto; border: 1px solid var(--border-1); border-radius: var(--r-md); background-color: var(--surface-1); }
         .table { width: 100%; border-collapse: collapse; font-size: var(--fs-13); }

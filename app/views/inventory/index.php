@@ -42,6 +42,7 @@ $qs = static function (array $extra = []) use ($recherche, $entrepotId): string 
     <link rel="stylesheet" href="/assets/css/components.css">
     <link rel="stylesheet" href="/assets/css/utilities.css">
     <link rel="stylesheet" href="/assets/css/redesign.css">
+    <link rel="stylesheet" href="/assets/css/design-system.css">
 </head>
 <body>
 <a class="skip-link" href="#main">Aller au contenu</a>
@@ -55,8 +56,8 @@ $qs = static function (array $extra = []) use ($recherche, $entrepotId): string 
                 <div class="page-head">
                     <div class="page-head__main">
                         <span class="page-head__eyebrow">Inventaire permanent</span>
-                        <h1 class="page-head__title">Stock</h1>
-                        <p class="page-head__desc">Disponibilités réelles par produit et emplacement. Ajustez ou transférez une quantité en quelques secondes.</p>
+                        <h1 class="page-head__title">Ce qui va manquer,<br>ce qui dort, ce qui coûte.</h1>
+                        <p class="page-head__desc">Trois questions, un seul écran : quelles références risquent de bloquer une vente, quel capital dort sans mouvement, ce que le surstock et les retards coûtent. Le détail par emplacement reste en dessous.</p>
                     </div>
                     <div class="page-head__actions">
                         <a class="btn btn--secondary btn--sm" href="/api/export/stock?format=csv" download>Exporter CSV</a>
@@ -81,6 +82,8 @@ $qs = static function (array $extra = []) use ($recherche, $entrepotId): string 
                 <?php elseif ($state === 'forbidden'): ?>
                     <div class="error-banner">Permission requise : stock.view.</div>
                 <?php else: ?>
+
+                    <?php include __DIR__ . '/../partials/stock-story.php'; ?>
 
                     <?php if (!empty($summary)): ?>
                     <div class="grid grid--kpi mb-24" aria-label="Indicateurs du stock">
@@ -367,5 +370,6 @@ $qs = static function (array $extra = []) use ($recherche, $entrepotId): string 
     <div class="app-scrim" data-sidebar-close hidden></div>
 </div>
 <script type="module" src="/assets/js/ui/stock.js"></script>
+<script type="module" src="/assets/js/ui/narrative.js"></script>
 </body>
 </html>

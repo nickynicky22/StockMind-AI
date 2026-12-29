@@ -27,6 +27,7 @@ $peutCreerTache = $peutCreerTache ?? false;
     <link rel="stylesheet" href="/assets/css/components.css">
     <link rel="stylesheet" href="/assets/css/utilities.css">
     <link rel="stylesheet" href="/assets/css/redesign.css">
+    <link rel="stylesheet" href="/assets/css/design-system.css">
     <link rel="stylesheet" href="/assets/css/page-table.css">
 </head>
 <body>

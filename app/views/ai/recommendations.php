@@ -28,6 +28,7 @@ $impacts = ['HIGH' => ['danger', 'Élevé'], 'MEDIUM' => ['warn', 'Moyen'], 'LOW
     <link rel="stylesheet" href="/assets/css/components.css">
     <link rel="stylesheet" href="/assets/css/utilities.css">
     <link rel="stylesheet" href="/assets/css/redesign.css">
+    <link rel="stylesheet" href="/assets/css/design-system.css">
     <link rel="stylesheet" href="/assets/css/page-table.css">
     <style>
         /* Les titres et produits sont longs : ils reviennent à la ligne pour que

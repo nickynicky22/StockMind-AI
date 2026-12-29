@@ -32,6 +32,7 @@ use App\Services\ExportService;
 use App\Services\FileService;
 use App\Services\PdfReportService;
 use App\Services\ProductImportService;
+use App\Services\StockStoryService;
 
 /** @var Router $router */
 
@@ -283,10 +284,19 @@ $router->get('/dashboard', static function (Request $request) use ($render, $pre
         'trend' => ['labels' => $libelles, 'values' => $valeurs],
         'periode' => $fenetre,
         'alertes_critiques' => (int) ($stats['critiques'] ?? 0),
+        'story' => StockStoryService::home(),
     ];
 
     return $render(__DIR__ . '/../app/views/dashboard/index.php', ['data' => $donneesPage]);
 }, 'dashboard.view');
+
+// Récit du stock : page de synthèse qui se dévoile au défilement.
+$router->get('/synthese', static function () use ($render): Response {
+    return $render(__DIR__ . '/../app/views/synthese/index.php', [
+        'recit' => StockStoryService::synthese(),
+        'scope' => 'Récit du stock',
+    ]);
+}, 'stock.view');
 
 $router->get('/alerts', static function () use ($render, $presenteAlertes): Response {
     $stats  = AlertEngine::statistics();
@@ -494,6 +504,7 @@ $router->get('/products/{id}', static function (Request $request) use ($render):
         'categories' => Database::select('SELECT id, name FROM categories ORDER BY name ASC'),
         'formAction' => '/api/catalog/products/' . (int) $produit['id'],
         'method'     => 'PUT',
+        'recit'      => StockStoryService::produit((int) $produit['id']),
     ]);
 }, 'products.view');
 
@@ -534,6 +545,7 @@ $router->get('/stock', static function (Request $request) use ($render, $ctrlSto
         'entrepots'    => $entrepots,
         'peutAjuster'  => Rbac::can('stock.adjust'),
         'peutTransferer' => Rbac::can('stock.transfer'),
+        'recit'        => StockStoryService::stockPage(),
     ]);
 }, 'stock.view');
 
@@ -950,6 +962,7 @@ $router->get('/purchases', static function (Request $request) use ($render, $ctr
         'peutCreer'    => Rbac::can('purchases.create'),
         'peutModifier' => Rbac::can('purchases.update'),
         'peutRecevoir' => Rbac::can('purchases.receive'),
+        'parcours'     => StockStoryService::reappro(),
     ]);
 }, 'purchases.view');
 

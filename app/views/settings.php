@@ -31,6 +31,7 @@ $categoryLabels = [
     <link rel="stylesheet" href="/assets/css/components.css">
     <link rel="stylesheet" href="/assets/css/utilities.css">
     <link rel="stylesheet" href="/assets/css/redesign.css">
+    <link rel="stylesheet" href="/assets/css/design-system.css">
 </head>
 <body>
 <a class="skip-link" href="#main">Aller au contenu</a>

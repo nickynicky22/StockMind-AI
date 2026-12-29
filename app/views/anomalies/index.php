@@ -65,6 +65,7 @@ $lienPage = static function (int $page) use ($filtres): string {
     <link rel="stylesheet" href="/assets/css/components.css">
     <link rel="stylesheet" href="/assets/css/utilities.css">
     <link rel="stylesheet" href="/assets/css/redesign.css">
+    <link rel="stylesheet" href="/assets/css/design-system.css">
     <link rel="stylesheet" href="/assets/css/page-table.css">
     <style>
         .anomaly-toolbar { display: flex; flex-wrap: wrap; gap: var(--sp-8); align-items: end; margin-bottom: var(--sp-16); }

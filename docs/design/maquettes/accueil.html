@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquettes — StockMind AI</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --ink:#0F172A; --indigo:#4F46E5; --cyan:#0EA5E9; --violet:#7C3AED;
+    --papier:#F6F3EC; --carte:#FFFFFF; --sable:#E5DECF; --doux:#5B6474;
+    --serif: "Palatino Linotype", Palatino, "Iowan Old Style", Georgia, serif;
+    --sans: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  }
+  body { font-family: var(--sans); background: var(--papier); color: var(--ink); min-height: 100vh; display: grid; grid-template-columns: 232px minmax(0, 1fr); overflow-x: hidden; }
+  .ecran { display: none; min-width: 0; grid-column: 2; }
+  body[data-ecran="accueil"] #accueil,
+  body[data-ecran="stock"] #stock,
+  body[data-ecran="produit"] #produit,
+  body[data-ecran="reappro"] #reappro { display: block; }
+  aside { grid-column: 1; grid-row: 1; background:#FBF9F4; border-right:1px solid var(--sable); padding:22px 16px; display:flex; flex-direction:column; gap:6px; }
+  .marque { display:flex; align-items:center; gap:10px; font-weight:800; font-size:15px; margin-bottom:18px; }
+  .marque i { width:30px; height:30px; border-radius:9px; background:linear-gradient(135deg,var(--indigo),var(--violet)); display:block; }
+  .nav-titre { font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:#8A8474; margin:14px 8px 4px; }
+  .nav { display:flex; align-items:center; gap:9px; padding:8px 10px; border-radius:9px; font-size:13px; color:#454C5A; }
+  .nav.on { background:#EEF0FF; color:var(--indigo); font-weight:700; box-shadow: inset 3px 0 0 var(--indigo); }
+  .nav b { width:15px; height:15px; border-radius:4px; border:1.6px solid currentColor; opacity:.7; display:block; }
+  main { padding: 26px 34px 40px; min-width: 0; }
+  .topbar { display:flex; justify-content:space-between; align-items:center; margin-bottom:22px; font-size:12.5px; color:var(--doux); }
+  .avatar { width:30px; height:30px; border-radius:50%; background:var(--indigo); color:#fff; display:grid; place-items:center; font-size:11px; font-weight:700; }
+  .eyebrow { text-transform:uppercase; letter-spacing:.14em; font-size:10.5px; font-weight:700; color:var(--indigo); margin-bottom:8px; }
+  h1 { font-family:var(--serif); font-weight:600; letter-spacing:-.01em; line-height:1.06; }
+  .hero { background: radial-gradient(120% 140% at 88% 10%, #2B2A6B 0%, #141C3A 45%, #0F172A 100%); color:#fff; border-radius:26px; padding:34px 36px; display:grid; grid-template-columns: 1.15fr .85fr; gap:24px; position:relative; overflow:hidden; }
+  .hero h1 { font-size:44px; margin-bottom:12px; }
+  .hero h1 em { color:#8FD8F5; font-style:italic; }
+  .hero p { color:#C6CBDC; font-size:14px; line-height:1.55; max-width:480px; }
+  .hero-stats { display:flex; gap:26px; margin-top:24px; flex-wrap:wrap; }
+  .hero-stat b { display:block; font-family:var(--serif); font-size:30px; font-weight:600; }
+  .hero-stat span { font-size:11.5px; color:#AEB4C8; }
+  .etagere { align-self:center; justify-self:center; width:230px; perspective:600px; }
+  .planche { height:10px; background:linear-gradient(90deg,#8B8FB8,#D9DCEF); border-radius:4px; margin:9px 0; transform:rotateX(58deg) rotateZ(-8deg); }
+  .cartons { display:flex; gap:8px; justify-content:center; transform:rotateX(18deg); }
+  .carton { width:40px; height:44px; border-radius:5px; background:linear-gradient(160deg,#7C6CF6,#4F46E5); box-shadow:inset -8px 0 rgba(0,0,0,.18); }
+  .carton.c2 { height:34px; background:linear-gradient(160deg,#38BDF8,#0EA5E9); }
+  .carton.c3 { height:52px; background:linear-gradient(160deg,#A78BFA,#7C3AED); }
+  .ticker { margin:16px 0 22px; border:1px solid var(--sable); background:#fffdf8; border-radius:999px; padding:9px 18px; display:flex; gap:30px; overflow:hidden; white-space:nowrap; font-size:12px; color:#3D4453; }
+  .ticker b { color:var(--indigo); }
+  .kpis { display:grid; grid-template-columns: repeat(4,1fr); gap:14px; margin-bottom:22px; }
+  .kpi { background:var(--carte); border:1px solid var(--sable); border-radius:18px; padding:16px 18px; box-shadow:0 6px 18px -12px rgba(15,23,42,.25); }
+  .kpi small { font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:#7A7566; font-weight:700; }
+  .kpi b { display:block; font-family:var(--sans); font-size:27px; font-weight:800; letter-spacing:-.02em; margin:6px 0 4px; }
+  .kpi span { font-size:12px; color:var(--doux); line-height:1.4; display:block; }
+  .kpi.rouge b { color:#C2410C; } .kpi.ambre b { color:#A16207; } .kpi.vert b { color:#047857; }
+  .cartes3 { display:grid; grid-template-columns: repeat(3,1fr); gap:14px; margin-bottom:22px; }
+  .carte { background:var(--carte); border:1px solid var(--sable); border-radius:18px; padding:18px; }
+  .carte h3 { font-family:var(--serif); font-size:19px; font-weight:600; margin-bottom:4px; }
+  .carte .q { font-size:12px; color:var(--doux); margin-bottom:12px; }
+  .ligne { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:8px 0; border-top:1px solid #F0EBDD; font-size:12.5px; }
+  .ligne b { font-weight:600; } .ligne small { color:#8A8474; display:block; font-size:10.5px; }
+  .pill { border-radius:999px; padding:2px 8px; font-size:10.5px; font-weight:700; white-space:nowrap; }
+  .pill.rouge { background:#FEECEB; color:#B42318; } .pill.ambre { background:#FEF4DD; color:#8A5505; } .pill.vert { background:#E8F6EE; color:#067647; } .pill.indigo { background:#EEF0FF; color:var(--indigo); }
+  .carte .grand { font-family:var(--serif); font-size:34px; font-weight:600; margin-top:8px; display:block; }
+  .carte .grand small { font-size:13px; color:var(--doux); font-family:var(--sans); font-weight:600; }
+  .btn { display:inline-flex; align-items:center; gap:6px; border-radius:999px; padding:9px 16px; font-size:12.5px; font-weight:700; border:1px solid transparent; cursor:pointer; }
+  .btn.p { background:var(--indigo); color:#fff; box-shadow:0 8px 16px -8px rgba(79,70,229,.6); }
+  .btn.s { background:#fff; color:var(--ink); border-color:var(--sable); }
+  table { width:100%; border-collapse:collapse; background:#fff; border:1px solid var(--sable); border-radius:16px; overflow:hidden; font-size:12.5px; }
+  th { text-align:left; font-size:10.5px; text-transform:uppercase; letter-spacing:.08em; color:#7A7566; padding:11px 14px; background:#FCFBF7; border-bottom:1px solid var(--sable); }
+  td { padding:11px 14px; border-bottom:1px solid #F2EDE0; }
+  td b { display:block; font-weight:600; } td small { color:#8A8474; font-family:Consolas,monospace; font-size:11px; }
+  .num { text-align:right; font-variant-numeric: tabular-nums; }
+  .bandeau { display:flex; justify-content:space-between; align-items:flex-end; gap:16px; margin-bottom:18px; }
+  .bandeau h1 { font-size:38px; } .bandeau p { color:var(--doux); font-size:13.5px; max-width:560px; line-height:1.5; margin-top:6px; }
+  .deux { display:grid; grid-template-columns: 1.15fr .85fr; gap:16px; align-items:start; }
+  .panneau { background:#fff; border:1px solid var(--sable); border-radius:18px; padding:20px; }
+  .panneau h2 { font-family:var(--serif); font-size:21px; font-weight:600; margin-bottom:12px; }
+  .jauge { height:9px; background:#EFEAE0; border-radius:999px; overflow:hidden; margin:8px 0 4px; }
+  .jauge i { display:block; height:100%; width:24%; background:linear-gradient(90deg,var(--cyan),var(--indigo)); border-radius:999px; }
+  .pastille-produit { width:64px; height:64px; border-radius:18px; background:linear-gradient(135deg,#EEF0FF,#E0F2FE); display:grid; place-items:center; font-size:26px; }
+  .etapes { display:grid; grid-template-columns: repeat(4,1fr); gap:0; background:#fff; border:1px solid var(--sable); border-radius:20px; padding:20px; margin-bottom:18px; }
+  .etape { padding: 4px 16px; border-right:1px solid #EFEAE0; }
+  .etape:last-child { border-right:0; }
+  .etape small { font-size:10.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--indigo); font-weight:800; }
+  .etape b { display:block; font-family:var(--serif); font-size:26px; font-weight:600; margin:6px 0 2px; }
+  .etape span { font-size:12px; color:var(--doux); line-height:1.4; display:block; }
+  .etape.on { background:#F7F7FF; border-radius:12px; }
+  .timeline { list-style:none; }
+  .timeline li { display:grid; grid-template-columns: 74px 1fr auto; gap:10px; padding:9px 0; border-top:1px solid #F2EDE0; font-size:12.5px; align-items:center; }
+  .timeline time { color:#8A8474; font-size:11px; }
+  .positif { color:#047857; font-weight:700; } .negatif { color:#B42318; font-weight:700; }
+
+  @media (max-width: 700px) {
+    body { display: block; }
+    .ecran { display: none; }
+    body[data-ecran="accueil"] #accueil,
+    body[data-ecran="stock"] #stock,
+    body[data-ecran="produit"] #produit,
+    body[data-ecran="reappro"] #reappro { display: block; }
+    aside { display:none; }
+    .hero > div { min-width: 0; }
+    .hero p { max-width: 100%; }
+    .topbar { gap: 8px; }
+    .topbar > span:last-child { font-size: 0; }
+    .pile-mobile { display:block; }
+    .ticker { max-width: 100%; }
+    main { padding: 16px 14px 30px; }
+    .topbar { margin-bottom:14px; }
+    .hero { grid-template-columns:1fr; padding:22px 20px; border-radius:22px; }
+    .hero h1 { font-size:30px; }
+    .hero-stats { gap:16px; margin-top:18px; }
+    .hero-stat b { font-size:23px; }
+    .etagere { width:180px; margin-top:6px; }
+    .kpis { grid-template-columns: 1fr 1fr; gap:10px; }
+    .kpi b { font-size:22px; }
+    .cartes3, .deux { grid-template-columns: 1fr; }
+    .bandeau { flex-direction:column; align-items:flex-start; }
+    .bandeau h1 { font-size:29px; }
+    .ticker { gap:18px; font-size:11px; }
+    .table-scroll { overflow:hidden; }
+    table { font-size:11.5px; }
+    th:nth-child(4), td:nth-child(4), th:nth-child(6), td:nth-child(6) { display:none; }
+    .etapes { grid-template-columns: 1fr 1fr; gap:10px; padding:12px; }
+    .etape { border-right:0; padding:8px 6px; }
+    .etape b { font-size:22px; }
+    .timeline li { grid-template-columns: 62px 1fr auto; }
+  }
+</style>
+</head>
+<body data-ecran="accueil">
+
+<aside>
+  <div class="marque"><i></i> StockMind AI</div>
+  <div class="nav-titre">Pilotage</div>
+  <div class="nav on"><b></b> Tableau de bord</div>
+  <div class="nav"><b></b> Récit du stock</div>
+  <div class="nav"><b></b> Stock</div>
+  <div class="nav"><b></b> Alertes <span class="pill rouge" style="margin-left:auto">332</span></div>
+  <div class="nav-titre">Opérations</div>
+  <div class="nav"><b></b> Produits</div>
+  <div class="nav"><b></b> Commandes achats</div>
+  <div class="nav"><b></b> Demandes d'achat</div>
+  <div class="nav"><b></b> Mouvements</div>
+  <div class="nav-titre">Analyse</div>
+  <div class="nav"><b></b> Analytique</div>
+  <div class="nav"><b></b> Copilote IA</div>
+  <div style="margin-top:auto" class="ligne"><span><b>Kouassi Yao</b><small>Administrateur</small></span><span class="avatar">KY</span></div>
+</aside>
+
+<!-- ============ ACCUEIL ============ -->
+<main id="accueil" class="ecran">
+  <div class="topbar"><span>StockMind AI › Tableau de bord</span><span>Rechercher un produit, un SKU… &nbsp; <span class="avatar">KY</span></span></div>
+  <section class="hero">
+    <div>
+      <div class="eyebrow" style="color:#8FD8F5">Votre stock aujourd'hui · 28 décembre 2026</div>
+      <h1>Bonjour Kouassi,<br>voici votre stock <em>aujourd'hui</em>.</h1>
+      <p>Votre stock vaut 514,7 M FCFA. Trois références sont en rupture et dix passent sous leur seuil. 32 références dorment en surstock.</p>
+      <div class="hero-stats">
+        <div class="hero-stat"><b>514,7 M</b><span>FCFA de valeur · 63 réf. actives</span></div>
+        <div class="hero-stat"><b>3</b><span>ruptures à traiter</span></div>
+        <div class="hero-stat"><b>10</b><span>sous le seuil minimum</span></div>
+        <div class="hero-stat"><b>88,1 %</b><span>taux de service</span></div>
+      </div>
+    </div>
+    <div class="etagere" aria-hidden="true">
+      <div class="cartons"><span class="carton"></span><span class="carton c2"></span><span class="carton c3"></span></div>
+      <div class="planche"></div>
+      <div class="cartons"><span class="carton c3"></span><span class="carton"></span><span class="carton c2"></span><span class="carton"></span></div>
+      <div class="planche"></div>
+    </div>
+  </section>
+  <div class="ticker">
+    <span><b>514,7 M FCFA</b> valeur du stock</span><span><b>3</b> ruptures</span><span><b>10</b> sous seuil</span><span><b>32</b> en surstock</span><span><b>192</b> mouvements sur 30 jours</span><span><b>9</b> commandes en retard</span><span><b>88,1 %</b> taux de service</span>
+  </div>
+  <div class="kpis">
+    <div class="kpi"><small>Valeur du stock</small><b>514,7 M</b><span>FCFA · +7,6 % sur 7 jours</span></div>
+    <div class="kpi rouge"><small>Ruptures</small><b>3</b><span>références à commander aujourd'hui</span></div>
+    <div class="kpi ambre"><small>Sous le seuil</small><b>10</b><span>références à réapprovisionner</span></div>
+    <div class="kpi vert"><small>Taux de service</small><b>88,1 %</b><span>commandes servies sur 90 jours</span></div>
+  </div>
+  <div class="cartes3">
+    <div class="carte">
+      <h3>Ce qui va manquer</h3>
+      <div class="q">3 ruptures, 10 sous le seuil</div>
+      <div class="ligne"><span><b>Échelle télescopique 4,4 m</b><small>INDUS-TOOL-005 · seuil 22</small></span><span class="pill rouge">Rupture · 0</span></div>
+      <div class="ligne"><span><b>Lunettes anti-buée</b><small>INDUS-SAFE-002 · seuil 70</small></span><span class="pill rouge">Rupture · 0</span></div>
+      <div class="ligne"><span><b>Aspirateur 30 L</b><small>HOME-CLEAN-001 · seuil 22</small></span><span class="pill ambre">2 restants</span></div>
+      <div style="margin-top:12px"><span class="btn p">Voir les manques →</span></div>
+    </div>
+    <div class="carte">
+      <h3>Ce qui dort</h3>
+      <div class="q">Stock sans mouvement depuis 90 jours</div>
+      <span class="grand">32 <small>références en surstock</small></span>
+      <p style="font-size:12.5px;color:var(--doux);line-height:1.5;margin-top:10px">Du capital immobilisé dans des produits qui ne bougent plus. Une partie peut être déstockée.</p>
+    </div>
+    <div class="carte">
+      <h3>Ce qui coûte</h3>
+      <div class="q">Valeur immobilisée et commandes en retard</div>
+      <span class="grand">9 <small>commandes fournisseurs en retard</small></span>
+      <p style="font-size:12.5px;color:var(--doux);line-height:1.5;margin-top:10px">Chaque jour de retard, c'est une rupture qui s'approche. Le récit du stock montre où va l'argent.</p>
+      <div style="margin-top:12px"><span class="btn s">Lire le récit →</span></div>
+    </div>
+  </div>
+</main>
+
+<!-- ============ STOCK ============ -->
+<main id="stock" class="ecran">
+  <div class="topbar"><span>StockMind AI › Stock</span><span>Rechercher un produit, un SKU… &nbsp; <span class="avatar">KY</span></span></div>
+  <div class="bandeau">
+    <div><div class="eyebrow">Inventaire permanent</div><h1>Ce qui va manquer,<br>ce qui dort, ce qui coûte.</h1><p>Votre stock en un coup d'œil : les manques à traiter, le capital endormi et ce que l'immobilisation coûte.</p></div>
+    <div><span class="btn s">Exporter CSV</span> <span class="btn p">+ Ajuster le stock</span></div>
+  </div>
+  <div class="cartes3">
+    <div class="carte">
+      <h3>Ce qui va manquer</h3>
+      <div class="q">3 ruptures · 10 sous seuil</div>
+      <div class="ligne"><span><b>Échelle télescopique 4,4 m</b><small>0 dispo · commander 22</small></span><span class="pill rouge">Rupture</span></div>
+      <div class="ligne"><span><b>Lunettes anti-buée</b><small>0 dispo · commander 70</small></span><span class="pill rouge">Rupture</span></div>
+      <div class="ligne"><span><b>Carton double cannelure</b><small>0 dispo · commander 70</small></span><span class="pill rouge">Rupture</span></div>
+      <div class="ligne"><span><b>Aspirateur 30 L</b><small>2 dispo · commander 20</small></span><span class="pill ambre">Sous seuil</span></div>
+    </div>
+    <div class="carte">
+      <h3>Ce qui dort</h3>
+      <div class="q">Sans mouvement depuis 90 jours</div>
+      <span class="grand">32 <small>références en surstock</small></span>
+      <div class="ligne"><span><b>Stock immobilisé</b><small>sur les produits à rotation lente</small></span><b>Valeur du stock</b></div>
+      <div style="margin-top:12px"><span class="btn s">Voir le surstock →</span></div>
+    </div>
+    <div class="carte">
+      <h3>Ce qui coûte</h3>
+      <div class="q">Immobilisation et retards fournisseurs</div>
+      <div class="ligne"><span><b>Commandes en retard</b><small>fournisseurs relancés</small></span><span class="pill ambre">9</span></div>
+      <div class="ligne"><span><b>Valeur immobilisée</b><small>couverture 167,8 jours</small></span><span class="pill indigo">514,7 M</span></div>
+      <div style="margin-top:12px"><span class="btn p">Préparer un achat →</span></div>
+    </div>
+  </div>
+  <table>
+    <thead><tr><th>Produit</th><th>Entrepôt</th><th class="num">Disponible</th><th class="num">Réservé</th><th class="num">Valeur stock</th><th>État</th></tr></thead>
+    <tbody>
+      <tr><td><b>Ordinateur portable ProBook 15"</b><small>ELEC-INFO-001</small></td><td>Entrepôt central d'Abidjan</td><td class="num">1,4</td><td class="num">0</td><td class="num">868 000 FCFA</td><td><span class="pill ambre">Sous seuil</span></td></tr>
+      <tr><td><b>Écran 27" QHD ErgoStand</b><small>ELEC-INFO-002</small></td><td>Entrepôt central d'Abidjan</td><td class="num">12</td><td class="num">2</td><td class="num">2 340 000 FCFA</td><td><span class="pill vert">Disponible</span></td></tr>
+      <tr><td><b>Échelle télescopique aluminium 4,4 m</b><small>INDUS-TOOL-005</small></td><td>Entrepôt portuaire de San Pedro</td><td class="num">0</td><td class="num">0</td><td class="num">0 FCFA</td><td><span class="pill rouge">Rupture</span></td></tr>
+      <tr><td><b>Lunettes de protection anti-buée</b><small>INDUS-SAFE-002</small></td><td>Entrepôt régional de Bouaké</td><td class="num">0</td><td class="num">0</td><td class="num">0 FCFA</td><td><span class="pill rouge">Rupture</span></td></tr>
+      <tr><td><b>Clavier mécanique AZERTY</b><small>ELEC-INFO-004</small></td><td>Entrepôt central d'Abidjan</td><td class="num">46</td><td class="num">4</td><td class="num">1 932 000 FCFA</td><td><span class="pill vert">Disponible</span></td></tr>
+    </tbody>
+  </table>
+</main>
+
+<!-- ============ FICHE PRODUIT ============ -->
+<main id="produit" class="ecran">
+  <div class="topbar"><span>StockMind AI › Produits › Ordinateur portable ProBook 15"</span><span><span class="avatar">KY</span></span></div>
+  <div class="bandeau">
+    <div style="display:flex;gap:16px;align-items:flex-start">
+      <div class="pastille-produit">💻</div>
+      <div><div class="eyebrow">ELEC-INFO-001 · Informatique</div><h1>Ordinateur portable<br>ProBook 15"</h1></div>
+    </div>
+    <div><span class="btn s">← Retour à la liste</span> <span class="btn p">Commander 22</span></div>
+  </div>
+  <div class="deux">
+    <div class="panneau">
+      <h2>Ce que dit son stock</h2>
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:8px"><div><span class="grand" style="font-family:var(--serif);font-size:44px;font-weight:600">1,4</span> <span style="font-size:13px;color:var(--doux)">unités disponibles</span></div><span class="pill ambre">Sous le seuil · seuil 5</span></div>
+      <div class="jauge"><i></i></div>
+      <div style="display:flex;justify-content:space-between;font-size:11px;color:#8A8474"><span>0</span><span>Seuil 5</span><span>Max 12,5</span></div>
+      <div class="kpis" style="grid-template-columns:repeat(3,1fr);margin:18px 0 0">
+        <div class="kpi"><small>Valeur</small><b style="font-size:21px">868 000</b><span>FCFA</span></div>
+        <div class="kpi"><small>Prix de vente</small><b style="font-size:21px">899 000</b><span>FCFA</span></div>
+        <div class="kpi"><small>Couverture</small><b style="font-size:21px">12 j</b><span>au rythme de vente</span></div>
+      </div>
+    </div>
+    <div class="panneau">
+      <h2>Derniers mouvements</h2>
+      <ul class="timeline">
+        <li><time>12 oct.</time><span>Sortie vente · Entrepôt central</span><span class="negatif">−2</span></li>
+        <li><time>28 sept.</time><span>Réception fournisseur</span><span class="positif">+5</span></li>
+        <li><time>15 sept.</time><span>Sortie vente · Entrepôt central</span><span class="negatif">−1</span></li>
+        <li><time>02 sept.</time><span>Inventaire · écart constaté</span><span class="negatif">−1</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="panneau" style="margin-top:16px">
+    <h2>Répartition par entrepôt</h2>
+    <div class="ligne"><span><b>Entrepôt central d'Abidjan</b></span><span>1,4 unité</span><span class="num">868 000 FCFA</span></div>
+    <div class="ligne"><span><b>Entrepôt portuaire de San Pedro</b></span><span>0</span><span class="num">0 FCFA</span></div>
+  </div>
+</main>
+
+<!-- ============ RÉAPPROVISIONNEMENT ============ -->
+<main id="reappro" class="ecran">
+  <div class="topbar"><span>StockMind AI › Achats</span><span><span class="avatar">KY</span></span></div>
+  <div class="bandeau">
+    <div><div class="eyebrow">Approvisionnement</div><h1>Du manque à la commande,<br>sans détour.</h1><p>Chaque produit sous son seuil devient une demande d'achat, puis une commande suivie jusqu'à la réception.</p></div>
+    <div><span class="btn s">Exporter CSV</span> <span class="btn p">+ Nouvelle commande</span></div>
+  </div>
+  <div class="etapes">
+    <div class="etape on"><small>1 · Besoin</small><b>13</b><span>3 ruptures et 10 sous le seuil à couvrir</span></div>
+    <div class="etape"><small>2 · Demande</small><b>À créer</b><span>quantité suggérée depuis le seuil et le max</span></div>
+    <div class="etape"><small>3 · Commande</small><b>22</b><span>dont 9 en retard chez les fournisseurs</span></div>
+    <div class="etape"><small>4 · Réception</small><b>179</b><span>commandes reçues, le stock se met à jour</span></div>
+  </div>
+  <div class="deux">
+    <div class="panneau">
+      <h2>À commander en priorité</h2>
+      <div class="ligne"><span><b>Échelle télescopique 4,4 m</b><small>INDUS-TOOL-005 · rupture</small></span><span class="pill rouge">Commander 22</span></div>
+      <div class="ligne"><span><b>Lunettes anti-buée</b><small>INDUS-SAFE-002 · rupture</small></span><span class="pill rouge">Commander 70</span></div>
+      <div class="ligne"><span><b>Carton double cannelure</b><small>CONSO-PACK-001 · rupture</small></span><span class="pill rouge">Commander 70</span></div>
+      <div class="ligne"><span><b>Aspirateur eau et poussière 30 L</b><small>HOME-CLEAN-001 · 2 restants</small></span><span class="pill ambre">Commander 20</span></div>
+    </div>
+    <div class="panneau">
+      <h2>Commandes en cours</h2>
+      <div class="ligne"><span><b>PO-2026-000192</b><small>Propreté Ivoire · attendue le 12/12</small></span><span class="pill ambre">En retard</span></div>
+      <div class="ligne"><span><b>PO-2026-000214</b><small>Bureautique Plus · confirmée</small></span><span class="pill indigo">Confirmée</span></div>
+      <div class="ligne"><span><b>PO-2026-000218</b><small>San Pedro Trading · partielle</small></span><span class="pill indigo">Partielle</span></div>
+      <div style="margin-top:12px"><span class="btn p">Ouvrir les achats →</span></div>
+    </div>
+  </div>
+</main>
+</body>
+</html>

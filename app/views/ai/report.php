@@ -30,6 +30,7 @@ $scope               = 'Rapport IA Supply Chain';
     <link rel="stylesheet" href="/assets/css/components.css">
     <link rel="stylesheet" href="/assets/css/utilities.css">
     <link rel="stylesheet" href="/assets/css/redesign.css">
+    <link rel="stylesheet" href="/assets/css/design-system.css">
     <link rel="stylesheet" href="/assets/css/page-table.css">
     <link rel="stylesheet" href="/assets/css/ai-insights.css">
     <style>
